@@ -75,65 +75,6 @@
       "value": "#Экономика",
       "expiresAt": null
     },
-    "[\"factor\",\"pub\",\"d433a1c66b4fc30918e6eecc6a306d2e5a8c3a250e823f206e2c9c92d7d2ec42\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "d433a1c66b4fc30918e6eecc6a306d2e5a8c3a250e823f206e2c9c92d7d2ec42"
-      ],
-      "value": true,
-      "expiresAt": 1796071167566
-    },
-    "[\"factor\",\"topic\",\"d433a1c66b4fc30918e6eecc6a306d2e5a8c3a250e823f206e2c9c92d7d2ec42\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "d433a1c66b4fc30918e6eecc6a306d2e5a8c3a250e823f206e2c9c92d7d2ec42"
-      ],
-      "value": {
-        "title": "Огромные очереди на шиномонтажках в Краснодаре: многие водители не успели переобуться до начала снежного апокалипсиса\nКак признаются местные, шиномонтажные сегодня вечером — самое популярное место в городе",
-        "roots": [
-          "огромн",
-          "очеред",
-          "шиномо",
-          "красно",
-          "многие",
-          "водите",
-          "успели",
-          "переоб",
-          "начала",
-          "снежно",
-          "апокал",
-          "призна",
-          "местны",
-          "шиномо",
-          "вечеро",
-          "самое",
-          "популя",
-          "место",
-          "городе"
-        ]
-      },
-      "expiresAt": 1796071167566
-    },
-    "[\"factor\",\"texthash\",\"2a504fa576cfe4f52748124c90bfd322eb5c9877ee4866291a33026f92d8ecc9\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "2a504fa576cfe4f52748124c90bfd322eb5c9877ee4866291a33026f92d8ecc9"
-      ],
-      "value": true,
-      "expiresAt": 1796071167567
-    },
-    "[\"factor\",\"content\",\"41ced4f3dd93b3ca39e06b1cb2d003b0cc27ec17f0d1b1e04edf44c20761fcd9\"]": {
-      "key": [
-        "factor",
-        "content",
-        "41ced4f3dd93b3ca39e06b1cb2d003b0cc27ec17f0d1b1e04edf44c20761fcd9"
-      ],
-      "value": true,
-      "expiresAt": 1796071167568
-    },
     "[\"factor\",\"pub\",\"4d4f26979becf385cd9c028a062ab0872056b10ddae76bdea161020dbdbbad5a\"]": {
       "key": [
         "factor",
