@@ -75,52 +75,6 @@
       "value": "#Мир",
       "expiresAt": null
     },
-    "[\"factor\",\"pub\",\"f28e1685543bab94b2b8818696fadfac689658fda768340cf48840adfabef95a\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "f28e1685543bab94b2b8818696fadfac689658fda768340cf48840adfabef95a"
-      ],
-      "value": true,
-      "expiresAt": 1796157377977
-    },
-    "[\"factor\",\"topic\",\"f28e1685543bab94b2b8818696fadfac689658fda768340cf48840adfabef95a\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "f28e1685543bab94b2b8818696fadfac689658fda768340cf48840adfabef95a"
-      ],
-      "value": {
-        "title": "📃 Средний размер социальной пенсии в России в 2027 году превысит 17 тыс",
-        "roots": [
-          "средни",
-          "размер",
-          "социал",
-          "пенсии",
-          "россии",
-          "превыс"
-        ]
-      },
-      "expiresAt": 1796157377978
-    },
-    "[\"factor\",\"texthash\",\"573b2101754ed837efbf315289422b7c13ac0fa246124dd1131246e07cc05ac3\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "573b2101754ed837efbf315289422b7c13ac0fa246124dd1131246e07cc05ac3"
-      ],
-      "value": true,
-      "expiresAt": 1796157377979
-    },
-    "[\"factor\",\"content\",\"63431709f55c34bc4ff0d7dcc8cf14f34fe0655e2b1add56ff62f8cf169c0c59\"]": {
-      "key": [
-        "factor",
-        "content",
-        "63431709f55c34bc4ff0d7dcc8cf14f34fe0655e2b1add56ff62f8cf169c0c59"
-      ],
-      "value": true,
-      "expiresAt": 1796157377980
-    },
     "[\"factor\",\"pub\",\"67f1f8694eb87a1276f182543e8d7a4866aacf124364bb178e13725e12a6c57f\"]": {
       "key": [
         "factor",
