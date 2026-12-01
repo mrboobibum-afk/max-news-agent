@@ -75,55 +75,6 @@
       "value": "#Мир",
       "expiresAt": null
     },
-    "[\"factor\",\"pub\",\"886c1c7e1a0b069137d2c86b67d27f6e161cfb48f9efbd6bbd91ed6157dec6b4\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "886c1c7e1a0b069137d2c86b67d27f6e161cfb48f9efbd6bbd91ed6157dec6b4"
-      ],
-      "value": true,
-      "expiresAt": 1796114346613
-    },
-    "[\"factor\",\"topic\",\"886c1c7e1a0b069137d2c86b67d27f6e161cfb48f9efbd6bbd91ed6157dec6b4\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "886c1c7e1a0b069137d2c86b67d27f6e161cfb48f9efbd6bbd91ed6157dec6b4"
-      ],
-      "value": {
-        "title": "Цунами обошло Камчатку, но напугало Вашингтон\nЗемлетрясение магнитудой 7,5 зарегистрировали на Аляске",
-        "roots": [
-          "цунами",
-          "обошло",
-          "камчат",
-          "напуга",
-          "вашинг",
-          "землет",
-          "магнит",
-          "зареги",
-          "аляске"
-        ]
-      },
-      "expiresAt": 1796114346613
-    },
-    "[\"factor\",\"texthash\",\"802f35d2bbb8a9d808bc677b9bd5ab76a880fcf93e26a4e1eaef448325d04259\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "802f35d2bbb8a9d808bc677b9bd5ab76a880fcf93e26a4e1eaef448325d04259"
-      ],
-      "value": true,
-      "expiresAt": 1796114346614
-    },
-    "[\"factor\",\"content\",\"3f127c64dc6a70743f7a590562818d9eace85b20e7beba537573d35ec9e0d5f4\"]": {
-      "key": [
-        "factor",
-        "content",
-        "3f127c64dc6a70743f7a590562818d9eace85b20e7beba537573d35ec9e0d5f4"
-      ],
-      "value": true,
-      "expiresAt": 1796114346615
-    },
     "[\"factor\",\"pub\",\"ed141d939ee1ddd3e829c53b4ff8cdaf99c1bc818637e5674ce7a80c38392e8a\"]": {
       "key": [
         "factor",
