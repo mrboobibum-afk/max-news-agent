@@ -7,7 +7,6 @@
         "recent_titles"
       ],
       "value": [
-        "⚠️ Планы затягивания конфликта попали в стенограмму",
         "📊 Прорыв в легализации занятости зафиксирован в Дагестане ⚡️",
         "🚨 СК завершил дело против оператора БПЛА ВСУ Владимира Балацкого",
         "🏆 Президент наградил финалистов премии Мы вместе",
@@ -26,9 +25,10 @@
         "📅 Календарь на 2027 год: сколько дней россиян ждут на работе 🇷🇺",
         "⚠️ Осторожно за рулем: запрещенные препараты для водителей 🚗",
         "🇺🇸 Трамп ищет замену шефу Пентагона",
-        "🌌 Уральское небо озарили редкие световые столбы ⚡️"
+        "🌌 Уральское небо озарили редкие световые столбы ⚡️",
+        "⚡️ Суд США возобновил смертную казнь Нидалу Хасану в Форт-Худ 🚨"
       ],
-      "expiresAt": 1796346174922
+      "expiresAt": 1796346856350
     },
     "[\"factor\",\"recent_descs\"]": {
       "key": [
@@ -36,7 +36,6 @@
         "recent_descs"
       ],
       "value": [
-        "В СМИ появилась стенограмма разговора Макрона и Бернема по ситуации вокруг Украины, заявил военкор Коц. Главное: ▪️ В стенограмме содержатся слова о стремлении продлить конфликт на Украине как минимум до 2029 года; ▪️ В ней говорится о планах затягивать…",
         "В Дагестане легализовали 46 741 работника, что составляет более 93% от плана на 2026 год. Такие данные озвучили на заседании межведомственной комиссии по противодействию нелегальной занятости под руководством врио вице-премьера республики Абдурахмана Махмудова.\nБольше всего среди легализованных работников оказалось индивидуальных предпринимателей — 17 704 человека. Еще 18 564 человека оформили статус самозанятых. Трудовые договоры заключили 9 966 жителей республики, гражданско-правовые — 437. Кроме того, зарегистрировано 70 новых крестьянских (фермерских) хозяйств.\nВ 12 районах и городах Дагестана план по легализации занятости уже перевыполнили",
         "Главное военное следственное управление СК России завершило расследование уголовного дела против оператора беспилотных летательных аппаратов 147-го отдельного стрелкового батальона территориальной обороны ВСУ Владимира Балацкого. Его обвиняют в совершении теракта на территории России, сообщили в Следственном комитете.\nЧитать далее",
         "Путин назвал добровольцев людьми с волей, которая направлена на добрые дела и помощь стране, и поблагодарил за их работу.\nПрезидент принял участие в церемонии награждения финалистов премии \"Мы вместе",
@@ -55,3363 +54,256 @@
         "Жителей России в 2027 году ожидают 247 рабочих дней, причём больше всего их выпадет на март, апрель, июль, август, сентябрь и декабрь, рассказала глава комитета Госдумы по труду, социальной политике и делам ветеранов Элеонора Кавшар.\nЧитать далее",
         "Автомобилистам перед поездкой нельзя принимать ряд препаратов от простуды, обезболивающих, антигистаминных и седативных средств, предупредил заместитель председателя комиссии Общественной палаты России по общественному контролю и работе с обращениями граждан Евгений Машаров.\nЧитать далее",
         "Президент США Дональд Трамп обсуждает со своим ближайшим окружением, кого бы назначить на должность шефа Пентагона вместо Пита Хегсета. Об этом пишет газета The Washington Post со ссылкой на источники",
-        "Резкое похолодание и формирование ледяных кристаллов в атмосфере способны вызывать появление «ложных солнц» и разноцветных световых столбов, рассказал ТАСС инженер учебной астрономической обсерватории Уральского федерального университета Владилен Санакоев.\nЧитать далее"
+        "Резкое похолодание и формирование ледяных кристаллов в атмосфере способны вызывать появление «ложных солнц» и разноцветных световых столбов, рассказал ТАСС инженер учебной астрономической обсерватории Уральского федерального университета Владилен Санакоев.\nЧитать далее",
+        "Апелляционный суд США отменил постановление нижестоящей инстанции о приостановке смертной казни бывшего майора американской армии и военного психиатра Нидала Хасана, признанного виновным в массовом расстреле на военной  Форт-Худ, следует из судебного постановления.\nЧитать далее"
       ],
-      "expiresAt": 1796346174921
+      "expiresAt": 1796346856350
     },
-    "[\"factor\",\"content\",\"4a7344090d01b0a442b2f8dc4242fc3b39dc7735a8632c990b8fe05adbd67ffb\"]": {
+    "[\"factor\",\"content\",\"8783079feea04d34387d661197f14f2bc76159d0978816aeaaa9f32dd135b06d\"]": {
       "key": [
         "factor",
         "content",
-        "4a7344090d01b0a442b2f8dc4242fc3b39dc7735a8632c990b8fe05adbd67ffb"
+        "8783079feea04d34387d661197f14f2bc76159d0978816aeaaa9f32dd135b06d"
       ],
       "value": true,
-      "expiresAt": 1796276276427
+      "expiresAt": 1796346174920
     },
-    "[\"factor\",\"texthash\",\"9049d21407bbf114ba1c1df8506c73c5aede0ab28a17b29ece8831c4fa588b0f\"]": {
+    "[\"factor\",\"texthash\",\"e9d82613abcfed8fc4bca327d84417197364f025be36c91dc4bad681efa35c1e\"]": {
       "key": [
         "factor",
         "texthash",
-        "9049d21407bbf114ba1c1df8506c73c5aede0ab28a17b29ece8831c4fa588b0f"
+        "e9d82613abcfed8fc4bca327d84417197364f025be36c91dc4bad681efa35c1e"
       ],
       "value": true,
-      "expiresAt": 1796276276426
+      "expiresAt": 1796346174919
     },
-    "[\"factor\",\"topic\",\"99e339cde079c5078f9567f4416ace48e6c322f9c3444e8fdff6d5cd4c937f00\"]": {
+    "[\"factor\",\"topic\",\"afd84e2c14d9a83718596357da6c24a20820bef5a29fd1536b80d88dc7ebb30d\"]": {
       "key": [
         "factor",
         "topic",
-        "99e339cde079c5078f9567f4416ace48e6c322f9c3444e8fdff6d5cd4c937f00"
+        "afd84e2c14d9a83718596357da6c24a20820bef5a29fd1536b80d88dc7ebb30d"
       ],
       "value": {
-        "title": "Мощь, сметающая бетон 🌪\nРасчет «Торнадо-С» группировки «Центр» накрыл огнем подземное бетонное укрытие противника на Днепропетровском направлении",
+        "title": "Астроном объяснил появление световых столбов и «ложных солнц» зимой",
         "roots": [
-          "сметаю",
-          "бетон",
-          "расчет",
-          "торнад",
-          "группи",
-          "центр",
-          "накрыл",
-          "огнем",
-          "подзем",
-          "бетонн",
-          "укрыти",
-          "против",
-          "днепро",
-          "направ"
+          "астрон",
+          "объясн",
+          "появле",
+          "светов",
+          "столбо",
+          "ложных",
+          "солнц",
+          "зимой"
         ]
       },
-      "expiresAt": 1796276276425
+      "expiresAt": 1796346174918
     },
-    "[\"factor\",\"pub\",\"99e339cde079c5078f9567f4416ace48e6c322f9c3444e8fdff6d5cd4c937f00\"]": {
+    "[\"factor\",\"pub\",\"afd84e2c14d9a83718596357da6c24a20820bef5a29fd1536b80d88dc7ebb30d\"]": {
       "key": [
         "factor",
         "pub",
-        "99e339cde079c5078f9567f4416ace48e6c322f9c3444e8fdff6d5cd4c937f00"
+        "afd84e2c14d9a83718596357da6c24a20820bef5a29fd1536b80d88dc7ebb30d"
       ],
       "value": true,
-      "expiresAt": 1796276276423
+      "expiresAt": 1796346174917
     },
-    "[\"factor\",\"content\",\"0d3d43e3926395bb0e89fe6b4267a1ae5c6439053ef904d9ae4eabaef22ee2f4\"]": {
+    "[\"factor\",\"content\",\"cc32f140ccb50435c78da27d3594c79848f69064638659df5ec8ce663d3b8847\"]": {
       "key": [
         "factor",
         "content",
-        "0d3d43e3926395bb0e89fe6b4267a1ae5c6439053ef904d9ae4eabaef22ee2f4"
+        "cc32f140ccb50435c78da27d3594c79848f69064638659df5ec8ce663d3b8847"
       ],
       "value": true,
-      "expiresAt": 1796275288707
+      "expiresAt": 1796344255132
     },
-    "[\"factor\",\"texthash\",\"b71ccff6ae8af170b741be8094ff78ab1a5c86088b1bac5c5bd5dfcbf4fc7d4f\"]": {
+    "[\"factor\",\"texthash\",\"1b48d04c511763932b3aadf4f2d315694c2fa8f0fe12abecd8e9a5e5adc99b6b\"]": {
       "key": [
         "factor",
         "texthash",
-        "b71ccff6ae8af170b741be8094ff78ab1a5c86088b1bac5c5bd5dfcbf4fc7d4f"
+        "1b48d04c511763932b3aadf4f2d315694c2fa8f0fe12abecd8e9a5e5adc99b6b"
       ],
       "value": true,
-      "expiresAt": 1796275288705
+      "expiresAt": 1796344255129
     },
-    "[\"factor\",\"topic\",\"1464f663097aabd8ded939f9326e86e7f8df3626603f4723fa62bd382e712d12\"]": {
+    "[\"factor\",\"topic\",\"275554284ff108312d5e98abd48dcdead90e672b40a5fb0fbc765e7de5470166\"]": {
       "key": [
         "factor",
         "topic",
-        "1464f663097aabd8ded939f9326e86e7f8df3626603f4723fa62bd382e712d12"
+        "275554284ff108312d5e98abd48dcdead90e672b40a5fb0fbc765e7de5470166"
       ],
       "value": {
-        "title": "Дебют китайского разведывательно-ударного дрона Цайхун-7 в Чжухае",
+        "title": "WP: Трамп хочет уволить Хегсета и активно обсуждает данный вопрос с окружением",
         "roots": [
-          "дебют",
-          "китайс",
-          "развед",
-          "ударно",
-          "дрона",
-          "цайхун",
-          "чжухае"
-        ]
-      },
-      "expiresAt": 1796275288704
-    },
-    "[\"factor\",\"pub\",\"1464f663097aabd8ded939f9326e86e7f8df3626603f4723fa62bd382e712d12\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "1464f663097aabd8ded939f9326e86e7f8df3626603f4723fa62bd382e712d12"
-      ],
-      "value": true,
-      "expiresAt": 1796275288703
-    },
-    "[\"factor\",\"content\",\"4090668f3d394fb8f5cfc3e2f752ee750ee71c3b7b905cbda478073a7aedf40b\"]": {
-      "key": [
-        "factor",
-        "content",
-        "4090668f3d394fb8f5cfc3e2f752ee750ee71c3b7b905cbda478073a7aedf40b"
-      ],
-      "value": true,
-      "expiresAt": 1796274130385
-    },
-    "[\"factor\",\"texthash\",\"c1f25dfa5d7cffad054914500dcf0af8c4f1fa2bdbd180c4facd3a50687ecbbd\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "c1f25dfa5d7cffad054914500dcf0af8c4f1fa2bdbd180c4facd3a50687ecbbd"
-      ],
-      "value": true,
-      "expiresAt": 1796274130384
-    },
-    "[\"factor\",\"topic\",\"59dbbdb791e27389c2be7696c7dbe00d1c076ef946f00122c2d1eb3179cfd651\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "59dbbdb791e27389c2be7696c7dbe00d1c076ef946f00122c2d1eb3179cfd651"
-      ],
-      "value": {
-        "title": "Редкую восходящую молнию заснял пилот пассажирского самолёта над Южной Америкой",
-        "roots": [
-          "редкую",
-          "восход",
-          "молнию",
-          "заснял",
-          "пилот",
-          "пассаж",
-          "самол",
-          "южной",
-          "америк"
-        ]
-      },
-      "expiresAt": 1796274130383
-    },
-    "[\"factor\",\"pub\",\"59dbbdb791e27389c2be7696c7dbe00d1c076ef946f00122c2d1eb3179cfd651\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "59dbbdb791e27389c2be7696c7dbe00d1c076ef946f00122c2d1eb3179cfd651"
-      ],
-      "value": true,
-      "expiresAt": 1796274130382
-    },
-    "[\"factor\",\"content\",\"923a5ecea1419d3271d43235888e0df09bb55140d7f05beb9c599913967028f5\"]": {
-      "key": [
-        "factor",
-        "content",
-        "923a5ecea1419d3271d43235888e0df09bb55140d7f05beb9c599913967028f5"
-      ],
-      "value": true,
-      "expiresAt": 1796272915902
-    },
-    "[\"factor\",\"topic\",\"3d445aac752b4010410b55827668e78a6a4457896e66d72af71f5dad40d5f3b9\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "3d445aac752b4010410b55827668e78a6a4457896e66d72af71f5dad40d5f3b9"
-      ],
-      "value": {
-        "title": "Эксперты оценили влияние цвета Pantone 2027 года на дизайн интерьеров",
-        "roots": [
-          "экспер",
-          "оценил",
-          "влияни",
-          "цвета",
-          "panton",
-          "дизайн",
-          "интерь"
-        ]
-      },
-      "expiresAt": 1796272915900
-    },
-    "[\"factor\",\"texthash\",\"575483cdf3ab0a4cfe82efba87db954ccdca0b6f3c7b647b299632db023c67f7\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "575483cdf3ab0a4cfe82efba87db954ccdca0b6f3c7b647b299632db023c67f7"
-      ],
-      "value": true,
-      "expiresAt": 1796272915900
-    },
-    "[\"factor\",\"pub\",\"3d445aac752b4010410b55827668e78a6a4457896e66d72af71f5dad40d5f3b9\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "3d445aac752b4010410b55827668e78a6a4457896e66d72af71f5dad40d5f3b9"
-      ],
-      "value": true,
-      "expiresAt": 1796272915898
-    },
-    "[\"factor\",\"content\",\"19d822c175eb105804590f0168aec48d4ca1055851f32f561168d134d4c15c34\"]": {
-      "key": [
-        "factor",
-        "content",
-        "19d822c175eb105804590f0168aec48d4ca1055851f32f561168d134d4c15c34"
-      ],
-      "value": true,
-      "expiresAt": 1796271787169
-    },
-    "[\"factor\",\"texthash\",\"d89b2ee7603bd22f6562b5635f5c729a44aca4120f38b65b5fc5f23a36a95aa7\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "d89b2ee7603bd22f6562b5635f5c729a44aca4120f38b65b5fc5f23a36a95aa7"
-      ],
-      "value": true,
-      "expiresAt": 1796271787168
-    },
-    "[\"factor\",\"topic\",\"2788f2deb2ef6b62ab4ec152f83405cb9163b621ab7d82702dde267ca353ab6d\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "2788f2deb2ef6b62ab4ec152f83405cb9163b621ab7d82702dde267ca353ab6d"
-      ],
-      "value": {
-        "title": "▶️ ВС РФ эвакуировали из Димитрова двух мальчиков и их дедушку",
-        "roots": [
-          "эвакуи",
-          "димитр",
-          "мальчи",
-          "дедушк"
-        ]
-      },
-      "expiresAt": 1796271787167
-    },
-    "[\"factor\",\"pub\",\"2788f2deb2ef6b62ab4ec152f83405cb9163b621ab7d82702dde267ca353ab6d\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "2788f2deb2ef6b62ab4ec152f83405cb9163b621ab7d82702dde267ca353ab6d"
-      ],
-      "value": true,
-      "expiresAt": 1796271787166
-    },
-    "[\"factor\",\"content\",\"78022ee6eacbc350a21b0ca9da975bdc7768c71cc34926e06cd21af193b938dd\"]": {
-      "key": [
-        "factor",
-        "content",
-        "78022ee6eacbc350a21b0ca9da975bdc7768c71cc34926e06cd21af193b938dd"
-      ],
-      "value": true,
-      "expiresAt": 1796270411696
-    },
-    "[\"factor\",\"texthash\",\"519ab82264295f2b8784cfa248d58da28d4ab1fe25d0d0dcbcb8c9861b396241\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "519ab82264295f2b8784cfa248d58da28d4ab1fe25d0d0dcbcb8c9861b396241"
-      ],
-      "value": true,
-      "expiresAt": 1796270411695
-    },
-    "[\"factor\",\"topic\",\"fbc45c3944a193ef926aa8410d2a3278187d152f5f7ecb3ac86445fdca5c7f2d\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "fbc45c3944a193ef926aa8410d2a3278187d152f5f7ecb3ac86445fdca5c7f2d"
-      ],
-      "value": {
-        "title": "ГИБДД: права, срок действия которых продлевали до 2027 года, надо заменить",
-        "roots": [
-          "гибдд",
-          "права",
-          "действ",
-          "которы",
-          "продле",
-          "замени"
-        ]
-      },
-      "expiresAt": 1796270411694
-    },
-    "[\"factor\",\"pub\",\"fbc45c3944a193ef926aa8410d2a3278187d152f5f7ecb3ac86445fdca5c7f2d\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "fbc45c3944a193ef926aa8410d2a3278187d152f5f7ecb3ac86445fdca5c7f2d"
-      ],
-      "value": true,
-      "expiresAt": 1796270411693
-    },
-    "[\"factor\",\"content\",\"38afd134eeff7bc565c86d77415dee68711556d54f176da6e9f9b3c1ad52d8fc\"]": {
-      "key": [
-        "factor",
-        "content",
-        "38afd134eeff7bc565c86d77415dee68711556d54f176da6e9f9b3c1ad52d8fc"
-      ],
-      "value": true,
-      "expiresAt": 1796269272739
-    },
-    "[\"factor\",\"texthash\",\"1da6ca747870e09b077bf17d2790159180dd4609df0974fa5eee45dd6ecbec56\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "1da6ca747870e09b077bf17d2790159180dd4609df0974fa5eee45dd6ecbec56"
-      ],
-      "value": true,
-      "expiresAt": 1796269272738
-    },
-    "[\"factor\",\"topic\",\"97493c2d6fbf83982da0264a22ea954b3eec0e7b07eda4631ce7b7532d817ec5\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "97493c2d6fbf83982da0264a22ea954b3eec0e7b07eda4631ce7b7532d817ec5"
-      ],
-      "value": {
-        "title": "Тайна в раю: друзья назвали версии странной пропажи врача из РФ в Таиланде",
-        "roots": [
-          "тайна",
-          "друзья",
-          "назвал",
-          "версии",
-          "странн",
-          "пропаж",
-          "врача",
-          "таилан"
-        ]
-      },
-      "expiresAt": 1796269272737
-    },
-    "[\"factor\",\"pub\",\"97493c2d6fbf83982da0264a22ea954b3eec0e7b07eda4631ce7b7532d817ec5\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "97493c2d6fbf83982da0264a22ea954b3eec0e7b07eda4631ce7b7532d817ec5"
-      ],
-      "value": true,
-      "expiresAt": 1796269272736
-    },
-    "[\"factor\",\"content\",\"a15fb7bc74b639b0912c27c1bbd37056c86a629e5ed84da4905c4731f3206ab8\"]": {
-      "key": [
-        "factor",
-        "content",
-        "a15fb7bc74b639b0912c27c1bbd37056c86a629e5ed84da4905c4731f3206ab8"
-      ],
-      "value": true,
-      "expiresAt": 1796268103273
-    },
-    "[\"factor\",\"texthash\",\"a66bbf2f025abf57483d7d8a5c20ddc19810305bc109c12397224a6c58d5ab23\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "a66bbf2f025abf57483d7d8a5c20ddc19810305bc109c12397224a6c58d5ab23"
-      ],
-      "value": true,
-      "expiresAt": 1796268103272
-    },
-    "[\"factor\",\"topic\",\"9377ffe52bcd3d6b38273e91264f96abb1d6aa3494bbac650e75a01964b3b5a1\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "9377ffe52bcd3d6b38273e91264f96abb1d6aa3494bbac650e75a01964b3b5a1"
-      ],
-      "value": {
-        "title": "ПВО США не обнаружили иранский дрон, из-за которого в Кувейте погибли шесть военнослужащих",
-        "roots": [
-          "обнару",
-          "иранск",
-          "которо",
-          "кувейт",
-          "погибл",
-          "шесть",
-          "военно"
-        ]
-      },
-      "expiresAt": 1796268103271
-    },
-    "[\"factor\",\"pub\",\"9377ffe52bcd3d6b38273e91264f96abb1d6aa3494bbac650e75a01964b3b5a1\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "9377ffe52bcd3d6b38273e91264f96abb1d6aa3494bbac650e75a01964b3b5a1"
-      ],
-      "value": true,
-      "expiresAt": 1796268103269
-    },
-    "[\"factor\",\"content\",\"0d8bae6c9062afe1f1d7a26a77ddf4222749acbbf023e4c451572369c3ef54c3\"]": {
-      "key": [
-        "factor",
-        "content",
-        "0d8bae6c9062afe1f1d7a26a77ddf4222749acbbf023e4c451572369c3ef54c3"
-      ],
-      "value": true,
-      "expiresAt": 1796267726298
-    },
-    "[\"factor\",\"texthash\",\"adab519a5e76f1811148fdf5e749f51257817c0dd3cefae4c087f44caa50a1ac\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "adab519a5e76f1811148fdf5e749f51257817c0dd3cefae4c087f44caa50a1ac"
-      ],
-      "value": true,
-      "expiresAt": 1796267726297
-    },
-    "[\"factor\",\"topic\",\"0d7316ee2dcc2dc5f72666e6975a670f83bb4f135f91be3b91fdf977b53ab098\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "0d7316ee2dcc2dc5f72666e6975a670f83bb4f135f91be3b91fdf977b53ab098"
-      ],
-      "value": {
-        "title": "Одессу трясет после удара по судну: Зеленский вызвал гнев ЕС и НАТО",
-        "roots": [
-          "одессу",
-          "трясет",
-          "удара",
-          "судну",
-          "зеленс",
-          "вызвал"
-        ]
-      },
-      "expiresAt": 1796267726296
-    },
-    "[\"factor\",\"pub\",\"0d7316ee2dcc2dc5f72666e6975a670f83bb4f135f91be3b91fdf977b53ab098\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "0d7316ee2dcc2dc5f72666e6975a670f83bb4f135f91be3b91fdf977b53ab098"
-      ],
-      "value": true,
-      "expiresAt": 1796267726295
-    },
-    "[\"factor\",\"content\",\"cf1bfd2255e96514c508007ad3aed48fa678ee20de69c52c155850ad2f62ddf4\"]": {
-      "key": [
-        "factor",
-        "content",
-        "cf1bfd2255e96514c508007ad3aed48fa678ee20de69c52c155850ad2f62ddf4"
-      ],
-      "value": true,
-      "expiresAt": 1796266472169
-    },
-    "[\"factor\",\"texthash\",\"27c5d5ae0ca5f4b4362b92b683037d231e832acb5227a0d75d2318e688423a79\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "27c5d5ae0ca5f4b4362b92b683037d231e832acb5227a0d75d2318e688423a79"
-      ],
-      "value": true,
-      "expiresAt": 1796266472168
-    },
-    "[\"factor\",\"topic\",\"01571dd82d5922564aa92ad8c1b6223ffacaa27696868c16d240b2c65254643e\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "01571dd82d5922564aa92ad8c1b6223ffacaa27696868c16d240b2c65254643e"
-      ],
-      "value": {
-        "title": "📃 Эксперт напомнила о двойной оплате работы в праздничные дни\nРабота в нерабочие праздничные дни должна оплачиваться не менее чем в двойном размере",
-        "roots": [
-          "экспер",
-          "напомн",
-          "двойно",
-          "оплате",
-          "работы",
-          "праздн",
-          "работа",
-          "нерабо",
-          "праздн",
-          "должна",
-          "оплачи",
-          "менее",
-          "двойно",
-          "размер"
-        ]
-      },
-      "expiresAt": 1796266472167
-    },
-    "[\"factor\",\"pub\",\"01571dd82d5922564aa92ad8c1b6223ffacaa27696868c16d240b2c65254643e\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "01571dd82d5922564aa92ad8c1b6223ffacaa27696868c16d240b2c65254643e"
-      ],
-      "value": true,
-      "expiresAt": 1796266472165
-    },
-    "[\"factor\",\"content\",\"d82142fcc7efab0d3b6c752f2552eb19e71a240b7a3149537d3622d2cd07b872\"]": {
-      "key": [
-        "factor",
-        "content",
-        "d82142fcc7efab0d3b6c752f2552eb19e71a240b7a3149537d3622d2cd07b872"
-      ],
-      "value": true,
-      "expiresAt": 1796265280246
-    },
-    "[\"factor\",\"texthash\",\"52093bdd95bc756f0b21ea13dde5324a79effc2cf882447c3a773df489d25c51\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "52093bdd95bc756f0b21ea13dde5324a79effc2cf882447c3a773df489d25c51"
-      ],
-      "value": true,
-      "expiresAt": 1796265280244
-    },
-    "[\"factor\",\"topic\",\"f94e8c8716dc6f63880736aebd9e439c6c7cb886b0f0c287834adf60383a8587\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "f94e8c8716dc6f63880736aebd9e439c6c7cb886b0f0c287834adf60383a8587"
-      ],
-      "value": {
-        "title": "⚖️ Мосгорсуд приговорил к 25 годам лишения свободы главаря таганской ОПГ Игоря Жирноклеева",
-        "roots": [
-          "мосгор",
-          "пригов",
-          "годам",
-          "лишени",
-          "свобод",
-          "главар",
-          "таганс",
-          "игоря",
-          "жирнок"
-        ]
-      },
-      "expiresAt": 1796265280243
-    },
-    "[\"factor\",\"pub\",\"f94e8c8716dc6f63880736aebd9e439c6c7cb886b0f0c287834adf60383a8587\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "f94e8c8716dc6f63880736aebd9e439c6c7cb886b0f0c287834adf60383a8587"
-      ],
-      "value": true,
-      "expiresAt": 1796265280242
-    },
-    "[\"factor\",\"content\",\"d93ff541b25d6c54fa94a5b50f85a282a2aa44a3205f5a96aeb3f949f7d65a7c\"]": {
-      "key": [
-        "factor",
-        "content",
-        "d93ff541b25d6c54fa94a5b50f85a282a2aa44a3205f5a96aeb3f949f7d65a7c"
-      ],
-      "value": true,
-      "expiresAt": 1796264162982
-    },
-    "[\"factor\",\"texthash\",\"110f554f791ea5031bc49cfbd48642eea8a21041bb4894bfefe269b04d842e6d\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "110f554f791ea5031bc49cfbd48642eea8a21041bb4894bfefe269b04d842e6d"
-      ],
-      "value": true,
-      "expiresAt": 1796264162981
-    },
-    "[\"factor\",\"topic\",\"cb242a6b06708b1cb7790e0e8183a80453d65665a4d2bbc404c5a8ab8eb8f7c4\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "cb242a6b06708b1cb7790e0e8183a80453d65665a4d2bbc404c5a8ab8eb8f7c4"
-      ],
-      "value": {
-        "title": "Юрист оценил шансы посадившего в поле самолет Белова вернуться в авиацию",
-        "roots": [
-          "юрист",
-          "оценил",
-          "шансы",
-          "посади",
-          "самоле",
-          "белова",
-          "вернут",
-          "авиаци"
-        ]
-      },
-      "expiresAt": 1796264162980
-    },
-    "[\"factor\",\"pub\",\"cb242a6b06708b1cb7790e0e8183a80453d65665a4d2bbc404c5a8ab8eb8f7c4\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "cb242a6b06708b1cb7790e0e8183a80453d65665a4d2bbc404c5a8ab8eb8f7c4"
-      ],
-      "value": true,
-      "expiresAt": 1796264162979
-    },
-    "[\"factor\",\"last_post_time\"]": {
-      "key": [
-        "factor",
-        "last_post_time"
-      ],
-      "value": 1796259774914,
-      "expiresAt": null
-    },
-    "[\"factor\",\"last_tag\"]": {
-      "key": [
-        "factor",
-        "last_tag"
-      ],
-      "value": "#Наука",
-      "expiresAt": null
-    },
-    "[\"factor\",\"pub\",\"0f022aa0f43525e83b2b47cf0bd7f627915cdf775cbd9bb2b6acbf39ea99f77f\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "0f022aa0f43525e83b2b47cf0bd7f627915cdf775cbd9bb2b6acbf39ea99f77f"
-      ],
-      "value": true,
-      "expiresAt": 1796277022381
-    },
-    "[\"factor\",\"topic\",\"0f022aa0f43525e83b2b47cf0bd7f627915cdf775cbd9bb2b6acbf39ea99f77f\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "0f022aa0f43525e83b2b47cf0bd7f627915cdf775cbd9bb2b6acbf39ea99f77f"
-      ],
-      "value": {
-        "title": "Индекс Мосбиржи, цены на нефть и торги криптовалютами: дайджест инвестора",
-        "roots": [
-          "индекс",
-          "мосбир",
-          "нефть",
-          "торги",
-          "крипто",
-          "дайдже",
-          "инвест"
-        ]
-      },
-      "expiresAt": 1796277022381
-    },
-    "[\"factor\",\"texthash\",\"122c8500cb4ff2dc69e0bfec5ff14a16901917259de03ab14405cd0d9b99d91d\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "122c8500cb4ff2dc69e0bfec5ff14a16901917259de03ab14405cd0d9b99d91d"
-      ],
-      "value": true,
-      "expiresAt": 1796277022382
-    },
-    "[\"factor\",\"content\",\"7babeee4469723d942ae3de16dae187e16553042016e19d5168185d404ba759a\"]": {
-      "key": [
-        "factor",
-        "content",
-        "7babeee4469723d942ae3de16dae187e16553042016e19d5168185d404ba759a"
-      ],
-      "value": true,
-      "expiresAt": 1796277022382
-    },
-    "[\"factor\",\"pub\",\"075f8333c2b182266f5b2f365e5cf3a79cc203d569f05d57cba079a49e741d29\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "075f8333c2b182266f5b2f365e5cf3a79cc203d569f05d57cba079a49e741d29"
-      ],
-      "value": true,
-      "expiresAt": 1796277342253
-    },
-    "[\"factor\",\"topic\",\"075f8333c2b182266f5b2f365e5cf3a79cc203d569f05d57cba079a49e741d29\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "075f8333c2b182266f5b2f365e5cf3a79cc203d569f05d57cba079a49e741d29"
-      ],
-      "value": {
-        "title": "Иногда они возвращаются\nЗачем иноагенты мооут возвращаться в российское инфополе и почему это опасно\n❗️ Соцсети отметили очередной прогиб яндекса перед иноагентами",
-        "roots": [
-          "иногда",
-          "возвра",
-          "зачем",
-          "иноаге",
-          "мооут",
-          "возвра",
-          "россий",
-          "инфопо",
-          "почему",
-          "опасно",
-          "соцсет",
-          "отмети",
-          "очеред",
-          "прогиб",
-          "яндекс",
-          "перед",
-          "иноаге"
-        ]
-      },
-      "expiresAt": 1796277342253
-    },
-    "[\"factor\",\"texthash\",\"e5e5c1ac3eec83bb2e8d1e6db534338c41b4216594fe08ce47d7bee199c08a0c\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "e5e5c1ac3eec83bb2e8d1e6db534338c41b4216594fe08ce47d7bee199c08a0c"
-      ],
-      "value": true,
-      "expiresAt": 1796277342254
-    },
-    "[\"factor\",\"content\",\"a949c0358e0c657e5416240361f1f81bc864faddb27138f608fbc508c7ff3fcc\"]": {
-      "key": [
-        "factor",
-        "content",
-        "a949c0358e0c657e5416240361f1f81bc864faddb27138f608fbc508c7ff3fcc"
-      ],
-      "value": true,
-      "expiresAt": 1796277342254
-    },
-    "[\"factor\",\"pub\",\"d07adf080624f446ba67191f0778d14f20c19fb2946f5279f8f5516554bf541c\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "d07adf080624f446ba67191f0778d14f20c19fb2946f5279f8f5516554bf541c"
-      ],
-      "value": true,
-      "expiresAt": 1796277692562
-    },
-    "[\"factor\",\"topic\",\"d07adf080624f446ba67191f0778d14f20c19fb2946f5279f8f5516554bf541c\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "d07adf080624f446ba67191f0778d14f20c19fb2946f5279f8f5516554bf541c"
-      ],
-      "value": {
-        "title": "Атака БПЛА на Тамбовскую область 2 декабря: сгорел детский сад, раненые",
-        "roots": [
-          "атака",
-          "тамбов",
-          "област",
-          "декабр",
-          "сгорел",
-          "детски",
-          "ранены"
-        ]
-      },
-      "expiresAt": 1796277692563
-    },
-    "[\"factor\",\"texthash\",\"4b37cd277175bdca483cf27030654bb004f13e58dd19b108518301ce98d03068\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "4b37cd277175bdca483cf27030654bb004f13e58dd19b108518301ce98d03068"
-      ],
-      "value": true,
-      "expiresAt": 1796277692563
-    },
-    "[\"factor\",\"content\",\"b61c8aba06a2d4a0384a5b60c7d2d43cf2bebc6766da6270904447eb195be68a\"]": {
-      "key": [
-        "factor",
-        "content",
-        "b61c8aba06a2d4a0384a5b60c7d2d43cf2bebc6766da6270904447eb195be68a"
-      ],
-      "value": true,
-      "expiresAt": 1796277692564
-    },
-    "[\"factor\",\"pub\",\"c30eefb40b50b7c9ee4d29234c95b057e7b91067ab60ce0c16f309d4adc54cb0\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "c30eefb40b50b7c9ee4d29234c95b057e7b91067ab60ce0c16f309d4adc54cb0"
-      ],
-      "value": true,
-      "expiresAt": 1796278057707
-    },
-    "[\"factor\",\"topic\",\"c30eefb40b50b7c9ee4d29234c95b057e7b91067ab60ce0c16f309d4adc54cb0\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "c30eefb40b50b7c9ee4d29234c95b057e7b91067ab60ce0c16f309d4adc54cb0"
-      ],
-      "value": {
-        "title": "Брянская область",
-        "roots": [
-          "брянск",
-          "област"
-        ]
-      },
-      "expiresAt": 1796278057708
-    },
-    "[\"factor\",\"texthash\",\"f33ee13ad4fd42ff5ddf51bc1b5400636f2c0462ab4d05ba151781c9b8503ccc\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "f33ee13ad4fd42ff5ddf51bc1b5400636f2c0462ab4d05ba151781c9b8503ccc"
-      ],
-      "value": true,
-      "expiresAt": 1796278057708
-    },
-    "[\"factor\",\"content\",\"60627db927d06d1aaf2e5f9f571b07b8cae80f0d30ddb8777d9896934d35c90c\"]": {
-      "key": [
-        "factor",
-        "content",
-        "60627db927d06d1aaf2e5f9f571b07b8cae80f0d30ddb8777d9896934d35c90c"
-      ],
-      "value": true,
-      "expiresAt": 1796278057709
-    },
-    "[\"factor\",\"pub\",\"2a11f7dc175acfa86a9fd04cd3ccb460fad72bdfd0f2be2e538d235ee62f9cb3\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "2a11f7dc175acfa86a9fd04cd3ccb460fad72bdfd0f2be2e538d235ee62f9cb3"
-      ],
-      "value": true,
-      "expiresAt": 1796279121891
-    },
-    "[\"factor\",\"topic\",\"2a11f7dc175acfa86a9fd04cd3ccb460fad72bdfd0f2be2e538d235ee62f9cb3\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "2a11f7dc175acfa86a9fd04cd3ccb460fad72bdfd0f2be2e538d235ee62f9cb3"
-      ],
-      "value": {
-        "title": "В Москве категорически не согласны с заверениями генсека НАТО Рютте о том, что альянс носит исключительно оборонительный характер и не угрожает России",
-        "roots": [
-          "москве",
-          "катего",
-          "соглас",
-          "завере",
-          "генсек",
-          "рютте",
-          "альянс",
-          "носит",
-          "исключ",
-          "оборон",
-          "характ",
-          "угрожа",
-          "россии"
-        ]
-      },
-      "expiresAt": 1796279121892
-    },
-    "[\"factor\",\"texthash\",\"aa1ff4c2754189b118eaec5aff5a5d16cabf1b4fcd0a3807848633653bbfb16e\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "aa1ff4c2754189b118eaec5aff5a5d16cabf1b4fcd0a3807848633653bbfb16e"
-      ],
-      "value": true,
-      "expiresAt": 1796279121892
-    },
-    "[\"factor\",\"content\",\"6308a0288f8c64f6f85ecd6b4340451d98666459442436c22545cd559f50890e\"]": {
-      "key": [
-        "factor",
-        "content",
-        "6308a0288f8c64f6f85ecd6b4340451d98666459442436c22545cd559f50890e"
-      ],
-      "value": true,
-      "expiresAt": 1796279121893
-    },
-    "[\"factor\",\"pub\",\"131cdcbcddb38cfef0906878bd628c8aaf8f6a394d56e30f5d426b32d439492e\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "131cdcbcddb38cfef0906878bd628c8aaf8f6a394d56e30f5d426b32d439492e"
-      ],
-      "value": true,
-      "expiresAt": 1796280150554
-    },
-    "[\"factor\",\"topic\",\"131cdcbcddb38cfef0906878bd628c8aaf8f6a394d56e30f5d426b32d439492e\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "131cdcbcddb38cfef0906878bd628c8aaf8f6a394d56e30f5d426b32d439492e"
-      ],
-      "value": {
-        "title": "В Ханое рассчитывают на еще более высокий уровень отношений с Минском",
-        "roots": [
-          "ханое",
-          "рассчи",
-          "более",
-          "высоки",
-          "уровен",
-          "отноше",
-          "минско"
-        ]
-      },
-      "expiresAt": 1796280150555
-    },
-    "[\"factor\",\"texthash\",\"4b41950fdd5a21aa4f389336387697c738ccf9e773471bf5b68933b5a8824038\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "4b41950fdd5a21aa4f389336387697c738ccf9e773471bf5b68933b5a8824038"
-      ],
-      "value": true,
-      "expiresAt": 1796280150555
-    },
-    "[\"factor\",\"content\",\"c086556d17eb2662b14db358361662facdfcc37b6b635c8f5c93172ae3863cad\"]": {
-      "key": [
-        "factor",
-        "content",
-        "c086556d17eb2662b14db358361662facdfcc37b6b635c8f5c93172ae3863cad"
-      ],
-      "value": true,
-      "expiresAt": 1796280150556
-    },
-    "[\"factor\",\"pub\",\"0a3afc8bbe9bd2ab766b7f6d882b898833b56fce9e2ba2577c45d2194974b6cc\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "0a3afc8bbe9bd2ab766b7f6d882b898833b56fce9e2ba2577c45d2194974b6cc"
-      ],
-      "value": true,
-      "expiresAt": 1796281177758
-    },
-    "[\"factor\",\"topic\",\"0a3afc8bbe9bd2ab766b7f6d882b898833b56fce9e2ba2577c45d2194974b6cc\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "0a3afc8bbe9bd2ab766b7f6d882b898833b56fce9e2ba2577c45d2194974b6cc"
-      ],
-      "value": {
-        "title": "Лукашенко направил поздравления по случаю 55-летия ОАЭ",
-        "roots": [
-          "лукаше",
-          "направ",
-          "поздра",
-          "случаю",
-          "летия"
-        ]
-      },
-      "expiresAt": 1796281177758
-    },
-    "[\"factor\",\"texthash\",\"d21c534fe33f79c2966d18f04581945c83cb9874f06d128197d2dbb9ae7b6e76\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "d21c534fe33f79c2966d18f04581945c83cb9874f06d128197d2dbb9ae7b6e76"
-      ],
-      "value": true,
-      "expiresAt": 1796281177759
-    },
-    "[\"factor\",\"content\",\"5344d8c1c8dc46a793b8dbcbfd60e929e360940d00a0bfe5eb05fd1d6b73ec52\"]": {
-      "key": [
-        "factor",
-        "content",
-        "5344d8c1c8dc46a793b8dbcbfd60e929e360940d00a0bfe5eb05fd1d6b73ec52"
-      ],
-      "value": true,
-      "expiresAt": 1796281177760
-    },
-    "[\"factor\",\"pub\",\"3745c847449c8900049d431f7f29846ad73e8a7c3230d356e4ac27acfbe04c75\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "3745c847449c8900049d431f7f29846ad73e8a7c3230d356e4ac27acfbe04c75"
-      ],
-      "value": true,
-      "expiresAt": 1796282159365
-    },
-    "[\"factor\",\"topic\",\"3745c847449c8900049d431f7f29846ad73e8a7c3230d356e4ac27acfbe04c75\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "3745c847449c8900049d431f7f29846ad73e8a7c3230d356e4ac27acfbe04c75"
-      ],
-      "value": {
-        "title": "Ученая Арапова предупредила о влиянии экранов на созревание подростков",
-        "roots": [
-          "ученая",
-          "арапов",
-          "предуп",
-          "влияни",
-          "экрано",
-          "созрев",
-          "подрос"
-        ]
-      },
-      "expiresAt": 1796282159365
-    },
-    "[\"factor\",\"texthash\",\"46df476bf11881a264059701a931a2b7f1d97308f5c5a02fe6f8ebd63e0f1004\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "46df476bf11881a264059701a931a2b7f1d97308f5c5a02fe6f8ebd63e0f1004"
-      ],
-      "value": true,
-      "expiresAt": 1796282159366
-    },
-    "[\"factor\",\"content\",\"e8b6d50a3ed13abdd2c881246ef2aacfac156cedd8c6c335905f3c7b6cc42ef5\"]": {
-      "key": [
-        "factor",
-        "content",
-        "e8b6d50a3ed13abdd2c881246ef2aacfac156cedd8c6c335905f3c7b6cc42ef5"
-      ],
-      "value": true,
-      "expiresAt": 1796282159366
-    },
-    "[\"factor\",\"pub\",\"2d9faba91e777be8ffe91fe2fe1c4ebd1595e9e9164ef15af5bd26beb268081a\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "2d9faba91e777be8ffe91fe2fe1c4ebd1595e9e9164ef15af5bd26beb268081a"
-      ],
-      "value": true,
-      "expiresAt": 1796283254033
-    },
-    "[\"factor\",\"topic\",\"2d9faba91e777be8ffe91fe2fe1c4ebd1595e9e9164ef15af5bd26beb268081a\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "2d9faba91e777be8ffe91fe2fe1c4ebd1595e9e9164ef15af5bd26beb268081a"
-      ],
-      "value": {
-        "title": "⚙️ Знание — сила: какие научные разработки для Дальнего Востока могут взять на заметку промышленность и бизнес\n🧪 🚚 Вместе с МГТУ им",
-        "roots": [
-          "знание",
-          "какие",
-          "научны",
-          "разраб",
-          "дальне",
-          "восток",
-          "могут",
-          "взять",
-          "заметк",
-          "промыш",
-          "бизнес",
-          "вместе"
-        ]
-      },
-      "expiresAt": 1796283254034
-    },
-    "[\"factor\",\"texthash\",\"89ede4cf1e9dd4d6881bde5920f68b1fdf549b02482e95e7eb58fff09c177882\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "89ede4cf1e9dd4d6881bde5920f68b1fdf549b02482e95e7eb58fff09c177882"
-      ],
-      "value": true,
-      "expiresAt": 1796283254035
-    },
-    "[\"factor\",\"content\",\"71729211933d4ffbea83f62d68dc2c318f9dfc4abfc315356acfa81b7fe438fc\"]": {
-      "key": [
-        "factor",
-        "content",
-        "71729211933d4ffbea83f62d68dc2c318f9dfc4abfc315356acfa81b7fe438fc"
-      ],
-      "value": true,
-      "expiresAt": 1796283254035
-    },
-    "[\"factor\",\"pub\",\"b184ea17dfb533c1565079221a0f97436826fb45fe6af0dcb8ef81cd8d0348e4\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "b184ea17dfb533c1565079221a0f97436826fb45fe6af0dcb8ef81cd8d0348e4"
-      ],
-      "value": true,
-      "expiresAt": 1796284377866
-    },
-    "[\"factor\",\"topic\",\"b184ea17dfb533c1565079221a0f97436826fb45fe6af0dcb8ef81cd8d0348e4\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "b184ea17dfb533c1565079221a0f97436826fb45fe6af0dcb8ef81cd8d0348e4"
-      ],
-      "value": {
-        "title": "💲 Состояние Дженсена Хуанга выросло почти на $34 млрд после возвращения в Nvidia, пишет журнал Forbes",
-        "roots": [
-          "состоя",
-          "дженсе",
-          "хуанга",
-          "выросл",
-          "почти",
-          "возвра",
-          "nvidia",
-          "пишет",
-          "журнал",
-          "forbes"
-        ]
-      },
-      "expiresAt": 1796284377867
-    },
-    "[\"factor\",\"texthash\",\"cd773de4aeb1f0548967aeaa655d61e8b553d2f689699110fd7d49e2c04a3874\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "cd773de4aeb1f0548967aeaa655d61e8b553d2f689699110fd7d49e2c04a3874"
-      ],
-      "value": true,
-      "expiresAt": 1796284377868
-    },
-    "[\"factor\",\"content\",\"b7641ad9bf0045b8d47d4f0fd9aa86c3813430d93362d00b6875f6d25fcc8700\"]": {
-      "key": [
-        "factor",
-        "content",
-        "b7641ad9bf0045b8d47d4f0fd9aa86c3813430d93362d00b6875f6d25fcc8700"
-      ],
-      "value": true,
-      "expiresAt": 1796284377869
-    },
-    "[\"factor\",\"pub\",\"7cae89105dbd0a3a547ea47f4fcd65130b8af321b837fed8379cf8bdad0f57bc\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "7cae89105dbd0a3a547ea47f4fcd65130b8af321b837fed8379cf8bdad0f57bc"
-      ],
-      "value": true,
-      "expiresAt": 1796284704577
-    },
-    "[\"factor\",\"topic\",\"7cae89105dbd0a3a547ea47f4fcd65130b8af321b837fed8379cf8bdad0f57bc\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "7cae89105dbd0a3a547ea47f4fcd65130b8af321b837fed8379cf8bdad0f57bc"
-      ],
-      "value": {
-        "title": "Силы ПВО уничтожили 852 беспилотника над регионами России за прошедшую ночь, сообщили в Минобороны",
-        "roots": [
-          "уничто",
-          "беспил",
-          "регион",
-          "россии",
-          "прошед",
-          "минобо"
-        ]
-      },
-      "expiresAt": 1796284704577
-    },
-    "[\"factor\",\"texthash\",\"9c5e049baffba5910fd6a8b567ade2055fd848809d2d2d997e818fabf316d33b\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "9c5e049baffba5910fd6a8b567ade2055fd848809d2d2d997e818fabf316d33b"
-      ],
-      "value": true,
-      "expiresAt": 1796284704578
-    },
-    "[\"factor\",\"content\",\"da72ab245b75db6c0146f991fc578ccfa687ba209e7985a75c84a2c165c1f3e9\"]": {
-      "key": [
-        "factor",
-        "content",
-        "da72ab245b75db6c0146f991fc578ccfa687ba209e7985a75c84a2c165c1f3e9"
-      ],
-      "value": true,
-      "expiresAt": 1796284704578
-    },
-    "[\"factor\",\"pub\",\"f1c5436e0010d74c17538b29637908cacbf7ce0d1be58feb53ddcfc0f524c974\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "f1c5436e0010d74c17538b29637908cacbf7ce0d1be58feb53ddcfc0f524c974"
-      ],
-      "value": true,
-      "expiresAt": 1796285943109
-    },
-    "[\"factor\",\"topic\",\"f1c5436e0010d74c17538b29637908cacbf7ce0d1be58feb53ddcfc0f524c974\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "f1c5436e0010d74c17538b29637908cacbf7ce0d1be58feb53ddcfc0f524c974"
-      ],
-      "value": {
-        "title": "«Если будут себя хорошо вести»: Симоньян пошутила об условиях возвращения армянских продуктов в Россию",
-        "roots": [
-          "будут",
-          "хорошо",
-          "вести",
-          "симонь",
-          "пошути",
-          "услови",
-          "возвра",
-          "армянс",
-          "продук",
-          "россию"
-        ]
-      },
-      "expiresAt": 1796285943109
-    },
-    "[\"factor\",\"texthash\",\"7ff3bb1b1144774bbe92cf1eaa65319af8990d37d7158a1c1bb86259b6d0615e\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "7ff3bb1b1144774bbe92cf1eaa65319af8990d37d7158a1c1bb86259b6d0615e"
-      ],
-      "value": true,
-      "expiresAt": 1796285943110
-    },
-    "[\"factor\",\"content\",\"78b2fb8bf5b7c4ea99bfe883859fa0372773f95bae0854d1e489c38b135644a0\"]": {
-      "key": [
-        "factor",
-        "content",
-        "78b2fb8bf5b7c4ea99bfe883859fa0372773f95bae0854d1e489c38b135644a0"
-      ],
-      "value": true,
-      "expiresAt": 1796285943111
-    },
-    "[\"factor\",\"pub\",\"828d3396e89a3e1d66e2e3d20fd62aea0254f53d0653a1845f336f80d62aad9f\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "828d3396e89a3e1d66e2e3d20fd62aea0254f53d0653a1845f336f80d62aad9f"
-      ],
-      "value": true,
-      "expiresAt": 1796287084383
-    },
-    "[\"factor\",\"topic\",\"828d3396e89a3e1d66e2e3d20fd62aea0254f53d0653a1845f336f80d62aad9f\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "828d3396e89a3e1d66e2e3d20fd62aea0254f53d0653a1845f336f80d62aad9f"
-      ],
-      "value": {
-        "title": "Кубок России по санному спорту на олимпийской санной трассе в Сочи",
-        "roots": [
-          "кубок",
-          "россии",
-          "санном",
-          "спорту",
-          "олимпи",
-          "санной",
-          "трассе"
-        ]
-      },
-      "expiresAt": 1796287084384
-    },
-    "[\"factor\",\"texthash\",\"624412354d1b1b3c8fb6459df0755d0e722cd73c72432a3ab432424a2990fd4d\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "624412354d1b1b3c8fb6459df0755d0e722cd73c72432a3ab432424a2990fd4d"
-      ],
-      "value": true,
-      "expiresAt": 1796287084385
-    },
-    "[\"factor\",\"content\",\"e54f494f606e3ff980e79f55ede8d5494c9efaf81fccb3c70e1be6399152b2e7\"]": {
-      "key": [
-        "factor",
-        "content",
-        "e54f494f606e3ff980e79f55ede8d5494c9efaf81fccb3c70e1be6399152b2e7"
-      ],
-      "value": true,
-      "expiresAt": 1796287084385
-    },
-    "[\"factor\",\"pub\",\"8b7f3b9602522585143759ea9190891a375a8e06f1a3ccc8898972b42391235f\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "8b7f3b9602522585143759ea9190891a375a8e06f1a3ccc8898972b42391235f"
-      ],
-      "value": true,
-      "expiresAt": 1796288655394
-    },
-    "[\"factor\",\"topic\",\"8b7f3b9602522585143759ea9190891a375a8e06f1a3ccc8898972b42391235f\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "8b7f3b9602522585143759ea9190891a375a8e06f1a3ccc8898972b42391235f"
-      ],
-      "value": {
-        "title": "Психолог Надежда Железняк - о том, как донести до ребенка правду и веру в чудо",
-        "roots": [
-          "психол",
-          "надежд",
-          "железн",
-          "донест",
-          "ребенк",
-          "правду"
-        ]
-      },
-      "expiresAt": 1796288655395
-    },
-    "[\"factor\",\"texthash\",\"107d6d524e9066caa98855ef59251fc8f4055f1ad4dff1d984d4161cbdf58bd3\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "107d6d524e9066caa98855ef59251fc8f4055f1ad4dff1d984d4161cbdf58bd3"
-      ],
-      "value": true,
-      "expiresAt": 1796288655396
-    },
-    "[\"factor\",\"content\",\"0cb1418c7d2c2fedced2ed53a67a52a0459c925338ff0d8b35724a80d532a6aa\"]": {
-      "key": [
-        "factor",
-        "content",
-        "0cb1418c7d2c2fedced2ed53a67a52a0459c925338ff0d8b35724a80d532a6aa"
-      ],
-      "value": true,
-      "expiresAt": 1796288655397
-    },
-    "[\"factor\",\"pub\",\"6c2aa5bbff64a03966670264d94d0e77f586072c3b540588a23146443cbf3873\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "6c2aa5bbff64a03966670264d94d0e77f586072c3b540588a23146443cbf3873"
-      ],
-      "value": true,
-      "expiresAt": 1796288990809
-    },
-    "[\"factor\",\"topic\",\"6c2aa5bbff64a03966670264d94d0e77f586072c3b540588a23146443cbf3873\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "6c2aa5bbff64a03966670264d94d0e77f586072c3b540588a23146443cbf3873"
-      ],
-      "value": {
-        "title": "Силы ПВО за сутки сбили 1631 украинский дрон, сообщило Минобороны",
-        "roots": [
-          "сутки",
-          "сбили",
-          "украин",
-          "сообщи",
-          "минобо"
-        ]
-      },
-      "expiresAt": 1796288990810
-    },
-    "[\"factor\",\"texthash\",\"08409d82192d10a3a2b970687570a14618d8b0df88d270a0a7a69e064a19b71d\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "08409d82192d10a3a2b970687570a14618d8b0df88d270a0a7a69e064a19b71d"
-      ],
-      "value": true,
-      "expiresAt": 1796288990811
-    },
-    "[\"factor\",\"content\",\"86faa7129abac687136a7361da238593cdb1fa840da0c0bd14af0992e402f721\"]": {
-      "key": [
-        "factor",
-        "content",
-        "86faa7129abac687136a7361da238593cdb1fa840da0c0bd14af0992e402f721"
-      ],
-      "value": true,
-      "expiresAt": 1796288990812
-    },
-    "[\"factor\",\"pub\",\"c847f4dad34b137cb76ff16aa96d3b6229c830d8140e5178c68e6ef1228e0072\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "c847f4dad34b137cb76ff16aa96d3b6229c830d8140e5178c68e6ef1228e0072"
-      ],
-      "value": true,
-      "expiresAt": 1796290232870
-    },
-    "[\"factor\",\"topic\",\"c847f4dad34b137cb76ff16aa96d3b6229c830d8140e5178c68e6ef1228e0072\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "c847f4dad34b137cb76ff16aa96d3b6229c830d8140e5178c68e6ef1228e0072"
-      ],
-      "value": {
-        "title": "Продолжение\n· 21:05 Старая Ушица Хмельницкой области и Днепропетровск — взрывы",
-        "roots": [
-          "продол",
-          "старая",
-          "ушица",
-          "хмельн",
-          "област",
-          "днепро",
-          "взрывы"
-        ]
-      },
-      "expiresAt": 1796290232870
-    },
-    "[\"factor\",\"texthash\",\"88957469ebcefd8e41ffaf4902009e6c61e71266db55b18004760ccfd5c7301d\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "88957469ebcefd8e41ffaf4902009e6c61e71266db55b18004760ccfd5c7301d"
-      ],
-      "value": true,
-      "expiresAt": 1796290232871
-    },
-    "[\"factor\",\"content\",\"094f4d99d3c84c38e7be5629c4b5153de41205455ec260878207653315b92009\"]": {
-      "key": [
-        "factor",
-        "content",
-        "094f4d99d3c84c38e7be5629c4b5153de41205455ec260878207653315b92009"
-      ],
-      "value": true,
-      "expiresAt": 1796290232871
-    },
-    "[\"factor\",\"pub\",\"7002ba0ea3eef0269d389f95061d66f0d296ea8d8e58b50fc561c2a2a6e721a4\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "7002ba0ea3eef0269d389f95061d66f0d296ea8d8e58b50fc561c2a2a6e721a4"
-      ],
-      "value": true,
-      "expiresAt": 1796291375774
-    },
-    "[\"factor\",\"topic\",\"7002ba0ea3eef0269d389f95061d66f0d296ea8d8e58b50fc561c2a2a6e721a4\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "7002ba0ea3eef0269d389f95061d66f0d296ea8d8e58b50fc561c2a2a6e721a4"
-      ],
-      "value": {
-        "title": "🇷🇺 КАПРИЗОВ ПРИНЁС «МИННЕСОТЕ» ПОБЕДУ в ОВЕРТАЙМЕ\n🟢 🦆 Миннесота» обыграла «Анахайм» со счётом 5:4",
-        "roots": [
-          "каприз",
-          "миннес",
-          "победу",
-          "оверта",
-          "миннес",
-          "обыгра",
-          "анахай"
-        ]
-      },
-      "expiresAt": 1796291375774
-    },
-    "[\"factor\",\"texthash\",\"33becf79c34c969fc87e5ceaad265a3af55c9fe786b949fbf004122d56ab0c86\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "33becf79c34c969fc87e5ceaad265a3af55c9fe786b949fbf004122d56ab0c86"
-      ],
-      "value": true,
-      "expiresAt": 1796291375775
-    },
-    "[\"factor\",\"content\",\"e213e91a1b2a8b67885d1392d936e9e45085323cc6c5541e2e41308b11fead4e\"]": {
-      "key": [
-        "factor",
-        "content",
-        "e213e91a1b2a8b67885d1392d936e9e45085323cc6c5541e2e41308b11fead4e"
-      ],
-      "value": true,
-      "expiresAt": 1796291375775
-    },
-    "[\"factor\",\"pub\",\"8ba582a23b5c1bb2cea7011d09a6c620097f6c9035f7d432c63b5b206f220ef3\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "8ba582a23b5c1bb2cea7011d09a6c620097f6c9035f7d432c63b5b206f220ef3"
-      ],
-      "value": true,
-      "expiresAt": 1796292541837
-    },
-    "[\"factor\",\"topic\",\"8ba582a23b5c1bb2cea7011d09a6c620097f6c9035f7d432c63b5b206f220ef3\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "8ba582a23b5c1bb2cea7011d09a6c620097f6c9035f7d432c63b5b206f220ef3"
-      ],
-      "value": {
-        "title": "Парламентарии ОДКБ выступили за укрепление связей с СНГ и ШОС",
-        "roots": [
-          "парлам",
-          "выступ",
-          "укрепл",
-          "связей"
-        ]
-      },
-      "expiresAt": 1796292541838
-    },
-    "[\"factor\",\"texthash\",\"b3923cea8de3d6b325f0f3e303847eaf59a87e1ca7c1f1a9cc2e333fce542b30\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "b3923cea8de3d6b325f0f3e303847eaf59a87e1ca7c1f1a9cc2e333fce542b30"
-      ],
-      "value": true,
-      "expiresAt": 1796292541848
-    },
-    "[\"factor\",\"content\",\"ad63449d1551aef7b6c125ef76e0fc2ab06391df9012f6efebd73fb996ffacee\"]": {
-      "key": [
-        "factor",
-        "content",
-        "ad63449d1551aef7b6c125ef76e0fc2ab06391df9012f6efebd73fb996ffacee"
-      ],
-      "value": true,
-      "expiresAt": 1796292541849
-    },
-    "[\"factor\",\"pub\",\"87f834730494e9724b76a313b440ab9e2aed4ce115c51b04dbdd034260a94dee\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "87f834730494e9724b76a313b440ab9e2aed4ce115c51b04dbdd034260a94dee"
-      ],
-      "value": true,
-      "expiresAt": 1796293840221
-    },
-    "[\"factor\",\"topic\",\"87f834730494e9724b76a313b440ab9e2aed4ce115c51b04dbdd034260a94dee\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "87f834730494e9724b76a313b440ab9e2aed4ce115c51b04dbdd034260a94dee"
-      ],
-      "value": {
-        "title": "Детям Баффетта придётся отдавать по $17,6 млрд в год на благотворительность",
-        "roots": [
-          "детям",
-          "баффет",
-          "отдава",
-          "благот"
-        ]
-      },
-      "expiresAt": 1796293840221
-    },
-    "[\"factor\",\"texthash\",\"e397c944da79000011a5dbb6415346768666c3278643b5f0749a3d39b16c9518\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "e397c944da79000011a5dbb6415346768666c3278643b5f0749a3d39b16c9518"
-      ],
-      "value": true,
-      "expiresAt": 1796293840222
-    },
-    "[\"factor\",\"content\",\"415e8d9640a4c6a0708de32622bf600000026de35a431a942de445c4c93a408c\"]": {
-      "key": [
-        "factor",
-        "content",
-        "415e8d9640a4c6a0708de32622bf600000026de35a431a942de445c4c93a408c"
-      ],
-      "value": true,
-      "expiresAt": 1796293840223
-    },
-    "[\"factor\",\"pub\",\"a1269766ef3649e9c0374a7c1ea0286d57753b7fb5763114a3d9c32445bbdab6\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "a1269766ef3649e9c0374a7c1ea0286d57753b7fb5763114a3d9c32445bbdab6"
-      ],
-      "value": true,
-      "expiresAt": 1796295099145
-    },
-    "[\"factor\",\"topic\",\"a1269766ef3649e9c0374a7c1ea0286d57753b7fb5763114a3d9c32445bbdab6\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "a1269766ef3649e9c0374a7c1ea0286d57753b7fb5763114a3d9c32445bbdab6"
-      ],
-      "value": {
-        "title": "От разработчика спутников до компании из Того: Великобритания расширила список антироссийских санкций на 17 позиций",
-        "roots": [
-          "разраб",
-          "спутни",
-          "компан",
-          "велико",
-          "расшир",
-          "список",
-          "антиро",
-          "санкци",
-          "позици"
-        ]
-      },
-      "expiresAt": 1796295099146
-    },
-    "[\"factor\",\"texthash\",\"e05c595aca9247bfa64a5bc80be92a8b5bc663c517d94ef623d2249c03203d83\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "e05c595aca9247bfa64a5bc80be92a8b5bc663c517d94ef623d2249c03203d83"
-      ],
-      "value": true,
-      "expiresAt": 1796295099147
-    },
-    "[\"factor\",\"content\",\"3de97516b8d38e312ced16294bb52b7d4b4924ac116afc0ea1b99178892cef0f\"]": {
-      "key": [
-        "factor",
-        "content",
-        "3de97516b8d38e312ced16294bb52b7d4b4924ac116afc0ea1b99178892cef0f"
-      ],
-      "value": true,
-      "expiresAt": 1796295099222
-    },
-    "[\"factor\",\"pub\",\"a80f75b13ed229f5406f1df74d8b8184eeb90cb9bac845723050a606eab0c85b\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "a80f75b13ed229f5406f1df74d8b8184eeb90cb9bac845723050a606eab0c85b"
-      ],
-      "value": true,
-      "expiresAt": 1796296710824
-    },
-    "[\"factor\",\"topic\",\"a80f75b13ed229f5406f1df74d8b8184eeb90cb9bac845723050a606eab0c85b\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "a80f75b13ed229f5406f1df74d8b8184eeb90cb9bac845723050a606eab0c85b"
-      ],
-      "value": {
-        "title": "Полцентнера гашиша и оружие изъяла ФСБ у наркоторговцев\nТрое россиян организовали канал поставки наркотиков из Санкт-Петербурга в Казань для дальнейшего сбыта",
-        "roots": [
-          "полцен",
-          "гашиша",
-          "оружие",
-          "изъяла",
-          "наркот",
-          "россия",
-          "органи",
-          "канал",
-          "постав",
-          "наркот",
-          "санкт",
-          "петерб",
-          "казань",
-          "дальне",
-          "сбыта"
-        ]
-      },
-      "expiresAt": 1796296710825
-    },
-    "[\"factor\",\"texthash\",\"ccb4fae4828ce84bac246cfa579051b8745043d4e43b229aa2adeb90fb9f4bd9\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "ccb4fae4828ce84bac246cfa579051b8745043d4e43b229aa2adeb90fb9f4bd9"
-      ],
-      "value": true,
-      "expiresAt": 1796296710825
-    },
-    "[\"factor\",\"content\",\"41f8b686bad55dde4d09716dbe3dca583fd457c84b3b65e33326435687613ee6\"]": {
-      "key": [
-        "factor",
-        "content",
-        "41f8b686bad55dde4d09716dbe3dca583fd457c84b3b65e33326435687613ee6"
-      ],
-      "value": true,
-      "expiresAt": 1796296710826
-    },
-    "[\"factor\",\"pub\",\"6c5e7450b2244285343f5e826d1ba2fb4e792554f1a3b6345dd5f26c2a624731\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "6c5e7450b2244285343f5e826d1ba2fb4e792554f1a3b6345dd5f26c2a624731"
-      ],
-      "value": true,
-      "expiresAt": 1796297244954
-    },
-    "[\"factor\",\"topic\",\"6c5e7450b2244285343f5e826d1ba2fb4e792554f1a3b6345dd5f26c2a624731\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "6c5e7450b2244285343f5e826d1ba2fb4e792554f1a3b6345dd5f26c2a624731"
-      ],
-      "value": {
-        "title": "Противник активно строит переправу через Днепр в Запорожье рядом с капитальными мостами, ожидая, что в среднесрочной перспективе они будут выведены из строя или станут полностью недоступными для использования",
-        "roots": [
-          "против",
+          "трамп",
+          "хочет",
+          "уволит",
+          "хегсет",
           "активн",
-          "строит",
-          "перепр",
-          "через",
-          "днепр",
-          "запоро",
-          "рядом",
-          "капита",
-          "мостам",
-          "ожидая",
-          "средне",
-          "перспе",
-          "будут",
-          "выведе",
-          "строя",
-          "станут",
-          "полнос",
-          "недост",
-          "исполь"
+          "обсужд",
+          "вопрос",
+          "окруже"
         ]
       },
-      "expiresAt": 1796297244955
+      "expiresAt": 1796344255128
     },
-    "[\"factor\",\"texthash\",\"7a94f53296dfaabbba0a1d1c6c1ab3e885be906c95258873df3895a8f75aad6c\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "7a94f53296dfaabbba0a1d1c6c1ab3e885be906c95258873df3895a8f75aad6c"
-      ],
-      "value": true,
-      "expiresAt": 1796297244956
-    },
-    "[\"factor\",\"content\",\"ca5f717f4cde85dc0802feadb3e80491334381e661cd9587db7da4e642f00f17\"]": {
-      "key": [
-        "factor",
-        "content",
-        "ca5f717f4cde85dc0802feadb3e80491334381e661cd9587db7da4e642f00f17"
-      ],
-      "value": true,
-      "expiresAt": 1796297244956
-    },
-    "[\"factor\",\"pub\",\"4636a70624be47a51ab810312025b5a28609f77899cf18d5beaac71bec9a05d8\"]": {
+    "[\"factor\",\"pub\",\"275554284ff108312d5e98abd48dcdead90e672b40a5fb0fbc765e7de5470166\"]": {
       "key": [
         "factor",
         "pub",
-        "4636a70624be47a51ab810312025b5a28609f77899cf18d5beaac71bec9a05d8"
+        "275554284ff108312d5e98abd48dcdead90e672b40a5fb0fbc765e7de5470166"
       ],
       "value": true,
-      "expiresAt": 1796298379956
+      "expiresAt": 1796344255126
     },
-    "[\"factor\",\"topic\",\"4636a70624be47a51ab810312025b5a28609f77899cf18d5beaac71bec9a05d8\"]": {
+    "[\"factor\",\"content\",\"a0b047a09c6be9d5b31b94459da2442971c41b7134d9a32f0a0b22f868283eb6\"]": {
+      "key": [
+        "factor",
+        "content",
+        "a0b047a09c6be9d5b31b94459da2442971c41b7134d9a32f0a0b22f868283eb6"
+      ],
+      "value": true,
+      "expiresAt": 1796343211735
+    },
+    "[\"factor\",\"texthash\",\"bece1700abb1189deb22c4ba8d41ab7b33f759d14a9fb5ddaed8fe8754785489\"]": {
+      "key": [
+        "factor",
+        "texthash",
+        "bece1700abb1189deb22c4ba8d41ab7b33f759d14a9fb5ddaed8fe8754785489"
+      ],
+      "value": true,
+      "expiresAt": 1796343211733
+    },
+    "[\"factor\",\"topic\",\"77187b9549792a7309ed7ab3737137132b86b5af73ce8f6e05c395692c40e8af\"]": {
       "key": [
         "factor",
         "topic",
-        "4636a70624be47a51ab810312025b5a28609f77899cf18d5beaac71bec9a05d8"
+        "77187b9549792a7309ed7ab3737137132b86b5af73ce8f6e05c395692c40e8af"
       ],
       "value": {
-        "title": "Депутат Рады Дануца призвал запретить украинкам быть суррогатными матерями",
+        "title": "В Общественной палате перечислили опасные для водителей лекарства",
         "roots": [
-          "депута",
-          "дануца",
-          "призва",
-          "запрет",
-          "украин",
-          "суррог",
-          "матеря"
+          "общест",
+          "палате",
+          "перечи",
+          "опасны",
+          "водите",
+          "лекарс"
         ]
       },
-      "expiresAt": 1796298379956
+      "expiresAt": 1796343211732
     },
-    "[\"factor\",\"texthash\",\"82c03cd77eaf1d586dfc937e8f79b2e43fe84c4882450a2ab1f6edebc22477d1\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "82c03cd77eaf1d586dfc937e8f79b2e43fe84c4882450a2ab1f6edebc22477d1"
-      ],
-      "value": true,
-      "expiresAt": 1796298379957
-    },
-    "[\"factor\",\"content\",\"37064338b111a7ed71df5a2fa8928b97d1dcd35c455957c30063dbdd194c88ad\"]": {
-      "key": [
-        "factor",
-        "content",
-        "37064338b111a7ed71df5a2fa8928b97d1dcd35c455957c30063dbdd194c88ad"
-      ],
-      "value": true,
-      "expiresAt": 1796298379957
-    },
-    "[\"factor\",\"pub\",\"2b611ecc7c863ca87d6a143c1b2e7290af11e5967599d88b49eb6ca9b4d652ee\"]": {
+    "[\"factor\",\"pub\",\"77187b9549792a7309ed7ab3737137132b86b5af73ce8f6e05c395692c40e8af\"]": {
       "key": [
         "factor",
         "pub",
-        "2b611ecc7c863ca87d6a143c1b2e7290af11e5967599d88b49eb6ca9b4d652ee"
+        "77187b9549792a7309ed7ab3737137132b86b5af73ce8f6e05c395692c40e8af"
       ],
       "value": true,
-      "expiresAt": 1796299403598
+      "expiresAt": 1796343211730
     },
-    "[\"factor\",\"topic\",\"2b611ecc7c863ca87d6a143c1b2e7290af11e5967599d88b49eb6ca9b4d652ee\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "2b611ecc7c863ca87d6a143c1b2e7290af11e5967599d88b49eb6ca9b4d652ee"
-      ],
-      "value": {
-        "title": "Захарова: британские специалисты причастны к террористическим атакам Украины",
-        "roots": [
-          "захаро",
-          "британ",
-          "специа",
-          "причас",
-          "террор",
-          "атакам",
-          "украин"
-        ]
-      },
-      "expiresAt": 1796299403599
-    },
-    "[\"factor\",\"texthash\",\"d8510b17f5407852f091013781202de1f56c78e8e03231b2c0d66b0069342323\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "d8510b17f5407852f091013781202de1f56c78e8e03231b2c0d66b0069342323"
-      ],
-      "value": true,
-      "expiresAt": 1796299403599
-    },
-    "[\"factor\",\"content\",\"b7a3401a3bb7e83d1d7ea5673a1594f74349bb627e83c77f359f6447c6051552\"]": {
+    "[\"factor\",\"content\",\"5cc37f6b6b00ec3f98d63b29323dfed569eb569e63a9365c079478b6ec172300\"]": {
       "key": [
         "factor",
         "content",
-        "b7a3401a3bb7e83d1d7ea5673a1594f74349bb627e83c77f359f6447c6051552"
+        "5cc37f6b6b00ec3f98d63b29323dfed569eb569e63a9365c079478b6ec172300"
       ],
       "value": true,
-      "expiresAt": 1796299403885
+      "expiresAt": 1796342245878
     },
-    "[\"factor\",\"pub\",\"1742935db2b8a2774b8e83ed346236e6cd8f603e2ec42dcc497b6bf013018872\"]": {
+    "[\"factor\",\"texthash\",\"7b11333325605d735096bd82898a047d9cc73d17a6b8227e7ba18b336b519e76\"]": {
       "key": [
         "factor",
-        "pub",
-        "1742935db2b8a2774b8e83ed346236e6cd8f603e2ec42dcc497b6bf013018872"
+        "texthash",
+        "7b11333325605d735096bd82898a047d9cc73d17a6b8227e7ba18b336b519e76"
       ],
       "value": true,
-      "expiresAt": 1796300543284
+      "expiresAt": 1796342245876
     },
-    "[\"factor\",\"topic\",\"1742935db2b8a2774b8e83ed346236e6cd8f603e2ec42dcc497b6bf013018872\"]": {
+    "[\"factor\",\"topic\",\"89ca7bad5f8c2a09597a53e60b7e09fafeedf49fdd5edeebf5c0b6062ddca0b7\"]": {
       "key": [
         "factor",
         "topic",
-        "1742935db2b8a2774b8e83ed346236e6cd8f603e2ec42dcc497b6bf013018872"
+        "89ca7bad5f8c2a09597a53e60b7e09fafeedf49fdd5edeebf5c0b6062ddca0b7"
       ],
       "value": {
-        "title": "Россиянка полгода пыталась продать сломанный телевизор, пока интернет-незнакомец не воскресил технику «силой голоса»\nМария из Краснодара выставила нерабочий телевизор на Авито на запчасти",
+        "title": "Россиян в 2027 году ждут 247 рабочих дней при пятидневной неделе",
         "roots": [
           "россия",
-          "полгод",
-          "пытала",
-          "продат",
-          "сломан",
-          "телеви",
-          "интерн",
-          "незнак",
-          "воскре",
-          "техник",
-          "силой",
-          "голоса",
-          "мария",
-          "красно",
-          "выстав",
-          "нерабо",
-          "телеви",
-          "авито",
-          "запчас"
-        ]
-      },
-      "expiresAt": 1796300543291
-    },
-    "[\"factor\",\"texthash\",\"63a94d13fb665194aae690032c09e74c544945e7236ecfbb9a36632de75bf9d2\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "63a94d13fb665194aae690032c09e74c544945e7236ecfbb9a36632de75bf9d2"
-      ],
-      "value": true,
-      "expiresAt": 1796300543292
-    },
-    "[\"factor\",\"content\",\"274d5c23bbc8b8a67ff5d577bbe2c772448c791f5b63144bb95fc964725b50de\"]": {
-      "key": [
-        "factor",
-        "content",
-        "274d5c23bbc8b8a67ff5d577bbe2c772448c791f5b63144bb95fc964725b50de"
-      ],
-      "value": true,
-      "expiresAt": 1796300543292
-    },
-    "[\"factor\",\"pub\",\"56cbc762110a5c61db84c3e089269b1eb5a10e5dfbe17ecec4aa4374f64b2cfb\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "56cbc762110a5c61db84c3e089269b1eb5a10e5dfbe17ecec4aa4374f64b2cfb"
-      ],
-      "value": true,
-      "expiresAt": 1796301748461
-    },
-    "[\"factor\",\"topic\",\"56cbc762110a5c61db84c3e089269b1eb5a10e5dfbe17ecec4aa4374f64b2cfb\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "56cbc762110a5c61db84c3e089269b1eb5a10e5dfbe17ecec4aa4374f64b2cfb"
-      ],
-      "value": {
-        "title": "🚨 Пенсионерка в Волгоградской области подозревается в убийстве дочери и девятилетнего внука, сообщили ТАСС в СК",
-        "roots": [
-          "пенсио",
-          "волгог",
-          "област",
-          "подозр",
-          "убийст",
-          "дочери",
-          "девяти",
-          "внука"
-        ]
-      },
-      "expiresAt": 1796301748462
-    },
-    "[\"factor\",\"texthash\",\"afd9fab15d1820f2dc8778041f9e6f5363ba4fb5a4cdde14da853f25a7d50f3b\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "afd9fab15d1820f2dc8778041f9e6f5363ba4fb5a4cdde14da853f25a7d50f3b"
-      ],
-      "value": true,
-      "expiresAt": 1796301748463
-    },
-    "[\"factor\",\"content\",\"84f9fe91f895264f1a0dcee79f428e6f17843cbc97653250786d8469ea70e100\"]": {
-      "key": [
-        "factor",
-        "content",
-        "84f9fe91f895264f1a0dcee79f428e6f17843cbc97653250786d8469ea70e100"
-      ],
-      "value": true,
-      "expiresAt": 1796301748464
-    },
-    "[\"factor\",\"pub\",\"2b30731f87bfae02018f2bfdfc4dab506264ca0f78f33e999e07c62c00c44613\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "2b30731f87bfae02018f2bfdfc4dab506264ca0f78f33e999e07c62c00c44613"
-      ],
-      "value": true,
-      "expiresAt": 1796303015270
-    },
-    "[\"factor\",\"topic\",\"2b30731f87bfae02018f2bfdfc4dab506264ca0f78f33e999e07c62c00c44613\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "2b30731f87bfae02018f2bfdfc4dab506264ca0f78f33e999e07c62c00c44613"
-      ],
-      "value": {
-        "title": "Лавров обсудил с главой МИД Швейцарии подготовку к заседанию СМИД ОБСЕ",
-        "roots": [
-          "лавров",
-          "обсуди",
-          "главой",
-          "швейца",
-          "подгот",
-          "заседа"
-        ]
-      },
-      "expiresAt": 1796303015271
-    },
-    "[\"factor\",\"texthash\",\"a59a32f709fd4d07755b235da2a597b97d30cf5520ebe92e819f5a9920785a2b\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "a59a32f709fd4d07755b235da2a597b97d30cf5520ebe92e819f5a9920785a2b"
-      ],
-      "value": true,
-      "expiresAt": 1796303015272
-    },
-    "[\"factor\",\"content\",\"2700f14a1da6fc672b44180669ef8931e1d58f117a70840193f340e85b912871\"]": {
-      "key": [
-        "factor",
-        "content",
-        "2700f14a1da6fc672b44180669ef8931e1d58f117a70840193f340e85b912871"
-      ],
-      "value": true,
-      "expiresAt": 1796303015273
-    },
-    "[\"factor\",\"pub\",\"b1cfa3a92c1aef83302ccd1bebf15b2647b98a2453114d6d9d446d2e8b008cf5\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "b1cfa3a92c1aef83302ccd1bebf15b2647b98a2453114d6d9d446d2e8b008cf5"
-      ],
-      "value": true,
-      "expiresAt": 1796304222804
-    },
-    "[\"factor\",\"topic\",\"b1cfa3a92c1aef83302ccd1bebf15b2647b98a2453114d6d9d446d2e8b008cf5\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "b1cfa3a92c1aef83302ccd1bebf15b2647b98a2453114d6d9d446d2e8b008cf5"
-      ],
-      "value": {
-        "title": "Сайт мэрии Батуми взломали спустя неделю после матча «Бешикташа» в городе",
-        "roots": [
-          "мэрии",
-          "батуми",
-          "взлома",
-          "спустя",
-          "неделю",
-          "матча",
-          "бешикт",
-          "городе"
-        ]
-      },
-      "expiresAt": 1796304222805
-    },
-    "[\"factor\",\"texthash\",\"5b78b371970951fed4d48e63f9ffe81bfc376a0e92173529b93fb565ce6ab40a\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "5b78b371970951fed4d48e63f9ffe81bfc376a0e92173529b93fb565ce6ab40a"
-      ],
-      "value": true,
-      "expiresAt": 1796304222806
-    },
-    "[\"factor\",\"content\",\"0f488dc64f2ade8f7dd5ce21909c6f22578912af41c23f56199c89d7aa5e75f7\"]": {
-      "key": [
-        "factor",
-        "content",
-        "0f488dc64f2ade8f7dd5ce21909c6f22578912af41c23f56199c89d7aa5e75f7"
-      ],
-      "value": true,
-      "expiresAt": 1796304222807
-    },
-    "[\"factor\",\"pub\",\"4263933853582b6a80830e5e4d092d8139a1eadbc08ec82320cbbff1b99e32a8\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "4263933853582b6a80830e5e4d092d8139a1eadbc08ec82320cbbff1b99e32a8"
-      ],
-      "value": true,
-      "expiresAt": 1796305462698
-    },
-    "[\"factor\",\"topic\",\"4263933853582b6a80830e5e4d092d8139a1eadbc08ec82320cbbff1b99e32a8\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "4263933853582b6a80830e5e4d092d8139a1eadbc08ec82320cbbff1b99e32a8"
-      ],
-      "value": {
-        "title": "Госсекретарь СБ Вольфович выступает за диалог с погранслужбами соседних стран",
-        "roots": [
-          "госсек",
-          "вольфо",
-          "выступ",
-          "диалог",
-          "погран",
-          "соседн",
-          "стран"
-        ]
-      },
-      "expiresAt": 1796305462699
-    },
-    "[\"factor\",\"texthash\",\"e7d1d7c4ccde546c1de7f503344a2772ab1b9b09aac1549b8319a7429fd3a5dc\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "e7d1d7c4ccde546c1de7f503344a2772ab1b9b09aac1549b8319a7429fd3a5dc"
-      ],
-      "value": true,
-      "expiresAt": 1796305462700
-    },
-    "[\"factor\",\"content\",\"7eb00783d9b5e77edf2fb16c945c46ee9e4c41f827975f9e2f8b919f58b1d0a0\"]": {
-      "key": [
-        "factor",
-        "content",
-        "7eb00783d9b5e77edf2fb16c945c46ee9e4c41f827975f9e2f8b919f58b1d0a0"
-      ],
-      "value": true,
-      "expiresAt": 1796305462700
-    },
-    "[\"factor\",\"pub\",\"a14e04ed662886c0931af0a866ce0f34af21b5f291c804b4725afb7586dbd70b\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "a14e04ed662886c0931af0a866ce0f34af21b5f291c804b4725afb7586dbd70b"
-      ],
-      "value": true,
-      "expiresAt": 1796306677374
-    },
-    "[\"factor\",\"topic\",\"a14e04ed662886c0931af0a866ce0f34af21b5f291c804b4725afb7586dbd70b\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "a14e04ed662886c0931af0a866ce0f34af21b5f291c804b4725afb7586dbd70b"
-      ],
-      "value": {
-        "title": "Зерно впереди паровоза\nБелоруссия не получала официальных запросов от Украины о транзите зерна через территорию республики, заявили в МИД страны",
-        "roots": [
-          "зерно",
-          "вперед",
-          "парово",
-          "белору",
-          "получа",
-          "официа",
-          "запрос",
-          "украин",
-          "транзи",
-          "зерна",
-          "через",
-          "террит",
-          "респуб",
-          "заявил",
-          "страны"
-        ]
-      },
-      "expiresAt": 1796306677482
-    },
-    "[\"factor\",\"texthash\",\"5dfb5e6a2f4b0e2a0e149e5ceb8da5e2c33d0ebd94456938f4a0302181dac53f\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "5dfb5e6a2f4b0e2a0e149e5ceb8da5e2c33d0ebd94456938f4a0302181dac53f"
-      ],
-      "value": true,
-      "expiresAt": 1796306677483
-    },
-    "[\"factor\",\"content\",\"6a3990d467332eca69d7f1a61cc49d1eedc387a9e8c3753598cf0dc0d9f00f1b\"]": {
-      "key": [
-        "factor",
-        "content",
-        "6a3990d467332eca69d7f1a61cc49d1eedc387a9e8c3753598cf0dc0d9f00f1b"
-      ],
-      "value": true,
-      "expiresAt": 1796306677484
-    },
-    "[\"factor\",\"pub\",\"78a648eaa79e710b50eb8d4c174e9ccfa2da7cafbadd12abe8861c3dcd46e7b3\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "78a648eaa79e710b50eb8d4c174e9ccfa2da7cafbadd12abe8861c3dcd46e7b3"
-      ],
-      "value": true,
-      "expiresAt": 1796307928768
-    },
-    "[\"factor\",\"topic\",\"78a648eaa79e710b50eb8d4c174e9ccfa2da7cafbadd12abe8861c3dcd46e7b3\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "78a648eaa79e710b50eb8d4c174e9ccfa2da7cafbadd12abe8861c3dcd46e7b3"
-      ],
-      "value": {
-        "title": "«Интересуются в основном «азовцами»: Киев отобрал из российского списка для обмена всего 117 из 1175 военнопленных",
-        "roots": [
-          "интере",
-          "основн",
-          "азовца",
-          "отобра",
-          "россий",
-          "списка",
-          "обмена",
-          "всего",
-          "военно"
-        ]
-      },
-      "expiresAt": 1796307928769
-    },
-    "[\"factor\",\"texthash\",\"c86643683a8e6b83118b73e9ffdd0629d62fc5012f293b538410ebf11c33ae8c\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "c86643683a8e6b83118b73e9ffdd0629d62fc5012f293b538410ebf11c33ae8c"
-      ],
-      "value": true,
-      "expiresAt": 1796307928770
-    },
-    "[\"factor\",\"content\",\"d4292cbf901a7adfd692c57802078d97f4b413cb5fa23566772eff1774a41f1e\"]": {
-      "key": [
-        "factor",
-        "content",
-        "d4292cbf901a7adfd692c57802078d97f4b413cb5fa23566772eff1774a41f1e"
-      ],
-      "value": true,
-      "expiresAt": 1796307928770
-    },
-    "[\"factor\",\"pub\",\"0559b3ff39eb5776219e2eee346ccd37d84a7aadd3fe6a460cc298affc94bf8d\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "0559b3ff39eb5776219e2eee346ccd37d84a7aadd3fe6a460cc298affc94bf8d"
-      ],
-      "value": true,
-      "expiresAt": 1796309009704
-    },
-    "[\"factor\",\"topic\",\"0559b3ff39eb5776219e2eee346ccd37d84a7aadd3fe6a460cc298affc94bf8d\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "0559b3ff39eb5776219e2eee346ccd37d84a7aadd3fe6a460cc298affc94bf8d"
-      ],
-      "value": {
-        "title": "Более 14 тысяч рабочих мест создадут в Солнечногорске до 2030 года",
-        "roots": [
-          "более",
-          "тысяч",
           "рабочи",
-          "создад",
-          "солнеч"
+          "пятидн",
+          "неделе"
         ]
       },
-      "expiresAt": 1796309009704
+      "expiresAt": 1796342245875
     },
-    "[\"factor\",\"texthash\",\"e833cc351884c801f69755f77c63a03dfe966a3ad08bc7726d0a3cc0896fdf7f\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "e833cc351884c801f69755f77c63a03dfe966a3ad08bc7726d0a3cc0896fdf7f"
-      ],
-      "value": true,
-      "expiresAt": 1796309009705
-    },
-    "[\"factor\",\"content\",\"df4d5f28d980cbeb25153c3ecb66ca412d9e5373ea1ac55cb3858967f5aa0b53\"]": {
-      "key": [
-        "factor",
-        "content",
-        "df4d5f28d980cbeb25153c3ecb66ca412d9e5373ea1ac55cb3858967f5aa0b53"
-      ],
-      "value": true,
-      "expiresAt": 1796309009706
-    },
-    "[\"factor\",\"pub\",\"27cfe3685cf232fb2bcbd00986a98e0ce39847806a8ee355d39435ac2286e2a9\"]": {
+    "[\"factor\",\"pub\",\"89ca7bad5f8c2a09597a53e60b7e09fafeedf49fdd5edeebf5c0b6062ddca0b7\"]": {
       "key": [
         "factor",
         "pub",
-        "27cfe3685cf232fb2bcbd00986a98e0ce39847806a8ee355d39435ac2286e2a9"
+        "89ca7bad5f8c2a09597a53e60b7e09fafeedf49fdd5edeebf5c0b6062ddca0b7"
       ],
       "value": true,
-      "expiresAt": 1796310367414
+      "expiresAt": 1796342245873
     },
-    "[\"factor\",\"topic\",\"27cfe3685cf232fb2bcbd00986a98e0ce39847806a8ee355d39435ac2286e2a9\"]": {
+    "[\"factor\",\"content\",\"f327cc0e74cf809ce7927af02d654e583a906752a00414c0781f6226ba6d324c\"]": {
+      "key": [
+        "factor",
+        "content",
+        "f327cc0e74cf809ce7927af02d654e583a906752a00414c0781f6226ba6d324c"
+      ],
+      "value": true,
+      "expiresAt": 1796341067225
+    },
+    "[\"factor\",\"texthash\",\"c0c105892860a36897040ec82d9c4ec8a5b598ab0f6f24f5175d8665cd4b552a\"]": {
+      "key": [
+        "factor",
+        "texthash",
+        "c0c105892860a36897040ec82d9c4ec8a5b598ab0f6f24f5175d8665cd4b552a"
+      ],
+      "value": true,
+      "expiresAt": 1796341067224
+    },
+    "[\"factor\",\"topic\",\"55764e0d8be280a0a4865fe103dc3a21b23dcadb7378026c7a6f2c0ef42fc3de\"]": {
       "key": [
         "factor",
         "topic",
-        "27cfe3685cf232fb2bcbd00986a98e0ce39847806a8ee355d39435ac2286e2a9"
+        "55764e0d8be280a0a4865fe103dc3a21b23dcadb7378026c7a6f2c0ef42fc3de"
       ],
       "value": {
-        "title": "📃 МРОТ в Москве вырастет до 43,1 тыс",
+        "title": "\"Энергия декоммунизации\"",
         "roots": [
-          "москве",
-          "выраст"
+          "энерги",
+          "декомм"
         ]
       },
-      "expiresAt": 1796310367414
+      "expiresAt": 1796341067223
     },
-    "[\"factor\",\"texthash\",\"98ac60aa0ed4104ca2d1a197a7250b14721d2ea82fb014f48690ed9c7c9cce93\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "98ac60aa0ed4104ca2d1a197a7250b14721d2ea82fb014f48690ed9c7c9cce93"
-      ],
-      "value": true,
-      "expiresAt": 1796310367415
-    },
-    "[\"factor\",\"content\",\"f756c0862e0aabe4cd1ab841110862171aed9c07f47e9cecc85ec065164d3729\"]": {
-      "key": [
-        "factor",
-        "content",
-        "f756c0862e0aabe4cd1ab841110862171aed9c07f47e9cecc85ec065164d3729"
-      ],
-      "value": true,
-      "expiresAt": 1796310367416
-    },
-    "[\"factor\",\"pub\",\"edf46cb5de7859e63234f99a0d3edc8fc8961335a547931401340664b3b2c536\"]": {
+    "[\"factor\",\"pub\",\"55764e0d8be280a0a4865fe103dc3a21b23dcadb7378026c7a6f2c0ef42fc3de\"]": {
       "key": [
         "factor",
         "pub",
-        "edf46cb5de7859e63234f99a0d3edc8fc8961335a547931401340664b3b2c536"
+        "55764e0d8be280a0a4865fe103dc3a21b23dcadb7378026c7a6f2c0ef42fc3de"
       ],
       "value": true,
-      "expiresAt": 1796311201914
+      "expiresAt": 1796341067221
     },
-    "[\"factor\",\"topic\",\"edf46cb5de7859e63234f99a0d3edc8fc8961335a547931401340664b3b2c536\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "edf46cb5de7859e63234f99a0d3edc8fc8961335a547931401340664b3b2c536"
-      ],
-      "value": {
-        "title": "Кара за атаки на Москву взорвала ВСУ изнутри: главная новость СВО 2 декабря",
-        "roots": [
-          "атаки",
-          "москву",
-          "взорва",
-          "изнутр",
-          "главна",
-          "новост",
-          "декабр"
-        ]
-      },
-      "expiresAt": 1796311201915
-    },
-    "[\"factor\",\"texthash\",\"e37742f8a8a86f1ca398cb0a55da41ced267961de4637fa68e4577480b7c4d38\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "e37742f8a8a86f1ca398cb0a55da41ced267961de4637fa68e4577480b7c4d38"
-      ],
-      "value": true,
-      "expiresAt": 1796311201916
-    },
-    "[\"factor\",\"content\",\"9e3b5abf42fec1bb751cedb8e4534f02e9bed690791c70e78e3267b9ad9b62b1\"]": {
+    "[\"factor\",\"content\",\"b0babcc0c45db49d84583570a5f076a00179ba588e75520ca3450ad8ad5bed77\"]": {
       "key": [
         "factor",
         "content",
-        "9e3b5abf42fec1bb751cedb8e4534f02e9bed690791c70e78e3267b9ad9b62b1"
+        "b0babcc0c45db49d84583570a5f076a00179ba588e75520ca3450ad8ad5bed77"
       ],
       "value": true,
-      "expiresAt": 1796311201916
+      "expiresAt": 1796340013905
     },
-    "[\"factor\",\"pub\",\"50e778b602457ccad735d12e5627030dcaffebffee99e5e3b5fb573401ef7793\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "50e778b602457ccad735d12e5627030dcaffebffee99e5e3b5fb573401ef7793"
-      ],
-      "value": true,
-      "expiresAt": 1796312299247
-    },
-    "[\"factor\",\"topic\",\"50e778b602457ccad735d12e5627030dcaffebffee99e5e3b5fb573401ef7793\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "50e778b602457ccad735d12e5627030dcaffebffee99e5e3b5fb573401ef7793"
-      ],
-      "value": {
-        "title": "Президент России Владимир Путин провел в Кремле встречу с председателями парламентов государств – членов ОДКБ",
-        "roots": [
-          "презид",
-          "россии",
-          "владим",
-          "путин",
-          "провел",
-          "кремле",
-          "встреч",
-          "предсе",
-          "парлам",
-          "госуда",
-          "членов"
-        ]
-      },
-      "expiresAt": 1796312299248
-    },
-    "[\"factor\",\"texthash\",\"c3a702d7cf3281ebd7a719fdecbe524c3f8a4afc1b0b1f24a846e56a008c4406\"]": {
+    "[\"factor\",\"texthash\",\"7ff0a4c91e1f739257f164974eeae26e6d33582cce64157fa9afa47b72ce53a3\"]": {
       "key": [
         "factor",
         "texthash",
-        "c3a702d7cf3281ebd7a719fdecbe524c3f8a4afc1b0b1f24a846e56a008c4406"
+        "7ff0a4c91e1f739257f164974eeae26e6d33582cce64157fa9afa47b72ce53a3"
       ],
       "value": true,
-      "expiresAt": 1796312299249
-    },
-    "[\"factor\",\"content\",\"8fda32899ecb2cbad08b4672c4d03269756cb9cceb0b9f21c8786ac8403d38cc\"]": {
-      "key": [
-        "factor",
-        "content",
-        "8fda32899ecb2cbad08b4672c4d03269756cb9cceb0b9f21c8786ac8403d38cc"
-      ],
-      "value": true,
-      "expiresAt": 1796312299249
-    },
-    "[\"factor\",\"pub\",\"0b71de9d74ac7a8096a8a653e91e3fa9ab36cbdb0e10525df66c17fa806cf30d\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "0b71de9d74ac7a8096a8a653e91e3fa9ab36cbdb0e10525df66c17fa806cf30d"
-      ],
-      "value": true,
-      "expiresAt": 1796313410060
-    },
-    "[\"factor\",\"topic\",\"0b71de9d74ac7a8096a8a653e91e3fa9ab36cbdb0e10525df66c17fa806cf30d\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "0b71de9d74ac7a8096a8a653e91e3fa9ab36cbdb0e10525df66c17fa806cf30d"
-      ],
-      "value": {
-        "title": "Женщина, которая сбила на BMW пешеходов в центре Москвы, была сильно пьяна",
-        "roots": [
-          "женщин",
-          "котора",
-          "сбила",
-          "пешехо",
-          "центре",
-          "москвы",
-          "сильно",
-          "пьяна"
-        ]
-      },
-      "expiresAt": 1796313410061
-    },
-    "[\"factor\",\"texthash\",\"3f3852edca4389996625cd27f58e536abd744f71d8f9fa2ffe83659eb1370d5d\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "3f3852edca4389996625cd27f58e536abd744f71d8f9fa2ffe83659eb1370d5d"
-      ],
-      "value": true,
-      "expiresAt": 1796313410061
-    },
-    "[\"factor\",\"content\",\"c66978571f4ae6054ebee10d398ec2ce777a1c381a33d9fcb5588a336dda1c1a\"]": {
-      "key": [
-        "factor",
-        "content",
-        "c66978571f4ae6054ebee10d398ec2ce777a1c381a33d9fcb5588a336dda1c1a"
-      ],
-      "value": true,
-      "expiresAt": 1796313410062
-    },
-    "[\"factor\",\"pub\",\"f24a532973941e5069df8f86aa48254f2bf6c3e9186bf9232946d9fda5fa1561\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "f24a532973941e5069df8f86aa48254f2bf6c3e9186bf9232946d9fda5fa1561"
-      ],
-      "value": true,
-      "expiresAt": 1796314684583
-    },
-    "[\"factor\",\"topic\",\"f24a532973941e5069df8f86aa48254f2bf6c3e9186bf9232946d9fda5fa1561\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "f24a532973941e5069df8f86aa48254f2bf6c3e9186bf9232946d9fda5fa1561"
-      ],
-      "value": {
-        "title": "Что нового в службах занятости ❓\n📍 Луганская Народная Республика в Кировске открылся кадровый центр «Работа России»",
-        "roots": [
-          "нового",
-          "служба",
-          "занято",
-          "луганс",
-          "народн",
-          "респуб",
-          "кировс",
-          "открыл",
-          "кадров",
-          "центр",
-          "работа",
-          "россии"
-        ]
-      },
-      "expiresAt": 1796314684584
-    },
-    "[\"factor\",\"texthash\",\"f893ace3f88c33cc875f24628c74763fdc9756cd628feb438b5e4ca3f62ac3c8\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "f893ace3f88c33cc875f24628c74763fdc9756cd628feb438b5e4ca3f62ac3c8"
-      ],
-      "value": true,
-      "expiresAt": 1796314684585
-    },
-    "[\"factor\",\"content\",\"e3af2c5c1d9cce081b194e726781f3a3640e02f82280bf55ef16d5c4b1ea5bea\"]": {
-      "key": [
-        "factor",
-        "content",
-        "e3af2c5c1d9cce081b194e726781f3a3640e02f82280bf55ef16d5c4b1ea5bea"
-      ],
-      "value": true,
-      "expiresAt": 1796314684586
-    },
-    "[\"factor\",\"pub\",\"92e6503442e172d3f65c7b652ef987a011bc2ce232fe333af8c090643c5bf3db\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "92e6503442e172d3f65c7b652ef987a011bc2ce232fe333af8c090643c5bf3db"
-      ],
-      "value": true,
-      "expiresAt": 1796315998910
-    },
-    "[\"factor\",\"topic\",\"92e6503442e172d3f65c7b652ef987a011bc2ce232fe333af8c090643c5bf3db\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "92e6503442e172d3f65c7b652ef987a011bc2ce232fe333af8c090643c5bf3db"
-      ],
-      "value": {
-        "title": "Рютте считает, что Россия не проявляет готовности сотрудничать по Украине",
-        "roots": [
-          "рютте",
-          "считае",
-          "проявл",
-          "готовн",
-          "сотруд",
-          "украин"
-        ]
-      },
-      "expiresAt": 1796315998911
-    },
-    "[\"factor\",\"texthash\",\"575fa69c64c37e669d5b23dba08d05c60d4df9e2e106d8c27cb41114d36c1315\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "575fa69c64c37e669d5b23dba08d05c60d4df9e2e106d8c27cb41114d36c1315"
-      ],
-      "value": true,
-      "expiresAt": 1796315998912
-    },
-    "[\"factor\",\"content\",\"8745696d7ef6ee858a4e371b65009f297359259bd3c07fb2a75b7565409e11b5\"]": {
-      "key": [
-        "factor",
-        "content",
-        "8745696d7ef6ee858a4e371b65009f297359259bd3c07fb2a75b7565409e11b5"
-      ],
-      "value": true,
-      "expiresAt": 1796315998958
-    },
-    "[\"factor\",\"pub\",\"7805bc42594b8782661cc085774aeedb9496e2890b7dbd5394bdffca6de2ba3c\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "7805bc42594b8782661cc085774aeedb9496e2890b7dbd5394bdffca6de2ba3c"
-      ],
-      "value": true,
-      "expiresAt": 1796317419668
-    },
-    "[\"factor\",\"topic\",\"7805bc42594b8782661cc085774aeedb9496e2890b7dbd5394bdffca6de2ba3c\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "7805bc42594b8782661cc085774aeedb9496e2890b7dbd5394bdffca6de2ba3c"
-      ],
-      "value": {
-        "title": "▶️ Вода в Ормузском проливе окрасилась в красный цвет , сообщил портал Entekhab",
-        "roots": [
-          "ормузс",
-          "пролив",
-          "окраси",
-          "красны",
-          "портал",
-          "entekh"
-        ]
-      },
-      "expiresAt": 1796317419669
-    },
-    "[\"factor\",\"texthash\",\"f6dfd19f0a5b1bceecd6ffd639c8832f076f94a7450441d102a6e45e931637bb\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "f6dfd19f0a5b1bceecd6ffd639c8832f076f94a7450441d102a6e45e931637bb"
-      ],
-      "value": true,
-      "expiresAt": 1796317419670
-    },
-    "[\"factor\",\"content\",\"f7be0f08e4ee150ffc191113ff95a53871c1c7369d3614314fd02cd12f221b03\"]": {
-      "key": [
-        "factor",
-        "content",
-        "f7be0f08e4ee150ffc191113ff95a53871c1c7369d3614314fd02cd12f221b03"
-      ],
-      "value": true,
-      "expiresAt": 1796317419671
-    },
-    "[\"factor\",\"pub\",\"d5cb5baa465623a46b97cb49987a153175cff25971c21132e8efab208d012a38\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "d5cb5baa465623a46b97cb49987a153175cff25971c21132e8efab208d012a38"
-      ],
-      "value": true,
-      "expiresAt": 1796318579304
-    },
-    "[\"factor\",\"topic\",\"d5cb5baa465623a46b97cb49987a153175cff25971c21132e8efab208d012a38\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "d5cb5baa465623a46b97cb49987a153175cff25971c21132e8efab208d012a38"
-      ],
-      "value": {
-        "title": "Киев погрузился в темноту после мощных взрывов ",
-        "roots": [
-          "погруз",
-          "темнот",
-          "мощных",
-          "взрыво"
-        ]
-      },
-      "expiresAt": 1796318579305
-    },
-    "[\"factor\",\"texthash\",\"cdd108db98bc011c6fae01b3afb99ef22eebb74722a5cefaab01f40f2186382a\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "cdd108db98bc011c6fae01b3afb99ef22eebb74722a5cefaab01f40f2186382a"
-      ],
-      "value": true,
-      "expiresAt": 1796318579306
-    },
-    "[\"factor\",\"content\",\"643225d7f9fbd19d13a318eba91251bc7c95c644e997e6134e6cc90c135899f5\"]": {
-      "key": [
-        "factor",
-        "content",
-        "643225d7f9fbd19d13a318eba91251bc7c95c644e997e6134e6cc90c135899f5"
-      ],
-      "value": true,
-      "expiresAt": 1796318579306
-    },
-    "[\"factor\",\"pub\",\"7db01014a22d77da05c44128c66295f85ec0a4d94fd26d31f0c7a61494efa2ca\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "7db01014a22d77da05c44128c66295f85ec0a4d94fd26d31f0c7a61494efa2ca"
-      ],
-      "value": true,
-      "expiresAt": 1796319778403
-    },
-    "[\"factor\",\"topic\",\"7db01014a22d77da05c44128c66295f85ec0a4d94fd26d31f0c7a61494efa2ca\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "7db01014a22d77da05c44128c66295f85ec0a4d94fd26d31f0c7a61494efa2ca"
-      ],
-      "value": {
-        "title": "Финэксперт: маркетплейсы могут включать платные услуги в заказ по умолчанию",
-        "roots": [
-          "финэкс",
-          "маркет",
-          "могут",
-          "включа",
-          "платны",
-          "услуги",
-          "заказ",
-          "умолча"
-        ]
-      },
-      "expiresAt": 1796319778404
-    },
-    "[\"factor\",\"texthash\",\"2a1be5b10a53bfe862e811c74dd56f9e4a152b650e1db5b4c987a20e794755da\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "2a1be5b10a53bfe862e811c74dd56f9e4a152b650e1db5b4c987a20e794755da"
-      ],
-      "value": true,
-      "expiresAt": 1796319778405
-    },
-    "[\"factor\",\"content\",\"20cf4ef7a46e971859e177885ee65c3f6aeb4f2003194692ed912176aafbcd39\"]": {
-      "key": [
-        "factor",
-        "content",
-        "20cf4ef7a46e971859e177885ee65c3f6aeb4f2003194692ed912176aafbcd39"
-      ],
-      "value": true,
-      "expiresAt": 1796319778406
-    },
-    "[\"factor\",\"pub\",\"3209a5080b44bced48524b541343fd9b2cae229b3eb857ded686ff53461df90b\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "3209a5080b44bced48524b541343fd9b2cae229b3eb857ded686ff53461df90b"
-      ],
-      "value": true,
-      "expiresAt": 1796320946998
-    },
-    "[\"factor\",\"topic\",\"3209a5080b44bced48524b541343fd9b2cae229b3eb857ded686ff53461df90b\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "3209a5080b44bced48524b541343fd9b2cae229b3eb857ded686ff53461df90b"
-      ],
-      "value": {
-        "title": "Из Петербурга в Вологду можно будет добраться на двухэтажном поезде",
-        "roots": [
-          "петерб",
-          "вологд",
-          "можно",
-          "будет",
-          "добрат",
-          "двухэт",
-          "поезде"
-        ]
-      },
-      "expiresAt": 1796320946999
-    },
-    "[\"factor\",\"texthash\",\"64d293575cc235ac0a5fcdf793dee723750192e81dae43e39bcc0db954634c9e\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "64d293575cc235ac0a5fcdf793dee723750192e81dae43e39bcc0db954634c9e"
-      ],
-      "value": true,
-      "expiresAt": 1796320947000
-    },
-    "[\"factor\",\"content\",\"e3d60d413fc1f753eb126c5c20d32dfd0d69c811f9a4904d8b35d9c20ade2ae1\"]": {
-      "key": [
-        "factor",
-        "content",
-        "e3d60d413fc1f753eb126c5c20d32dfd0d69c811f9a4904d8b35d9c20ade2ae1"
-      ],
-      "value": true,
-      "expiresAt": 1796320947000
-    },
-    "[\"factor\",\"pub\",\"c2d751d534f7cc7ea4fb7620269dc1542cdbdac15207285c2ee822107a7bfb78\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "c2d751d534f7cc7ea4fb7620269dc1542cdbdac15207285c2ee822107a7bfb78"
-      ],
-      "value": true,
-      "expiresAt": 1796322193874
-    },
-    "[\"factor\",\"topic\",\"c2d751d534f7cc7ea4fb7620269dc1542cdbdac15207285c2ee822107a7bfb78\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "c2d751d534f7cc7ea4fb7620269dc1542cdbdac15207285c2ee822107a7bfb78"
-      ],
-      "value": {
-        "title": "Tagesschau: Германия намерена потратить €6,7 млрд на космическое вооружение",
-        "roots": [
-          "tagess",
-          "герман",
-          "намере",
-          "потрат",
-          "космич",
-          "вооруж"
-        ]
-      },
-      "expiresAt": 1796322193876
-    },
-    "[\"factor\",\"texthash\",\"61462ad13bb1862d55d73bf790d8653bd4e6351635f3221f3716c45657b9fdc2\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "61462ad13bb1862d55d73bf790d8653bd4e6351635f3221f3716c45657b9fdc2"
-      ],
-      "value": true,
-      "expiresAt": 1796322193877
-    },
-    "[\"factor\",\"content\",\"8f783557871fd1d9ee7ee93b446111c807b77943dcff86e4212251f28beb1ddd\"]": {
-      "key": [
-        "factor",
-        "content",
-        "8f783557871fd1d9ee7ee93b446111c807b77943dcff86e4212251f28beb1ddd"
-      ],
-      "value": true,
-      "expiresAt": 1796322193878
-    },
-    "[\"factor\",\"pub\",\"68961e83615c8927bc93f21e01669d40cc8cf69343500a8353c98d35a2db4ef3\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "68961e83615c8927bc93f21e01669d40cc8cf69343500a8353c98d35a2db4ef3"
-      ],
-      "value": true,
-      "expiresAt": 1796323551519
-    },
-    "[\"factor\",\"topic\",\"68961e83615c8927bc93f21e01669d40cc8cf69343500a8353c98d35a2db4ef3\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "68961e83615c8927bc93f21e01669d40cc8cf69343500a8353c98d35a2db4ef3"
-      ],
-      "value": {
-        "title": "В СМИ появилась стенограмма разговора Макрона и Бернема по ситуации вокруг Украины, заявил военкор Коц",
-        "roots": [
-          "появил",
-          "стеног",
-          "разгов",
-          "макрон",
-          "бернем",
-          "ситуац",
-          "вокруг",
-          "украин",
-          "военко"
-        ]
-      },
-      "expiresAt": 1796323551520
-    },
-    "[\"factor\",\"texthash\",\"197bdc9dea4c4046be212b2da68a0db943e2078fdb11e053183d09cadc446c2a\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "197bdc9dea4c4046be212b2da68a0db943e2078fdb11e053183d09cadc446c2a"
-      ],
-      "value": true,
-      "expiresAt": 1796323551521
-    },
-    "[\"factor\",\"content\",\"f6f443740ff508cf9587156baee6b9c5b74060774947430ee6eff413e2594f0d\"]": {
-      "key": [
-        "factor",
-        "content",
-        "f6f443740ff508cf9587156baee6b9c5b74060774947430ee6eff413e2594f0d"
-      ],
-      "value": true,
-      "expiresAt": 1796323551522
-    },
-    "[\"factor\",\"pub\",\"846b261936fbeea221df79ab58a3878582c5dbfaf4b9d23e09517c4ef623bb96\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "846b261936fbeea221df79ab58a3878582c5dbfaf4b9d23e09517c4ef623bb96"
-      ],
-      "value": true,
-      "expiresAt": 1796324822136
-    },
-    "[\"factor\",\"topic\",\"846b261936fbeea221df79ab58a3878582c5dbfaf4b9d23e09517c4ef623bb96\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "846b261936fbeea221df79ab58a3878582c5dbfaf4b9d23e09517c4ef623bb96"
-      ],
-      "value": {
-        "title": "Больше не в тени: в Дагестане легализовали почти 47 тысяч работников в 2026 году",
-        "roots": [
-          "больше",
-          "дагест",
-          "легали",
-          "почти",
-          "тысяч",
-          "работн"
-        ]
-      },
-      "expiresAt": 1796324822137
-    },
-    "[\"factor\",\"texthash\",\"1f0fb7a0dadd7c5b8234d083ccad97cf88e3238c6739147be18d3c840c4f5004\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "1f0fb7a0dadd7c5b8234d083ccad97cf88e3238c6739147be18d3c840c4f5004"
-      ],
-      "value": true,
-      "expiresAt": 1796324822138
-    },
-    "[\"factor\",\"content\",\"67eb76057c81272493dfecb69d1d8c8f34df4c6a4528007cf36e27ca1f132814\"]": {
-      "key": [
-        "factor",
-        "content",
-        "67eb76057c81272493dfecb69d1d8c8f34df4c6a4528007cf36e27ca1f132814"
-      ],
-      "value": true,
-      "expiresAt": 1796324822139
-    },
-    "[\"factor\",\"pub\",\"9c1e296230061d6b928c1f17f268ec8535faeb3f88a0c4bab9af3da73198b577\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "9c1e296230061d6b928c1f17f268ec8535faeb3f88a0c4bab9af3da73198b577"
-      ],
-      "value": true,
-      "expiresAt": 1796325215615
-    },
-    "[\"factor\",\"topic\",\"9c1e296230061d6b928c1f17f268ec8535faeb3f88a0c4bab9af3da73198b577\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "9c1e296230061d6b928c1f17f268ec8535faeb3f88a0c4bab9af3da73198b577"
-      ],
-      "value": {
-        "title": "В России суд рассмотрит дело против дроновода ВСУ Балацкого",
-        "roots": [
-          "россии",
-          "рассмо",
-          "против",
-          "дронов",
-          "балацк"
-        ]
-      },
-      "expiresAt": 1796325215617
-    },
-    "[\"factor\",\"texthash\",\"5cf2c9e91eb3d05e4542d2a199c0c8b63a208f7b0b2efa250c39345b9c1eaf94\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "5cf2c9e91eb3d05e4542d2a199c0c8b63a208f7b0b2efa250c39345b9c1eaf94"
-      ],
-      "value": true,
-      "expiresAt": 1796325215618
-    },
-    "[\"factor\",\"content\",\"153d11328f3f3ca51fae1186014ad5f9f64eee6e16cc4edaf4a74710c52438ef\"]": {
-      "key": [
-        "factor",
-        "content",
-        "153d11328f3f3ca51fae1186014ad5f9f64eee6e16cc4edaf4a74710c52438ef"
-      ],
-      "value": true,
-      "expiresAt": 1796325215618
-    },
-    "[\"factor\",\"pub\",\"6660a8536b6ccf25ce620420acce445c1f579750dede877de0883819e0b580be\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "6660a8536b6ccf25ce620420acce445c1f579750dede877de0883819e0b580be"
-      ],
-      "value": true,
-      "expiresAt": 1796326499078
-    },
-    "[\"factor\",\"topic\",\"6660a8536b6ccf25ce620420acce445c1f579750dede877de0883819e0b580be\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "6660a8536b6ccf25ce620420acce445c1f579750dede877de0883819e0b580be"
-      ],
-      "value": {
-        "title": "Путин назвал добровольцев людьми с волей, которая направлена на добрые дела и помощь стране, и поблагодарил за их работу",
-        "roots": [
-          "путин",
-          "назвал",
-          "добров",
-          "людьми",
-          "волей",
-          "котора",
-          "направ",
-          "добрые",
-          "помощь",
-          "стране",
-          "поблаг",
-          "работу"
-        ]
-      },
-      "expiresAt": 1796326499079
-    },
-    "[\"factor\",\"texthash\",\"a822994f881a955ae91f6e8d9560c20967c7d3f047914337075fb30462abc3f5\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "a822994f881a955ae91f6e8d9560c20967c7d3f047914337075fb30462abc3f5"
-      ],
-      "value": true,
-      "expiresAt": 1796326499080
-    },
-    "[\"factor\",\"content\",\"94720697f9b861fe9eab037147f58c90ed94e76c119ca0b4f9e1d51484601b97\"]": {
-      "key": [
-        "factor",
-        "content",
-        "94720697f9b861fe9eab037147f58c90ed94e76c119ca0b4f9e1d51484601b97"
-      ],
-      "value": true,
-      "expiresAt": 1796326499081
-    },
-    "[\"factor\",\"pub\",\"72bda780e893c62e52509891c286e2029360fb0db47f74878e458c9b8328ae35\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "72bda780e893c62e52509891c286e2029360fb0db47f74878e458c9b8328ae35"
-      ],
-      "value": true,
-      "expiresAt": 1796327347841
-    },
-    "[\"factor\",\"topic\",\"72bda780e893c62e52509891c286e2029360fb0db47f74878e458c9b8328ae35\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "72bda780e893c62e52509891c286e2029360fb0db47f74878e458c9b8328ae35"
-      ],
-      "value": {
-        "title": "По Киеву продолжает прилетать",
-        "roots": [
-          "киеву",
-          "продол",
-          "прилет"
-        ]
-      },
-      "expiresAt": 1796327347842
-    },
-    "[\"factor\",\"texthash\",\"900219acf70864c0414f8a509359450d69df248f371e727b55a32e59dd8df199\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "900219acf70864c0414f8a509359450d69df248f371e727b55a32e59dd8df199"
-      ],
-      "value": true,
-      "expiresAt": 1796327347843
-    },
-    "[\"factor\",\"content\",\"500adfd9b75cd3b53485e6721a1aa6838ebf21e6c17365d6146373c2a8a80920\"]": {
-      "key": [
-        "factor",
-        "content",
-        "500adfd9b75cd3b53485e6721a1aa6838ebf21e6c17365d6146373c2a8a80920"
-      ],
-      "value": true,
-      "expiresAt": 1796327347844
-    },
-    "[\"factor\",\"pub\",\"c2319ef70b4711ca01d404d64b51b068fb9e95374b35f0a4eadf36bdfb2c60da\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "c2319ef70b4711ca01d404d64b51b068fb9e95374b35f0a4eadf36bdfb2c60da"
-      ],
-      "value": true,
-      "expiresAt": 1796328694963
-    },
-    "[\"factor\",\"topic\",\"c2319ef70b4711ca01d404d64b51b068fb9e95374b35f0a4eadf36bdfb2c60da\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "c2319ef70b4711ca01d404d64b51b068fb9e95374b35f0a4eadf36bdfb2c60da"
-      ],
-      "value": {
-        "title": "В больницах Москвы разрабатывают новые онлайн-сервисы",
-        "roots": [
-          "больни",
-          "москвы",
-          "разраб",
-          "новые",
-          "онлайн",
-          "сервис"
-        ]
-      },
-      "expiresAt": 1796328694964
-    },
-    "[\"factor\",\"texthash\",\"dde52f09622560259e1d6a679b2a14f4fd6a1eeeee3601c7ee8d91b5d762a34a\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "dde52f09622560259e1d6a679b2a14f4fd6a1eeeee3601c7ee8d91b5d762a34a"
-      ],
-      "value": true,
-      "expiresAt": 1796328694965
-    },
-    "[\"factor\",\"content\",\"b4699092c3e8d4f9d608e4937a5f57aa777322511d519b3d081dc60fb303477d\"]": {
-      "key": [
-        "factor",
-        "content",
-        "b4699092c3e8d4f9d608e4937a5f57aa777322511d519b3d081dc60fb303477d"
-      ],
-      "value": true,
-      "expiresAt": 1796328694966
-    },
-    "[\"factor\",\"pub\",\"1d4ced72aa8d1f35664ffeb837da40b54254eee9a8d5cf2f032ee152a209e0b9\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "1d4ced72aa8d1f35664ffeb837da40b54254eee9a8d5cf2f032ee152a209e0b9"
-      ],
-      "value": true,
-      "expiresAt": 1796329926167
-    },
-    "[\"factor\",\"topic\",\"1d4ced72aa8d1f35664ffeb837da40b54254eee9a8d5cf2f032ee152a209e0b9\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "1d4ced72aa8d1f35664ffeb837da40b54254eee9a8d5cf2f032ee152a209e0b9"
-      ],
-      "value": {
-        "title": "Евросоюз разрабатывает экстренный протокол для ответа на атаки, которые не дают оснований применять пятую статью устава НАТО о коллективной обороне",
-        "roots": [
-          "евросо",
-          "разраб",
-          "экстре",
-          "проток",
-          "ответа",
-          "атаки",
-          "которы",
-          "основа",
-          "примен",
-          "пятую",
-          "статью",
-          "устава",
-          "коллек",
-          "оборон"
-        ]
-      },
-      "expiresAt": 1796329926168
-    },
-    "[\"factor\",\"texthash\",\"eafa2a5fb890f845f513088bb22d98750ed9f25b6e6939317d5f36218d9766cc\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "eafa2a5fb890f845f513088bb22d98750ed9f25b6e6939317d5f36218d9766cc"
-      ],
-      "value": true,
-      "expiresAt": 1796329926169
-    },
-    "[\"factor\",\"content\",\"03641bdb67e9c65e64743184cd0dbd7f1efe1c78639253f9d025e498878a15fe\"]": {
-      "key": [
-        "factor",
-        "content",
-        "03641bdb67e9c65e64743184cd0dbd7f1efe1c78639253f9d025e498878a15fe"
-      ],
-      "value": true,
-      "expiresAt": 1796329926170
-    },
-    "[\"factor\",\"pub\",\"0c15a08358b95c06581709a05b6c6c19f608404443db45f28e336d2322efe7d9\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "0c15a08358b95c06581709a05b6c6c19f608404443db45f28e336d2322efe7d9"
-      ],
-      "value": true,
-      "expiresAt": 1796331866704
-    },
-    "[\"factor\",\"topic\",\"0c15a08358b95c06581709a05b6c6c19f608404443db45f28e336d2322efe7d9\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "0c15a08358b95c06581709a05b6c6c19f608404443db45f28e336d2322efe7d9"
-      ],
-      "value": {
-        "title": "Благотворительный фонд «Два майора», как всегда, в работе: закупаем, сортируем, оформляем грузы",
-        "roots": [
-          "благот",
-          "майора",
-          "всегда",
-          "работе",
-          "закупа",
-          "сортир",
-          "оформл",
-          "грузы"
-        ]
-      },
-      "expiresAt": 1796331866706
-    },
-    "[\"factor\",\"texthash\",\"d71e7e798e0df37196687de171887eb1aafa507193190b9f6094348e6558cab9\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "d71e7e798e0df37196687de171887eb1aafa507193190b9f6094348e6558cab9"
-      ],
-      "value": true,
-      "expiresAt": 1796331866707
-    },
-    "[\"factor\",\"content\",\"e98698ccb1ab820e34f7c480a44dddaa15efc50bb978b3156db36b6b89e69c2d\"]": {
-      "key": [
-        "factor",
-        "content",
-        "e98698ccb1ab820e34f7c480a44dddaa15efc50bb978b3156db36b6b89e69c2d"
-      ],
-      "value": true,
-      "expiresAt": 1796331866709
-    },
-    "[\"factor\",\"pub\",\"7df58ca3fdfa5da642378dca0e41134b6c354f7f5c945bac61945b0c48b47080\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "7df58ca3fdfa5da642378dca0e41134b6c354f7f5c945bac61945b0c48b47080"
-      ],
-      "value": true,
-      "expiresAt": 1796333151919
-    },
-    "[\"factor\",\"topic\",\"7df58ca3fdfa5da642378dca0e41134b6c354f7f5c945bac61945b0c48b47080\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "7df58ca3fdfa5da642378dca0e41134b6c354f7f5c945bac61945b0c48b47080"
-      ],
-      "value": {
-        "title": "Рудковская выиграла суд на 125 млн рублей",
-        "roots": [
-          "рудков",
-          "выигра",
-          "рублей"
-        ]
-      },
-      "expiresAt": 1796333151921
-    },
-    "[\"factor\",\"texthash\",\"897d4ee2fad7c5e1bac2bd489abbfe2ea7aa7daf9b6a5cca305c3d794e3d1cb1\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "897d4ee2fad7c5e1bac2bd489abbfe2ea7aa7daf9b6a5cca305c3d794e3d1cb1"
-      ],
-      "value": true,
-      "expiresAt": 1796333151922
-    },
-    "[\"factor\",\"content\",\"19d4b7bdf7782334b6ae71c282eae702c129885e23f04e7cb805ef6160359aa2\"]": {
-      "key": [
-        "factor",
-        "content",
-        "19d4b7bdf7782334b6ae71c282eae702c129885e23f04e7cb805ef6160359aa2"
-      ],
-      "value": true,
-      "expiresAt": 1796333151924
-    },
-    "[\"factor\",\"pub\",\"c871bf8d599408dd22c83828bbae909db289f1272ad119ed93ce9a84343f16fa\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "c871bf8d599408dd22c83828bbae909db289f1272ad119ed93ce9a84343f16fa"
-      ],
-      "value": true,
-      "expiresAt": 1796334258481
-    },
-    "[\"factor\",\"topic\",\"c871bf8d599408dd22c83828bbae909db289f1272ad119ed93ce9a84343f16fa\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "c871bf8d599408dd22c83828bbae909db289f1272ad119ed93ce9a84343f16fa"
-      ],
-      "value": {
-        "title": "Православные отметят 4 декабря Введение во храм Пресвятой Богородицы",
-        "roots": [
-          "правос",
-          "отметя",
-          "декабр",
-          "введен",
-          "пресвя",
-          "богоро"
-        ]
-      },
-      "expiresAt": 1796334258483
-    },
-    "[\"factor\",\"texthash\",\"923631411c94ecc1d8df51ff142fe71cc9b567e993feae06b40522bbd0c978a3\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "923631411c94ecc1d8df51ff142fe71cc9b567e993feae06b40522bbd0c978a3"
-      ],
-      "value": true,
-      "expiresAt": 1796334258484
-    },
-    "[\"factor\",\"content\",\"088aab4c2959bf0accb1bfa767605d28e7bad4db51fa3e7751c4355602727fd1\"]": {
-      "key": [
-        "factor",
-        "content",
-        "088aab4c2959bf0accb1bfa767605d28e7bad4db51fa3e7751c4355602727fd1"
-      ],
-      "value": true,
-      "expiresAt": 1796334258485
-    },
-    "[\"factor\",\"pub\",\"10ac4cd716daa2aec88e8eecf21223d89025fa3eebee4e2799028f64ff5f4358\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "10ac4cd716daa2aec88e8eecf21223d89025fa3eebee4e2799028f64ff5f4358"
-      ],
-      "value": true,
-      "expiresAt": 1796335450116
-    },
-    "[\"factor\",\"topic\",\"10ac4cd716daa2aec88e8eecf21223d89025fa3eebee4e2799028f64ff5f4358\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "10ac4cd716daa2aec88e8eecf21223d89025fa3eebee4e2799028f64ff5f4358"
-      ],
-      "value": {
-        "title": "📃 Оппозиция Армении рассказала о причинах ареста Самвела Карапетяна в Ереване продолжается массовая акция в поддержку арестованного лидера оппозиционной партии «Сильная Армения» Самвела Карапетяна",
-        "roots": [
-          "оппози",
-          "армени",
-          "расска",
-          "причин",
-          "ареста",
-          "самвел",
-          "карапе",
-          "ереван",
-          "продол",
-          "массов",
-          "акция",
-          "поддер",
-          "аресто",
-          "лидера",
-          "оппози",
-          "партии",
-          "сильна",
-          "армени",
-          "самвел",
-          "карапе"
-        ]
-      },
-      "expiresAt": 1796335450117
-    },
-    "[\"factor\",\"texthash\",\"bfe3a8f260914b7ed27855c55ebdf82ac29756243b73300162ce5a8876a34e86\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "bfe3a8f260914b7ed27855c55ebdf82ac29756243b73300162ce5a8876a34e86"
-      ],
-      "value": true,
-      "expiresAt": 1796335450118
-    },
-    "[\"factor\",\"content\",\"3ce0870df4b0a7a6926ade0c57e339ed4ff88fced1ee60d2f9c67e499a666a56\"]": {
-      "key": [
-        "factor",
-        "content",
-        "3ce0870df4b0a7a6926ade0c57e339ed4ff88fced1ee60d2f9c67e499a666a56"
-      ],
-      "value": true,
-      "expiresAt": 1796335450120
-    },
-    "[\"factor\",\"pub\",\"3fa552d2e04439bf2c36eabd0a38c6f692ba595545af1e3e9ac18b5b5f9d43b4\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "3fa552d2e04439bf2c36eabd0a38c6f692ba595545af1e3e9ac18b5b5f9d43b4"
-      ],
-      "value": true,
-      "expiresAt": 1796336712544
-    },
-    "[\"factor\",\"topic\",\"3fa552d2e04439bf2c36eabd0a38c6f692ba595545af1e3e9ac18b5b5f9d43b4\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "3fa552d2e04439bf2c36eabd0a38c6f692ba595545af1e3e9ac18b5b5f9d43b4"
-      ],
-      "value": {
-        "title": "Миронов предложил давать внеочередной отпуск родителям детей до трёх лет",
-        "roots": [
-          "мироно",
-          "предло",
-          "давать",
-          "внеоче",
-          "отпуск",
-          "родите",
-          "детей"
-        ]
-      },
-      "expiresAt": 1796336712546
-    },
-    "[\"factor\",\"texthash\",\"e88029425b92d93ae643a9c27175db801f30acc00926ab37ec085f64ff043e64\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "e88029425b92d93ae643a9c27175db801f30acc00926ab37ec085f64ff043e64"
-      ],
-      "value": true,
-      "expiresAt": 1796336712547
-    },
-    "[\"factor\",\"content\",\"0d798adf9432af5f6481ff71803c2d8d591206a8bce7a7268ee16a5b72124450\"]": {
-      "key": [
-        "factor",
-        "content",
-        "0d798adf9432af5f6481ff71803c2d8d591206a8bce7a7268ee16a5b72124450"
-      ],
-      "value": true,
-      "expiresAt": 1796336712549
-    },
-    "[\"factor\",\"pub\",\"fcf6b33dcaf8554cb5f4d75601386bc37f1c1ecec8f41b28ee10f09d2df48d42\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "fcf6b33dcaf8554cb5f4d75601386bc37f1c1ecec8f41b28ee10f09d2df48d42"
-      ],
-      "value": true,
-      "expiresAt": 1796337859956
-    },
-    "[\"factor\",\"topic\",\"fcf6b33dcaf8554cb5f4d75601386bc37f1c1ecec8f41b28ee10f09d2df48d42\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "fcf6b33dcaf8554cb5f4d75601386bc37f1c1ecec8f41b28ee10f09d2df48d42"
-      ],
-      "value": {
-        "title": "Минэнерго отработало сценарии для повышения устойчивости энергосистемы России, доложил Цивилев Путину",
-        "roots": [
-          "минэне",
-          "отрабо",
-          "сценар",
-          "повыше",
-          "устойч",
-          "энерго",
-          "россии",
-          "доложи",
-          "цивиле",
-          "путину"
-        ]
-      },
-      "expiresAt": 1796337859958
-    },
-    "[\"factor\",\"texthash\",\"48923379ed5e6ef1798eb338c0f86bcee5693507adea7672d1c169b19de45c8d\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "48923379ed5e6ef1798eb338c0f86bcee5693507adea7672d1c169b19de45c8d"
-      ],
-      "value": true,
-      "expiresAt": 1796337859959
-    },
-    "[\"factor\",\"content\",\"7677047dc3c970bcd54a776986481301d4751580cf8d85ea28c6419d395fa28c\"]": {
-      "key": [
-        "factor",
-        "content",
-        "7677047dc3c970bcd54a776986481301d4751580cf8d85ea28c6419d395fa28c"
-      ],
-      "value": true,
-      "expiresAt": 1796337859961
-    },
-    "[\"factor\",\"pub\",\"1c4e48268c323219951a5d0cb45fdbf6af70386751568d3ae2f47a38b5094d0d\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "1c4e48268c323219951a5d0cb45fdbf6af70386751568d3ae2f47a38b5094d0d"
-      ],
-      "value": true,
-      "expiresAt": 1796338911435
-    },
-    "[\"factor\",\"topic\",\"1c4e48268c323219951a5d0cb45fdbf6af70386751568d3ae2f47a38b5094d0d\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "1c4e48268c323219951a5d0cb45fdbf6af70386751568d3ae2f47a38b5094d0d"
-      ],
-      "value": {
-        "title": "В МВД хотят, чтобы в РФ разрешили платное сопровождение автомобилями ГАИ",
-        "roots": [
-          "хотят",
-          "чтобы",
-          "разреш",
-          "платно",
-          "сопров",
-          "автомо"
-        ]
-      },
-      "expiresAt": 1796338911437
-    },
-    "[\"factor\",\"texthash\",\"e271b6741d350e15af4b38589c41d5e9b8ea361f9586f91d301b6c3986efa165\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "e271b6741d350e15af4b38589c41d5e9b8ea361f9586f91d301b6c3986efa165"
-      ],
-      "value": true,
-      "expiresAt": 1796338911438
-    },
-    "[\"factor\",\"content\",\"57ebd156d3e659555785e89a1f78724483860beb52863629ff3c196754669984\"]": {
-      "key": [
-        "factor",
-        "content",
-        "57ebd156d3e659555785e89a1f78724483860beb52863629ff3c196754669984"
-      ],
-      "value": true,
-      "expiresAt": 1796338911440
-    },
-    "[\"factor\",\"pub\",\"d09bb0c52cf98580bcdf12e727258c24e0501e6f509b560a9db19c0e40708db2\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "d09bb0c52cf98580bcdf12e727258c24e0501e6f509b560a9db19c0e40708db2"
-      ],
-      "value": true,
-      "expiresAt": 1796340013900
+      "expiresAt": 1796340013903
     },
     "[\"factor\",\"topic\",\"d09bb0c52cf98580bcdf12e727258c24e0501e6f509b560a9db19c0e40708db2\"]": {
       "key": [
@@ -3454,251 +346,368 @@
       },
       "expiresAt": 1796340013902
     },
-    "[\"factor\",\"texthash\",\"7ff0a4c91e1f739257f164974eeae26e6d33582cce64157fa9afa47b72ce53a3\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "7ff0a4c91e1f739257f164974eeae26e6d33582cce64157fa9afa47b72ce53a3"
-      ],
-      "value": true,
-      "expiresAt": 1796340013903
-    },
-    "[\"factor\",\"content\",\"b0babcc0c45db49d84583570a5f076a00179ba588e75520ca3450ad8ad5bed77\"]": {
-      "key": [
-        "factor",
-        "content",
-        "b0babcc0c45db49d84583570a5f076a00179ba588e75520ca3450ad8ad5bed77"
-      ],
-      "value": true,
-      "expiresAt": 1796340013905
-    },
-    "[\"factor\",\"pub\",\"55764e0d8be280a0a4865fe103dc3a21b23dcadb7378026c7a6f2c0ef42fc3de\"]": {
+    "[\"factor\",\"pub\",\"d09bb0c52cf98580bcdf12e727258c24e0501e6f509b560a9db19c0e40708db2\"]": {
       "key": [
         "factor",
         "pub",
-        "55764e0d8be280a0a4865fe103dc3a21b23dcadb7378026c7a6f2c0ef42fc3de"
+        "d09bb0c52cf98580bcdf12e727258c24e0501e6f509b560a9db19c0e40708db2"
       ],
       "value": true,
-      "expiresAt": 1796341067221
+      "expiresAt": 1796340013900
     },
-    "[\"factor\",\"topic\",\"55764e0d8be280a0a4865fe103dc3a21b23dcadb7378026c7a6f2c0ef42fc3de\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "55764e0d8be280a0a4865fe103dc3a21b23dcadb7378026c7a6f2c0ef42fc3de"
-      ],
-      "value": {
-        "title": "\"Энергия декоммунизации\"",
-        "roots": [
-          "энерги",
-          "декомм"
-        ]
-      },
-      "expiresAt": 1796341067223
-    },
-    "[\"factor\",\"texthash\",\"c0c105892860a36897040ec82d9c4ec8a5b598ab0f6f24f5175d8665cd4b552a\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "c0c105892860a36897040ec82d9c4ec8a5b598ab0f6f24f5175d8665cd4b552a"
-      ],
-      "value": true,
-      "expiresAt": 1796341067224
-    },
-    "[\"factor\",\"content\",\"f327cc0e74cf809ce7927af02d654e583a906752a00414c0781f6226ba6d324c\"]": {
+    "[\"factor\",\"content\",\"57ebd156d3e659555785e89a1f78724483860beb52863629ff3c196754669984\"]": {
       "key": [
         "factor",
         "content",
-        "f327cc0e74cf809ce7927af02d654e583a906752a00414c0781f6226ba6d324c"
+        "57ebd156d3e659555785e89a1f78724483860beb52863629ff3c196754669984"
       ],
       "value": true,
-      "expiresAt": 1796341067225
+      "expiresAt": 1796338911440
     },
-    "[\"factor\",\"pub\",\"89ca7bad5f8c2a09597a53e60b7e09fafeedf49fdd5edeebf5c0b6062ddca0b7\"]": {
+    "[\"factor\",\"texthash\",\"e271b6741d350e15af4b38589c41d5e9b8ea361f9586f91d301b6c3986efa165\"]": {
+      "key": [
+        "factor",
+        "texthash",
+        "e271b6741d350e15af4b38589c41d5e9b8ea361f9586f91d301b6c3986efa165"
+      ],
+      "value": true,
+      "expiresAt": 1796338911438
+    },
+    "[\"factor\",\"topic\",\"1c4e48268c323219951a5d0cb45fdbf6af70386751568d3ae2f47a38b5094d0d\"]": {
+      "key": [
+        "factor",
+        "topic",
+        "1c4e48268c323219951a5d0cb45fdbf6af70386751568d3ae2f47a38b5094d0d"
+      ],
+      "value": {
+        "title": "В МВД хотят, чтобы в РФ разрешили платное сопровождение автомобилями ГАИ",
+        "roots": [
+          "хотят",
+          "чтобы",
+          "разреш",
+          "платно",
+          "сопров",
+          "автомо"
+        ]
+      },
+      "expiresAt": 1796338911437
+    },
+    "[\"factor\",\"pub\",\"1c4e48268c323219951a5d0cb45fdbf6af70386751568d3ae2f47a38b5094d0d\"]": {
       "key": [
         "factor",
         "pub",
-        "89ca7bad5f8c2a09597a53e60b7e09fafeedf49fdd5edeebf5c0b6062ddca0b7"
+        "1c4e48268c323219951a5d0cb45fdbf6af70386751568d3ae2f47a38b5094d0d"
       ],
       "value": true,
-      "expiresAt": 1796342245873
+      "expiresAt": 1796338911435
     },
-    "[\"factor\",\"topic\",\"89ca7bad5f8c2a09597a53e60b7e09fafeedf49fdd5edeebf5c0b6062ddca0b7\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "89ca7bad5f8c2a09597a53e60b7e09fafeedf49fdd5edeebf5c0b6062ddca0b7"
-      ],
-      "value": {
-        "title": "Россиян в 2027 году ждут 247 рабочих дней при пятидневной неделе",
-        "roots": [
-          "россия",
-          "рабочи",
-          "пятидн",
-          "неделе"
-        ]
-      },
-      "expiresAt": 1796342245875
-    },
-    "[\"factor\",\"texthash\",\"7b11333325605d735096bd82898a047d9cc73d17a6b8227e7ba18b336b519e76\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "7b11333325605d735096bd82898a047d9cc73d17a6b8227e7ba18b336b519e76"
-      ],
-      "value": true,
-      "expiresAt": 1796342245876
-    },
-    "[\"factor\",\"content\",\"5cc37f6b6b00ec3f98d63b29323dfed569eb569e63a9365c079478b6ec172300\"]": {
+    "[\"factor\",\"content\",\"7677047dc3c970bcd54a776986481301d4751580cf8d85ea28c6419d395fa28c\"]": {
       "key": [
         "factor",
         "content",
-        "5cc37f6b6b00ec3f98d63b29323dfed569eb569e63a9365c079478b6ec172300"
+        "7677047dc3c970bcd54a776986481301d4751580cf8d85ea28c6419d395fa28c"
       ],
       "value": true,
-      "expiresAt": 1796342245878
+      "expiresAt": 1796337859961
     },
-    "[\"factor\",\"pub\",\"77187b9549792a7309ed7ab3737137132b86b5af73ce8f6e05c395692c40e8af\"]": {
+    "[\"factor\",\"texthash\",\"48923379ed5e6ef1798eb338c0f86bcee5693507adea7672d1c169b19de45c8d\"]": {
+      "key": [
+        "factor",
+        "texthash",
+        "48923379ed5e6ef1798eb338c0f86bcee5693507adea7672d1c169b19de45c8d"
+      ],
+      "value": true,
+      "expiresAt": 1796337859959
+    },
+    "[\"factor\",\"topic\",\"fcf6b33dcaf8554cb5f4d75601386bc37f1c1ecec8f41b28ee10f09d2df48d42\"]": {
+      "key": [
+        "factor",
+        "topic",
+        "fcf6b33dcaf8554cb5f4d75601386bc37f1c1ecec8f41b28ee10f09d2df48d42"
+      ],
+      "value": {
+        "title": "Минэнерго отработало сценарии для повышения устойчивости энергосистемы России, доложил Цивилев Путину",
+        "roots": [
+          "минэне",
+          "отрабо",
+          "сценар",
+          "повыше",
+          "устойч",
+          "энерго",
+          "россии",
+          "доложи",
+          "цивиле",
+          "путину"
+        ]
+      },
+      "expiresAt": 1796337859958
+    },
+    "[\"factor\",\"pub\",\"fcf6b33dcaf8554cb5f4d75601386bc37f1c1ecec8f41b28ee10f09d2df48d42\"]": {
       "key": [
         "factor",
         "pub",
-        "77187b9549792a7309ed7ab3737137132b86b5af73ce8f6e05c395692c40e8af"
+        "fcf6b33dcaf8554cb5f4d75601386bc37f1c1ecec8f41b28ee10f09d2df48d42"
       ],
       "value": true,
-      "expiresAt": 1796343211730
+      "expiresAt": 1796337859956
     },
-    "[\"factor\",\"topic\",\"77187b9549792a7309ed7ab3737137132b86b5af73ce8f6e05c395692c40e8af\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "77187b9549792a7309ed7ab3737137132b86b5af73ce8f6e05c395692c40e8af"
-      ],
-      "value": {
-        "title": "В Общественной палате перечислили опасные для водителей лекарства",
-        "roots": [
-          "общест",
-          "палате",
-          "перечи",
-          "опасны",
-          "водите",
-          "лекарс"
-        ]
-      },
-      "expiresAt": 1796343211732
-    },
-    "[\"factor\",\"texthash\",\"bece1700abb1189deb22c4ba8d41ab7b33f759d14a9fb5ddaed8fe8754785489\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "bece1700abb1189deb22c4ba8d41ab7b33f759d14a9fb5ddaed8fe8754785489"
-      ],
-      "value": true,
-      "expiresAt": 1796343211733
-    },
-    "[\"factor\",\"content\",\"a0b047a09c6be9d5b31b94459da2442971c41b7134d9a32f0a0b22f868283eb6\"]": {
+    "[\"factor\",\"content\",\"0d798adf9432af5f6481ff71803c2d8d591206a8bce7a7268ee16a5b72124450\"]": {
       "key": [
         "factor",
         "content",
-        "a0b047a09c6be9d5b31b94459da2442971c41b7134d9a32f0a0b22f868283eb6"
+        "0d798adf9432af5f6481ff71803c2d8d591206a8bce7a7268ee16a5b72124450"
       ],
       "value": true,
-      "expiresAt": 1796343211735
+      "expiresAt": 1796336712549
     },
-    "[\"factor\",\"pub\",\"275554284ff108312d5e98abd48dcdead90e672b40a5fb0fbc765e7de5470166\"]": {
+    "[\"factor\",\"texthash\",\"e88029425b92d93ae643a9c27175db801f30acc00926ab37ec085f64ff043e64\"]": {
+      "key": [
+        "factor",
+        "texthash",
+        "e88029425b92d93ae643a9c27175db801f30acc00926ab37ec085f64ff043e64"
+      ],
+      "value": true,
+      "expiresAt": 1796336712547
+    },
+    "[\"factor\",\"topic\",\"3fa552d2e04439bf2c36eabd0a38c6f692ba595545af1e3e9ac18b5b5f9d43b4\"]": {
+      "key": [
+        "factor",
+        "topic",
+        "3fa552d2e04439bf2c36eabd0a38c6f692ba595545af1e3e9ac18b5b5f9d43b4"
+      ],
+      "value": {
+        "title": "Миронов предложил давать внеочередной отпуск родителям детей до трёх лет",
+        "roots": [
+          "мироно",
+          "предло",
+          "давать",
+          "внеоче",
+          "отпуск",
+          "родите",
+          "детей"
+        ]
+      },
+      "expiresAt": 1796336712546
+    },
+    "[\"factor\",\"pub\",\"3fa552d2e04439bf2c36eabd0a38c6f692ba595545af1e3e9ac18b5b5f9d43b4\"]": {
       "key": [
         "factor",
         "pub",
-        "275554284ff108312d5e98abd48dcdead90e672b40a5fb0fbc765e7de5470166"
+        "3fa552d2e04439bf2c36eabd0a38c6f692ba595545af1e3e9ac18b5b5f9d43b4"
       ],
       "value": true,
-      "expiresAt": 1796344255126
+      "expiresAt": 1796336712544
     },
-    "[\"factor\",\"topic\",\"275554284ff108312d5e98abd48dcdead90e672b40a5fb0fbc765e7de5470166\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "275554284ff108312d5e98abd48dcdead90e672b40a5fb0fbc765e7de5470166"
-      ],
-      "value": {
-        "title": "WP: Трамп хочет уволить Хегсета и активно обсуждает данный вопрос с окружением",
-        "roots": [
-          "трамп",
-          "хочет",
-          "уволит",
-          "хегсет",
-          "активн",
-          "обсужд",
-          "вопрос",
-          "окруже"
-        ]
-      },
-      "expiresAt": 1796344255128
-    },
-    "[\"factor\",\"texthash\",\"1b48d04c511763932b3aadf4f2d315694c2fa8f0fe12abecd8e9a5e5adc99b6b\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "1b48d04c511763932b3aadf4f2d315694c2fa8f0fe12abecd8e9a5e5adc99b6b"
-      ],
-      "value": true,
-      "expiresAt": 1796344255129
-    },
-    "[\"factor\",\"content\",\"cc32f140ccb50435c78da27d3594c79848f69064638659df5ec8ce663d3b8847\"]": {
+    "[\"factor\",\"content\",\"3ce0870df4b0a7a6926ade0c57e339ed4ff88fced1ee60d2f9c67e499a666a56\"]": {
       "key": [
         "factor",
         "content",
-        "cc32f140ccb50435c78da27d3594c79848f69064638659df5ec8ce663d3b8847"
+        "3ce0870df4b0a7a6926ade0c57e339ed4ff88fced1ee60d2f9c67e499a666a56"
       ],
       "value": true,
-      "expiresAt": 1796344255132
+      "expiresAt": 1796335450120
     },
-    "[\"factor\",\"pub\",\"afd84e2c14d9a83718596357da6c24a20820bef5a29fd1536b80d88dc7ebb30d\"]": {
+    "[\"factor\",\"texthash\",\"bfe3a8f260914b7ed27855c55ebdf82ac29756243b73300162ce5a8876a34e86\"]": {
+      "key": [
+        "factor",
+        "texthash",
+        "bfe3a8f260914b7ed27855c55ebdf82ac29756243b73300162ce5a8876a34e86"
+      ],
+      "value": true,
+      "expiresAt": 1796335450118
+    },
+    "[\"factor\",\"topic\",\"10ac4cd716daa2aec88e8eecf21223d89025fa3eebee4e2799028f64ff5f4358\"]": {
+      "key": [
+        "factor",
+        "topic",
+        "10ac4cd716daa2aec88e8eecf21223d89025fa3eebee4e2799028f64ff5f4358"
+      ],
+      "value": {
+        "title": "📃 Оппозиция Армении рассказала о причинах ареста Самвела Карапетяна в Ереване продолжается массовая акция в поддержку арестованного лидера оппозиционной партии «Сильная Армения» Самвела Карапетяна",
+        "roots": [
+          "оппози",
+          "армени",
+          "расска",
+          "причин",
+          "ареста",
+          "самвел",
+          "карапе",
+          "ереван",
+          "продол",
+          "массов",
+          "акция",
+          "поддер",
+          "аресто",
+          "лидера",
+          "оппози",
+          "партии",
+          "сильна",
+          "армени",
+          "самвел",
+          "карапе"
+        ]
+      },
+      "expiresAt": 1796335450117
+    },
+    "[\"factor\",\"pub\",\"10ac4cd716daa2aec88e8eecf21223d89025fa3eebee4e2799028f64ff5f4358\"]": {
       "key": [
         "factor",
         "pub",
-        "afd84e2c14d9a83718596357da6c24a20820bef5a29fd1536b80d88dc7ebb30d"
+        "10ac4cd716daa2aec88e8eecf21223d89025fa3eebee4e2799028f64ff5f4358"
       ],
       "value": true,
-      "expiresAt": 1796346174917
+      "expiresAt": 1796335450116
     },
-    "[\"factor\",\"topic\",\"afd84e2c14d9a83718596357da6c24a20820bef5a29fd1536b80d88dc7ebb30d\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "afd84e2c14d9a83718596357da6c24a20820bef5a29fd1536b80d88dc7ebb30d"
-      ],
-      "value": {
-        "title": "Астроном объяснил появление световых столбов и «ложных солнц» зимой",
-        "roots": [
-          "астрон",
-          "объясн",
-          "появле",
-          "светов",
-          "столбо",
-          "ложных",
-          "солнц",
-          "зимой"
-        ]
-      },
-      "expiresAt": 1796346174918
-    },
-    "[\"factor\",\"texthash\",\"e9d82613abcfed8fc4bca327d84417197364f025be36c91dc4bad681efa35c1e\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "e9d82613abcfed8fc4bca327d84417197364f025be36c91dc4bad681efa35c1e"
-      ],
-      "value": true,
-      "expiresAt": 1796346174919
-    },
-    "[\"factor\",\"content\",\"8783079feea04d34387d661197f14f2bc76159d0978816aeaaa9f32dd135b06d\"]": {
+    "[\"factor\",\"content\",\"088aab4c2959bf0accb1bfa767605d28e7bad4db51fa3e7751c4355602727fd1\"]": {
       "key": [
         "factor",
         "content",
-        "8783079feea04d34387d661197f14f2bc76159d0978816aeaaa9f32dd135b06d"
+        "088aab4c2959bf0accb1bfa767605d28e7bad4db51fa3e7751c4355602727fd1"
       ],
       "value": true,
-      "expiresAt": 1796346174920
+      "expiresAt": 1796334258485
+    },
+    "[\"factor\",\"texthash\",\"923631411c94ecc1d8df51ff142fe71cc9b567e993feae06b40522bbd0c978a3\"]": {
+      "key": [
+        "factor",
+        "texthash",
+        "923631411c94ecc1d8df51ff142fe71cc9b567e993feae06b40522bbd0c978a3"
+      ],
+      "value": true,
+      "expiresAt": 1796334258484
+    },
+    "[\"factor\",\"topic\",\"c871bf8d599408dd22c83828bbae909db289f1272ad119ed93ce9a84343f16fa\"]": {
+      "key": [
+        "factor",
+        "topic",
+        "c871bf8d599408dd22c83828bbae909db289f1272ad119ed93ce9a84343f16fa"
+      ],
+      "value": {
+        "title": "Православные отметят 4 декабря Введение во храм Пресвятой Богородицы",
+        "roots": [
+          "правос",
+          "отметя",
+          "декабр",
+          "введен",
+          "пресвя",
+          "богоро"
+        ]
+      },
+      "expiresAt": 1796334258483
+    },
+    "[\"factor\",\"pub\",\"c871bf8d599408dd22c83828bbae909db289f1272ad119ed93ce9a84343f16fa\"]": {
+      "key": [
+        "factor",
+        "pub",
+        "c871bf8d599408dd22c83828bbae909db289f1272ad119ed93ce9a84343f16fa"
+      ],
+      "value": true,
+      "expiresAt": 1796334258481
+    },
+    "[\"factor\",\"content\",\"19d4b7bdf7782334b6ae71c282eae702c129885e23f04e7cb805ef6160359aa2\"]": {
+      "key": [
+        "factor",
+        "content",
+        "19d4b7bdf7782334b6ae71c282eae702c129885e23f04e7cb805ef6160359aa2"
+      ],
+      "value": true,
+      "expiresAt": 1796333151924
+    },
+    "[\"factor\",\"texthash\",\"897d4ee2fad7c5e1bac2bd489abbfe2ea7aa7daf9b6a5cca305c3d794e3d1cb1\"]": {
+      "key": [
+        "factor",
+        "texthash",
+        "897d4ee2fad7c5e1bac2bd489abbfe2ea7aa7daf9b6a5cca305c3d794e3d1cb1"
+      ],
+      "value": true,
+      "expiresAt": 1796333151922
+    },
+    "[\"factor\",\"topic\",\"7df58ca3fdfa5da642378dca0e41134b6c354f7f5c945bac61945b0c48b47080\"]": {
+      "key": [
+        "factor",
+        "topic",
+        "7df58ca3fdfa5da642378dca0e41134b6c354f7f5c945bac61945b0c48b47080"
+      ],
+      "value": {
+        "title": "Рудковская выиграла суд на 125 млн рублей",
+        "roots": [
+          "рудков",
+          "выигра",
+          "рублей"
+        ]
+      },
+      "expiresAt": 1796333151921
+    },
+    "[\"factor\",\"pub\",\"7df58ca3fdfa5da642378dca0e41134b6c354f7f5c945bac61945b0c48b47080\"]": {
+      "key": [
+        "factor",
+        "pub",
+        "7df58ca3fdfa5da642378dca0e41134b6c354f7f5c945bac61945b0c48b47080"
+      ],
+      "value": true,
+      "expiresAt": 1796333151919
+    },
+    "[\"factor\",\"last_post_time\"]": {
+      "key": [
+        "factor",
+        "last_post_time"
+      ],
+      "value": 1796260456347,
+      "expiresAt": null
+    },
+    "[\"factor\",\"last_tag\"]": {
+      "key": [
+        "factor",
+        "last_tag"
+      ],
+      "value": "#Мир",
+      "expiresAt": null
+    },
+    "[\"factor\",\"pub\",\"32c0f42586fa379ee39d512f5b4040e7d5b0181e47243ba6cfd6cf5cff4dbc83\"]": {
+      "key": [
+        "factor",
+        "pub",
+        "32c0f42586fa379ee39d512f5b4040e7d5b0181e47243ba6cfd6cf5cff4dbc83"
+      ],
+      "value": true,
+      "expiresAt": 1796346856348
+    },
+    "[\"factor\",\"topic\",\"32c0f42586fa379ee39d512f5b4040e7d5b0181e47243ba6cfd6cf5cff4dbc83\"]": {
+      "key": [
+        "factor",
+        "topic",
+        "32c0f42586fa379ee39d512f5b4040e7d5b0181e47243ba6cfd6cf5cff4dbc83"
+      ],
+      "value": {
+        "title": "Апелляционный суд США разрешил казнить осуждённого за расстрел на  Форт-Худ",
+        "roots": [
+          "апелля",
+          "разреш",
+          "казнит",
+          "осужд",
+          "нного",
+          "расстр"
+        ]
+      },
+      "expiresAt": 1796346856348
+    },
+    "[\"factor\",\"texthash\",\"67a03e9faf67bf0b75256857a9d34ffa5ea400381b30ca72d8d6b4d8756bf79a\"]": {
+      "key": [
+        "factor",
+        "texthash",
+        "67a03e9faf67bf0b75256857a9d34ffa5ea400381b30ca72d8d6b4d8756bf79a"
+      ],
+      "value": true,
+      "expiresAt": 1796346856349
+    },
+    "[\"factor\",\"content\",\"ee8e59c2c8b8bd0503b05a8a2319668b213d8e167de516a0f7226c56ae471921\"]": {
+      "key": [
+        "factor",
+        "content",
+        "ee8e59c2c8b8bd0503b05a8a2319668b213d8e167de516a0f7226c56ae471921"
+      ],
+      "value": true,
+      "expiresAt": 1796346856349
     }
   }
 }
