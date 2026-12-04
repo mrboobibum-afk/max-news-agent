@@ -107,54 +107,6 @@
       "value": true,
       "expiresAt": 1796346174917
     },
-    "[\"factor\",\"content\",\"cc32f140ccb50435c78da27d3594c79848f69064638659df5ec8ce663d3b8847\"]": {
-      "key": [
-        "factor",
-        "content",
-        "cc32f140ccb50435c78da27d3594c79848f69064638659df5ec8ce663d3b8847"
-      ],
-      "value": true,
-      "expiresAt": 1796344255132
-    },
-    "[\"factor\",\"texthash\",\"1b48d04c511763932b3aadf4f2d315694c2fa8f0fe12abecd8e9a5e5adc99b6b\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "1b48d04c511763932b3aadf4f2d315694c2fa8f0fe12abecd8e9a5e5adc99b6b"
-      ],
-      "value": true,
-      "expiresAt": 1796344255129
-    },
-    "[\"factor\",\"topic\",\"275554284ff108312d5e98abd48dcdead90e672b40a5fb0fbc765e7de5470166\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "275554284ff108312d5e98abd48dcdead90e672b40a5fb0fbc765e7de5470166"
-      ],
-      "value": {
-        "title": "WP: Трамп хочет уволить Хегсета и активно обсуждает данный вопрос с окружением",
-        "roots": [
-          "трамп",
-          "хочет",
-          "уволит",
-          "хегсет",
-          "активн",
-          "обсужд",
-          "вопрос",
-          "окруже"
-        ]
-      },
-      "expiresAt": 1796344255128
-    },
-    "[\"factor\",\"pub\",\"275554284ff108312d5e98abd48dcdead90e672b40a5fb0fbc765e7de5470166\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "275554284ff108312d5e98abd48dcdead90e672b40a5fb0fbc765e7de5470166"
-      ],
-      "value": true,
-      "expiresAt": 1796344255126
-    },
     "[\"factor\",\"last_post_time\"]": {
       "key": [
         "factor",
