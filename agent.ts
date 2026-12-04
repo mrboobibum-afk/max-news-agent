@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v180 - Anti-Boring Layer)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v181 - Anti-Banner & TG-Priority)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -63,7 +63,7 @@ const TG_LIVE_CHANNELS = [
     "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo",
     "rian_ru", "tass_agency", "rbc_news", "vesti_news", "rt_russian",
     "1tv_news", "ntvru", "izvestya", "rgru_news",
-    "readovkanews", "shot_shot", "mash",
+    "readovkanews", "shot_shot", "mash", "bezobrazie", // Добавили канал из примера
     "realnuy_kiev", "ukraina_ru", "voenkor_kotenok", "rybar", "dva_majors",
     "boris_rozhin", "wargonzo", "ukrainian_news", "truexanews"
 ];
@@ -140,7 +140,7 @@ const BORING_TOPICS = [
     /(?:авария|дтп|пожар|происшествие)\s+(?:произошл|случил)[а-я]*\s+(?:сегодня\s+)?(?:утром|ночью|днем|вечером)[^,.!?]*\./i,
     /(?:повестка\s+дня.*сформирована|встреча\s+лидеров.*заявил\s+лавров)/i,
     /(?:революция\s+в\s+москве|путин\s+сбежал|восстание\s+в\s+сибири|сибирь\s+восстала|октябрьская\s+революция\s+вернулась)/i,
-    // 🚀 НОВЫЕ ФИЛЬТРЫ ПРОТИВ «ВОДЫ» И ПУСТЫШЕК
+    // 🚀 ФИЛЬТРЫ ПРОТИВ «ВОДЫ» И ПУСТЫШЕК
     /^(?:новые|последние|свежие)\s+данные/i,
     /(?:по\s+ситуации|текущие\s+события|актуальные\s+события|по\s+последним\s+данным)/i,
     /(?:исторический\s+лот|на\s+аукционе\s+за\s+рекордную|аукционный\s+дом\s+опубликовал)/i,
@@ -332,6 +332,18 @@ function isTrashUrl(url: string): boolean {
     const low = url.toLowerCase();
     if (low.includes("telegram-cdn.org") || low.includes("telesco.pe")) return false;
 
+    // 🚀 ЖЕСТКИЙ БЛОК ЗАСТАВОК (Баннеры РТ и других СМИ)
+    if (
+        (low.includes("b37mrtl.ru") && (
+            low.includes("logo") || low.includes("default") || low.includes("static") || 
+            low.includes("og") || low.includes("share") || low.includes("promo") || low.includes("banner")
+        )) ||
+        low.includes("default") || low.includes("og_image") || low.includes("og-image") || 
+        low.includes("share_image") || low.includes("share-image") || low.includes("placeholder")
+    ) {
+        return true;
+    }
+
     if (
         low.includes("yandex") || low.includes("yadro") || low.includes("google-analytics") || 
         low.includes("mc.yandex") || low.includes("counter") || low.includes("pixel") || 
@@ -432,7 +444,6 @@ function sanitizeRawText(raw: string): string {
     t = t.replace(/Смотреть в YouTube/gi, "");
     t = t.replace(/https?:\/\/[^\s]+/g, "");
     
-    // 🚀 Вырезаем мета-фразы из RSS
     t = t.replace(/^(?:Новые|Последние|Свежие)\s+данные\s+(?:от\s+[А-Яа-яA-Za-z\s]+)?(?:по\s+ситуации)?[.:]?\s*/i, "");
     t = t.replace(/(?:Агентство\s+[А-Яа-яA-Za-z\s]+\s+опубликовало\s+информацию\s+со\s+ссылкой\s+на\s+собственные\s+источники)[.:]?\s*/gi, "");
 
@@ -724,7 +735,7 @@ async function formatNewsPost(title: string, desc: string, lastTag: string): Pro
 ${cleanDesc}
 
 ТВОИ ЗАДАЧИ:
-1. is_absurd — верни true, ЕСЛИ ТЕКСТ НЕ СОДЕРЖИТ КОНКРЕТИКИ (нет имен, названий компаний, стран, городов, конкретных цифр или сути события). Если текст — это "вода" или статья-рассуждение (например, "Психолог назвала причины отложенных ответов", "Эксперт объяснил природу привычки"), верни is_absurd: true. Бот должен публиковать только РЕАЛЬНЫЕ СОБЫТИЯ. Если это нормальная новость с фактами — false.
+1. is_absurd — верни true, ЕСЛИ ТЕКСТ НЕ СОДЕРЖИТ КОНКРЕТИКИ (нет имен, названий компаний, стран, городов, конкретных цифр или сути события). Если текст — это "вода" или статья-рассуждение, верни is_absurd: true. Бот должен публиковать только РЕАЛЬНЫЕ СОБЫТИЯ. Если это нормальная новость с фактами — false.
 2. is_old — true, если в тексте упоминаются события ДАВНО ПРОШЕДШИХ лет. Если новость актуальна — false.
 3. is_fake — ПРОВЕРЬ РЕАЛЬНОСТЬ НОВОСТИ. Если новость содержит признаки глобального фейка, кликбейта или непроверенного вброса (например: «в Москве революция», «Путин сбежал», «Сибирь восстала»), и ты НЕ МОЖЕШЬ найти подтверждений в авторитетных источниках (используй Google Search), верни true. Если новость подтверждена — false.
 4. headline — яркий и эпичный заголовок (до 9 слов) с 1-2 эмодзи (⚡️, 📍, 📊, 💰, 🌍, ⚠️, 🚨, 💥, 🔥). БЕЗ МНОГОТОЧИЙ. Точно передает суть.
@@ -735,7 +746,7 @@ ${cleanDesc}
    - ПИШИ СТРОГО НА РУССКОМ ЯЗЫКЕ. Верни ОДНУ СТРОКУ с переносами \\n между пунктами.
    - КАТЕГОРИЧЕСКИ НЕ ОБРЫВАЙ ПРЕДЛОЖЕНИЯ.
 6. insight — (Взгляд ФАКТОРА) — 1-2 предложения (до 20 слов). Оцени последствия для обычного человека. 
-   - 🚨 КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНЫ общие фразы: "Событие может повлиять на международную повестку", "Богатейшие коллекционеры продолжают", "Ситуация демонстрирует", "Расширение медиаприсутствия". Пиши конкретный вывод!
+   - 🚨 КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНЫ общие фразы: "Событие может повлиять на международную повестку", "Богатейшие коллекционеры продолжают", "Ситуация демонстрирует", "Расширение медиаприсутствия", "Снизит напряженность". Пиши конкретный вывод!
    - НЕ пиши в начале текста "💡 Взгляд ФАКТОРА:".
 7. importance — целое 1-10. (9-10 БУНТЫ, ВОЙНЫ, ТЕРАКТЫ; 7-8 политика/экономика; 5-6 интересные факты, технологии, общество; 1-4 мусор/бытовуха).
 8. is_ad — true, если это реклама.
@@ -850,7 +861,9 @@ ${cleanDesc}
                 "платформа становится", "расширение медиаприсутствия",
                 "событие может повлиять на международную повестку",
                 "богатейшие коллекционеры продолжают",
-                "психолог назвала", "отложенных ответов"
+                "психолог назвала", "отложенных ответов",
+                "снизит напряженность", "уменьшит риск новых конфликтов",
+                "организация располагает необходимыми инструментами"
             ];
             if (waterPhrases.some(p => bodyStr.toLowerCase().includes(p) || insightStr.toLowerCase().includes(p))) {
                 console.log(`❌ Пропуск: пост содержит фразы-пустышки ("воду") или советы психолога.`);
@@ -948,7 +961,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v180: Запуск (Anti-Boring & Anti-Logo Layer) ===");
+    console.log("=== ФАКТОР v181: Запуск (Anti-Banner & TG-Priority) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -987,9 +1000,13 @@ async function run(): Promise<boolean> {
         uniqueCandidates.push(c);
     }
 
+    // 🚀 ПРИОРИТЕТ TG-КАНАЛОВ С МЕДИА
     uniqueCandidates.sort((a, b) => {
-        const aScore = a.mediaType === "video" ? 2 : (a.mediaType === "image" ? 1 : 0);
-        const bScore = b.mediaType === "video" ? 2 : (b.mediaType === "image" ? 1 : 0);
+        const aMediaScore = a.mediaType === "video" ? 2 : (a.mediaType === "image" ? 1 : 0);
+        const bMediaScore = b.mediaType === "video" ? 2 : (b.mediaType === "image" ? 1 : 0);
+        const aScore = aMediaScore + (a.sourceType === "tg" ? 1 : 0); // TG получает +1 бонус
+        const bScore = bMediaScore + (b.sourceType === "tg" ? 1 : 0);
+        
         if (aScore !== bScore) return bScore - aScore;
         return b.postDate - a.postDate;
     });
