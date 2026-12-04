@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v176 - Legal Compliance)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v179 - Anti-Water Layer)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -43,9 +43,12 @@ const CURRENT_YEAR = NOW.getFullYear();
 const I_AGENTS_REGEX = /(медуза|meduza|dw|deutsche welle|радио свобода|svoboda|можем объяснить|the bell|thebell|insider|инсайдер|новая газета|дудь|yurydud|сота|sota)/i;
 const I_AGENT_DISCLAIMER = "⚠️ * Данная организация/лицо признана иностранным агентом на территории РФ.";
 
-// 🛡 РЕЕСТР ЗАПРЕЩЕННЫХ ОРГАНИЗАЦИЙ (Террористические и экстремистские)
+// 🛡 РЕЕСТР ЗАПРЕЩЕННЫХ ОРГАНИЗАЦИЙ (ФСБ)
 const BANNED_ORGS_REGEX = /(исламское государство|игил|иг\b|аль-каида|аль каида|джебхат ан-нусра|хайят тахрир аш-шам|хтш|правый сектор|азов\b|уна-унсо|батальон азов|свобода россии|легион свобода россии|рдк|русский добровольческий корпус)/i;
 const BANNED_ORG_DISCLAIMER = "⚠️ * Организация признана террористической/экстремистской, ее деятельность запрещена на территории РФ.";
+
+// 🛡 СНОСКА ДЛЯ ФЕЙКОВ
+const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная новость является непроверенным вбросом или фейком!</b>";
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
@@ -135,7 +138,14 @@ const BORING_TOPICS = [
     /(?:смотреть\s+на|смотреть\s+в|rutube|youtube|vk\.com\/video)/i,
     /(?:присылайте|пришлите|отправляйте|сгенерированных|сгенерировано|конфиденциальность|оригиналы|записи\s+люди|увидите\s+что-то\s+подобное|за\s+настоящие\s+записи)/i,
     /(?:авария|дтп|пожар|происшествие)\s+(?:произошл|случил)[а-я]*\s+(?:сегодня\s+)?(?:утром|ночью|днем|вечером)[^,.!?]*\./i,
-    /(?:повестка\s+дня.*сформирована|встреча\s+лидеров.*заявил\s+лавров)/i
+    /(?:повестка\s+дня.*сформирована|встреча\s+лидеров.*заявил\s+лавров)/i,
+    /(?:революция\s+в\s+москве|путин\s+сбежал|восстание\s+в\s+сибири|сибирь\s+восстала|октябрьская\s+революция\s+вернулась)/i,
+    // 🚀 НОВЫЕ ФИЛЬТРЫ ПРОТИВ «ВОДЫ» И ПУСТЫШЕК
+    /^(?:новые|последние|свежие)\s+данные/i,
+    /(?:по\s+ситуации|текущие\s+события|актуальные\s+события|по\s+последним\s+данным)/i,
+    /(?:исторический\s+лот|на\s+аукционе\s+за\s+рекордную|аукционный\s+дом\s+опубликовал)/i,
+    /(?:теперь\s+доступен\s+в\s+новом|расширяет\s+присутствие|платформа\s+становится\s+каналом|запускает\s+официальное\s+вещание)/i,
+    /(?:несколько\s+человек\s+смогли|несколько\s+человек\s+вырвались)/i
 ];
 
 class FileKV {
@@ -399,7 +409,7 @@ function validateHeadline(llmHead: string, fallbackHead: string): string {
     if (h.length < 10 || h.endsWith("-") || h.endsWith(",")) return fallbackHead;
     const words = h.split(/\s+/).filter(w => w.length > 2);
     if (words.length < 3) return fallbackHead;
-    const vaguePhrases = ["работа сделана", "дело тонкое", "к ответу", "на частоте", "всем известно", "без комментариев", "шокирующая", "свершилось"];
+    const vaguePhrases = ["работа сделана", "дело тонкое", "к ответу", "на частоте", "всем известно", "без комментариев", "шокирующая", "свершилось", "новые данные", "по ситуации"];
     if (vaguePhrases.some(p => h.toLowerCase().includes(p))) return fallbackHead;
     if (!/[a-zA-Zа-яА-Я0-9]/.test(h)) return fallbackHead;
     return h.charAt(0).toUpperCase() + h.slice(1);
@@ -416,6 +426,10 @@ function sanitizeRawText(raw: string): string {
     t = t.replace(/Смотреть на RuTube/gi, "");
     t = t.replace(/Смотреть в YouTube/gi, "");
     t = t.replace(/https?:\/\/[^\s]+/g, "");
+    
+    // 🚀 Вырезаем мета-фразы из RSS
+    t = t.replace(/^(?:Новые|Последние|Свежие)\s+данные\s+(?:от\s+[А-Яа-яA-Za-z\s]+)?(?:по\s+ситуации)?[.:]?\s*/i, "");
+    t = t.replace(/(?:Агентство\s+[А-Яа-яA-Za-z\s]+\s+опубликовало\s+информацию\s+со\s+ссылкой\s+на\s+собственные\s+источники)[.:]?\s*/gi, "");
 
     const markers = [
         "Подписаться", "Подпишись", "Подписывайтесь", "Мы в Максе", 'Мы в "Максе"', "Мы в «Максе»", 
@@ -677,7 +691,7 @@ async function fetchRssFeeds(): Promise<any[]> {
     return items;
 }
 
-async function formatNewsPost(title: string, desc: string, lastTag: string): Promise<{ headline: string, body: string, insight: string, importance: number, is_ad: boolean, hashtag: string, disclaimer: string }> {
+async function formatNewsPost(title: string, desc: string, lastTag: string): Promise<{ headline: string, body: string, insight: string, importance: number, is_ad: boolean, hashtag: string, disclaimer: string, is_fake: boolean }> {
     try {
         let cleanDesc = sanitizeRawText(desc);
         const fallbackHeadline = sanitizeRawText(title).replace(/\s+[-—]\s+.*$/, ""); 
@@ -705,35 +719,37 @@ async function formatNewsPost(title: string, desc: string, lastTag: string): Pro
 ${cleanDesc}
 
 ТВОИ ЗАДАЧИ:
-1. is_absurd — верни true ТОЛЬКО если текст является откровенным бредом, шуткой, мемом, набором несвязных символов ИЛИ ЕСЛИ В ТЕКСТЕ НЕТ КОНКРЕТИКИ (например, "авария произошла утром" без указания города, или "повестка сформирована" без самих пунктов повестки). НЕ отклоняй реальные новости. Если это нормальная новость — false.
+1. is_absurd — верни true, ЕСЛИ ТЕКСТ НЕ СОДЕРЖИТ КОНКРЕТИКИ (нет имен, названий компаний, стран, городов, конкретных цифр или сути события). Если текст — это "вода" (например, "Аукционный дом опубликовал", "Несколько человек вырвались", "Новые данные от АР по ситуации"), верни is_absurd: true. НЕ ПЕРЕФРАЗИРУЙ ПУСТОТУ. Если это нормальная новость с фактами — false.
 2. is_old — true, если в тексте упоминаются события ДАВНО ПРОШЕДШИХ лет. Если новость актуальна — false.
-3. headline — яркий и эпичный заголовок (до 9 слов) с 1-2 эмодзи (⚡️, 📍, 📊, 💰, 🌍, ⚠️, 🚨, 💥, 🔥). БЕЗ МНОГОТОЧИЙ. Точно передает суть.
-   🚨 ВАЖНО ПРО ЛОКАЦИЮ: Если в тексте есть конкретное место (город, регион), ОБЯЗАТЕЛЬНО добавь его в заголовок (например: "Крупное ДТП произошло в [Город]"). Если места нет — не придумывай.
-4. body — Оформи текст как структурированный список из 3-4 пунктов. (Если фактов мало, можно 2 пункта, но не 1).
+3. is_fake — ПРОВЕРЬ РЕАЛЬНОСТЬ НОВОСТИ. Если новость содержит признаки глобального фейка, кликбейта или непроверенного вброса (например: «в Москве революция», «Путин сбежал», «Сибирь восстала»), и ты НЕ МОЖЕШЬ найти подтверждений в авторитетных источниках (используй Google Search), верни true. Если новость подтверждена — false.
+4. headline — яркий и эпичный заголовок (до 9 слов) с 1-2 эмодзи (⚡️, 📍, 📊, 💰, 🌍, ⚠️, 🚨, 💥, 🔥). БЕЗ МНОГОТОЧИЙ. Точно передает суть.
+5. body — Оформи текст как структурированный список из 3-4 пунктов. 
    - КАЖДЫЙ ПУНКТ начинай с одного из этих эмодзи: 📍 (факт), 📊 (цифры), 💰 (деньги), ⚡️ (срочно), 🛡 (безопасность). 
    - КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО использовать черные квадраты (▪️, ■, ⬛) и маркеры списка (-, *). Только эмодзи!
-   - 🚨 В первом пункте (📍) укажи главный факт и географию, если она есть. 
-   - 🚨 СТРОГО ЗАПРЕЩЕНО писать фразы "Место не уточняется", "География не указана". Если локации нет — просто опиши событие без упоминания места.
-   - Включи ТОЛЬКО ключевые факты (имена, цифры, детали, контекст).
-   - Выдели главные акценты тегами <b>жирный шрифт</b>.
+   - 🚨 СТРОГО ЗАПРЕЩЕНО писать общие фразы типа "Аукционный дом опубликовал", "Популярное медиа расширяет", "Несколько человек смогли". Пиши только КОНКРЕТНЫЕ ФАКТЫ (Кто? Что? Где? Когда?).
    - ПИШИ СТРОГО НА РУССКОМ ЯЗЫКЕ. Верни ОДНУ СТРОКУ с переносами \\n между пунктами.
-   - КАТЕГОРИЧЕСКИ НЕ ОБРЫВАЙ ПРЕДЛОЖЕНИЯ. ПИШИ ГРАМОТНО, без заглавных букв посреди предложения. Фразы типа "в несообщении" исправляй на "за несообщение".
-5. insight — (Взгляд ФАКТОРА) — 1-2 предложения (до 20 слов). Оцени последствия для обычного человека: что будет с ценами, безопасностью или экономикой. 
-   - 🚨 ВАЖНО: Не пиши в начале текста "💡 Взгляд ФАКТОРА:", просто напиши сам текст оценки. Бот сам добавит заголовок.
-6. importance — целое 1-10. (9-10 БУНТЫ, ВОЙНЫ, ТЕРАКТЫ; 7-8 политика/экономика; 5-6 интересные факты, технологии, общество; 1-4 мусор/бытовуха).
-7. is_ad — true, если это реклама.
-8. hashtag — выбери СТРОГО один тег из этого списка: #Политика, #Экономика, #Мир, #Происшествия, #Технологии, #Наука, #Общество, #Россия. НЕ ИСПОЛЬЗУЙ тег #Новости.
-9. disclaimer — если в тексте упоминаются СМИ или лица, признанные иностранными агентами в РФ, ОБЯЗАТЕЛЬНО напиши: "⚠️ * Данная организация/лицо признана иностранным агентом на территории РФ." Если упоминаются запрещенные в РФ организации (ИГИЛ, Исламское государство, Аль-Каида, Правый сектор, Азов и т.д.), напиши: "⚠️ * Организация признана террористической/экстремистской, ее деятельность запрещена на территории РФ." Если ничего такого нет — оставь пустую строку.
+   - КАТЕГОРИЧЕСКИ НЕ ОБРЫВАЙ ПРЕДЛОЖЕНИЯ.
+6. insight — (Взгляд ФАКТОРА) — 1-2 предложения (до 20 слов). Оцени последствия для обычного человека. 
+   - 🚨 КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНЫ общие фразы: "Событие может повлиять на международную повестку", "Богатейшие коллекционеры продолжают", "Ситуация демонстрирует", "Расширение медиаприсутствия". Пиши конкретный вывод!
+   - НЕ пиши в начале текста "💡 Взгляд ФАКТОРА:".
+7. importance — целое 1-10. (9-10 БУНТЫ, ВОЙНЫ, ТЕРАКТЫ; 7-8 политика/экономика; 5-6 интересные факты, технологии, общество; 1-4 мусор/бытовуха).
+8. is_ad — true, если это реклама.
+9. hashtag — выбери СТРОГО один тег из этого списка: #Политика, #Экономика, #Мир, #Происшествия, #Технологии, #Наука, #Общество, #Россия. НЕ ИСПОЛЬЗУЙ тег #Новости.
+10. disclaimer — если в тексте упоминаются СМИ или лица, признанные иностранными агентами в РФ, ОБЯЗАТЕЛЬНО напиши: "⚠️ * Данная организация/лицо признана иностранным агентом на территории РФ." Если упоминаются запрещенные в РФ организации (ИГИЛ, Исламское государство, Аль-Каида, Правый сектор, Азов и т.д.), напиши: "⚠️ * Организация признана террористической/экстремистской, ее деятельность запрещена на территории РФ." Если ничего такого нет — оставь пустую строку.
 
-ВНИМАНИЕ, ЖЕСТКИЕ ПРАВИЛА (ЗАПРЕТ НА ГАЛЛЮЦИНАЦИИ):
+ВНИМАНИЕ, ЖЕСТКИЕ ПРАВИЛА:
+- 🚨 Если новость пустая и не содержит конкретики — верни is_absurd: true. Не пытайся спасти пустую новость.
 - 🚨 КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО выдумывать имена политиков, названия стран или локации, если их НЕТ в исходном тексте. 
-- Если в тексте сказано "лидеры трех держав" — пиши именно так. НЕ СМЕЙ перечислять страны (РФ, США, Китай), если они не указаны в тексте.
-- Если не уверен в факте — не пиши.
 
-Верни ТОЛЬКО JSON: {"is_absurd": false, "is_old": false, "headline": "...", "body": "...", "insight": "...", "importance": 8, "is_ad": false, "hashtag": "#Политика", "disclaimer": ""}`;
+Верни ТОЛЬКО JSON: {"is_absurd": false, "is_old": false, "is_fake": false, "headline": "...", "body": "...", "insight": "...", "importance": 8, "is_ad": false, "hashtag": "#Политика", "disclaimer": ""}`;
 
         const aiProviders = [
-            { name: "Официальный Gemini", url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`, type: "google" },
+            { 
+                name: "Официальный Gemini", 
+                url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`, 
+                type: "google",
+                tools: [{ googleSearch: {} }]
+            },
             { name: "AnyModel (DeepSeek)", url: `https://anymodel.org/v1/chat/completions`, key: ANYMODEL_API_KEY, model: "ds/deepseek-v4-flash", type: "openai" },
             { name: "AnyModel (Llama)", url: `https://anymodel.org/v1/chat/completions`, key: ANYMODEL_API_KEY, model: "am/llama-3.2-11b-vision-instruct", type: "openai" }
         ];
@@ -748,7 +764,11 @@ ${cleanDesc}
                 let headers: any = { "Content-Type": "application/json" };
 
                 if (provider.type === "google") {
-                    bodyPayload = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", maxOutputTokens: 2500 } };
+                    bodyPayload = { 
+                        contents: [{ parts: [{ text: prompt }] }], 
+                        generationConfig: { responseMimeType: "application/json", maxOutputTokens: 2500 },
+                        tools: provider.tools 
+                    };
                 } else {
                     headers["Authorization"] = `Bearer ${provider.key}`;
                     bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.1, max_tokens: 2500 };
@@ -764,12 +784,12 @@ ${cleanDesc}
                     if (match) {
                         const parsed = JSON.parse(match[0]);
                         if (parsed.is_absurd) {
-                            console.log(`❌ ИИ отклонил новость как бред или пустышку.`);
-                            return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "" };
+                            console.log(`❌ ИИ отклонил новость как бред, пустышку или "воду".`);
+                            return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
                         }
                         if (parsed.is_old) {
                             console.log(`❌ ИИ отклонил новость как устаревшую (is_old).`);
-                            return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "" };
+                            return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
                         }
                         llmResult = parsed;
                         console.log(`✅ Успешный ответ от: ${provider.name}`);
@@ -782,6 +802,7 @@ ${cleanDesc}
         if (llmResult) {
             let headlineStr = String(llmResult.headline || "").trim();
             let bodyStr = llmResult.body;
+            let isFake = !!llmResult.is_fake;
             
             if (Array.isArray(bodyStr)) {
                 bodyStr = bodyStr.map((b: any) => String(b).replace(/^[-*▪️■⬛\s]+/, "").trim()).join("\n\n");
@@ -792,7 +813,6 @@ ${cleanDesc}
                 }
             }
 
-            // 🚀 ЖЕСТКАЯ ЗАЧИСТКА от фразы "Место не уточняется"
             bodyStr = bodyStr.replace(/(?:📍\s*)?Место не уточняется[.,]?\s*(—|и|но)?/gi, "").trim();
             if (bodyStr.startsWith('—') || bodyStr.startsWith('-')) {
                 bodyStr = bodyStr.slice(1).trim();
@@ -814,14 +834,27 @@ ${cleanDesc}
             const metaPhrases = ["новость не подтверждена", "публикация невозможна", "отсутствуют детали", "нет фактов", "без первоисточника", "детали неизвестны", "подробности не раскрываются", "не установлен", "уточняются"];
             if (metaPhrases.some(p => bodyStr.toLowerCase().includes(p))) {
                 console.log(`❌ Бот сгенерировал мета-комментарий (пустышку). Пропускаем.`);
-                return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "" };
+                return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
             }
 
-            // 🚀 ПРОВЕРКА КАЧЕСТВА: Должно быть хотя бы 2 пункта и вывод
+            // 🚀 ЖЕСТКИЙ ФИЛЬТР ВОДЫ В ТЕКСТЕ
+            const waterPhrases = [
+                "по ситуации", "текущие события", "актуальные события", 
+                "аукционный дом опубликовал", "несколько человек смогли", 
+                "новые данные от", "исторический лот", "теперь доступен в новом",
+                "платформа становится", "расширение медиаприсутствия",
+                "событие может повлиять на международную повестку",
+                "богатейшие коллекционеры продолжают"
+            ];
+            if (waterPhrases.some(p => bodyStr.toLowerCase().includes(p) || insightStr.toLowerCase().includes(p))) {
+                console.log(`❌ Пропуск: пост содержит фразы-пустышки ("воду").`);
+                return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
+            }
+
             const bulletPointsCount = (bodyStr.match(/📍|📊|💰|⚡️|🛡/g) || []).length;
-            if (bulletPointsCount < 2 || !insightStr) {
-                console.log(`❌ Пропуск: ИИ сгенерировал слишком короткий/неструктурированный пост (менее 2 пунктов или без вывода).`);
-                return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "" };
+            if (bulletPointsCount < 2 || !insightStr || insightStr.length < 15) {
+                console.log(`❌ Пропуск: ИИ сгенерировал слишком короткий/неструктурированный пост или пустой вывод.`);
+                return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
             }
 
             if (bodyStr) {
@@ -834,15 +867,16 @@ ${cleanDesc}
                         disclaimer: disclaimerStr,
                         importance: Number(llmResult.importance) || 5,
                         is_ad: !!llmResult.is_ad,
-                        hashtag: hashtagStr
+                        hashtag: hashtagStr,
+                        is_fake: isFake
                     };
                 }
             }
         }
 
-        return { headline: fallbackHeadline, body: `📍 ${fallbackBody}`, insight: "", disclaimer: "", importance: 5, is_ad: false, hashtag: "#Актуально" };
+        return { headline: fallbackHeadline, body: `📍 ${fallbackBody}`, insight: "", disclaimer: "", importance: 5, is_ad: false, hashtag: "#Актуально", is_fake: false };
     } catch (e) {
-        return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "" };
+        return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
     }
 }
 
@@ -908,7 +942,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v176: Запуск (Legal Compliance) ===");
+    console.log("=== ФАКТОР v179: Запуск (Anti-Water Layer) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1023,15 +1057,17 @@ async function run(): Promise<boolean> {
             const combinedText = (post.headline + " " + post.body + " " + post.insight).toLowerCase();
             let finalDisclaimer = post.disclaimer;
 
-            // Проверка на террористические/запрещенные организации
             if (BANNED_ORGS_REGEX.test(combinedText) && !finalDisclaimer.includes("запрещена")) {
                 console.log(`⚠️ Найдена запрещенная организация. Добавляем сноску.`);
                 finalDisclaimer = finalDisclaimer ? `${finalDisclaimer}\n${BANNED_ORG_DISCLAIMER}` : BANNED_ORG_DISCLAIMER;
             }
-            // Проверка на иноагентов
             if (I_AGENTS_REGEX.test(combinedText) && !finalDisclaimer.includes("иностранным агентом")) {
                 console.log(`⚠️ Найден иноагент. Добавляем сноску.`);
                 finalDisclaimer = finalDisclaimer ? `${finalDisclaimer}\n${I_AGENT_DISCLAIMER}` : I_AGENT_DISCLAIMER;
+            }
+            if (post.is_fake) {
+                console.log(`⚠️ Новость помечена как фейк. Добавляем предупреждение.`);
+                finalDisclaimer = finalDisclaimer ? `${finalDisclaimer}\n${FAKE_NEWS_DISCLAIMER}` : FAKE_NEWS_DISCLAIMER;
             }
 
             post.disclaimer = finalDisclaimer;
@@ -1067,7 +1103,11 @@ async function run(): Promise<boolean> {
             postHtml += `⚡️ <b>ФАКТОР</b> | ${post.hashtag}`;
             
             if (post.disclaimer) {
-                postHtml += `\n\n${escapeHtml(post.disclaimer)}`;
+                if (post.is_fake) {
+                    postHtml += `\n\n${post.disclaimer}`;
+                } else {
+                    postHtml += `\n\n${escapeHtml(post.disclaimer)}`;
+                }
             }
 
             const sent = await sendPostToMax(postHtml, uploaded);
