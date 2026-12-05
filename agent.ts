@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v181 - Anti-Banner & TG-Priority)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v182 - Anti-Promo & Anti-Giveaway)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -63,7 +63,7 @@ const TG_LIVE_CHANNELS = [
     "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo",
     "rian_ru", "tass_agency", "rbc_news", "vesti_news", "rt_russian",
     "1tv_news", "ntvru", "izvestya", "rgru_news",
-    "readovkanews", "shot_shot", "mash", "bezobrazie", // Добавили канал из примера
+    "readovkanews", "shot_shot", "mash", "bezobrazie",
     "realnuy_kiev", "ukraina_ru", "voenkor_kotenok", "rybar", "dva_majors",
     "boris_rozhin", "wargonzo", "ukrainian_news", "truexanews"
 ];
@@ -150,7 +150,10 @@ const BORING_TOPICS = [
     /(?:психолог|психиатр|психотерапевт|диетолог|нутрициолог|терапевт|врач|эксперт|ученые|исследователи)\s+(?:назвал|рассказал|объяснил|выяснил|рекомендует|советует)/i,
     /(?:причины\s+отложенных|откладывать\s+ответы|прокрастинаци|усталость|тревожные\s+расстройства|бытовая\s+невнимательность)/i,
     /(?:лайфхак|советы\s+психолога|как\s+бороться|как\s+перестать)/i,
-    /(?:рассказала\s+в\s+беседе|объяснила\s+природу|эксперт\s+подчеркивает)/i
+    /(?:рассказала\s+в\s+беседе|объяснила\s+природу|эксперт\s+подчеркивает)/i,
+    // 🚀 ФИЛЬТРЫ ПРОТИВ РОЗЫГРЫШЕЙ, КОНКУРСОВ И ПРИЗОВ (v182)
+    /(?:розыгрыш|разыгрыва|разыграем|приз[ыа]\b|выиграй|выиграть|конкурс|мерч|участвуй|призы\s+ждут|что\s+разыгрываем)/i,
+    /(?:финал\s+(?:ещё\s+)?впереди|премьер[- ]?лиг|запускаем\s+розыгрыш|подписывайся\s+и\s+участвуй)/i
 ];
 
 class FileKV {
@@ -332,8 +335,9 @@ function isTrashUrl(url: string): boolean {
     const low = url.toLowerCase();
     if (low.includes("telegram-cdn.org") || low.includes("telesco.pe")) return false;
 
-    // 🚀 ЖЕСТКИЙ БЛОК ЗАСТАВОК (Баннеры РТ и других СМИ)
+    // 🚀 ЖЕСТКИЙ БЛОК ЗАСТАВОК, ГЕРБОВ И ЛОГОТИПОВ
     if (
+        low.includes("gerb") || low.includes("coat_of_arms") || low.includes("coat-of-arms") ||
         (low.includes("b37mrtl.ru") && (
             low.includes("logo") || low.includes("default") || low.includes("static") || 
             low.includes("og") || low.includes("share") || low.includes("promo") || low.includes("banner")
@@ -749,12 +753,13 @@ ${cleanDesc}
    - 🚨 КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНЫ общие фразы: "Событие может повлиять на международную повестку", "Богатейшие коллекционеры продолжают", "Ситуация демонстрирует", "Расширение медиаприсутствия", "Снизит напряженность". Пиши конкретный вывод!
    - НЕ пиши в начале текста "💡 Взгляд ФАКТОРА:".
 7. importance — целое 1-10. (9-10 БУНТЫ, ВОЙНЫ, ТЕРАКТЫ; 7-8 политика/экономика; 5-6 интересные факты, технологии, общество; 1-4 мусор/бытовуха).
-8. is_ad — true, если это реклама.
+8. is_ad — true, если это реклама, розыгрыш призов, конкурс, промо-пост или призыв к участию в чем-либо.
 9. hashtag — выбери СТРОГО один тег из этого списка: #Политика, #Экономика, #Мир, #Происшествия, #Технологии, #Наука, #Общество, #Россия. НЕ ИСПОЛЬЗУЙ тег #Новости.
 10. disclaimer — если в тексте упоминаются СМИ или лица, признанные иностранными агентами в РФ, ОБЯЗАТЕЛЬНО напиши: "⚠️ * Данная организация/лицо признана иностранным агентом на территории РФ." Если упоминаются запрещенные в РФ организации (ИГИЛ, Исламское государство, Аль-Каида, Правый сектор, Азов и т.д.), напиши: "⚠️ * Организация признана террористической/экстремистской, ее деятельность запрещена на территории РФ." Если ничего такого нет — оставь пустую строку.
 
 ВНИМАНИЕ, ЖЕСТКИЕ ПРАВИЛА:
 - 🚨 Если новость пустая, представляет собой советы психолога, лайфхаки или не содержит конкретики — верни is_absurd: true. 
+- 🚨 Если текст содержит слова "розыгрыш", "призы", "конкурс", "мерч" — верни is_ad: true.
 - 🚨 КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО выдумывать имена политиков, названия стран или локации, если их НЕТ в исходном тексте. 
 
 Верни ТОЛЬКО JSON: {"is_absurd": false, "is_old": false, "is_fake": false, "headline": "...", "body": "...", "insight": "...", "importance": 8, "is_ad": false, "hashtag": "#Политика", "disclaimer": ""}`;
@@ -853,7 +858,7 @@ ${cleanDesc}
                 return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
             }
 
-            // 🚀 ЖЕСТКИЙ ФИЛЬТР ВОДЫ В ТЕКСТЕ
+            // 🚀 ЖЕСТКИЙ ФИЛЬТР ВОДЫ И РОЗЫГРЫШЕЙ В ТЕКСТЕ
             const waterPhrases = [
                 "по ситуации", "текущие события", "актуальные события", 
                 "аукционный дом опубликовал", "несколько человек смогли", 
@@ -863,10 +868,11 @@ ${cleanDesc}
                 "богатейшие коллекционеры продолжают",
                 "психолог назвала", "отложенных ответов",
                 "снизит напряженность", "уменьшит риск новых конфликтов",
-                "организация располагает необходимыми инструментами"
+                "организация располагает необходимыми инструментами",
+                "розыгрыш", "призы", "конкурс", "мерч", "выиграй"
             ];
-            if (waterPhrases.some(p => bodyStr.toLowerCase().includes(p) || insightStr.toLowerCase().includes(p))) {
-                console.log(`❌ Пропуск: пост содержит фразы-пустышки ("воду") или советы психолога.`);
+            if (waterPhrases.some(p => bodyStr.toLowerCase().includes(p) || insightStr.toLowerCase().includes(p) || headlineStr.toLowerCase().includes(p))) {
+                console.log(`❌ Пропуск: пост содержит фразы-пустышки, советы психолога или розыгрыш призов.`);
                 return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
             }
 
@@ -961,7 +967,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v181: Запуск (Anti-Banner & TG-Priority) ===");
+    console.log("=== ФАКТОР v182: Запуск (Anti-Promo & Anti-Giveaway) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1004,7 +1010,7 @@ async function run(): Promise<boolean> {
     uniqueCandidates.sort((a, b) => {
         const aMediaScore = a.mediaType === "video" ? 2 : (a.mediaType === "image" ? 1 : 0);
         const bMediaScore = b.mediaType === "video" ? 2 : (b.mediaType === "image" ? 1 : 0);
-        const aScore = aMediaScore + (a.sourceType === "tg" ? 1 : 0); // TG получает +1 бонус
+        const aScore = aMediaScore + (a.sourceType === "tg" ? 1 : 0); 
         const bScore = bMediaScore + (b.sourceType === "tg" ? 1 : 0);
         
         if (aScore !== bScore) return bScore - aScore;
@@ -1050,6 +1056,14 @@ async function run(): Promise<boolean> {
 
             if (!post.headline || !post.body || post.body.length < 30) { skippedNoMedia++; continue; }
             if (post.is_ad) { skippedImportance++; continue; }
+
+            // 🚀 ДОПОЛНИТЕЛЬНАЯ ПРОВЕРКА НА РЕКЛАМУ/РОЗЫГРЫШ (на случай если LLM пропустит)
+            const adRegex = /(?:розыгрыш|разыграем|приз[ыа]\b|выиграй|конкурс|мерч|подписывайся\s+и\s+участвуй)/i;
+            if (adRegex.test(post.headline) || adRegex.test(post.body) || adRegex.test(post.insight)) {
+                console.log(`❌ Пропуск: пост содержит явные признаки рекламы или розыгрыша.`);
+                skippedImportance++;
+                continue;
+            }
 
             let finalImportance = post.importance;
             if (isBreaking) {
