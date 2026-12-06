@@ -75,48 +75,6 @@
       "value": "#Мир",
       "expiresAt": null
     },
-    "[\"factor\",\"pub\",\"ec867c4c15772ea4670d258b80d987c736acbc0507578343b5d2a1d0d0bfc785\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "ec867c4c15772ea4670d258b80d987c736acbc0507578343b5d2a1d0d0bfc785"
-      ],
-      "value": true,
-      "expiresAt": 1796589334583
-    },
-    "[\"factor\",\"topic\",\"ec867c4c15772ea4670d258b80d987c736acbc0507578343b5d2a1d0d0bfc785\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "ec867c4c15772ea4670d258b80d987c736acbc0507578343b5d2a1d0d0bfc785"
-      ],
-      "value": {
-        "title": "Новости смертной казни",
-        "roots": [
-          "смертн",
-          "казни"
-        ]
-      },
-      "expiresAt": 1796589334584
-    },
-    "[\"factor\",\"texthash\",\"14ba69eb895f5fd5b13da3854666b079e798e1d6dd80ca612912e08a27c03b7d\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "14ba69eb895f5fd5b13da3854666b079e798e1d6dd80ca612912e08a27c03b7d"
-      ],
-      "value": true,
-      "expiresAt": 1796589334585
-    },
-    "[\"factor\",\"content\",\"eb6054188bf366038f61e625d9012cb601d4b9f01667bf5e451deb75b44bbf09\"]": {
-      "key": [
-        "factor",
-        "content",
-        "eb6054188bf366038f61e625d9012cb601d4b9f01667bf5e451deb75b44bbf09"
-      ],
-      "value": true,
-      "expiresAt": 1796589334586
-    },
     "[\"factor\",\"pub\",\"ea866d25ded0bc192a5a5651b82a94a7abd429cd0c467e9e01ab14f6ec408702\"]": {
       "key": [
         "factor",
