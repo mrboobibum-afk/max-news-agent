@@ -75,55 +75,6 @@
       "value": "#Политика",
       "expiresAt": null
     },
-    "[\"factor\",\"pub\",\"950cf66a6103149aac9cc647e668ac3923348092dd5603118ba32ffcf0609f39\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "950cf66a6103149aac9cc647e668ac3923348092dd5603118ba32ffcf0609f39"
-      ],
-      "value": true,
-      "expiresAt": 1796675637284
-    },
-    "[\"factor\",\"topic\",\"950cf66a6103149aac9cc647e668ac3923348092dd5603118ba32ffcf0609f39\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "950cf66a6103149aac9cc647e668ac3923348092dd5603118ba32ffcf0609f39"
-      ],
-      "value": {
-        "title": "Йеменцы нанесли удар по знаменитой башне Faisaliyah в Эр-Рияде, столице Саудовской Аравии",
-        "roots": [
-          "йеменц",
-          "нанесл",
-          "знамен",
-          "башне",
-          "faisal",
-          "рияде",
-          "столиц",
-          "саудов",
-          "аравии"
-        ]
-      },
-      "expiresAt": 1796675637285
-    },
-    "[\"factor\",\"texthash\",\"bd5fd3d43460e74d2b1ce1e4f79d8cf2320a28a51e90bfd63dd0b86638ff6a02\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "bd5fd3d43460e74d2b1ce1e4f79d8cf2320a28a51e90bfd63dd0b86638ff6a02"
-      ],
-      "value": true,
-      "expiresAt": 1796675637287
-    },
-    "[\"factor\",\"content\",\"7f88fe341eae2290652d7f3d26c53267e073ff6f71d883086f4509bed1156f15\"]": {
-      "key": [
-        "factor",
-        "content",
-        "7f88fe341eae2290652d7f3d26c53267e073ff6f71d883086f4509bed1156f15"
-      ],
-      "value": true,
-      "expiresAt": 1796675637288
-    },
     "[\"factor\",\"pub\",\"5bb588c9ad5d7296cd10e8f78963bca663d32d545ef903c2c08034b3fec47965\"]": {
       "key": [
         "factor",
