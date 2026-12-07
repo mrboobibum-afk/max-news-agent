@@ -75,54 +75,6 @@
       "value": "#Политика",
       "expiresAt": null
     },
-    "[\"factor\",\"pub\",\"042ff6096a24e642d5b355fc855477012a93547f1ca6ea3275e6a0c82455cb18\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "042ff6096a24e642d5b355fc855477012a93547f1ca6ea3275e6a0c82455cb18"
-      ],
-      "value": true,
-      "expiresAt": 1796604185933
-    },
-    "[\"factor\",\"topic\",\"042ff6096a24e642d5b355fc855477012a93547f1ca6ea3275e6a0c82455cb18\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "042ff6096a24e642d5b355fc855477012a93547f1ca6ea3275e6a0c82455cb18"
-      ],
-      "value": {
-        "title": "Ракета SpaceX отправила на орбиту спутники оптико-электронной разведки США",
-        "roots": [
-          "ракета",
-          "spacex",
-          "отправ",
-          "орбиту",
-          "спутни",
-          "оптико",
-          "электр",
-          "развед"
-        ]
-      },
-      "expiresAt": 1796604185934
-    },
-    "[\"factor\",\"texthash\",\"d272c6e96001866342caf9e483dc54d65ad929ce0c6de93c1211102642671b0b\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "d272c6e96001866342caf9e483dc54d65ad929ce0c6de93c1211102642671b0b"
-      ],
-      "value": true,
-      "expiresAt": 1796604185934
-    },
-    "[\"factor\",\"content\",\"3b7e303d2dd2470162418aebc2b1ca7f5ad6e7be86d8fca2b263fd26fda82605\"]": {
-      "key": [
-        "factor",
-        "content",
-        "3b7e303d2dd2470162418aebc2b1ca7f5ad6e7be86d8fca2b263fd26fda82605"
-      ],
-      "value": true,
-      "expiresAt": 1796604185935
-    },
     "[\"factor\",\"pub\",\"b509672dfc13cbcffd04bc877d83f0f513537a99a6622e53f8f5c72e8b439135\"]": {
       "key": [
         "factor",
