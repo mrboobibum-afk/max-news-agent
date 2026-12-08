@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v188 - Anti-Repetition)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v189 - Fast-Post)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -11,9 +11,9 @@ const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
 const ANYMODEL_API_KEY = Deno.env.get("ANYMODEL_API_KEY") ?? "";
 
 const MAX_RUNTIME_MS = 3.75 * 60 * 60 * 1000; 
-const LOOP_SLEEP_MIN_MS = 4 * 60 * 1000; 
-const LOOP_SLEEP_MAX_MS = 6 * 60 * 1000; 
-const POST_COOLDOWN_MS = 15 * 60 * 1000; 
+const LOOP_SLEEP_MIN_MS = 3 * 60 * 1000; 
+const LOOP_SLEEP_MAX_MS = 5 * 60 * 1000; 
+const POST_COOLDOWN_MS = 7 * 60 * 1000; // 🚀 Снижено с 15 до 7 минут (чтобы не пропускал важное)
 
 const MAX_POST_AGE_MS = 3 * 60 * 60 * 1000; 
 const MEDIA_PACKET_MAX = 10; 
@@ -100,7 +100,7 @@ const NEWS_FEEDS = [
 ];
 
 const BORING_TOPICS = [
-    // 🚀 Оставлен только абсолютный спам и реклама
+    // Спам, реклама, пустышки
     /(?:прямо\s+сейчас|в\s+эфире|радио|трансляци|стрим|смотрите|включайте)/i,
     /(?:сесси[яи]|форум|круглый\s+стол|конференци[яи]|совещани[ея]|заседани[ея]|брифинг)/i,
     /(?:рэц|экспортер|клиентск|госуслуг|росреестр)/i, 
@@ -124,7 +124,9 @@ const BORING_TOPICS = [
     /(?:несколько\s+человек\s+смогли|несколько\s+человек\s+вырвались)/i,
     /(?:продолжение\s+следует|читать\s+далее|часть\s+\d|подробности\s+на\s+сайте|источник\s+сообщает)/i,
     // Оскорбления
-    /(?:клоун|шизанут|дурак|идиот|дебил|позорище|спектакль.*для\s+москвы|боль\s+клоуна)/i
+    /(?:клоун|шизанут|дурак|идиот|дебил|позорище|спектакль.*для\s+москвы|боль\s+клоуна)/i,
+    // 🚀 v189: Отсев пустых постов от блогеров
+    /^(?:друзья|ребята|дорогие\s+подписчики|всем\s+привет|увидела\s+интересное|увидел\s+интересное|нашел\s+интересное)/i
 ];
 
 class FileKV {
@@ -272,7 +274,6 @@ function isSimilar(text1: string, text2: string): boolean {
     return similarity > SIMILARITY_THRESHOLD;
 }
 
-// 🚀 v188: Функция проверки на "тавтологию" внутри поста
 function hasRepeatingSentences(body: string): boolean {
     const lines = body.split(/\n+/).map(l => l.replace(/^[📍📊💰⚡️🛡\s]+/, "").trim()).filter(l => l.length > 10);
     if (lines.length < 2) return false;
@@ -852,7 +853,6 @@ ${cleanDesc}
                 return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
             }
 
-            // 🚀 v188: Проверка на тавтологию (одни и те же слова в разных пунктах)
             if (hasRepeatingSentences(bodyStr)) {
                 console.log(`❌ Пропуск: ИИ сгенерировал тавтологию (повторение одного и того же факта разными словами).`);
                 return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
@@ -955,7 +955,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v188: Запуск (Anti-Repetition) ===");
+    console.log("=== ФАКТОР v189: Запуск (Fast-Post) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1028,7 +1028,8 @@ async function run(): Promise<boolean> {
             for (const pastDesc of recentDescs) { if (isSimilar(item.desc, pastDesc)) { isSimilarFound = true; break; } }
             if (isSimilarFound) { skippedDup++; continue; }
 
-            const isBreaking = /(?:бунт|восстание|переворот|концлагерь|массов.*беспорядк|бомбят|бомбежка|прилет|пво|сбили.*над москвой|атака.*на москву|теракт|подстанц|удар|обстрел|поражен|погиб|разрушен)/i.test(item.desc);
+            // 🚀 v189: Расширенный список экстренных новостей (ВСУ, ЧП, Убийства, Суды, Пожары, Путин)
+            const isBreaking = /(?:бунт|восстание|переворот|концлагерь|массов.*беспорядк|бомбят|бомбежка|прилет|пво|сбили.*над москвой|атака.*на москву|теракт|подстанц|удар|обстрел|поражен|погиб|разрушен|всу|вс\s+рф|минобороны|фронт|сожгли|пожар|чп|убийство|убит|суд|уголовное|хачатурян|путин|кремль)/i.test(item.desc);
             
             if (!isBreaking && isCooldownActive) {
                 console.log(`❌ Пропуск (кулдаун): ${item.title.slice(0, 50)}...`);
@@ -1154,7 +1155,7 @@ while (Date.now() - startTime < MAX_RUNTIME_MS) {
     let posted = false;
     try { posted = await run(); } catch (globalError) { console.error("🚨 ГЛОБАЛЬНАЯ ОШИБКА:", globalError); }
     if (posted) {
-        console.log(`\n😴 Ждем 15 минут...`);
+        console.log(`\n😴 Ждем 7 минут...`);
         await new Promise(r => setTimeout(r, LOOP_SLEEP_MIN_MS));
     } else {
         const sleepMs = LOOP_SLEEP_MIN_MS + Math.random() * (LOOP_SLEEP_MAX_MS - LOOP_SLEEP_MIN_MS);
