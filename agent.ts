@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v187 - All-Topics)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v188 - Anti-Repetition)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -17,7 +17,7 @@ const POST_COOLDOWN_MS = 15 * 60 * 1000;
 
 const MAX_POST_AGE_MS = 3 * 60 * 60 * 1000; 
 const MEDIA_PACKET_MAX = 10; 
-const MIN_IMPORTANCE = 4; // 🚀 Снижено до 4, чтобы проходили новости науки и общества
+const MIN_IMPORTANCE = 4; 
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
 
 const STATE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
@@ -100,7 +100,7 @@ const NEWS_FEEDS = [
 ];
 
 const BORING_TOPICS = [
-    // 🚀 Оставлен только абсолютный спам и реклама (без запретов на темы)
+    // 🚀 Оставлен только абсолютный спам и реклама
     /(?:прямо\s+сейчас|в\s+эфире|радио|трансляци|стрим|смотрите|включайте)/i,
     /(?:сесси[яи]|форум|круглый\s+стол|конференци[яи]|совещани[ея]|заседани[ея]|брифинг)/i,
     /(?:рэц|экспортер|клиентск|госуслуг|росреестр)/i, 
@@ -270,6 +270,19 @@ function isSimilar(text1: string, text2: string): boolean {
     }
     const similarity = intersectionSize / Math.min(set1.size, set2.size);
     return similarity > SIMILARITY_THRESHOLD;
+}
+
+// 🚀 v188: Функция проверки на "тавтологию" внутри поста
+function hasRepeatingSentences(body: string): boolean {
+    const lines = body.split(/\n+/).map(l => l.replace(/^[📍📊💰⚡️🛡\s]+/, "").trim()).filter(l => l.length > 10);
+    if (lines.length < 2) return false;
+
+    for (let i = 0; i < lines.length; i++) {
+        for (let j = i + 1; j < lines.length; j++) {
+            if (isSimilar(lines[i], lines[j])) return true;
+        }
+    }
+    return false;
 }
 
 async function isDuplicate(title: string, desc?: string): Promise<boolean> {
@@ -715,6 +728,7 @@ ${cleanDesc}
    - КАЖДЫЙ ПУНКТ начинай с одного из этих эмодзи: 📍 (факт), 📊 (цифры), 💰 (деньги), ⚡️ (срочно), 🛡 (безопасность). 
    - КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО использовать черные квадраты (▪️, ■, ⬛) и маркеры списка (-, *). Только эмодзи!
    - 🚨 СТРОГО ЗАПРЕЩЕНО писать общие фразы типа "Аукционный дом опубликовал", "Несколько человек смогли". Пиши только КОНКРЕТНЫЕ ФАКТЫ (Кто? Что? Где? Когда?).
+   - 🚀 СТРОГОЕ ПРАВИЛО ПРОТИВ ПОВТОРОВ: КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО повторять одну и ту же мысль разными словами в разных пунктах! Если фактов мало (например, просто ударили по двум точкам), НЕ РАЗБИВАЙ это на 3 пункта с одинаковым смыслом. Лучше сделай 2 пункта и добавь контекст (например, для чего это было сделано), чем 4 раза повторять слово "ФАБ" или "удар".
    - ПИШИ СТРОГО НА РУССКОМ ЯЗЫКЕ. Верни ОДНУ СТРОКУ с переносами \\n между пунктами.
    - КАТЕГОРИЧЕСКИ НЕ ОБРЫВАЙ ПРЕДЛОЖЕНИЯ.
 6. insight — (Взгляд ФАКТОРА) — 1-2 предложения (до 20 слов). Оцени последствия для обычного человека. 
@@ -838,6 +852,12 @@ ${cleanDesc}
                 return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
             }
 
+            // 🚀 v188: Проверка на тавтологию (одни и те же слова в разных пунктах)
+            if (hasRepeatingSentences(bodyStr)) {
+                console.log(`❌ Пропуск: ИИ сгенерировал тавтологию (повторение одного и того же факта разными словами).`);
+                return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
+            }
+
             const bulletPointsCount = (bodyStr.match(/📍|📊|💰|⚡️|🛡/g) || []).length;
             if (bulletPointsCount < 2 || !insightStr || insightStr.length < 15) {
                 console.log(`❌ Пропуск: ИИ сгенерировал слишком короткий/неструктурированный пост или пустой вывод.`);
@@ -935,7 +955,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v187: Запуск (All-Topics) ===");
+    console.log("=== ФАКТОР v188: Запуск (Anti-Repetition) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
