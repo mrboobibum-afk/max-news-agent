@@ -75,64 +75,6 @@
       "value": "#Россия",
       "expiresAt": null
     },
-    "[\"factor\",\"pub\",\"f71d6ab3f6a0be81cfe10adb2ee3137a54b9ab0b2718d8bd48d939ada4af9d40\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "f71d6ab3f6a0be81cfe10adb2ee3137a54b9ab0b2718d8bd48d939ada4af9d40"
-      ],
-      "value": true,
-      "expiresAt": 1796704305099
-    },
-    "[\"factor\",\"topic\",\"f71d6ab3f6a0be81cfe10adb2ee3137a54b9ab0b2718d8bd48d939ada4af9d40\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "f71d6ab3f6a0be81cfe10adb2ee3137a54b9ab0b2718d8bd48d939ada4af9d40"
-      ],
-      "value": {
-        "title": "До особого распоряжения\nДвижение на участке от Владикавказа до пункта пропуска «Верхний Ларс» на границе с Грузией закрыто в обоих направлениях с 6:00 7 декабря до особого распоряжения , сообщили в МЧС Северной Осетии",
-        "roots": [
-          "особог",
-          "распор",
-          "движен",
-          "участк",
-          "владик",
-          "пункта",
-          "пропус",
-          "верхни",
-          "границ",
-          "грузие",
-          "закрыт",
-          "обоих",
-          "направ",
-          "декабр",
-          "особог",
-          "распор",
-          "северн",
-          "осетии"
-        ]
-      },
-      "expiresAt": 1796704305101
-    },
-    "[\"factor\",\"texthash\",\"629f6a940192fc91d8210fcf59dea8faaee0b5de930377966c318bc9cefd663d\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "629f6a940192fc91d8210fcf59dea8faaee0b5de930377966c318bc9cefd663d"
-      ],
-      "value": true,
-      "expiresAt": 1796704305102
-    },
-    "[\"factor\",\"content\",\"cd0a45f7220f6cab9193d8a96b7547572dbbeb62e252ab812f918e6b9f831c27\"]": {
-      "key": [
-        "factor",
-        "content",
-        "cd0a45f7220f6cab9193d8a96b7547572dbbeb62e252ab812f918e6b9f831c27"
-      ],
-      "value": true,
-      "expiresAt": 1796704305103
-    },
     "[\"factor\",\"pub\",\"9b54a09fc3ec740e1bb05ad7e64f110e48c74a6da9f75ee33eec8d8facb2778f\"]": {
       "key": [
         "factor",
