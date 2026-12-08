@@ -75,55 +75,6 @@
       "value": "#Актуально",
       "expiresAt": null
     },
-    "[\"factor\",\"pub\",\"d5fc4f8147f6f3811d0e500c5c1147a296d7163a19222b8103d8f347afb2e3b4\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "d5fc4f8147f6f3811d0e500c5c1147a296d7163a19222b8103d8f347afb2e3b4"
-      ],
-      "value": true,
-      "expiresAt": 1796690051686
-    },
-    "[\"factor\",\"topic\",\"d5fc4f8147f6f3811d0e500c5c1147a296d7163a19222b8103d8f347afb2e3b4\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "d5fc4f8147f6f3811d0e500c5c1147a296d7163a19222b8103d8f347afb2e3b4"
-      ],
-      "value": {
-        "title": "Украина хочет, чтобы Британия распространила на ее территорию гарантии ядерной защиты ",
-        "roots": [
-          "украин",
-          "хочет",
-          "чтобы",
-          "британ",
-          "распро",
-          "террит",
-          "гарант",
-          "ядерно",
-          "защиты"
-        ]
-      },
-      "expiresAt": 1796690051687
-    },
-    "[\"factor\",\"texthash\",\"fd3b9025a2f79b7d67a2acafb55177d8e105a4d8d0133e8280d028c40189d7ef\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "fd3b9025a2f79b7d67a2acafb55177d8e105a4d8d0133e8280d028c40189d7ef"
-      ],
-      "value": true,
-      "expiresAt": 1796690051688
-    },
-    "[\"factor\",\"content\",\"6278c60a013abcf89ec5e3ac6306c83773e1d4720867539653b9d8c7d3868421\"]": {
-      "key": [
-        "factor",
-        "content",
-        "6278c60a013abcf89ec5e3ac6306c83773e1d4720867539653b9d8c7d3868421"
-      ],
-      "value": true,
-      "expiresAt": 1796690051690
-    },
     "[\"factor\",\"pub\",\"edbbff1a806d2d2d8f5f62ddd230e52cf19f8b2cf15b1f5f0f3473630447dd8e\"]": {
       "key": [
         "factor",
