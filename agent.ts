@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v184 - Regex Precision Fix)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v185 - Strict Validation)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -39,11 +39,11 @@ const NOW = new Date();
 const TODAY_STR = NOW.toLocaleDateString('ru-RU', { year: 'numeric', month: 'long', day: 'numeric' });
 const CURRENT_YEAR = NOW.getFullYear();
 
-// 🛡 РЕЕСТР ИНОАГЕНТОВ (Убраны короткие слова и кириллица "сота", чтобы не ловить "высоту")
+// 🛡 РЕЕСТР ИНОАГЕНТОВ
 const I_AGENTS_REGEX = /(?:медуза|meduza|deutsche welle|радио\s*свобода|svoboda|можем объяснить|the bell|thebell|insider|инсайдер|новая газета|yurydud|\bsota\b)/i;
 const I_AGENT_DISCLAIMER = "⚠️ * Данная организация/лицо признана иностранным агентом на территории РФ.";
 
-// 🛡 РЕЕСТР ЗАПРЕЩЕННЫХ ОРГАНИЗАЦИЙ (Убраны короткие "иг", "хтш", "азов", чтобы не ловить "игру" и "Азовское море")
+// 🛡 РЕЕСТР ЗАПРЕЩЕННЫХ ОРГАНИЗАЦИЙ
 const BANNED_ORGS_REGEX = /(?:исламское государство|игил|аль-каида|аль каида|джебхат ан-нусра|хайят тахрир аш-шам|правый сектор|батальон азов|уна-унсо|свобода россии|легион свобода россии|\bрдк\b|русский добровольческий корпус)/i;
 const BANNED_ORG_DISCLAIMER = "⚠️ * Организация признана террористической/экстремистской, ее деятельность запрещена на территории РФ.";
 
@@ -140,20 +140,20 @@ const BORING_TOPICS = [
     /(?:авария|дтп|пожар|происшествие)\s+(?:произошл|случил)[а-я]*\s+(?:сегодня\s+)?(?:утром|ночью|днем|вечером)[^,.!?]*\./i,
     /(?:повестка\s+дня.*сформирована|встреча\s+лидеров.*заявил\s+лавров)/i,
     /(?:революция\s+в\s+москве|путин\s+сбежал|восстание\s+в\s+сибири|сибирь\s+восстала|октябрьская\s+революция\s+вернулась)/i,
-    // 🚀 ФИЛЬТРЫ ПРОТИВ «ВОДЫ» И ПУСТЫШЕК
     /^(?:новые|последние|свежие)\s+данные/i,
     /(?:по\s+ситуации|текущие\s+события|актуальные\s+события|по\s+последним\s+данным)/i,
     /(?:исторический\s+лот|на\s+аукционе\s+за\s+рекордную|аукционный\s+дом\s+опубликовал)/i,
     /(?:теперь\s+доступен\s+в\s+новом|расширяет\s+присутствие|платформа\s+становится\s+каналом|запускает\s+официальное\s+вещание)/i,
     /(?:несколько\s+человек\s+смогли|несколько\s+человек\s+вырвались)/i,
-    // 🚀 ФИЛЬТРЫ ПРОТИВ СТАТЕЙ-РАССУЖДЕНИЙ (ЗАСТАВОК)
     /(?:психолог|психиатр|психотерапевт|диетолог|нутрициолог|терапевт|врач|эксперт|ученые|исследователи)\s+(?:назвал|рассказал|объяснил|выяснил|рекомендует|советует)/i,
     /(?:причины\s+отложенных|откладывать\s+ответы|прокрастинаци|усталость|тревожные\s+расстройства|бытовая\s+невнимательность)/i,
     /(?:лайфхак|советы\s+психолога|как\s+бороться|как\s+перестать)/i,
     /(?:рассказала\s+в\s+беседе|объяснила\s+природу|эксперт\s+подчеркивает)/i,
-    // 🚀 ФИЛЬТРЫ ПРОТИВ РОЗЫГРЫШЕЙ, КОНКУРСОВ И ПРИЗОВ
     /(?:розыгрыш|разыгрыва|разыграем|приз[ыа]\b|выиграй|выиграть|конкурс|мерч|участвуй|призы\s+ждут|что\s+разыгрываем)/i,
-    /(?:финал\s+(?:ещё\s+)?впереди|премьер[- ]?лиг|запускаем\s+розыгрыш|подписывайся\s+и\s+участвуй)/i
+    /(?:финал\s+(?:ещё\s+)?впереди|премьер[- ]?лиг|запускаем\s+розыгрыш|подписывайся\s+и\s+участвуй)/i,
+    // 🚀 v185: Фильтр обрывков и мнений
+    /(?:продолжение\s+следует|читать\s+далее|часть\s+\d|подробности\s+на\s+сайте|источник\s+сообщает)/i,
+    /(?:клоун|шизанут|дурак|идиот|дебил|позорище|спектакль.*для\s+москвы|боль\s+клоуна)/i
 ];
 
 class FileKV {
@@ -426,12 +426,18 @@ async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array 
 function validateHeadline(llmHead: string, fallbackHead: string): string {
     let h = (llmHead || "").trim();
     h = h.replace(/\.+$/, "").replace(/…$/, "");
-    if (h.length < 10 || h.endsWith("-") || h.endsWith(",")) return fallbackHead;
+    
+    // 🚀 v185: Жесткая проверка заголовка (чтобы не было обрывков)
+    if (h.length < 10 || h.length > 100 || h.endsWith("-") || h.endsWith(",") || h.endsWith("о том") || h.endsWith("что")) {
+        return "";
+    }
     const words = h.split(/\s+/).filter(w => w.length > 2);
-    if (words.length < 3) return fallbackHead;
+    if (words.length < 3 || words.length > 12) return ""; // Слишком длинный заголовок — брак
+    
     const vaguePhrases = ["работа сделана", "дело тонкое", "к ответу", "на частоте", "всем известно", "без комментариев", "шокирующая", "свершилось", "новые данные", "по ситуации"];
-    if (vaguePhrases.some(p => h.toLowerCase().includes(p))) return fallbackHead;
-    if (!/[a-zA-Zа-яА-Я0-9]/.test(h)) return fallbackHead;
+    if (vaguePhrases.some(p => h.toLowerCase().includes(p))) return "";
+    if (!/[a-zA-Zа-яА-Я0-9]/.test(h)) return "";
+    
     return h.charAt(0).toUpperCase() + h.slice(1);
 }
 
@@ -576,6 +582,9 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                 if (!textRaw || textRaw.length < 50 || textRaw.length > 2000) continue;
                 if (isGibberish(textRaw)) continue;
                 if (BORING_TOPICS.some(r => r.test(textRaw))) continue;
+                
+                // 🚀 v185: Проверка на обрывы постов в Telegram
+                if (/(?:продолжение\s+следует|читать\s+далее|часть\s+\d)/i.test(textRaw)) continue;
 
                 const sanitized = sanitizeRawText(textRaw);
                 if (sanitized.length < 100) continue;
@@ -720,14 +729,6 @@ async function formatNewsPost(title: string, desc: string, lastTag: string): Pro
             cleanDesc = cleanDesc.replace(/^[-—:.\s]+/, ''); 
         }
 
-        let fallbackBody = "";
-        const sentences = cleanDesc.match(/[A-ZА-ЯЁ][^.!?]+[.!?]+/g) || []; 
-        if (sentences.length > 0) {
-            fallbackBody = sentences.slice(0, 3).join(" ").trim(); 
-        } else {
-            fallbackBody = cleanDesc; 
-        }
-
         const prompt = `Ты — главный редактор аналитического канала «ФАКТОР». Твоя цель — давать сбалансированную и интересную картину мира: политика, экономика, международные отношения, технологии, наука, общество и важные события в России. Твой стиль — эпичный, динамичный, с яркими акцентами и живым оформлением. 
 В прошлом посте ты публиковал новость с тегом: ${lastTag || "Нет данных"}. 
 Старайся чередовать темы (если прошлая была про войну или ЧП, выбери экономику, технологии или науку), чтобы канал не был однобоким.
@@ -738,8 +739,8 @@ async function formatNewsPost(title: string, desc: string, lastTag: string): Pro
 ${cleanDesc}
 
 ТВОИ ЗАДАЧИ:
-1. is_absurd — верни true, ЕСЛИ ТЕКСТ НЕ СОДЕРЖИТ КОНКРЕТИКИ (нет имен, названий компаний, стран, городов, конкретных цифр или сути события). Если текст — это "вода" или статья-рассуждение, верни is_absurd: true. 
-   - 🚨 ГЛАВНОЕ ПРАВИЛО (География): Если текст описывает ЧП, катастрофу, обстрел или разрушения (пострадали, погибли, дома разрушены), но в тексте НЕТ названия города или страны, верни is_absurd: true. Новости без географии — это мусор.
+1. is_absurd — верни true, ЕСЛИ ТЕКСТ НЕ СОДЕРЖИТ КОНКРЕТИКИ (нет имен, названий компаний, стран, городов, конкретных цифр или сути события). Если текст — это "вода", статья-рассуждение, личное мнение автора, эмоциональная колонка или оскорбления (например, "клоун", "шизанутый", "дурак") — верни is_absurd: true. Бот должен публиковать только РЕАЛЬНЫЕ СОБЫТИЯ.
+   - 🚨 ГЛАВНОЕ ПРАВИЛО (География): Если текст описывает ЧП, катастрофу, обстрел или разрушения (пострадали, погибли, дома разрушены), но в тексте НЕТ названия города или страны, верни is_absurd: true.
 2. is_old — true, если в тексте упоминаются события ДАВНО ПРОШЕДШИХ лет. Если новость актуальна — false.
 3. is_fake — ПРОВЕРЬ РЕАЛЬНОСТЬ НОВОСТИ. Если новость содержит признаки глобального фейка, кликбейта или непроверенного вброса (например: «в Москве революция», «Путин сбежал», «Сибирь восстала»), и ты НЕ МОЖЕШЬ найти подтверждений в авторитетных источниках (используй Google Search), верни true. Если новость подтверждена — false.
 4. headline — яркий и эпичный заголовок (до 9 слов) с 1-2 эмодзи (⚡️, 📍, 📊, 💰, 🌍, ⚠️, 🚨, 💥, 🔥). БЕЗ МНОГОТОЧИЙ. Точно передает суть.
@@ -804,12 +805,8 @@ ${cleanDesc}
                     const match = text.match(/\{[\s\S]*\}/);
                     if (match) {
                         const parsed = JSON.parse(match[0]);
-                        if (parsed.is_absurd) {
-                            console.log(`❌ ИИ отклонил новость как бред, пустышку или "воду".`);
-                            return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
-                        }
-                        if (parsed.is_old) {
-                            console.log(`❌ ИИ отклонил новость как устаревшую (is_old).`);
+                        if (parsed.is_absurd || parsed.is_old) {
+                            console.log(`❌ ИИ отклонил новость (is_absurd или is_old).`);
                             return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
                         }
                         llmResult = parsed;
@@ -858,7 +855,7 @@ ${cleanDesc}
                 return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
             }
 
-            // 🚀 ЖЕСТКИЙ ФИЛЬТР ВОДЫ И РОЗЫГРЫШЕЙ В ТЕКСТЕ
+            // 🚀 ЖЕСТКИЙ ФИЛЬТР ВОДЫ, ОСКОРБЛЕНИЙ И РОЗЫГРЫШЕЙ В ТЕКСТЕ
             const waterPhrases = [
                 "по ситуации", "текущие события", "актуальные события", 
                 "аукционный дом опубликовал", "несколько человек смогли", 
@@ -869,10 +866,11 @@ ${cleanDesc}
                 "психолог назвала", "отложенных ответов",
                 "снизит напряженность", "уменьшит риск новых конфликтов",
                 "организация располагает необходимыми инструментами",
-                "розыгрыш", "призы", "конкурс", "мерч", "выиграй"
+                "розыгрыш", "призы", "конкурс", "мерч", "выиграй",
+                "клоун", "шизанут", "дурак", "идиот", "дебил", "позорище"
             ];
             if (waterPhrases.some(p => bodyStr.toLowerCase().includes(p) || insightStr.toLowerCase().includes(p) || headlineStr.toLowerCase().includes(p))) {
-                console.log(`❌ Пропуск: пост содержит фразы-пустышки, советы психолога или розыгрыш призов.`);
+                console.log(`❌ Пропуск: пост содержит фразы-пустышки, оскорбления или розыгрыш призов.`);
                 return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
             }
 
@@ -882,11 +880,17 @@ ${cleanDesc}
                 return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
             }
 
+            const validatedHeadline = validateHeadline(headlineStr, fallbackHeadline);
+            if (!validatedHeadline) {
+                console.log(`❌ Пропуск: заголовок не прошел валидацию (слишком длинный или обрывок).`);
+                return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
+            }
+
             if (bodyStr) {
                 const isEnglish = (bodyStr.match(/[a-zA-Z]/g) || []).length > (bodyStr.match(/[а-яА-Я]/g) || []).length;
                 if (!isEnglish) {
                     return {
-                        headline: validateHeadline(headlineStr || fallbackHeadline, fallbackHeadline),
+                        headline: validatedHeadline,
                         body: bodyStr,
                         insight: insightStr,
                         disclaimer: disclaimerStr,
@@ -899,7 +903,8 @@ ${cleanDesc}
             }
         }
 
-        return { headline: fallbackHeadline, body: `📍 ${fallbackBody}`, insight: "", disclaimer: "", importance: 5, is_ad: false, hashtag: "#Актуально", is_fake: false };
+        // 🚀 v185: ОТКАЗ ОТ FALLBACK. Если ИИ не справился — новость отклоняется.
+        return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
     } catch (e) {
         return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
     }
@@ -967,7 +972,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v184: Запуск (Regex Precision Fix) ===");
+    console.log("=== ФАКТОР v185: Запуск (Strict Validation) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1006,7 +1011,6 @@ async function run(): Promise<boolean> {
         uniqueCandidates.push(c);
     }
 
-    // 🚀 ПРИОРИТЕТ TG-КАНАЛОВ С МЕДИА
     uniqueCandidates.sort((a, b) => {
         const aMediaScore = a.mediaType === "video" ? 2 : (a.mediaType === "image" ? 1 : 0);
         const bMediaScore = b.mediaType === "video" ? 2 : (b.mediaType === "image" ? 1 : 0);
@@ -1057,14 +1061,6 @@ async function run(): Promise<boolean> {
             if (!post.headline || !post.body || post.body.length < 30) { skippedNoMedia++; continue; }
             if (post.is_ad) { skippedImportance++; continue; }
 
-            // 🚀 ДОПОЛНИТЕЛЬНАЯ ПРОВЕРКА НА РЕКЛАМУ/РОЗЫГРЫШ
-            const adRegex = /(?:розыгрыш|разыграем|приз[ыа]\b|выиграй|конкурс|мерч|подписывайся\s+и\s+участвуй)/i;
-            if (adRegex.test(post.headline) || adRegex.test(post.body) || adRegex.test(post.insight)) {
-                console.log(`❌ Пропуск: пост содержит явные признаки рекламы или розыгрыша.`);
-                skippedImportance++;
-                continue;
-            }
-
             let finalImportance = post.importance;
             if (isBreaking) {
                 finalImportance = 10;
@@ -1090,20 +1086,16 @@ async function run(): Promise<boolean> {
             const textHash = await getTextHash(post.body);
             if ((await kv.get(["factor", "texthash", textHash])).value) { skippedDup++; continue; }
 
-            // 🚀 ПРИНУДИТЕЛЬНЫЕ СНОСКИ НА УРОВНЕ КОДА
             const combinedText = (post.headline + " " + post.body + " " + post.insight).toLowerCase();
             let finalDisclaimer = post.disclaimer;
 
             if (BANNED_ORGS_REGEX.test(combinedText) && !finalDisclaimer.includes("запрещена")) {
-                console.log(`⚠️ Найдена запрещенная организация. Добавляем сноску.`);
                 finalDisclaimer = finalDisclaimer ? `${finalDisclaimer}\n${BANNED_ORG_DISCLAIMER}` : BANNED_ORG_DISCLAIMER;
             }
             if (I_AGENTS_REGEX.test(combinedText) && !finalDisclaimer.includes("иностранным агентом")) {
-                console.log(`⚠️ Найден иноагент. Добавляем сноску.`);
                 finalDisclaimer = finalDisclaimer ? `${finalDisclaimer}\n${I_AGENT_DISCLAIMER}` : I_AGENT_DISCLAIMER;
             }
             if (post.is_fake) {
-                console.log(`⚠️ Новость помечена как фейк. Добавляем предупреждение.`);
                 finalDisclaimer = finalDisclaimer ? `${finalDisclaimer}\n${FAKE_NEWS_DISCLAIMER}` : FAKE_NEWS_DISCLAIMER;
             }
 
