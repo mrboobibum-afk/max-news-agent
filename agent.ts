@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v198 - Live API Fix)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v199 - Free Models Edition)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -726,23 +726,23 @@ ${cleanDesc}
         const aiProviders = [
             { 
                 name: "Официальный Gemini", 
-                // 🚀 Используем актуальную стабильную модель с поддержкой Google Search
-                url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`, 
+                // 🚀 Исправлено на рабочую модель gemini-1.5-flash-latest
+                url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`, 
                 type: "google",
                 tools: [{ googleSearch: {} }]
             },
             { 
-                name: "AnyModel (DeepSeek)", 
+                name: "AnyModel (Auto Router)", 
                 url: `https://anymodel.org/v1/chat/completions`, 
                 key: ANYMODEL_API_KEY, 
-                model: "deepseek-chat", 
+                model: "am/free", // 🚀 Бесплатный роутер AnyModel
                 type: "openai" 
             },
             { 
-                name: "AnyModel (Llama)", 
+                name: "AnyModel (Nemotron)", 
                 url: `https://anymodel.org/v1/chat/completions`, 
                 key: ANYMODEL_API_KEY, 
-                model: "llama-3.1-70b-instruct", 
+                model: "am/nemotron-3.5-lightning-30b-a3b", // 🚀 Бесплатная модель
                 type: "openai" 
             }
         ];
@@ -752,7 +752,6 @@ ${cleanDesc}
         for (const provider of aiProviders) {
             if (!provider.url || (provider.type === "google" && !GEMINI_API_KEY) || (provider.type === "openai" && !ANYMODEL_API_KEY)) continue;
 
-            // Пытаемся сделать до 2-х попыток для каждого провайдера (защита от временных 429/503)
             for (let attempt = 1; attempt <= 2; attempt++) {
                 try {
                     let bodyPayload: any;
@@ -792,7 +791,7 @@ ${cleanDesc}
                         const errText = await r.text();
                         console.log(`⚠️ Ошибка API ${provider.name} (Попытка ${attempt}): ${r.status}. Текст: ${errText.slice(0, 150)}`);
                         if (r.status === 429 || r.status === 503) {
-                            await new Promise(res => setTimeout(res, 2000)); // Ждем 2 сек перед повтором
+                            await new Promise(res => setTimeout(res, 2000)); 
                             continue;
                         }
                     }
@@ -940,7 +939,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v198: Запуск (Live API Fix) ===");
+    console.log("=== ФАКТОР v199: Запуск (Free Models Edition) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
