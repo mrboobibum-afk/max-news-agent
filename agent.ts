@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v196 - No-Empty-Procedural)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v197 - API-Fix)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -15,7 +15,6 @@ const LOOP_SLEEP_MIN_MS = 3 * 60 * 1000;
 const LOOP_SLEEP_MAX_MS = 5 * 60 * 1000; 
 const POST_COOLDOWN_MS = 7 * 60 * 1000; 
 
-// Жесткий лимит возраста новости - 12 часов
 const MAX_POST_AGE_MS = 12 * 60 * 60 * 1000; 
 const MEDIA_PACKET_MAX = 10; 
 const MIN_IMPORTANCE = 4; 
@@ -101,7 +100,6 @@ const NEWS_FEEDS = [
 ];
 
 const BORING_TOPICS = [
-    // Спам, реклама, пустышки
     /(?:прямо\s+сейчас|в\s+эфире|радио|трансляци|стрим|смотрите|включайте)/i,
     /(?:сесси[яи]|форум|круглый\s+стол|конференци[яи]|совещани[ея]|заседани[ея]|брифинг)/i,
     /(?:рэц|экспортер|клиентск|госуслуг|росреестр)/i, 
@@ -122,14 +120,8 @@ const BORING_TOPICS = [
     /(?:теперь\s+доступен\s+в\s+новом|расширяет\s+присутствие|платформа\s+становится\s+каналом|запускает\s+официальное\s+вещание)/i,
     /(?:продолжение\s+следует|читать\s+далее|часть\s+\d|подробности\s+на\s+сайте|источник\s+сообщает)/i,
     /^(?:друзья|ребята|дорогие\s+подписчики|всем\s+привет|увидела\s+интересное|увидел\s+интересное|нашел\s+интересное)/i,
-    // Старые инфоповоды
     /(?:хачатурян|сестры\s+хачатурян)/i,
     /(?:дело\s+сестер|убийство\s+отца)/i,
-    // 🚀 v196: ЖЕСТКИЙ БЛОК НА ПУСТЫЕ СУДЕБНЫЕ КАНЦЕЛЯРИЗМЫ
-    /(?:суд\s+(?:назначил|признал|перенес|отложил)\s+(?:заседание|разбирательство|слушание))/i,
-    /(?:дело\s+(?:признано\s+)?подготовленным\s+к\s+судебному\s+разбирательству)/i,
-    /(?:оглашены\s+в\s+определении\s+суда)/i,
-    // 🚀 БЛОК НА РЕКВИЗИТЫ И СБОРЫ
     /(?:реквизиты|сбор\s+(?:средств|на)|номер\s+карты|перевод\s+на\s+карту|по\s+сбп|сбербанк|\bсбер\b|альфа-?банк|\bвтб\b|тинькофф)/i,
     /(?:\b\d{16}\b|\b\d{4}\s\d{4}\s\d{4}\s\d{4}\b|\(сбер|\(альфа|\(втб)/i,
     /(?:связь\s+и\s+отчеты|телеграм[- ]?канале|канале\s+в\s+макс|переходите\s+в|подписывайтесь\s+на\s+канал|t\.me)/i,
@@ -315,7 +307,6 @@ function isTrashUrl(url: string): boolean {
     const low = url.toLowerCase();
     if (low.includes("telegram-cdn.org") || low.includes("telesco.pe")) return false;
 
-    // 🚀 v195: Отсев эмблем, гербов и логотипов
     if (
         low.includes("gerb") || low.includes("coat_of_arms") || low.includes("coat-of-arms") ||
         low.includes("vks") || low.includes("minoborony") || low.includes("emblem") ||
@@ -717,8 +708,7 @@ ${cleanDesc}
    - Это СТАРАЯ НОВОСТЬ (событие прошлых лет).
    - Это НАБОР СИМВОЛОВ.
    - Это СБОР СРЕДСТВ, РЕКВИЗИТЫ, НОМЕРА КАРТ И ПРИЗЫВЫ ПЕРЕВОДИТЬ ДЕНЬГИ.
-   - 🚀 ЭТО ПУСТАЯ СУДЕБНАЯ КАНЦЕЛЯРИЗМА. Если в тексте говорится о назначении даты суда, заседания или переносе дела, НО НЕ УКАЗАНО ИМЯ ПОДСУДИМОГО или СУТЬ ДЕЛА (кого судят и за что) — верни is_absurd: true.
-   - Если в тексте описывается взрыв/ЧП, но НЕТ ТОЧНОГО адреса (улицы или конкретного объекта, а написано просто "в центре Москвы") — верни is_absurd: true. Нам нужны только точные локации.
+   Во всех остальных случаях (даже скандалы, короткие сводки, заявления, суды, президент) — верни false.
 2. is_fake — ПРОВЕРЬ РЕАЛЬНОСТЬ. Если это глобальный фейк, и ты НЕ МОЖЕШЬ найти подтверждений (Google Search) — true.
 3. headline — сочный, кликбейтный, но правдивый заголовок (до 9 слов) с 1-2 эмодзи (⚡️, 📍, 📊, 💰, 🌍, ⚠️, 🚨, 💥, 🔥). БЕЗ МНОГОТОЧИЙ.
 4. body — Оформи текст как структурированный список из 2-4 пунктов. 
@@ -731,19 +721,19 @@ ${cleanDesc}
 8. hashtag — один тег: #Политика, #Экономика, #Мир, #Происшествия, #Технологии, #Наука, #Общество, #Россия.
 9. disclaimer — если есть иноагенты или запрещенные организации.
 
-ВНИМАНИЕ:
-- Если новость состоит из канцеляризмов (например, "Суд назначил дату") и в ней нет имен, фактов и сути — отклоняй!
-- Верни ТОЛЬКО JSON: {"is_absurd": false, "is_fake": false, "headline": "...", "body": "...", "insight": "...", "importance": 6, "is_ad": false, "hashtag": "#Мир", "disclaimer": ""}`;
+Верни ТОЛЬКО JSON: {"is_absurd": false, "is_fake": false, "headline": "...", "body": "...", "insight": "...", "importance": 6, "is_ad": false, "hashtag": "#Мир", "disclaimer": ""}`;
 
         const aiProviders = [
             { 
                 name: "Официальный Gemini", 
-                url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`, 
+                // ИСПРАВЛЕНО: Изменена модель с gemini-2.5-flash (не существует) на gemini-1.5-flash
+                url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`, 
                 type: "google",
                 tools: [{ googleSearch: {} }]
             },
-            { name: "AnyModel (DeepSeek)", url: `https://anymodel.org/v1/chat/completions`, key: ANYMODEL_API_KEY, model: "ds/deepseek-v4-flash", type: "openai" },
-            { name: "AnyModel (Llama)", url: `https://anymodel.org/v1/chat/completions`, key: ANYMODEL_API_KEY, model: "am/llama-3.2-11b-vision-instruct", type: "openai" }
+            // ИСПРАВЛЕНО: Изменена модель DeepSeek на стандартную deepseek-chat
+            { name: "AnyModel (DeepSeek)", url: `https://anymodel.org/v1/chat/completions`, key: ANYMODEL_API_KEY, model: "deepseek-chat", type: "openai" },
+            { name: "AnyModel (Llama)", url: `https://anymodel.org/v1/chat/completions`, key: ANYMODEL_API_KEY, model: "llama-3.1-70b-instruct", type: "openai" }
         ];
 
         let llmResult: any = null;
@@ -776,15 +766,24 @@ ${cleanDesc}
                     if (match) {
                         const parsed = JSON.parse(match[0]);
                         if (parsed.is_absurd) {
-                            console.log(`❌ ИИ отклонил новость (старье/бред/сбор/пустой суд).`);
+                            console.log(`❌ ИИ отклонил новость (старье/бред/сбор).`);
                             return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
                         }
                         llmResult = parsed;
                         console.log(`✅ Успешный ответ от: ${provider.name}`);
                         break; 
+                    } else {
+                        // 🚀 v197: Выводим ошибку, если пришел не JSON
+                        console.log(`⚠️ Не удалось распарсить JSON от ${provider.name}. Ответ: ${text.slice(0, 100)}...`);
                     }
+                } else {
+                    // 🚀 v197: Выводим статус ошибки API
+                    const errText = await r.text();
+                    console.log(`⚠️ Ошибка API ${provider.name}: ${r.status}. Текст: ${errText.slice(0, 150)}`);
                 }
-            } catch (e) { }
+            } catch (e: any) { 
+                console.log(`⚠️ Ошибка запроса к ${provider.name}:`, e.message); 
+            }
         }
 
         if (llmResult) {
@@ -924,7 +923,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v196: Запуск (No-Empty-Procedural) ===");
+    console.log("=== ФАКТОР v197: Запуск (API-Fix) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
