@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v197 - API-Fix)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v198 - Live API Fix)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -726,14 +726,25 @@ ${cleanDesc}
         const aiProviders = [
             { 
                 name: "Официальный Gemini", 
-                // ИСПРАВЛЕНО: Изменена модель с gemini-2.5-flash (не существует) на gemini-1.5-flash
-                url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`, 
+                // 🚀 Используем актуальную стабильную модель с поддержкой Google Search
+                url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`, 
                 type: "google",
                 tools: [{ googleSearch: {} }]
             },
-            // ИСПРАВЛЕНО: Изменена модель DeepSeek на стандартную deepseek-chat
-            { name: "AnyModel (DeepSeek)", url: `https://anymodel.org/v1/chat/completions`, key: ANYMODEL_API_KEY, model: "deepseek-chat", type: "openai" },
-            { name: "AnyModel (Llama)", url: `https://anymodel.org/v1/chat/completions`, key: ANYMODEL_API_KEY, model: "llama-3.1-70b-instruct", type: "openai" }
+            { 
+                name: "AnyModel (DeepSeek)", 
+                url: `https://anymodel.org/v1/chat/completions`, 
+                key: ANYMODEL_API_KEY, 
+                model: "deepseek-chat", 
+                type: "openai" 
+            },
+            { 
+                name: "AnyModel (Llama)", 
+                url: `https://anymodel.org/v1/chat/completions`, 
+                key: ANYMODEL_API_KEY, 
+                model: "llama-3.1-70b-instruct", 
+                type: "openai" 
+            }
         ];
 
         let llmResult: any = null;
@@ -741,49 +752,55 @@ ${cleanDesc}
         for (const provider of aiProviders) {
             if (!provider.url || (provider.type === "google" && !GEMINI_API_KEY) || (provider.type === "openai" && !ANYMODEL_API_KEY)) continue;
 
-            try {
-                let bodyPayload: any;
-                let headers: any = { "Content-Type": "application/json" };
+            // Пытаемся сделать до 2-х попыток для каждого провайдера (защита от временных 429/503)
+            for (let attempt = 1; attempt <= 2; attempt++) {
+                try {
+                    let bodyPayload: any;
+                    let headers: any = { "Content-Type": "application/json" };
 
-                if (provider.type === "google") {
-                    bodyPayload = { 
-                        contents: [{ parts: [{ text: prompt }] }], 
-                        generationConfig: { responseMimeType: "application/json", maxOutputTokens: 2500 },
-                        tools: provider.tools 
-                    };
-                } else {
-                    headers["Authorization"] = `Bearer ${provider.key}`;
-                    bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.1, max_tokens: 2500 };
-                }
-
-                const r = await fetch(provider.url, { method: "POST", headers: headers, body: JSON.stringify(bodyPayload), signal: AbortSignal.timeout(LLM_TIMEOUT_MS) });
-
-                if (r.ok) {
-                    const j = await r.json();
-                    let text = provider.type === "google" ? j?.candidates?.[0]?.content?.parts?.[0]?.text ?? "" : j?.choices?.[0]?.message?.content ?? "";
-                    text = text.replace(/```json/gi, "").replace(/```/g, "").trim();
-                    const match = text.match(/\{[\s\S]*\}/);
-                    if (match) {
-                        const parsed = JSON.parse(match[0]);
-                        if (parsed.is_absurd) {
-                            console.log(`❌ ИИ отклонил новость (старье/бред/сбор).`);
-                            return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
-                        }
-                        llmResult = parsed;
-                        console.log(`✅ Успешный ответ от: ${provider.name}`);
-                        break; 
+                    if (provider.type === "google") {
+                        bodyPayload = { 
+                            contents: [{ parts: [{ text: prompt }] }], 
+                            generationConfig: { responseMimeType: "application/json", maxOutputTokens: 2500 },
+                            tools: provider.tools 
+                        };
                     } else {
-                        // 🚀 v197: Выводим ошибку, если пришел не JSON
-                        console.log(`⚠️ Не удалось распарсить JSON от ${provider.name}. Ответ: ${text.slice(0, 100)}...`);
+                        headers["Authorization"] = `Bearer ${provider.key}`;
+                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.1, max_tokens: 2500 };
                     }
-                } else {
-                    // 🚀 v197: Выводим статус ошибки API
-                    const errText = await r.text();
-                    console.log(`⚠️ Ошибка API ${provider.name}: ${r.status}. Текст: ${errText.slice(0, 150)}`);
+
+                    const r = await fetch(provider.url, { method: "POST", headers: headers, body: JSON.stringify(bodyPayload), signal: AbortSignal.timeout(LLM_TIMEOUT_MS) });
+
+                    if (r.ok) {
+                        const j = await r.json();
+                        let text = provider.type === "google" ? j?.candidates?.[0]?.content?.parts?.[0]?.text ?? "" : j?.choices?.[0]?.message?.content ?? "";
+                        text = text.replace(/```json/gi, "").replace(/```/g, "").trim();
+                        const match = text.match(/\{[\s\S]*\}/);
+                        if (match) {
+                            const parsed = JSON.parse(match[0]);
+                            if (parsed.is_absurd) {
+                                console.log(`❌ ИИ отклонил новость (старье/бред/сбор).`);
+                                return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
+                            }
+                            llmResult = parsed;
+                            console.log(`✅ Успешный ответ от: ${provider.name} (Попытка ${attempt})`);
+                            break; 
+                        } else {
+                            console.log(`⚠️ Не удалось распарсить JSON от ${provider.name}. Ответ: ${text.slice(0, 100)}...`);
+                        }
+                    } else {
+                        const errText = await r.text();
+                        console.log(`⚠️ Ошибка API ${provider.name} (Попытка ${attempt}): ${r.status}. Текст: ${errText.slice(0, 150)}`);
+                        if (r.status === 429 || r.status === 503) {
+                            await new Promise(res => setTimeout(res, 2000)); // Ждем 2 сек перед повтором
+                            continue;
+                        }
+                    }
+                } catch (e: any) { 
+                    console.log(`⚠️ Ошибка запроса к ${provider.name} (Попытка ${attempt}):`, e.message); 
                 }
-            } catch (e: any) { 
-                console.log(`⚠️ Ошибка запроса к ${provider.name}:`, e.message); 
             }
+            if (llmResult) break;
         }
 
         if (llmResult) {
@@ -923,7 +940,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v197: Запуск (API-Fix) ===");
+    console.log("=== ФАКТОР v198: Запуск (Live API Fix) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
