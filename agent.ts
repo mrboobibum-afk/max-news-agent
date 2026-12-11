@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v208 - Correct .ru Domain)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v209 - Fix 422 & Debug)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -11,7 +11,6 @@ const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
 const ANYMODEL_API_KEY = Deno.env.get("ANYMODEL_API_KEY") ?? "";
 const CHEAPDEV_API_KEY = Deno.env.get("CHEAPDEV_API_KEY") ?? "";
 
-// 🚀 v208: Правильный URL (cheapdev.ru вместо .com)
 const CHEAPDEV_API_URL = "https://cheapdev.ru/v1/chat/completions";
 
 const MAX_RUNTIME_MS = 3.75 * 60 * 60 * 1000; 
@@ -778,7 +777,16 @@ ${cleanDesc}
                         };
                     } else {
                         headers["Authorization"] = `Bearer ${provider.key}`;
-                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.1, max_tokens: 2500 };
+                        
+                        // 🚀 v209: Для обхода ошибки 422 отправляем и max_tokens, и max_completion_tokens
+                        bodyPayload = { 
+                            model: provider.model, 
+                            messages: [{ role: "user", content: prompt }], 
+                            temperature: 0.1, 
+                            max_tokens: 4000,
+                            max_completion_tokens: 4000
+                        };
+                        console.log(`[DEBUG] Отправка запроса к ${provider.name}: ${JSON.stringify(bodyPayload).slice(0, 200)}...`); 
                     }
 
                     const r = await fetch(provider.url, { method: "POST", headers: headers, body: JSON.stringify(bodyPayload), signal: AbortSignal.timeout(LLM_TIMEOUT_MS) });
@@ -952,7 +960,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v208: Запуск (Correct .ru Domain) ===");
+    console.log("=== ФАКТОР v209: Запуск (Fix 422 & Debug) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
