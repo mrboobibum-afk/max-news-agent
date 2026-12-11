@@ -75,56 +75,6 @@
       "value": "#Общество",
       "expiresAt": null
     },
-    "[\"factor\",\"pub\",\"793e3668436e7d58c4b532bef7df01eef961ec0874a3c94bfcc86a091218ba4b\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "793e3668436e7d58c4b532bef7df01eef961ec0874a3c94bfcc86a091218ba4b"
-      ],
-      "value": true,
-      "expiresAt": 1797004940262
-    },
-    "[\"factor\",\"topic\",\"793e3668436e7d58c4b532bef7df01eef961ec0874a3c94bfcc86a091218ba4b\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "793e3668436e7d58c4b532bef7df01eef961ec0874a3c94bfcc86a091218ba4b"
-      ],
-      "value": {
-        "title": "Путин заявил, что не смотрел сериал Бортко о \"Сталине\", а своих представлений о личности Сталина не скрывает",
-        "roots": [
-          "путин",
-          "смотре",
-          "сериал",
-          "бортко",
-          "сталин",
-          "своих",
-          "предст",
-          "личнос",
-          "сталин",
-          "скрыва"
-        ]
-      },
-      "expiresAt": 1797004940264
-    },
-    "[\"factor\",\"texthash\",\"1c7ddd367c54d2b4a4fd7fa7f0eacfe81bd2fa9981f21e64d6dde3f334377c9e\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "1c7ddd367c54d2b4a4fd7fa7f0eacfe81bd2fa9981f21e64d6dde3f334377c9e"
-      ],
-      "value": true,
-      "expiresAt": 1797004940264
-    },
-    "[\"factor\",\"content\",\"c4ea4180d9da763711cb3491c92c197a083bc553f0e13e356407f7cb1dc31077\"]": {
-      "key": [
-        "factor",
-        "content",
-        "c4ea4180d9da763711cb3491c92c197a083bc553f0e13e356407f7cb1dc31077"
-      ],
-      "value": true,
-      "expiresAt": 1797004940265
-    },
     "[\"factor\",\"pub\",\"11a36a7054321ebf14b4fbe417137b25032543374ef0c686f309117112246db8\"]": {
       "key": [
         "factor",
