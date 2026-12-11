@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v206 - Diagnostic)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v207 - Correct API URL)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -10,6 +10,9 @@ const TARGET_CHAT_ID = Deno.env.get("TARGET_CHAT_ID") ?? "";
 const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
 const ANYMODEL_API_KEY = Deno.env.get("ANYMODEL_API_KEY") ?? "";
 const CHEAPDEV_API_KEY = Deno.env.get("CHEAPDEV_API_KEY") ?? "";
+
+// 🚀 v207: Правильный URL для CheapDev (заменил нерабочий api.cheapdev.com)
+const CHEAPDEV_API_URL = "https://api.cheaptokens.dev/v1/chat/completions";
 
 const MAX_RUNTIME_MS = 3.75 * 60 * 60 * 1000; 
 const LOOP_SLEEP_MIN_MS = 3 * 60 * 1000; 
@@ -720,20 +723,19 @@ ${cleanDesc}
 
 Верни ТОЛЬКО JSON: {"is_absurd": false, "is_fake": false, "headline": "...", "body": "...", "insight": "...", "importance": 6, "is_ad": false, "hashtag": "#Мир", "disclaimer": ""}`;
 
-        // 🚀 v206: Логируем наличие ключей перед запуском
         console.log(`🔑 Проверка ключей: Gemini=${GEMINI_API_KEY ? "Есть" : "Нет"}, AnyModel=${ANYMODEL_API_KEY ? "Есть" : "Нет"}, CheapDev=${CHEAPDEV_API_KEY ? "Есть" : "Нет"}`);
 
         const aiProviders = [
             { 
                 name: "CheapDev (Claude Sonnet)", 
-                url: `https://api.cheapdev.com/v1/chat/completions`, 
+                url: CHEAPDEV_API_URL, 
                 key: CHEAPDEV_API_KEY, 
                 model: "cc/claude-sonnet-4-6", 
                 type: "openai" 
             },
             { 
                 name: "CheapDev (DeepSeek V4)", 
-                url: `https://api.cheapdev.com/v1/chat/completions`, 
+                url: CHEAPDEV_API_URL, 
                 key: CHEAPDEV_API_KEY, 
                 model: "ds/deepseek-v4-flash", 
                 type: "openai" 
@@ -950,7 +952,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v206: Запуск (Diagnostic) ===");
+    console.log("=== ФАКТОР v207: Запуск (Correct API URL) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
