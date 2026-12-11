@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v207 - Correct API URL)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v208 - Correct .ru Domain)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -11,8 +11,8 @@ const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
 const ANYMODEL_API_KEY = Deno.env.get("ANYMODEL_API_KEY") ?? "";
 const CHEAPDEV_API_KEY = Deno.env.get("CHEAPDEV_API_KEY") ?? "";
 
-// 🚀 v207: Правильный URL для CheapDev (заменил нерабочий api.cheapdev.com)
-const CHEAPDEV_API_URL = "https://api.cheaptokens.dev/v1/chat/completions";
+// 🚀 v208: Правильный URL (cheapdev.ru вместо .com)
+const CHEAPDEV_API_URL = "https://cheapdev.ru/v1/chat/completions";
 
 const MAX_RUNTIME_MS = 3.75 * 60 * 60 * 1000; 
 const LOOP_SLEEP_MIN_MS = 3 * 60 * 1000; 
@@ -952,7 +952,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v207: Запуск (Correct API URL) ===");
+    console.log("=== ФАКТОР v208: Запуск (Correct .ru Domain) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
