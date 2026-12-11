@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v201 - Clean Media Priority)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v202 - Video-First & Anti-Boring)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -51,26 +51,6 @@ const BANNED_ORG_DISCLAIMER = "⚠️ * Организация признана 
 const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная новость является непроверенным вбросом или фейком!</b>";
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
-
-// 🚀 v201: Каналы с чистыми видео (высокий приоритет)
-const CLEAN_SOURCES = [
-    "mod_russia", "mchs_official", "tass_agency", "rian_ru", "vesti_news", 
-    "1tv_news", "ntvru", "izvestya", "rbc_news", "government_rus", 
-    "news_kremlin", "kremlinpress", "mediamvd", "MID_Russia", "sledcom_press"
-];
-
-// 🚀 v201: Каналы с огромными логотипами (низкий приоритет)
-const WATERMARK_SOURCES = [
-    "mash", "dva_majors", "shot_shot", "readovkanews", "bazabazon", 
-    "bezobrazie", "truexanews", "ukraina_ru"
-];
-
-function getSourceScore(sourceName: string): number {
-    const s = sourceName.toLowerCase();
-    if (CLEAN_SOURCES.some(c => s.includes(c))) return 10;
-    if (WATERMARK_SOURCES.some(w => s.includes(w))) return -10;
-    return 0;
-}
 
 const TG_LIVE_CHANNELS = [
     "government_rus", "news_kremlin", "kremlinpress",
@@ -147,7 +127,10 @@ const BORING_TOPICS = [
     /(?:связь\s+и\s+отчеты|телеграм[- ]?канале|канале\s+в\s+макс|переходите\s+в|подписывайтесь\s+на\s+канал|t\.me)/i,
     /(?:сбор\s+на\s+пикапы|сбор\s+на\s+технику|автоколонна|тулели|помощь\s+подразделениям)/i,
     /(?:запустился\s+в|запуск\s+в|вышло\s+в\s+экосистему|новая\s+площадка|крупнейшее\s+деловое\s+медиа|адаптирован\s+под\s+формат|пуш-уведомления|эксклюзивные\s+разборы|читай\s+в\s+чатах)/i,
-    /(?:запуск\s+(?:бота|канала|сервиса|приложения)|представляем\s+вашему\s+вниманию|пресс-релиз)/i
+    /(?:запуск\s+(?:бота|канала|сервиса|приложения)|представляем\s+вашему\s+вниманию|пресс-релиз)/i,
+    // 🚀 v202: Жесткий блок на рекламу спортплатформ и прочего
+    /(?:спортплатформа|в\s+один\s+клик|найти\s+команду|записаться\s+на\s+тренировку|протестировано\s+российскими\s+спортсменами)/i,
+    /(?:информация\s+подтверждена\s+официальным\s+пресс-сообщением|подтверждает\s+оперативность)/i
 ];
 
 class FileKV {
@@ -730,8 +713,9 @@ ${cleanDesc}
    - Это СТАРАЯ НОВОСТЬ (событие прошлых лет).
    - Это НАБОР СИМВОЛОВ.
    - Это СБОР СРЕДСТВ, РЕКВИЗИТЫ, НОМЕРА КАРТ И ПРИЗЫВЫ ПЕРЕВОДИТЬ ДЕНЬГИ.
-   - Это РЕКЛАМА ПРИЛОЖЕНИЯ, СЕРВИСА ИЛИ КАНАЛА (например, "РБК запустился в Максе" или "вышло в экосистему VK").
-   - 🚨 ЭТО ПУСТОЕ ЧП/ТЕРАКТ: Если текст описывает взрыв, обстрел, теракт или гибель людей, НО НЕ УКАЗАНО НАЗВАНИЕ ГОРОДА ИЛИ СТРАНЫ (просто "на вертолетной площадке" или "в центре" без локации) — верни is_absurd: true.
+   - Это РЕКЛАМА ПРИЛОЖЕНИЯ, СЕРВИСА ИЛИ КАНАЛА (например, "спортплатформа" или "запуск сервиса").
+   - 🚨 ЭТО ПУСТОЕ ЧП/ТЕРАКТ: Если текст описывает взрыв, обстрел, теракт или гибель людей, НО НЕ УКАЗАНО НАЗВАНИЕ ГОРОДА ИЛИ СТРАНЫ — верни is_absurd: true.
+   - 🚨 ЭТО ПУСТАЯ ЭВАКУАЦИЯ: Если написано "эвакуировали X человек", но НЕ УКАЗАНО откуда, куда и почему — верни is_absurd: true.
    Во всех остальных случаях (даже скандалы, короткие сводки, заявления, суды) — верни false.
 2. is_fake — ПРОВЕРЬ РЕАЛЬНОСТЬ. Если это глобальный фейк, и ты НЕ МОЖЕШЬ найти подтверждений (Google Search) — true.
 3. headline — сочный, кликбейтный, но правдивый заголовок (до 9 слов) с 1-2 эмодзи (⚡️, 📍, 📊, 💰, 🌍, ⚠️, 🚨, 💥, 🔥). БЕЗ МНОГОТОЧИЙ.
@@ -745,7 +729,9 @@ ${cleanDesc}
 8. hashtag — один тег: #Политика, #Экономика, #Мир, #Происшествия, #Технологии, #Наука, #Общество, #Россия.
 9. disclaimer — если есть иноагенты или запрещенные организации.
 
-Верни ТОЛЬКО JSON: {"is_absurd": false, "is_fake": false, "headline": "...", "body": "...", "insight": "...", "importance": 6, "is_ad": false, "hashtag": "#Мир", "disclaimer": ""}`;
+ВНИМАНИЕ:
+- 🚨 Если новость состоит из канцеляризмов (например, "информация подтверждена пресс-сообщением") и в ней нет имен, фактов и сути — отклоняй!
+- Верни ТОЛЬКО JSON: {"is_absurd": false, "is_fake": false, "headline": "...", "body": "...", "insight": "...", "importance": 6, "is_ad": false, "hashtag": "#Мир", "disclaimer": ""}`;
 
         const aiProviders = [
             { 
@@ -858,7 +844,7 @@ ${cleanDesc}
                 hashtagStr = "#Актуально";
             }
 
-            const metaPhrases = ["новость не подтверждена", "публикация невозможна", "отсутствуют детали", "нет фактов", "без первоисточника", "детали неизвестны", "подробности не раскрываются", "не установлен", "уточняются"];
+            const metaPhrases = ["новость не подтверждена", "публикация невозможна", "отсутствуют детали", "нет фактов", "без первоисточника", "детали неизвестны", "подробности не раскрываются", "не установлен", "уточняются", "информация подтверждена официальным пресс-сообщением", "подтверждает оперативность"];
             if (metaPhrases.some(p => bodyStr.toLowerCase().includes(p))) {
                 console.log(`❌ Бот сгенерировал мета-комментарий (пустышку). Пропускаем.`);
                 return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
@@ -962,7 +948,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v201: Запуск (Clean Media Priority) ===");
+    console.log("=== ФАКТОР v202: Запуск (Video-First & Anti-Boring) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1004,14 +990,8 @@ async function run(): Promise<boolean> {
     uniqueCandidates.sort((a, b) => {
         const aMediaScore = a.mediaType === "video" ? 2 : (a.mediaType === "image" ? 1 : 0);
         const bMediaScore = b.mediaType === "video" ? 2 : (b.mediaType === "image" ? 1 : 0);
-        
-        // 🚀 v201: Вычисляем приоритет по источнику
-        const aSourceScore = getSourceScore(a.sourceName);
-        const bSourceScore = getSourceScore(b.sourceName);
-
-        // Базовый балл: видео/фото + бонус за TG + приоритет источника
-        const aScore = aMediaScore + (a.sourceType === "tg" ? 1 : 0) + aSourceScore; 
-        const bScore = bMediaScore + (b.sourceType === "tg" ? 1 : 0) + bSourceScore;
+        const aScore = aMediaScore + (a.sourceType === "tg" ? 1 : 0); 
+        const bScore = bMediaScore + (b.sourceType === "tg" ? 1 : 0);
         
         if (aScore !== bScore) return bScore - aScore;
         return b.postDate - a.postDate;
@@ -1065,6 +1045,14 @@ async function run(): Promise<boolean> {
             if (isBreaking) {
                 finalImportance = 10;
                 console.log("🔥 ЭПИЧЕСКАЯ НОВОСТЬ (Важность 10). Игнорируем задержки!");
+            }
+
+            // 🚀 v202: ТРЕБОВАНИЕ ВИДЕО (если важность < 8)
+            const hasVideo = mediaPacket.some(m => m.mediaType === "video");
+            if (!hasVideo && finalImportance < 8) {
+                console.log(`❌ Пропуск: нет видео, важность ${finalImportance} < 8 (Video-First).`);
+                skippedNoMedia++;
+                continue;
             }
 
             if (mediaPacket.length === 0 && finalImportance < 6) {
