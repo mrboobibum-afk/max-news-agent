@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v214 - Total Branding & Cover)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v215 - DeepSeek Priority)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -462,7 +462,7 @@ async function applyBrandOverlay(bytes: Uint8Array): Promise<Uint8Array> {
         const img = await Image.decode(bytes);
         const logo = await Image.decode(await Deno.readFile("./logo.png"));
         
-        // 🚀 v214: Агрессивное перекрытие (35% ширины кадра)
+        // 🚀 v215: Увеличенный логотип
         const logoW = Math.floor(img.width * 0.35); 
         const logoH = Math.floor(logo.height * (logoW / logo.width));
         
@@ -473,7 +473,7 @@ async function applyBrandOverlay(bytes: Uint8Array): Promise<Uint8Array> {
         const bgHeight = logoH + 20;
         const bg = new Image(bgWidth, bgHeight);
         bg.fill(0x000000FF); 
-        bg.opacity = 0.8; // Плотная подложка (80%), чтобы 100% перекрыть чужие лого
+        bg.opacity = 0.8;
 
         img.composite(bg, x - 10, y - 10);
         img.composite(logo.resize(logoW, logoH), x, y);
@@ -742,13 +742,6 @@ ${cleanDesc}
 
         const aiProviders = [
             { 
-                name: "CheapDev (Claude Sonnet 5.5)", 
-                url: CHEAPDEV_API_URL, 
-                key: CHEAPDEV_API_KEY, 
-                model: "claude-sonnet-5.5", 
-                type: "openai" 
-            },
-            { 
                 name: "CheapDev (DeepSeek V4.1 Flash)", 
                 url: CHEAPDEV_API_URL, 
                 key: CHEAPDEV_API_KEY, 
@@ -865,7 +858,7 @@ ${cleanDesc}
             }
             bodyStr = bodyStr.replace(/\n\n+/g, "\n\n").trim();
 
-            // 🚀 v214: Программная замена источников на бренд ФАКТОР (страховка)
+            // 🚀 v215: Страховочная замена источников
             const sourcePattern = /(?:По данным|Как сообщает|Как пишет|Об этом сообщает|Источник|По информации)\s*(?:ТАСС|Mash|SHOT|База|Baza|Readovka|РИА|РИА Новости|Интерфакс|МК|КП|Life|Lenta|Газета\.ru)/gi;
             bodyStr = bodyStr.replace(sourcePattern, "По нашей информации");
             bodyStr = bodyStr.replace(/ТАСС сообщает/gi, "Стало известно");
@@ -989,7 +982,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v214: Запуск (Total Branding & Cover) ===");
+    console.log("=== ФАКТОР v215: Запуск (DeepSeek Priority) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
