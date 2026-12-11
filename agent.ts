@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v202 - Video-First & Anti-Boring)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v203 - Breaking-Fix)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -128,7 +128,6 @@ const BORING_TOPICS = [
     /(?:сбор\s+на\s+пикапы|сбор\s+на\s+технику|автоколонна|тулели|помощь\s+подразделениям)/i,
     /(?:запустился\s+в|запуск\s+в|вышло\s+в\s+экосистему|новая\s+площадка|крупнейшее\s+деловое\s+медиа|адаптирован\s+под\s+формат|пуш-уведомления|эксклюзивные\s+разборы|читай\s+в\s+чатах)/i,
     /(?:запуск\s+(?:бота|канала|сервиса|приложения)|представляем\s+вашему\s+вниманию|пресс-релиз)/i,
-    // 🚀 v202: Жесткий блок на рекламу спортплатформ и прочего
     /(?:спортплатформа|в\s+один\s+клик|найти\s+команду|записаться\s+на\s+тренировку|протестировано\s+российскими\s+спортсменами)/i,
     /(?:информация\s+подтверждена\s+официальным\s+пресс-сообщением|подтверждает\s+оперативность)/i
 ];
@@ -560,12 +559,9 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                 if (/(?:продолжение\s+следует|читать\s+далее|часть\s+\d)/i.test(textRaw)) continue;
 
                 const sanitized = sanitizeRawText(textRaw);
-                if (sanitized.length < 100) continue;
+                if (sanitized.length < 50) continue; // 🚀 v203: Снижен порог до 50 символов
                 
-                if (/(?:неизвестн|не\s+установлен|уточняются|подробности\s+позже|информация\s+отсутствует|детали\s+неизвестны)/i.test(sanitized)) {
-                    console.log(`  ❌ Пропуск (пустышка): ${sanitized.slice(0, 50)}...`);
-                    continue;
-                }
+                // 🚀 v203: УДАЛЕН БЛОК ПРОВЕРКИ НА "ПУСТЫШКУ" (уточняются, неизвестно и т.д.), КОТОРЫЙ УБИВАЛ ЭКСТРЕННЫЕ НОВОСТИ
 
                 const firstSentence = sanitized.split(/[.!?]\s/)[0] || sanitized;
                 let truncatedTitle = firstSentence;
@@ -650,13 +646,10 @@ async function fetchRssFeeds(): Promise<any[]> {
                 
                 if (isGibberish(title) || isGibberish(desc)) continue;
                 if (BORING_TOPICS.some(r => r.test(`${title} ${desc}`))) continue;
-                if (!title || desc.endsWith("...") || desc.endsWith("…") || desc.length < 200) continue;
-                if (desc.length < 100) continue;
+                if (!title || desc.endsWith("...") || desc.endsWith("…") || desc.length < 150) continue; // Снижен порог длины
+                if (desc.length < 80) continue;
                 
-                if (/(?:неизвестн|не\s+установлен|уточняются|подробности\s+позже|информация\s+отсутствует|детали\s+неизвестны)/i.test(`${title} ${desc}`)) {
-                    console.log(`  ❌ Пропуск (пустышка RSS): ${title.slice(0, 50)}...`);
-                    continue;
-                }
+                // 🚀 v203: УДАЛЕН БЛОК ПРОВЕРКИ НА "ПУСТЫШКУ" В RSS
 
                 const truncatedTitle = title;
                 const postKey = `${feed.name.toLowerCase()}_${simpleHash(title + (link || ""))}`;
@@ -714,7 +707,7 @@ ${cleanDesc}
    - Это НАБОР СИМВОЛОВ.
    - Это СБОР СРЕДСТВ, РЕКВИЗИТЫ, НОМЕРА КАРТ И ПРИЗЫВЫ ПЕРЕВОДИТЬ ДЕНЬГИ.
    - Это РЕКЛАМА ПРИЛОЖЕНИЯ, СЕРВИСА ИЛИ КАНАЛА (например, "спортплатформа" или "запуск сервиса").
-   - 🚨 ЭТО ПУСТОЕ ЧП/ТЕРАКТ: Если текст описывает взрыв, обстрел, теракт или гибель людей, НО НЕ УКАЗАНО НАЗВАНИЕ ГОРОДА ИЛИ СТРАНЫ — верни is_absurd: true.
+   - 🚨 ЭТО ПУСТОЕ ЧП/ТЕРАКТ: Если текст описывает взрыв, обстрел, теракт или гибель людей, НО ВООБЩЕ НЕ УКАЗАНО НАЗВАНИЕ ГОРОДА ИЛИ СТРАНЫ (просто "на вертолетной площадке" или "в центре" без локации) — верни is_absurd: true. Но если есть Киев, Таганрог, Москва и т.д. — это валидная новость, даже если "подробности уточняются".
    - 🚨 ЭТО ПУСТАЯ ЭВАКУАЦИЯ: Если написано "эвакуировали X человек", но НЕ УКАЗАНО откуда, куда и почему — верни is_absurd: true.
    Во всех остальных случаях (даже скандалы, короткие сводки, заявления, суды) — верни false.
 2. is_fake — ПРОВЕРЬ РЕАЛЬНОСТЬ. Если это глобальный фейк, и ты НЕ МОЖЕШЬ найти подтверждений (Google Search) — true.
@@ -729,9 +722,7 @@ ${cleanDesc}
 8. hashtag — один тег: #Политика, #Экономика, #Мир, #Происшествия, #Технологии, #Наука, #Общество, #Россия.
 9. disclaimer — если есть иноагенты или запрещенные организации.
 
-ВНИМАНИЕ:
-- 🚨 Если новость состоит из канцеляризмов (например, "информация подтверждена пресс-сообщением") и в ней нет имен, фактов и сути — отклоняй!
-- Верни ТОЛЬКО JSON: {"is_absurd": false, "is_fake": false, "headline": "...", "body": "...", "insight": "...", "importance": 6, "is_ad": false, "hashtag": "#Мир", "disclaimer": ""}`;
+Верни ТОЛЬКО JSON: {"is_absurd": false, "is_fake": false, "headline": "...", "body": "...", "insight": "...", "importance": 6, "is_ad": false, "hashtag": "#Мир", "disclaimer": ""}`;
 
         const aiProviders = [
             { 
@@ -948,7 +939,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v202: Запуск (Video-First & Anti-Boring) ===");
+    console.log("=== ФАКТОР v203: Запуск (Breaking-Fix) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1021,7 +1012,8 @@ async function run(): Promise<boolean> {
             for (const pastDesc of recentDescs) { if (isSimilar(item.desc, pastDesc)) { isSimilarFound = true; break; } }
             if (isSimilarFound) { skippedDup++; continue; }
 
-            const isBreaking = /(?:бунт|восстание|переворот|концлагерь|массов.*беспорядк|бомбят|бомбежка|прилет|пво|сбили.*над москвой|атака.*на москву|теракт|подстанц|удар|обстрел|поражен|погиб|разрушен|всу|вс\s+рф|минобороны|фронт|сожгли|пожар|чп|убийство|убит|суд|уголовное|путин|кремль)/i.test(item.desc);
+            // 🚀 v203: Расширенный список экстренных новостей
+            const isBreaking = /(?:бунт|восстание|переворот|концлагерь|массов.*беспорядк|бомбят|бомбежка|прилет|пво|сбили.*над москвой|атака.*на москву|теракт|подстанц|удар|обстрел|поражен|погиб|разрушен|всу|вс\s+рф|минобороны|фронт|сожгли|пожар|чп|убийство|убит|суд|уголовное|путин|кремль|взорвался|взорвалась|теракт|погибли|выросло)/i.test(item.desc);
             
             if (!isBreaking && isCooldownActive) {
                 console.log(`❌ Пропуск (кулдаун): ${item.title.slice(0, 50)}...`);
@@ -1047,7 +1039,6 @@ async function run(): Promise<boolean> {
                 console.log("🔥 ЭПИЧЕСКАЯ НОВОСТЬ (Важность 10). Игнорируем задержки!");
             }
 
-            // 🚀 v202: ТРЕБОВАНИЕ ВИДЕО (если важность < 8)
             const hasVideo = mediaPacket.some(m => m.mediaType === "video");
             if (!hasVideo && finalImportance < 8) {
                 console.log(`❌ Пропуск: нет видео, важность ${finalImportance} < 8 (Video-First).`);
