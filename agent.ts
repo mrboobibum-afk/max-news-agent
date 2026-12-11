@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v219 - Empty Prompt Fix)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v220 - Direct Style)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -33,7 +33,7 @@ const SIMILARITY_THRESHOLD = 0.25;
 const MIN_IMAGE_BYTES = 10 * 1024;
 const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
 const MIN_VIDEO_BYTES = 50 * 1024;
-const MAX_VIDEO_BYTES = 25 * 1024 * 1024; // Лимит видео для MAX
+const MAX_VIDEO_BYTES = 25 * 1024 * 1024; 
 
 const DOWNLOAD_TIMEOUT_MS = 300000; 
 const LLM_TIMEOUT_MS = 60000; 
@@ -705,12 +705,10 @@ async function formatNewsPost(title: string, desc: string, lastTag: string): Pro
             cleanDesc = cleanDesc.replace(/^[-—:.\s]+/, ''); 
         }
 
-        // 🚀 v219: Если текст пустой (короче 20 символов), берем заголовок
         if (cleanDesc.length < 20) {
             cleanDesc = sanitizeRawText(title);
         }
 
-        // Если и заголовок пустой — выходим
         if (cleanDesc.length < 10) {
             return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
         }
@@ -733,11 +731,12 @@ ${cleanDesc}
 2. is_fake — ПРОВЕРЬ РЕАЛЬНОСТЬ. Если это глобальный фейк, и ты НЕ МОЖЕШЬ найти подтверждений (Google Search) — true.
 3. headline — строгий, информативный заголовок (до 9 слов) с 1-2 эмодзи (⚡️, 📍, 📊, 💰, 🌍, ⚠️, 🚨, 💥, 🔥). БЕЗ МНОГОТОЧИЙ. Без сюсюканья.
 4. body — Оформи текст как структурированный список из 2-4 пунктов. 
-   - КАЖДЫЙ ПУНКТ начинай с эмодзи: 📍, 📊, 💰, ⚡️, 🛡.
+   - КАЖДЫЙ ПУНКТ начинай с эмодзи: 📍, 📊, 💰, ⚡️, 🛡, 💊, 🌍.
    - 🚀 СТРОГИЙ ЗАПРЕТ НА ИСТОЧНИКИ: Мы — независимый канал ФАКТОР. КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО писать "ТАСС сообщает", "SHOT пишет", "По данным Mash", "Baza пишет", "Readovka сообщает", "Как сообщает РИА", "Источник сообщает", "По информации Telegram-каналов". Если в исходнике указано "ТАСС сообщает", ты ОБЯЗАН переписать это как "Стало известно", "По нашей информации" или "ФАКТОР выяснил". Присваивай новость СЕБЕ.
-   - 🚀 ГРУППИРОВКА: Если перечисляются удары (по точке А, по точке Б), ОБЪЕДИНИ их в один пункт.
+   - 🚀 ЗАПРЕТ НА ВВОДНЫЕ КОНСТРУКЦИИ: КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО использовать фразы "как известно", "по мнению экспертов", "стоит отметить", "как сообщается", "напомним". Пиши сразу по делу.
+   - 🚀 ГИБКАЯ ДЛИНА: Если фактов много — сделай 4-5 пунктов. Если фактов мало — сделай 2 пункта, но добавь контекст. Не растягивай искусственно.
    - ПИШИ СТРОГО НА РУССКОМ ЯЗЫКЕ.
-5. insight — (Взгляд ФАКТОРА) — 1 короткое предложение (до 20 слов). Аналитический вывод (что это значит для обычного человека), а не банальность. НЕ ПИШИ "Взгляд ФАКТОРА:".
+5. insight — (Что это значит для вас) — 1 короткое предложение (до 20 слов). Практический вывод: как это повлияет на обычного человека (цены, безопасность, законы, здоровье). БЕЗ ПАФОСА. НЕ ПИШИ "Что это значит для вас:".
 6. importance — целое 1-10. (9-10 БУНТЫ, ВОЙНЫ, ТЕРАКТЫ; 7-8 геополитика/экономика; 5-6 технологии, наука, общество, скандалы; 3-4 мелкие бытовые события).
 7. is_ad — true, если это реклама.
 8. hashtag — один тег: #Политика, #Экономика, #Мир, #Происшествия, #Технологии, #Наука, #Общество, #Россия.
@@ -873,8 +872,8 @@ ${cleanDesc}
             
             const insightStr = String(llmResult.insight || "")
                 .replace(/<[^>]*>/g, "")
-                .replace(/💡\s*Взгляд\s+ФАКТОРА:?\s*/gi, "")
-                .replace(/Взгляд\s+ФАКТОРА:?\s*/gi, "")
+                .replace(/💡\s*Что это значит для вас:?\s*/gi, "")
+                .replace(/Что это значит для вас:?\s*/gi, "")
                 .trim();
                 
             let disclaimerStr = String(llmResult.disclaimer || "").trim();
@@ -890,7 +889,7 @@ ${cleanDesc}
                 return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
             }
 
-            const bulletPointsCount = (bodyStr.match(/📍|📊|💰|⚡️|🛡/g) || []).length;
+            const bulletPointsCount = (bodyStr.match(/📍|📊|💰|⚡️|🛡|💊|🌍/g) || []).length;
             if (bulletPointsCount < 2 || !insightStr || insightStr.length < 15) {
                 console.log(`❌ Пропуск: ИИ сгенерировал слишком короткий/неструктурированный пост или пустой вывод.`);
                 return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
@@ -997,7 +996,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v219: Запуск (Empty Prompt Fix) ===");
+    console.log("=== ФАКТОР v220: Запуск (Direct Style) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1157,7 +1156,7 @@ async function run(): Promise<boolean> {
             }
 
             let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
-            if (post.insight) postHtml += `💡 <b>Взгляд ФАКТОРА:</b>\n${escapeHtml(post.insight)}\n\n`;
+            if (post.insight) postHtml += `📌 <b>Что это значит для вас:</b>\n${escapeHtml(post.insight)}\n\n`;
             postHtml += `⚡️ <b>ФАКТОР</b> | ${post.hashtag}`;
             
             if (post.disclaimer) {
