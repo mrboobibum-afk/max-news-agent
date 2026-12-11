@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v218 - Manifesto & Limit Fix)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v219 - Empty Prompt Fix)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -20,7 +20,7 @@ const POST_COOLDOWN_MS = 7 * 60 * 1000;
 
 const MAX_POST_AGE_MS = 12 * 60 * 60 * 1000; 
 const MEDIA_PACKET_MAX = 10; 
-const MIN_IMPORTANCE = 2; // Снижено, чтобы проходило больше новостей
+const MIN_IMPORTANCE = 2; 
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
 
 const STATE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
@@ -33,7 +33,7 @@ const SIMILARITY_THRESHOLD = 0.25;
 const MIN_IMAGE_BYTES = 10 * 1024;
 const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
 const MIN_VIDEO_BYTES = 50 * 1024;
-const MAX_VIDEO_BYTES = 25 * 1024 * 1024; // 🚀 Ограничили видео до 25 МБ (лимит MAX API)
+const MAX_VIDEO_BYTES = 25 * 1024 * 1024; // Лимит видео для MAX
 
 const DOWNLOAD_TIMEOUT_MS = 300000; 
 const LLM_TIMEOUT_MS = 60000; 
@@ -705,6 +705,16 @@ async function formatNewsPost(title: string, desc: string, lastTag: string): Pro
             cleanDesc = cleanDesc.replace(/^[-—:.\s]+/, ''); 
         }
 
+        // 🚀 v219: Если текст пустой (короче 20 символов), берем заголовок
+        if (cleanDesc.length < 20) {
+            cleanDesc = sanitizeRawText(title);
+        }
+
+        // Если и заголовок пустой — выходим
+        if (cleanDesc.length < 10) {
+            return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
+        }
+
         const prompt = `Ты — главный редактор новостного Telegram-канала «ФАКТОР». Твоя концепция: "Устал пролистывать тонны мусора в ленте? Добро пожаловать в штаб реальных событий". Наш формат: Оперативность, Масштаб, Визуал, Анализ. Никакого спама, воды и кликбейта. Только факты и их последствия. Твой стиль — полустрогий, фактологичный, как у деловых СМИ (РБК, Коммерсантъ), но с динамикой Telegram. Никакого сюсюканья и лишних эмоций.
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}. ТЕКУЩИЙ ГОД: ${CURRENT_YEAR}.
@@ -719,8 +729,7 @@ ${cleanDesc}
    - Это РЕКЛАМА ПРИЛОЖЕНИЯ, СЕРВИСА ИЛИ КАНАЛА.
    - 🚨 ЭТО ПУСТОЕ ЧП/ТЕРАКТ: Если текст описывает взрыв, обстрел, теракт или гибель людей, НО ВООБЩЕ НЕ УКАЗАНО НАЗВАНИЕ ГОРОДА ИЛИ СТРАНЫ — верни is_absurd: true.
    - 🚨 ЭТО ПУСТАЯ ЭВАКУАЦИЯ: Если написано "эвакуировали X человек", но НЕ УКАЗАНО откуда, куда и почему — верни is_absurd: true.
-   - 🚨 НОВОСТЬ БЕЗ ИМЕН: Если написано "Гость осмотрел вооружение", но НЕ УКАЗАНО КТО ИМЕННО И ГДЕ — верни is_absurd: true.
-   Во всех остальных случаях (даже если новость кажется скучной) — верни false. Нам нужен контент!
+   Во всех остальных случаях (даже если новость кажется скучной или короткой) — верни false. Нам нужен контент!
 2. is_fake — ПРОВЕРЬ РЕАЛЬНОСТЬ. Если это глобальный фейк, и ты НЕ МОЖЕШЬ найти подтверждений (Google Search) — true.
 3. headline — строгий, информативный заголовок (до 9 слов) с 1-2 эмодзи (⚡️, 📍, 📊, 💰, 🌍, ⚠️, 🚨, 💥, 🔥). БЕЗ МНОГОТОЧИЙ. Без сюсюканья.
 4. body — Оформи текст как структурированный список из 2-4 пунктов. 
@@ -988,7 +997,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v218: Запуск (Manifesto & Limit Fix) ===");
+    console.log("=== ФАКТОР v219: Запуск (Empty Prompt Fix) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
