@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v199 - Free Models Edition)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v200 - Anti-PR & Strict-Geo)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -125,7 +125,10 @@ const BORING_TOPICS = [
     /(?:реквизиты|сбор\s+(?:средств|на)|номер\s+карты|перевод\s+на\s+карту|по\s+сбп|сбербанк|\bсбер\b|альфа-?банк|\bвтб\b|тинькофф)/i,
     /(?:\b\d{16}\b|\b\d{4}\s\d{4}\s\d{4}\s\d{4}\b|\(сбер|\(альфа|\(втб)/i,
     /(?:связь\s+и\s+отчеты|телеграм[- ]?канале|канале\s+в\s+макс|переходите\s+в|подписывайтесь\s+на\s+канал|t\.me)/i,
-    /(?:сбор\s+на\s+пикапы|сбор\s+на\s+технику|автоколонна|тулели|помощь\s+подразделениям)/i
+    /(?:сбор\s+на\s+пикапы|сбор\s+на\s+технику|автоколонна|тулели|помощь\s+подразделениям)/i,
+    // 🚀 v200: ЖЕСТКИЙ БЛОК НА ПРЕСС-РЕЛИЗЫ, ЗАПУСКИ СЕРВИСОВ И РЕКЛАМУ КАНАЛОВ
+    /(?:запустился\s+в|запуск\s+в|вышло\s+в\s+экосистему|новая\s+площадка|крупнейшее\s+деловое\s+медиа|адаптирован\s+под\s+формат|пуш-уведомления|эксклюзивные\s+разборы|читай\s+в\s+чатах)/i,
+    /(?:запуск\s+(?:бота|канала|сервиса|приложения)|представляем\s+вашему\s+вниманию|пресс-релиз)/i
 ];
 
 class FileKV {
@@ -708,7 +711,9 @@ ${cleanDesc}
    - Это СТАРАЯ НОВОСТЬ (событие прошлых лет).
    - Это НАБОР СИМВОЛОВ.
    - Это СБОР СРЕДСТВ, РЕКВИЗИТЫ, НОМЕРА КАРТ И ПРИЗЫВЫ ПЕРЕВОДИТЬ ДЕНЬГИ.
-   Во всех остальных случаях (даже скандалы, короткие сводки, заявления, суды, президент) — верни false.
+   - Это РЕКЛАМА ПРИЛОЖЕНИЯ, СЕРВИСА ИЛИ КАНАЛА (например, "РБК запустился в Максе" или "вышло в экосистему VK").
+   - 🚨 ЭТО ПУСТОЕ ЧП/ТЕРАКТ: Если текст описывает взрыв, обстрел, теракт или гибель людей, НО НЕ УКАЗАНО НАЗВАНИЕ ГОРОДА ИЛИ СТРАНЫ (просто "на вертолетной площадке" или "в центре" без локации) — верни is_absurd: true.
+   Во всех остальных случаях (даже скандалы, короткие сводки, заявления, суды) — верни false.
 2. is_fake — ПРОВЕРЬ РЕАЛЬНОСТЬ. Если это глобальный фейк, и ты НЕ МОЖЕШЬ найти подтверждений (Google Search) — true.
 3. headline — сочный, кликбейтный, но правдивый заголовок (до 9 слов) с 1-2 эмодзи (⚡️, 📍, 📊, 💰, 🌍, ⚠️, 🚨, 💥, 🔥). БЕЗ МНОГОТОЧИЙ.
 4. body — Оформи текст как структурированный список из 2-4 пунктов. 
@@ -726,7 +731,6 @@ ${cleanDesc}
         const aiProviders = [
             { 
                 name: "Официальный Gemini", 
-                // 🚀 Исправлено на рабочую модель gemini-1.5-flash-latest
                 url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`, 
                 type: "google",
                 tools: [{ googleSearch: {} }]
@@ -735,14 +739,14 @@ ${cleanDesc}
                 name: "AnyModel (Auto Router)", 
                 url: `https://anymodel.org/v1/chat/completions`, 
                 key: ANYMODEL_API_KEY, 
-                model: "am/free", // 🚀 Бесплатный роутер AnyModel
+                model: "am/free", 
                 type: "openai" 
             },
             { 
                 name: "AnyModel (Nemotron)", 
                 url: `https://anymodel.org/v1/chat/completions`, 
                 key: ANYMODEL_API_KEY, 
-                model: "am/nemotron-3.5-lightning-30b-a3b", // 🚀 Бесплатная модель
+                model: "am/nemotron-3.5-lightning-30b-a3b", 
                 type: "openai" 
             }
         ];
@@ -778,7 +782,7 @@ ${cleanDesc}
                         if (match) {
                             const parsed = JSON.parse(match[0]);
                             if (parsed.is_absurd) {
-                                console.log(`❌ ИИ отклонил новость (старье/бред/сбор).`);
+                                console.log(`❌ ИИ отклонил новость (старье/бред/реклама/пустое ЧП).`);
                                 return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
                             }
                             llmResult = parsed;
@@ -939,7 +943,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v199: Запуск (Free Models Edition) ===");
+    console.log("=== ФАКТОР v200: Запуск (Anti-PR & Strict-Geo) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
