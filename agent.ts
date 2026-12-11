@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v203 - Breaking-Fix)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v205 - Premium Edition)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -9,6 +9,8 @@ const MAX_BOT_TOKEN = Deno.env.get("MAX_BOT_TOKEN") ?? "";
 const TARGET_CHAT_ID = Deno.env.get("TARGET_CHAT_ID") ?? "";
 const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
 const ANYMODEL_API_KEY = Deno.env.get("ANYMODEL_API_KEY") ?? "";
+// 🚀 Новый ключ для платного шлюза
+const CHEAPDEV_API_KEY = Deno.env.get("CHEAPDEV_API_KEY") ?? "";
 
 const MAX_RUNTIME_MS = 3.75 * 60 * 60 * 1000; 
 const LOOP_SLEEP_MIN_MS = 3 * 60 * 1000; 
@@ -33,7 +35,7 @@ const MIN_VIDEO_BYTES = 50 * 1024;
 const MAX_VIDEO_BYTES = 100 * 1024 * 1024; 
 
 const DOWNLOAD_TIMEOUT_MS = 300000; 
-const LLM_TIMEOUT_MS = 40000; 
+const LLM_TIMEOUT_MS = 60000; // 🚀 Увеличили таймаут для топовых моделей
 
 const NOW = new Date();
 const TODAY_STR = NOW.toLocaleDateString('ru-RU', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -559,10 +561,8 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                 if (/(?:продолжение\s+следует|читать\s+далее|часть\s+\d)/i.test(textRaw)) continue;
 
                 const sanitized = sanitizeRawText(textRaw);
-                if (sanitized.length < 50) continue; // 🚀 v203: Снижен порог до 50 символов
+                if (sanitized.length < 50) continue;
                 
-                // 🚀 v203: УДАЛЕН БЛОК ПРОВЕРКИ НА "ПУСТЫШКУ" (уточняются, неизвестно и т.д.), КОТОРЫЙ УБИВАЛ ЭКСТРЕННЫЕ НОВОСТИ
-
                 const firstSentence = sanitized.split(/[.!?]\s/)[0] || sanitized;
                 let truncatedTitle = firstSentence;
                 
@@ -646,11 +646,9 @@ async function fetchRssFeeds(): Promise<any[]> {
                 
                 if (isGibberish(title) || isGibberish(desc)) continue;
                 if (BORING_TOPICS.some(r => r.test(`${title} ${desc}`))) continue;
-                if (!title || desc.endsWith("...") || desc.endsWith("…") || desc.length < 150) continue; // Снижен порог длины
+                if (!title || desc.endsWith("...") || desc.endsWith("…") || desc.length < 150) continue;
                 if (desc.length < 80) continue;
                 
-                // 🚀 v203: УДАЛЕН БЛОК ПРОВЕРКИ НА "ПУСТЫШКУ" В RSS
-
                 const truncatedTitle = title;
                 const postKey = `${feed.name.toLowerCase()}_${simpleHash(title + (link || ""))}`;
                 
@@ -725,18 +723,27 @@ ${cleanDesc}
 Верни ТОЛЬКО JSON: {"is_absurd": false, "is_fake": false, "headline": "...", "body": "...", "insight": "...", "importance": 6, "is_ad": false, "hashtag": "#Мир", "disclaimer": ""}`;
 
         const aiProviders = [
+            // 🚀 1. Твой новый платный шлюз (Топовые модели)
             { 
-                name: "Официальный Gemini", 
-                url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`, 
-                type: "google",
-                tools: [{ googleSearch: {} }]
+                name: "CheapDev (Claude Sonnet)", 
+                url: `https://api.cheapdev.com/v1/chat/completions`, 
+                key: CHEAPDEV_API_KEY, 
+                model: "cc/claude-sonnet-4-6", // Или cc/claude-sonnet-5.5 в зависимости от ID в системе
+                type: "openai" 
             },
             { 
-                name: "AnyModel (Auto Router)", 
-                url: `https://anymodel.org/v1/chat/completions`, 
-                key: ANYMODEL_API_KEY, 
-                model: "am/free", 
+                name: "CheapDev (DeepSeek V4)", 
+                url: `https://api.cheapdev.com/v1/chat/completions`, 
+                key: CHEAPDEV_API_KEY, 
+                model: "ds/deepseek-v4-flash", 
                 type: "openai" 
+            },
+            // 🚀 2. Старые бесплатные модели (Fallback)
+            { 
+                name: "Официальный Gemini", 
+                url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`, 
+                type: "google",
+                tools: [{ googleSearch: {} }]
             },
             { 
                 name: "AnyModel (Nemotron)", 
@@ -750,7 +757,7 @@ ${cleanDesc}
         let llmResult: any = null;
 
         for (const provider of aiProviders) {
-            if (!provider.url || (provider.type === "google" && !GEMINI_API_KEY) || (provider.type === "openai" && !ANYMODEL_API_KEY)) continue;
+            if (!provider.url || (provider.type === "google" && !GEMINI_API_KEY) || (provider.type === "openai" && (!provider.key || provider.key === ""))) continue;
 
             for (let attempt = 1; attempt <= 2; attempt++) {
                 try {
@@ -791,7 +798,7 @@ ${cleanDesc}
                         const errText = await r.text();
                         console.log(`⚠️ Ошибка API ${provider.name} (Попытка ${attempt}): ${r.status}. Текст: ${errText.slice(0, 150)}`);
                         if (r.status === 429 || r.status === 503) {
-                            await new Promise(res => setTimeout(res, 2000)); 
+                            await new Promise(res => setTimeout(res, 3000)); 
                             continue;
                         }
                     }
@@ -939,7 +946,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v203: Запуск (Breaking-Fix) ===");
+    console.log("=== ФАКТОР v205: Запуск (Premium Edition) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1012,8 +1019,7 @@ async function run(): Promise<boolean> {
             for (const pastDesc of recentDescs) { if (isSimilar(item.desc, pastDesc)) { isSimilarFound = true; break; } }
             if (isSimilarFound) { skippedDup++; continue; }
 
-            // 🚀 v203: Расширенный список экстренных новостей
-            const isBreaking = /(?:бунт|восстание|переворот|концлагерь|массов.*беспорядк|бомбят|бомбежка|прилет|пво|сбили.*над москвой|атака.*на москву|теракт|подстанц|удар|обстрел|поражен|погиб|разрушен|всу|вс\s+рф|минобороны|фронт|сожгли|пожар|чп|убийство|убит|суд|уголовное|путин|кремль|взорвался|взорвалась|теракт|погибли|выросло)/i.test(item.desc);
+            const isBreaking = /(?:бунт|восстание|переворот|концлагерь|массов.*беспорядк|бомбят|бомбежка|прилет|пво|сбили.*над москвой|атака.*на москву|теракт|подстанц|удар|обстрел|поражен|погиб|разрушен|всу|вс\s+рф|минобороны|фронт|сожгли|пожар|чп|убийство|убит|суд|уголовное|путин|кремль|взорвался|взорвалась|погибли|выросло)/i.test(item.desc);
             
             if (!isBreaking && isCooldownActive) {
                 console.log(`❌ Пропуск (кулдаун): ${item.title.slice(0, 50)}...`);
