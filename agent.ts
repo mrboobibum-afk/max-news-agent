@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v210 - Fixed 422 & Idempotency)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v211 - Exact Models)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -726,17 +726,24 @@ ${cleanDesc}
 
         const aiProviders = [
             { 
-                name: "CheapDev (Claude Sonnet)", 
+                name: "CheapDev (Claude Sonnet 5.5)", 
                 url: CHEAPDEV_API_URL, 
                 key: CHEAPDEV_API_KEY, 
-                model: "cc/claude-sonnet-4-6", 
+                model: "claude-sonnet-5.5", // 🚀 Точное имя из твоего скриншота
                 type: "openai" 
             },
             { 
-                name: "CheapDev (DeepSeek V4)", 
+                name: "CheapDev (DeepSeek V4.1 Flash)", 
                 url: CHEAPDEV_API_URL, 
                 key: CHEAPDEV_API_KEY, 
-                model: "ds/deepseek-v4-flash", 
+                model: "deepseek-v4.1-flash", // 🚀 Точное имя из твоего скриншота
+                type: "openai" 
+            },
+            { 
+                name: "CheapDev (DeepSeek V4 Pro)", 
+                url: CHEAPDEV_API_URL, 
+                key: CHEAPDEV_API_KEY, 
+                model: "deepseek-v4-pro", // 🚀 Точное имя из твоего скриншота
                 type: "openai" 
             },
             { 
@@ -777,14 +784,15 @@ ${cleanDesc}
                         };
                     } else {
                         headers["Authorization"] = `Bearer ${provider.key}`;
-                        headers["Idempotency-Key"] = crypto.randomUUID(); // 🚀 Добавили обязательный заголовок
+                        headers["Idempotency-Key"] = crypto.randomUUID();
                         
-                        // 🚀 Убрали дублирование токенов, оставили только max_tokens
+                        // 🚀 Строго по документации: max_tokens и stream:false
                         bodyPayload = { 
                             model: provider.model, 
                             messages: [{ role: "user", content: prompt }], 
                             temperature: 0.1, 
-                            max_tokens: 4000
+                            max_tokens: 4000,
+                            stream: false
                         };
                     }
 
@@ -959,7 +967,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v210: Запуск (Fixed 422 & Idempotency) ===");
+    console.log("=== ФАКТОР v211: Запуск (Exact Models) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
