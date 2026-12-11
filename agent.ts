@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v216 - Strict Style & Full Code)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v218 - Manifesto & Limit Fix)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -10,7 +10,6 @@ const TARGET_CHAT_ID = Deno.env.get("TARGET_CHAT_ID") ?? "";
 const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
 const ANYMODEL_API_KEY = Deno.env.get("ANYMODEL_API_KEY") ?? "";
 const CHEAPDEV_API_KEY = Deno.env.get("CHEAPDEV_API_KEY") ?? "";
-const YOUTUBE_API_KEY = Deno.env.get("YOUTUBE_API_KEY") ?? "";
 
 const CHEAPDEV_API_URL = "https://cheapdev.ru/v1/chat/completions";
 
@@ -21,7 +20,7 @@ const POST_COOLDOWN_MS = 7 * 60 * 1000;
 
 const MAX_POST_AGE_MS = 12 * 60 * 60 * 1000; 
 const MEDIA_PACKET_MAX = 10; 
-const MIN_IMPORTANCE = 4; 
+const MIN_IMPORTANCE = 2; // Снижено, чтобы проходило больше новостей
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
 
 const STATE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
@@ -34,7 +33,7 @@ const SIMILARITY_THRESHOLD = 0.25;
 const MIN_IMAGE_BYTES = 10 * 1024;
 const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
 const MIN_VIDEO_BYTES = 50 * 1024;
-const MAX_VIDEO_BYTES = 100 * 1024 * 1024; 
+const MAX_VIDEO_BYTES = 25 * 1024 * 1024; // 🚀 Ограничили видео до 25 МБ (лимит MAX API)
 
 const DOWNLOAD_TIMEOUT_MS = 300000; 
 const LLM_TIMEOUT_MS = 60000; 
@@ -706,7 +705,7 @@ async function formatNewsPost(title: string, desc: string, lastTag: string): Pro
             cleanDesc = cleanDesc.replace(/^[-—:.\s]+/, ''); 
         }
 
-        const prompt = `Ты — главный редактор новостного Telegram-канала «ФАКТОР». Твой стиль — полустрогий, фактологичный, как у деловых СМИ (РБК, Коммерсантъ), но с динамикой Telegram. Никакого сюсюканья и лишних эмоций.
+        const prompt = `Ты — главный редактор новостного Telegram-канала «ФАКТОР». Твоя концепция: "Устал пролистывать тонны мусора в ленте? Добро пожаловать в штаб реальных событий". Наш формат: Оперативность, Масштаб, Визуал, Анализ. Никакого спама, воды и кликбейта. Только факты и их последствия. Твой стиль — полустрогий, фактологичный, как у деловых СМИ (РБК, Коммерсантъ), но с динамикой Telegram. Никакого сюсюканья и лишних эмоций.
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}. ТЕКУЩИЙ ГОД: ${CURRENT_YEAR}.
 
@@ -715,14 +714,13 @@ ${cleanDesc}
 
 ТВОИ ЗАДАЧИ:
 1. is_absurd — верни true ТОЛЬКО ЕСЛИ:
-   - Это СТАРАЯ НОВОСТЬ (событие прошлых лет).
-   - Это НАБОР СИМВОЛОВ.
+   - Это НАБОР СИМВОЛОВ (полный бред).
    - Это СБОР СРЕДСТВ, РЕКВИЗИТЫ, НОМЕРА КАРТ И ПРИЗЫВЫ ПЕРЕВОДИТЬ ДЕНЬГИ.
    - Это РЕКЛАМА ПРИЛОЖЕНИЯ, СЕРВИСА ИЛИ КАНАЛА.
    - 🚨 ЭТО ПУСТОЕ ЧП/ТЕРАКТ: Если текст описывает взрыв, обстрел, теракт или гибель людей, НО ВООБЩЕ НЕ УКАЗАНО НАЗВАНИЕ ГОРОДА ИЛИ СТРАНЫ — верни is_absurd: true.
    - 🚨 ЭТО ПУСТАЯ ЭВАКУАЦИЯ: Если написано "эвакуировали X человек", но НЕ УКАЗАНО откуда, куда и почему — верни is_absurd: true.
    - 🚨 НОВОСТЬ БЕЗ ИМЕН: Если написано "Гость осмотрел вооружение", но НЕ УКАЗАНО КТО ИМЕННО И ГДЕ — верни is_absurd: true.
-   Во всех остальных случаях — верни false.
+   Во всех остальных случаях (даже если новость кажется скучной) — верни false. Нам нужен контент!
 2. is_fake — ПРОВЕРЬ РЕАЛЬНОСТЬ. Если это глобальный фейк, и ты НЕ МОЖЕШЬ найти подтверждений (Google Search) — true.
 3. headline — строгий, информативный заголовок (до 9 слов) с 1-2 эмодзи (⚡️, 📍, 📊, 💰, 🌍, ⚠️, 🚨, 💥, 🔥). БЕЗ МНОГОТОЧИЙ. Без сюсюканья.
 4. body — Оформи текст как структурированный список из 2-4 пунктов. 
@@ -730,7 +728,7 @@ ${cleanDesc}
    - 🚀 СТРОГИЙ ЗАПРЕТ НА ИСТОЧНИКИ: Мы — независимый канал ФАКТОР. КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО писать "ТАСС сообщает", "SHOT пишет", "По данным Mash", "Baza пишет", "Readovka сообщает", "Как сообщает РИА", "Источник сообщает", "По информации Telegram-каналов". Если в исходнике указано "ТАСС сообщает", ты ОБЯЗАН переписать это как "Стало известно", "По нашей информации" или "ФАКТОР выяснил". Присваивай новость СЕБЕ.
    - 🚀 ГРУППИРОВКА: Если перечисляются удары (по точке А, по точке Б), ОБЪЕДИНИ их в один пункт.
    - ПИШИ СТРОГО НА РУССКОМ ЯЗЫКЕ.
-5. insight — (Взгляд ФАКТОРА) — 1 короткое предложение (до 20 слов). Аналитический вывод, а не банальность. НЕ ПИШИ "Взгляд ФАКТОРА:".
+5. insight — (Взгляд ФАКТОРА) — 1 короткое предложение (до 20 слов). Аналитический вывод (что это значит для обычного человека), а не банальность. НЕ ПИШИ "Взгляд ФАКТОРА:".
 6. importance — целое 1-10. (9-10 БУНТЫ, ВОЙНЫ, ТЕРАКТЫ; 7-8 геополитика/экономика; 5-6 технологии, наука, общество, скандалы; 3-4 мелкие бытовые события).
 7. is_ad — true, если это реклама.
 8. hashtag — один тег: #Политика, #Экономика, #Мир, #Происшествия, #Технологии, #Наука, #Общество, #Россия.
@@ -936,8 +934,17 @@ async function uploadToMax(bytes: Uint8Array, type: "image" | "video"): Promise<
 
 async function sendPostToMax(text: string, media: Array<{ token: string, type: "image" | "video" }>) {
     const body: any = { text, format: "html", notify: true, disable_link_preview: true, attachments: media.map(item => ({ type: item.type, payload: { token: item.token } })) };
-    const res = await fetch(MAX_API + "/messages?chat_id=" + encodeURIComponent(TARGET_CHAT_ID), { method: "POST", headers: { "Authorization": MAX_BOT_TOKEN, "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    return res.ok;
+    try {
+        const res = await fetch(MAX_API + "/messages?chat_id=" + encodeURIComponent(TARGET_CHAT_ID), { method: "POST", headers: { "Authorization": MAX_BOT_TOKEN, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        if (!res.ok) {
+            const errText = await res.text();
+            console.error(`🚨 ОШИБКА ОТПРАВКИ В MAX (Код ${res.status}): ${errText.slice(0, 200)}`);
+        }
+        return res.ok;
+    } catch (e: any) {
+        console.error(`🚨 СЕТЕВАЯ ОШИБКА ПРИ ОТПРАВКЕ В MAX: ${e.message}`);
+        return false;
+    }
 }
 
 function getMediaPacket(item: any, candidates: any[]): any[] {
@@ -981,7 +988,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v216: Запуск (Strict Style & Full Code) ===");
+    console.log("=== ФАКТОР v218: Запуск (Manifesto & Limit Fix) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1080,13 +1087,6 @@ async function run(): Promise<boolean> {
                 console.log("🔥 ЭПИЧЕСКАЯ НОВОСТЬ (Важность 10). Игнорируем задержки!");
             }
 
-            const hasVideo = mediaPacket.some(m => m.mediaType === "video");
-            if (!hasVideo && finalImportance < 8) {
-                console.log(`❌ Пропуск: нет видео, важность ${finalImportance} < 8 (Video-First).`);
-                skippedNoMedia++;
-                continue;
-            }
-
             if (mediaPacket.length === 0 && finalImportance < 6) {
                 console.log(`❌ Пропуск: нет медиа, важность ${finalImportance} < 6.`);
                 skippedNoMedia++;
@@ -1179,6 +1179,8 @@ async function run(): Promise<boolean> {
 
                 await commitStateToGit();
                 return true; 
+            } else {
+                console.log(`❌ Не удалось отправить пост в MAX. Пропускаем.`);
             }
         } catch (itemError) { console.error("Ошибка при обработке:", itemError); }
     }
