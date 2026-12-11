@@ -942,17 +942,44 @@ async function uploadToMax(bytes: Uint8Array, type: "image" | "video"): Promise<
 
 async function sendPostToMax(text: string, media: Array<{ token: string, type: "image" | "video" }>) {
     const body: any = { text, format: "html", notify: true, disable_link_preview: true, attachments: media.map(item => ({ type: item.type, payload: { token: item.token } })) };
-    try {
-        const res = await fetch(MAX_API + "/messages?chat_id=" + encodeURIComponent(TARGET_CHAT_ID), { method: "POST", headers: { "Authorization": MAX_BOT_TOKEN, "Content-Type": "application/json" }, body: JSON.stringify(body) });
-        if (!res.ok) {
+    const hasVideo = media.some(item => item.type === "video");
+    const retryDelays = [2000, 4000, 8000, 12000, 16000];
+
+    // MAX может вернуть token до завершения серверной обработки видео.
+    // Небольшая начальная пауза снижает вероятность attachment.not.ready.
+    if (hasVideo) await new Promise(resolve => setTimeout(resolve, 2000));
+
+    for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
+        try {
+            const res = await fetch(MAX_API + "/messages?chat_id=" + encodeURIComponent(TARGET_CHAT_ID), { method: "POST", headers: { "Authorization": MAX_BOT_TOKEN, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+            if (res.ok) return true;
+
             const errText = await res.text();
+            let errorCode = "";
+            try {
+                const errorBody = JSON.parse(errText);
+                errorCode = String(errorBody?.code ?? "");
+                if (!errorCode && String(errorBody?.message ?? "").includes("errors.process.attachment.file.not.processed")) {
+                    errorCode = "attachment.not.ready";
+                }
+            } catch {}
+
+            if (errorCode === "attachment.not.ready" && attempt < retryDelays.length) {
+                const delay = retryDelays[attempt];
+                console.warn(`⏳ MAX ещё обрабатывает видео (attachment.not.ready). Повтор ${attempt + 1}/${retryDelays.length} через ${delay / 1000} сек.`);
+                await new Promise(resolve => setTimeout(resolve, delay));
+                continue;
+            }
+
             console.error(`🚨 ОШИБКА ОТПРАВКИ В MAX (Код ${res.status}): ${errText.slice(0, 200)}`);
+            return false;
+        } catch (e: any) {
+            console.error(`🚨 СЕТЕВАЯ ОШИБКА ПРИ ОТПРАВКЕ В MAX: ${e.message}`);
+            return false;
         }
-        return res.ok;
-    } catch (e: any) {
-        console.error(`🚨 СЕТЕВАЯ ОШИБКА ПРИ ОТПРАВКЕ В MAX: ${e.message}`);
-        return false;
     }
+
+    return false;
 }
 
 function getMediaPacket(item: any, candidates: any[]): any[] {
