@@ -756,7 +756,7 @@ ${cleanDesc}
 13. disclaimer — необходимое предупреждение, если упоминаются лица или организации из соответствующих реестров; иначе пустая строка.
 
 Верни ТОЛЬКО корректный JSON без Markdown и пояснений:
-{"is_absurd":false,"is_fake":false,"headline":"...","body":"📍 ...\\n\\n📊 ...","insight":"...","importance":6,"is_ad":false,"hashtag":"#Технологии","disclaimer":""};
+{"is_absurd":false,"is_fake":false,"headline":"...","body":"📍 ...\\n\\n📊 ...","insight":"...","importance":6,"is_ad":false,"hashtag":"#Технологии","disclaimer":""}`;
 
         console.log(`🔑 Проверка ключей: Gemini=${GEMINI_API_KEY ? "Есть" : "Нет"}, AnyModel=${ANYMODEL_API_KEY ? "Есть" : "Нет"}, CheapDev=${CHEAPDEV_API_KEY ? "Есть" : "Нет"}`);
 
