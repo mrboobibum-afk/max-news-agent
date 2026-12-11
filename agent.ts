@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v211 - Exact Models)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v212 - Logo Cover)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -461,9 +461,17 @@ async function applyBrandOverlay(bytes: Uint8Array): Promise<Uint8Array> {
     try {
         const img = await Image.decode(bytes);
         const logo = await Image.decode(await Deno.readFile("./logo.png"));
-        const logoW = Math.floor(img.width * 0.15);
+        
+        // 🚀 v212: Увеличиваем логотип до 25% ширины, чтобы перекрыть логотипы Mash/SHOT/Baza
+        const logoW = Math.floor(img.width * 0.25); 
         const logoH = Math.floor(logo.height * (logoW / logo.width));
+        
+        // Ставим в правый верхний угол
         img.composite(logo.resize(logoW, logoH), img.width - logoW - 10, 10);
+        
+        // (Опционально) Дублируем логотип в левый верхний угол, если там тоже бывают чужие логотипы
+        // img.composite(logo.resize(logoW, logoH), 10, 10);
+
         return await img.encode();
     } catch {
         return bytes;
@@ -729,21 +737,21 @@ ${cleanDesc}
                 name: "CheapDev (Claude Sonnet 5.5)", 
                 url: CHEAPDEV_API_URL, 
                 key: CHEAPDEV_API_KEY, 
-                model: "claude-sonnet-5.5", // 🚀 Точное имя из твоего скриншота
+                model: "claude-sonnet-5.5", 
                 type: "openai" 
             },
             { 
                 name: "CheapDev (DeepSeek V4.1 Flash)", 
                 url: CHEAPDEV_API_URL, 
                 key: CHEAPDEV_API_KEY, 
-                model: "deepseek-v4.1-flash", // 🚀 Точное имя из твоего скриншота
+                model: "deepseek-v4.1-flash", 
                 type: "openai" 
             },
             { 
                 name: "CheapDev (DeepSeek V4 Pro)", 
                 url: CHEAPDEV_API_URL, 
                 key: CHEAPDEV_API_KEY, 
-                model: "deepseek-v4-pro", // 🚀 Точное имя из твоего скриншота
+                model: "deepseek-v4-pro", 
                 type: "openai" 
             },
             { 
@@ -786,7 +794,6 @@ ${cleanDesc}
                         headers["Authorization"] = `Bearer ${provider.key}`;
                         headers["Idempotency-Key"] = crypto.randomUUID();
                         
-                        // 🚀 Строго по документации: max_tokens и stream:false
                         bodyPayload = { 
                             model: provider.model, 
                             messages: [{ role: "user", content: prompt }], 
@@ -967,7 +974,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v211: Запуск (Exact Models) ===");
+    console.log("=== ФАКТОР v212: Запуск (Logo Cover) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
