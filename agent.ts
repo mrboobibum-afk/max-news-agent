@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v209 - Fix 422 & Debug)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v210 - Fixed 422 & Idempotency)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -772,21 +772,20 @@ ${cleanDesc}
                     if (provider.type === "google") {
                         bodyPayload = { 
                             contents: [{ parts: [{ text: prompt }] }], 
-                            generationConfig: { responseMimeType: "application/json", maxOutputTokens: 2500 },
+                            generationConfig: { responseMimeType: "application/json", maxOutputTokens: 4000 },
                             tools: provider.tools 
                         };
                     } else {
                         headers["Authorization"] = `Bearer ${provider.key}`;
+                        headers["Idempotency-Key"] = crypto.randomUUID(); // 🚀 Добавили обязательный заголовок
                         
-                        // 🚀 v209: Для обхода ошибки 422 отправляем и max_tokens, и max_completion_tokens
+                        // 🚀 Убрали дублирование токенов, оставили только max_tokens
                         bodyPayload = { 
                             model: provider.model, 
                             messages: [{ role: "user", content: prompt }], 
                             temperature: 0.1, 
-                            max_tokens: 4000,
-                            max_completion_tokens: 4000
+                            max_tokens: 4000
                         };
-                        console.log(`[DEBUG] Отправка запроса к ${provider.name}: ${JSON.stringify(bodyPayload).slice(0, 200)}...`); 
                     }
 
                     const r = await fetch(provider.url, { method: "POST", headers: headers, body: JSON.stringify(bodyPayload), signal: AbortSignal.timeout(LLM_TIMEOUT_MS) });
@@ -960,7 +959,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v209: Запуск (Fix 422 & Debug) ===");
+    console.log("=== ФАКТОР v210: Запуск (Fixed 422 & Idempotency) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
