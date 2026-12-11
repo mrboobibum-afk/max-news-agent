@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v205 - Premium Edition)
+// MAX NEWS AGENT — «ФАКТОР» (Internal Loop v206 - Diagnostic)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -9,7 +9,6 @@ const MAX_BOT_TOKEN = Deno.env.get("MAX_BOT_TOKEN") ?? "";
 const TARGET_CHAT_ID = Deno.env.get("TARGET_CHAT_ID") ?? "";
 const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
 const ANYMODEL_API_KEY = Deno.env.get("ANYMODEL_API_KEY") ?? "";
-// 🚀 Новый ключ для платного шлюза
 const CHEAPDEV_API_KEY = Deno.env.get("CHEAPDEV_API_KEY") ?? "";
 
 const MAX_RUNTIME_MS = 3.75 * 60 * 60 * 1000; 
@@ -35,7 +34,7 @@ const MIN_VIDEO_BYTES = 50 * 1024;
 const MAX_VIDEO_BYTES = 100 * 1024 * 1024; 
 
 const DOWNLOAD_TIMEOUT_MS = 300000; 
-const LLM_TIMEOUT_MS = 60000; // 🚀 Увеличили таймаут для топовых моделей
+const LLM_TIMEOUT_MS = 60000; 
 
 const NOW = new Date();
 const TODAY_STR = NOW.toLocaleDateString('ru-RU', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -49,7 +48,6 @@ const I_AGENT_DISCLAIMER = "⚠️ * Данная организация/лиц�
 const BANNED_ORGS_REGEX = /(?:исламское государство|игил|аль-каида|аль каида|джебхат ан-нусра|хайят тахрир аш-шам|правый сектор|батальон азов|уна-унсо|свобода россии|легион свобода россии|\bрдк\b|русский добровольческий корпус)/i;
 const BANNED_ORG_DISCLAIMER = "⚠️ * Организация признана террористической/экстремистской, ее деятельность запрещена на территории РФ.";
 
-// 🛡 СНОСКА ДЛЯ ФЕЙКОВ
 const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная новость является непроверенным вбросом или фейком!</b>";
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
@@ -722,13 +720,15 @@ ${cleanDesc}
 
 Верни ТОЛЬКО JSON: {"is_absurd": false, "is_fake": false, "headline": "...", "body": "...", "insight": "...", "importance": 6, "is_ad": false, "hashtag": "#Мир", "disclaimer": ""}`;
 
+        // 🚀 v206: Логируем наличие ключей перед запуском
+        console.log(`🔑 Проверка ключей: Gemini=${GEMINI_API_KEY ? "Есть" : "Нет"}, AnyModel=${ANYMODEL_API_KEY ? "Есть" : "Нет"}, CheapDev=${CHEAPDEV_API_KEY ? "Есть" : "Нет"}`);
+
         const aiProviders = [
-            // 🚀 1. Твой новый платный шлюз (Топовые модели)
             { 
                 name: "CheapDev (Claude Sonnet)", 
                 url: `https://api.cheapdev.com/v1/chat/completions`, 
                 key: CHEAPDEV_API_KEY, 
-                model: "cc/claude-sonnet-4-6", // Или cc/claude-sonnet-5.5 в зависимости от ID в системе
+                model: "cc/claude-sonnet-4-6", 
                 type: "openai" 
             },
             { 
@@ -738,7 +738,6 @@ ${cleanDesc}
                 model: "ds/deepseek-v4-flash", 
                 type: "openai" 
             },
-            // 🚀 2. Старые бесплатные модели (Fallback)
             { 
                 name: "Официальный Gemini", 
                 url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`, 
@@ -757,7 +756,12 @@ ${cleanDesc}
         let llmResult: any = null;
 
         for (const provider of aiProviders) {
-            if (!provider.url || (provider.type === "google" && !GEMINI_API_KEY) || (provider.type === "openai" && (!provider.key || provider.key === ""))) continue;
+            if (!provider.url || (provider.type === "google" && !GEMINI_API_KEY) || (provider.type === "openai" && (!provider.key || provider.key === ""))) {
+                if (provider.type === "openai" && (!provider.key || provider.key === "")) {
+                     console.log(`⚠️ Пропуск провайдера ${provider.name}: Ключ не задан в переменных окружения.`);
+                }
+                continue;
+            }
 
             for (let attempt = 1; attempt <= 2; attempt++) {
                 try {
@@ -946,7 +950,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v205: Запуск (Premium Edition) ===");
+    console.log("=== ФАКТОР v206: Запуск (Diagnostic) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
