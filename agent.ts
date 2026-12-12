@@ -887,9 +887,8 @@ ${cleanDesc}
             }
             bodyStr = bodyStr.replace(/\n\n+/g, "\n\n").trim();
 
-            // Сохраняем исходную атрибуцию источника; не выдаём чужую информацию за сведения ФАКТОР.
-            
-            const insightStr = String(llmResult.insight || "")
+            // Не подменяем атрибуцию источника на «по нашей информации».
+                        const insightStr = String(llmResult.insight || "")
                 .replace(/<[^>]*>/g, "")
                 .replace(/💡\s*Что это значит для вас:?\s*/gi, "")
                 .replace(/Что это значит для вас:?\s*/gi, "")
@@ -1157,8 +1156,8 @@ async function run(): Promise<boolean> {
             const textHash = await getTextHash(post.body);
             if ((await kv.get(["factor", "texthash", textHash])).value) { skippedDup++; continue; }
 
-            // Проверяем и исходник, и готовый текст: ИИ мог сократить упоминание лица/организации.
-            // Маркировку определяет только этот детерминированный список, не ответ модели.
+            // Проверяем исходник и готовый текст: ИИ мог сократить упоминание лица/организации.
+            // Юридическую маркировку определяет детерминированный список, не ответ модели.
             const legalCheckText = (item.title + " " + item.desc + " " + post.headline + " " + post.body + " " + post.insight).toLowerCase();
             let finalDisclaimer = "";
 
