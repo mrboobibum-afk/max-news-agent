@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v3.7 - MAX VIDEO PRIORITY)
+// MAX NEWS AGENT — «ФАКТОР» (v3.9 - FULL CREDIT FOR ALL SOURCES)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -349,7 +349,10 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                 if (/(?:продолжение\s+следует|читать\s+далее|часть\s+\d)/i.test(textRaw)) continue;
                 const sanitized = sanitizeRawText(textRaw); if (sanitized.length < 50) continue;
                 const firstSentence = sanitized.split(/[.!?]\s/)[0] || sanitized; let truncatedTitle = firstSentence; if (truncatedTitle.trim().length < 15) truncatedTitle = sanitized;
-                const postIdMatch = post.match(/data-post=["']([^"']+)["']/i); const postKey = postIdMatch ? postIdMatch[1] : "tg_" + simpleHash(sanitized);
+                const postIdMatch = post.match(/data-post=["']([^"']+)["']/i); 
+                const postKey = postIdMatch ? postIdMatch[1] : "tg_" + simpleHash(sanitized);
+                const sourcePage = `https://t.me/${postKey}`;
+
                 const images = [...post.matchAll(/<a[^>]+class="tgme_widget_message_photo_wrap[^"]*"[^>]+style="[^"]*background-image:url\('([^']+)'\)/gi), ...post.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]).filter(u => !isTrashUrl(u) && !u.includes("avatar") && !u.includes("userpic"));
                 let videos: string[] = [];
                 const postDirectVideos = [...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"']+\.mp4[^\s"']*/gi)].map(m => m[0]); videos.push(...postDirectVideos);
@@ -363,9 +366,9 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                 videos = [...new Set(videos)];
                 if (videos.length > 0) console.log(`  🎬 Найдено видео в посте: ${videos.length} шт.`);
                 const mediaUrls: any[] = []; const uniqueImages = [...new Set(images)];
-                videos.forEach(url => mediaUrls.push({ mediaUrl: url, mediaType: "video", mediaOrigin: `publisher-tg-${ch}` }));
-                uniqueImages.forEach(url => mediaUrls.push({ mediaUrl: url, mediaType: "image", mediaOrigin: `publisher-image-${ch}` }));
-                if (mediaUrls.length > 0) { mediaUrls.forEach(media => { liveItems.push({ title: truncatedTitle, desc: sanitized, mediaUrl: media.mediaUrl, mediaType: media.mediaType, mediaOrigin: media.mediaOrigin, sourceName: ch, sourceType: "tg", postKey, postDate: postDate || 0 }); }); }
+                videos.forEach(url => mediaUrls.push({ mediaUrl: url, mediaType: "video", mediaOrigin: `publisher-tg-${ch}`, sourcePage }));
+                uniqueImages.forEach(url => mediaUrls.push({ mediaUrl: url, mediaType: "image", mediaOrigin: `publisher-image-${ch}`, sourcePage }));
+                if (mediaUrls.length > 0) { mediaUrls.forEach(media => { liveItems.push({ title: truncatedTitle, desc: sanitized, mediaUrl: media.mediaUrl, mediaType: media.mediaType, mediaOrigin: media.mediaOrigin, sourcePage, sourceName: ch, sourceType: "tg", postKey, postDate: postDate || 0 }); }); }
                 else { liveItems.push({ title: truncatedTitle, desc: sanitized, mediaUrl: null, mediaType: "none", sourceName: ch, sourceType: "tg", postKey, postDate: postDate || 0 }); }
             }
         } catch (e) { }
@@ -393,9 +396,9 @@ async function fetchRssFeeds(): Promise<any[]> {
                 let uniqueImages = [...new Set([enclosureImg, mediaContent, mediaThumbnail].filter(Boolean).filter(u => !isTrashUrl(u)))]; let uniqueVideos: string[] = [];
                 if (link && uniqueImages.length === 0) { const deepMedia = await extractMediaFromUrl(link); if (deepMedia.video.length > 0) uniqueVideos = deepMedia.video; if (deepMedia.image.length > 0) uniqueImages = deepMedia.image; }
                 const mediaUrls: any[] = [];
-                uniqueVideos.forEach(v => mediaUrls.push({ mediaUrl: v, mediaType: "video", mediaOrigin: `publisher-rss-${feed.name}` }));
-                uniqueImages.forEach(i => mediaUrls.push({ mediaUrl: i, mediaType: "image", mediaOrigin: `publisher-image-${feed.name}` }));
-                if (mediaUrls.length > 0) { mediaUrls.forEach(media => { items.push({ title: truncatedTitle, desc, mediaUrl: media.mediaUrl, mediaType: media.mediaType, mediaOrigin: media.mediaOrigin, sourceName: feed.name, sourceType: "rss", postKey, postDate: pubDate }); }); }
+                uniqueVideos.forEach(v => mediaUrls.push({ mediaUrl: v, mediaType: "video", mediaOrigin: `publisher-rss-${feed.name}`, sourcePage: link }));
+                uniqueImages.forEach(i => mediaUrls.push({ mediaUrl: i, mediaType: "image", mediaOrigin: `publisher-image-${feed.name}`, sourcePage: link }));
+                if (mediaUrls.length > 0) { mediaUrls.forEach(media => { items.push({ title: truncatedTitle, desc, mediaUrl: media.mediaUrl, mediaType: media.mediaType, mediaOrigin: media.mediaOrigin, sourcePage: link, sourceName: feed.name, sourceType: "rss", postKey, postDate: pubDate }); }); }
                 else { items.push({ title: truncatedTitle, desc, mediaUrl: null, mediaType: "none", sourceName: feed.name, sourceType: "rss", postKey, postDate: pubDate }); }
             }
         } catch (e) { }
@@ -532,7 +535,6 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     const packet: any[] = []; const seen = new Set<string>(); if (!item.postKey) return [];
     const samePost = candidates.filter(c => c.postKey === item.postKey);
     
-    // Сортируем так, чтобы видео было в самом начале
     const videos = samePost.filter(c => c.mediaType === "video");
     const images = samePost.filter(c => c.mediaType === "image");
     const ordered = [...videos, ...images];
@@ -543,10 +545,10 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     for (const c of ordered) {
         if (!c.mediaUrl || isTrashUrl(c.mediaUrl) || seen.has(c.mediaUrl)) continue;
         if (c.mediaType === "video") {
-            if (videoCount >= 1) continue; // Берем только 1 видео
+            if (videoCount >= 1) continue;
             videoCount++;
         } else if (c.mediaType === "image") {
-            if (imageCount >= 2) continue; // Берем максимум 2 картинки (в дополнение к видео)
+            if (imageCount >= 2) continue;
             imageCount++;
         }
         seen.add(c.mediaUrl); packet.push(c); 
@@ -584,7 +586,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v3.7: Запуск (Max Video Priority) ===");
+    console.log("=== ФАКТОР v3.9: Запуск (FULL CREDITS) ===");
     const nextPostAllowedAt = Number((await kv.get(["factor", "next_post_allowed_at"])).value || 0);
     const isCooldownActive = Date.now() < nextPostAllowedAt;
     if (isCooldownActive) { const waitMin = Math.ceil((nextPostAllowedAt - Date.now()) / 60000); console.log(`⏳ Пауза между обычными публикациями: ещё около ${waitMin} мин. Срочные новости проверяются без ожидания.`); }
@@ -663,7 +665,6 @@ async function run(): Promise<boolean> {
                 for (const mediaUrl of deepMedia.image) mixedCandidates.push({ ...item, mediaUrl, mediaType: "image", mediaOrigin: "publisher-image" });
                 mediaPacket = getMediaPacket(item, mixedCandidates);
             }
-            // Здесь убран блок с publisherVideoGap, который блокировал видео
             
             let post = (await kv.get(["factor", "formatted", rejectHash])).value as any;
             if (post) { console.log("♻️ Используем сохранённую редакторскую оценку."); } 
@@ -696,14 +697,7 @@ async function run(): Promise<boolean> {
                 console.log(`  📥 Скачиваем ${media.mediaType}...`);
                 let mediaBytes = await downloadBuffer(media.mediaUrl, media.mediaType === "video");
                 if (!mediaBytes) continue;
-                
-                // Накладываем логотип только на видео и картинки, если у них нет чужих логотипов
-                if (media.mediaType === "image") {
-                    mediaBytes = await applyBrandOverlay(mediaBytes);
-                } else if (media.mediaType === "video" && media.mediaOrigin === "publisher-rss-deep-video") {
-                     // Если видео из RSS и без логотипа — можно наложить, но это сложно для видео, оставляем как есть.
-                }
-
+                if (media.mediaType === "image") mediaBytes = await applyBrandOverlay(mediaBytes);
                 try { const token = await uploadToMax(mediaBytes, media.mediaType); if (token) uploaded.push({ token, type: media.mediaType }); } catch (e) { }
                 if (uploaded.length >= MEDIA_PACKET_MAX) break;
             }
@@ -717,10 +711,22 @@ async function run(): Promise<boolean> {
             let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
             if (post.insight) postHtml += `📌 <b>Что это значит для вас:</b>\n${escapeHtml(post.insight)}\n\n`;
             postHtml += `⚡️ <b>ФАКТОР</b> | ${post.hashtag}`;
-            const videoCredits = [...new Map(mediaPacket.filter((media: any) => media.mediaType === "video" && media.sourcePage).map((media: any) => [media.sourceName, media])).values()];
-            for (const media of videoCredits) { postHtml += `\n🎞️ Видео: <a href="${escapeHtml(media.sourcePage)}">${escapeHtml(media.sourceName || "Источник")}</a>`; } 
             
-            if (post.disclaimer) { if (post.is_fake) postHtml += `\n\n${post.disclaimer}`; else postHtml += `\n\n${escapeHtml(post.disclaimer)}`; }
+            // ЛОГИКА ПОДПИСИ ИСТОЧНИКОВ
+            const creditSet = new Map<string, string>();
+            for (const media of mediaPacket) {
+                if (media.sourcePage && media.sourceName) {
+                    creditSet.set(media.sourceName, media.sourcePage);
+                }
+            }
+            if (creditSet.size > 0) {
+                postHtml += "\n\n";
+                for (const [name, link] of creditSet) {
+                    postHtml += `🎞️ Медиа: <a href="${escapeHtml(link)}">${escapeHtml(name)}</a>\n`;
+                }
+            }
+            
+            if (post.disclaimer) { if (post.is_fake) postHtml += `\n${post.disclaimer}`; else postHtml += `\n${escapeHtml(post.disclaimer)}`; }
 
             const sent = await sendPostToMax(postHtml, uploaded);
             if (sent) {
