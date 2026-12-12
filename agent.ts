@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v4.0 - VIDEO PRIORITY + SMART CREDITS)
+// MAX NEWS AGENT — «ФАКТОР» (v4.1 - SMART CREDITS + VIDEO ONLY)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -586,7 +586,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v4.0: Запуск (Max Video Priority) ===");
+    console.log("=== ФАКТОР v4.1: Запуск (Smart Credits) ===");
     const nextPostAllowedAt = Number((await kv.get(["factor", "next_post_allowed_at"])).value || 0);
     const isCooldownActive = Date.now() < nextPostAllowedAt;
     if (isCooldownActive) { const waitMin = Math.ceil((nextPostAllowedAt - Date.now()) / 60000); console.log(`⏳ Пауза между обычными публикациями: ещё около ${waitMin} мин. Срочные новости проверяются без ожидания.`); }
@@ -698,7 +698,6 @@ async function run(): Promise<boolean> {
                 let mediaBytes = await downloadBuffer(media.mediaUrl, media.mediaType === "video");
                 if (!mediaBytes) continue;
                 
-                // Накладываем логотип только на картинки
                 if (media.mediaType === "image") {
                     mediaBytes = await applyBrandOverlay(mediaBytes);
                 }
@@ -717,22 +716,14 @@ async function run(): Promise<boolean> {
             if (post.insight) postHtml += `📌 <b>Что это значит для вас:</b>\n${escapeHtml(post.insight)}\n\n`;
             postHtml += `⚡️ <b>ФАКТОР</b> | ${post.hashtag}`;
             
-            // ЛОГИКА ПОДПИСИ: добавляем ТОЛЬКО если медиа было взято как есть (без нашего логотипа)
-            const creditSet = new Map<string, string>();
-            for (const media of mediaPacket) {
-                // Если это видео, или картинка с которой не сняли логотип
-                if (media.sourcePage && media.sourceName) {
-                    creditSet.set(media.sourceName, media.sourcePage);
-                }
-            }
-            if (creditSet.size > 0) {
-                postHtml += "\n\n";
-                for (const [name, link] of creditSet) {
-                    postHtml += `🎞️ Медиа: <a href="${escapeHtml(link)}">${escapeHtml(name)}</a>\n`;
-                }
+            // ЛОГИКА ПОДПИСИ: добавляем ТОЛЬКО если медиа было взято как есть (видео или картинки без нашего логотипа)
+            // Но мы не знаем, есть ли логотип. Поэтому ставим подпись только для ВИДЕО.
+            const videoCredit = mediaPacket.find((m: any) => m.mediaType === "video" && m.sourcePage);
+            if (videoCredit) {
+                postHtml += `\n\n🎞️ Видео: <a href="${escapeHtml(videoCredit.sourcePage)}">${escapeHtml(videoCredit.sourceName || "Источник")}</a>`;
             }
             
-            if (post.disclaimer) { if (post.is_fake) postHtml += `\n${post.disclaimer}`; else postHtml += `\n${escapeHtml(post.disclaimer)}`; }
+            if (post.disclaimer) { if (post.is_fake) postHtml += `\n\n${post.disclaimer}`; else postHtml += `\n\n${escapeHtml(post.disclaimer)}`; }
 
             const sent = await sendPostToMax(postHtml, uploaded);
             if (sent) {
