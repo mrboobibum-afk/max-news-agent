@@ -746,7 +746,7 @@ async function fetchRssFeeds(): Promise<any[]> {
                         items.push({ title: truncatedTitle, desc, mediaUrl: media.mediaUrl, mediaType: media.mediaType, sourceName: feed.name, sourceType: "rss", mediaOrigin: media.mediaType === "video" ? "publisher-rss-video" : "publisher-image", sourcePage: link, postKey, postDate: pubDate });
                     });
                 } else {
-                    items.push({ title: truncatedTitle, desc, mediaUrl: null, mediaType: "none", sourceName: feed.name, sourceType: "rss", postKey, postDate: pubDate });
+                    items.push({ title: truncatedTitle, desc, mediaUrl: null, mediaType: "none", sourceName: feed.name, sourceType: "rss", sourcePage: link, postKey, postDate: pubDate });
                 }
             }
         } catch (e) { }
@@ -1315,6 +1315,9 @@ async function run(): Promise<boolean> {
             const officialVideo = await fetchNasaVideo(item);
             if (officialVideo) mixedCandidates.push(officialVideo);
             let mediaPacket = getMediaPacket(item, mixedCandidates);
+            if (item.sourceType === "rss" && item.sourcePage && mediaPacket.length === 0) {
+                console.log(`  🔎 Ищем медиа на странице источника: ${item.sourceName}`);
+            }
             // Для отобранной RSS-новости отдельно ищем встроенное видео на странице источника,
             // даже если у неё уже есть картинка. Не обходим таким образом все RSS-материалы подряд.
             if (item.sourceType === "rss" && item.sourcePage && !mediaPacket.some((m: any) => m.mediaType === "video")) {
