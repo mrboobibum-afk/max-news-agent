@@ -857,7 +857,9 @@ ${cleanDesc}
                         if (match) {
                             const parsed = JSON.parse(match[0]);
                             if (parsed.is_absurd) {
-                                console.log(`❌ ИИ отклонил новость (старье/бред/реклама/пустое ЧП).`);
+                                console.log(`❌ ИИ отклонил мусор/рекламу; материал сохранён от повторной обработки на 12 часов.`);
+                                const rejectedHash = await getTextHash(title + " " + desc);
+                                await kv.set(["factor", "rejected", rejectedHash], true, { expireIn: 12 * 60 * 60 * 1000 });
                                 return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
                             }
                             llmResult = parsed;
@@ -1241,10 +1243,11 @@ async function run(): Promise<boolean> {
                 console.log("🔥 ЭПИЧЕСКАЯ НОВОСТЬ (Важность 10). Игнорируем задержки!");
             }
 
-            if (finalImportance < MIN_IMPORTANCE) { 
-                console.log(`❌ Пропуск: важность ${finalImportance} < ${MIN_IMPORTANCE}.`);
-                skippedImportance++; 
-                continue; 
+            if (finalImportance < MIN_IMPORTANCE) {
+                console.log(`❌ Пропуск: важность ${finalImportance} < ${MIN_IMPORTANCE}; повторная обработка отложена на 12 часов.`);
+                await kv.set(["factor", "rejected", rejectHash], true, { expireIn: 12 * 60 * 60 * 1000 });
+                skippedImportance++;
+                continue;
             }
 
             // Случайный стоковый видеоряд не подставляем: только медиа, связанное с исходной публикацией или официальным архивом.
