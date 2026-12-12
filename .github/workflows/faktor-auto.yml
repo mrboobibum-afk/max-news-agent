@@ -30,7 +30,6 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANYMODEL_API_KEY: ${{ secrets.ANYMODEL_API_KEY }}
           CHEAPDEV_API_KEY: ${{ secrets.CHEAPDEV_API_KEY }} # 🚀 ДОБАВЛЕНА ЭТА СТРОКА
-          DVIDS_API_KEY: ${{ secrets.DVIDS_API_KEY }}
         run: deno run -A --unsafely-ignore-certificate-errors=platform-api2.max.ru agent.ts
 
       - name: Commit final state
