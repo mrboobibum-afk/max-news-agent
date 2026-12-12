@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v3.1 - PRYAMOY EFIR + DATE FILTER)
+// MAX NEWS AGENT — «ФАКТОР» (v3.2 - PRYAMOY EFIR FINAL)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -69,7 +69,6 @@ const BORING_TOPICS = [
     /(?:прямо\s+сейчас|в\s+эфире|радио|трансляци|стрим|смотрите|включайте)/i, /(?:сесси[яи]|форум|круглый\s+стол|конференци[яи]|совещани[ея]|заседани[ея]|брифинг)/i, /(?:рэц|экспортер|клиентск|госуслуг|росреестр)/i, /(?:гороскоп|погода|курс\s+валют|скидк|выходн)/i, /(?:запускаем|представляем)\s+(?:карту|сервис|бот|приложение|проект)/i, /(?:наш|этот)\s+(?:телеграм[- ]?канал|канал|проект)\s+(?:представля|запуска|открыва)/i, /мини[- ]?приложени/i, /подписывайтесь\s+(?:на|по)/i, /переходите\s+по\s+ссылк/i, /промокод/i, /спецпредложени/i, /реклама\s*[.:!]/i, /партнёрск(?:ий|ого)\s+материал/i, /(?:розыгрыш|разыгрыва|разыграем|приз[ыа]\b|выиграй|выиграть|конкурс|мерч|участвуй|призы\s+ждут|что\s+разыгрываем)/i, /^(?:новые|последние|свежие)\s+данные/i, /(?:по\s+ситуации|текущие\s+события|актуальные\s+события|по\s+последним\s+данным)/i, /(?:исторический\s+лот|на\s+аукционе\s+за\s+рекордную|аукционный\s+дом\s+опубликовал)/i, /(?:теперь\s+доступен\s+в\s+новом|расширяет\s+присутствие|платформа\s+становится\s+каналом|запускает\s+официальное\s+вещание)/i, /(?:продолжение\s+следует|читать\s+далее|часть\s+\d|подробности\s+на\s+сайте|источник\s+сообщает)/i, /^(?:друзья|ребята|дорогие\s+подписчики|всем\s+привет|увидела\s+интересное|увидел\s+интересное|нашел\s+интересное)/i, /(?:хачатурян|сестры\s+хачатурян)/i, /(?:дело\s+сестер|убийство\s+отца)/i, /(?:реквизиты|сбор\s+(?:средств|на)|номер\s+карты|перевод\s+на\s+карту|по\s+сбп|сбербанк|\bсбер\b|альфа-?банк|\bвтб\b|тинькофф)/i, /(?:\b\d{16}\b|\b\d{4}\s\d{4}\s\d{4}\s\d{4}\b|\(сбер|\(альфа|\(втб)/i, /(?:связь\s+и\s+отчеты|телеграм[- ]?канале|канале\s+в\s+макс|переходите\s+в|подписывайтесь\s+на\s+канал|t\.me)/i, /(?:сбор\s+на\s+пикапы|сбор\s+на\s+технику|автоколонна|тулели|помощь\s+подразделениям)/i, /(?:запустился\s+в|запуск\s+в|вышло\s+в\s+экосистему|новая\s+площадка|крупнейшее\s+деловое\s+медиа|адаптирован\s+под\s+формат|пуш-уведомления|эксклюзивные\s+разборы|читай\s+в\s+чатах)/i, /(?:запуск\s+(?:бота|канала|сервиса|приложения)|представляем\s+вашему\s+вниманию|пресс-релиз)/i, /(?:спортплатформа|в\s+один\s+клик|найти\s+команду|записаться\s+на\s+тренировку|протестировано\s+российскими\s+спортсменами)/i, /(?:информация\s+подтверждена\s+официальным\s+пресс-сообщением|подтверждает\s+оперативность)/i
 ];
 
-// Функция проверки на старые даты (например, "9 декабря")
 function isOldNews(title: string, desc: string): boolean {
     const text = `${title || ""} ${desc || ""}`.toLowerCase();
     const months = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
@@ -79,11 +78,8 @@ function isOldNews(title: string, desc: string): boolean {
         const day = parseInt(match[1]);
         const monthName = match[2].toLowerCase();
         const month = months.indexOf(monthName);
-        // Если день и месяц совпадают с сегодняшними — всё ок
         if (day === CURRENT_DAY && month === CURRENT_MONTH) return false;
-        // Если в тексте есть "сегодня" или "вчера" — тоже ок
         if (text.includes("сегодня") || text.includes("вчера")) return false;
-        // Иначе считаем новость старой
         return true;
     }
     return false;
@@ -111,7 +107,7 @@ function getCandidatePriority(item: any): number {
     if (/(?:президент|правительств|государственн(?:ая|ое) дума|совет федерац|минфин|центробанк|цб рф|кремль|министерств|официально объявил|вступает в силу|подписал закон)/i.test(text)) score += 35;
     if (/(?:санкц|ключев(?:ая|ую) ставк|инфляц|курс рубл|нефть|газ|мобилизац|переговор|международн(?:ая|ые) соглашен|запуск.*спутник|масштабн.*сбой)/i.test(text)) score += 20;
     if (isMilitaryTopic(item.title, item.desc)) score += 8;
-    if (item.mediaType === "video") score += 2;
+    if (item.mediaType === "video") score += 5;
     else if (item.mediaType === "image") score += 1;
     return score;
 }
@@ -304,7 +300,7 @@ async function extractMediaFromUrl(url: string): Promise<{ video: string[], imag
             const r = await fetch(fetchUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(15000) });
             if (!r.ok) continue;
             const html = await r.text();
-            const vMatches = [...html.matchAll(/<video[^>]+src=["']([^"']+)["']/gi), ...html.matchAll(/<source[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]);
+            const vMatches = [...html.matchAll(/<video[^>]+src=["']([^"']+)["']/gi), ...html.matchAll(/<source[^>]+src=["']([^"']+)["']/gi), ...html.matchAll(/<meta[^>]+property=["']og:video["'][^>]+content=["']([^"']+)["']/gi)].map(m => m[1]);
             res.video = [...new Set(vMatches)].filter(u => !isTrashUrl(u));
             const iframeMatches = [...html.matchAll(/<iframe[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]);
             for (const iframeSrc of iframeMatches) {
@@ -407,10 +403,10 @@ async function formatNewsPost(title: string, desc: string, lastTag: string): Pro
 ${cleanDesc}
 
 ПРАВИЛА:
-1. is_absurd — true ТОЛЬКО при полном бреде, сборе денег/реквизитах, явной рекламе, ИЛИ если это архивная/старая новость (в тексте упоминаются события давностью более 1-2 дней). Не считай новость мусором из-за краткости или локальности.
+1. is_absurd — true ТОЛЬКО при полном бреде, сборе денег/реквизитах, явной рекламе, ИЛИ если это архивная/старая новость. Не считай новость мусором из-за краткости или локальности.
 2. is_fake — true только при явных признаках опровержения.
 3. headline — точный заголовок до 9 слов, допускается один эмодзи (⚡️, 📍, 📊, 💰, 🌍, ⚠️, 🚨). Без многоточий.
-4. body — короткая новостная публикация. Основной формат: 1-2 коротких предложения (100-220 знаков). Если событие крупное — до 3-4 предложений. Сразу сообщи, что произошло, и добавь главную конкретику (место, цифру, решение). Не пересказывай всю статью. Не пиши даты, если они не сегодняшние.
+4. body — короткая новостная публикация. Основной формат: 1-2 коротких предложения (100-220 знаков). Если в исходнике есть конкретика (какие страны, какие сроки, кто именно), ОБЯЗАТЕЛЬНО добавь эти детали. Не пиши общие фразы («подвели итоги», «обсудили планы»). Пиши: кто, что сделал, где, когда. Максимум 4 предложения. Не пересказывай всю статью.
 5. Каждый абзац начинай с одного уместного маркера: 📍, 📊, 💰, ⚡️, 🛡, 💊 или 🌍. Короткой новости достаточно одного маркера. Один абзац — один новый факт.
 6. insight — ОСТАВЬ ПУСТЫМ (""). Нам не нужен блок "Что это значит для вас".
 7. importance — от 1 до 10. (9-10 — теракты, войны, ЧП; 7-8 — важная политика/экономика; 5-6 — технологии, наука, общество; 3-4 — локальные события).
@@ -524,9 +520,22 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     const publisherVideos = samePost.filter(c => c.mediaType === "video" && c.mediaOrigin?.startsWith("publisher-"));
     const imgs = samePost.filter(c => c.mediaType === "image");
     const ordered = [...officialVideos, ...publisherVideos, ...imgs];
+    
+    // Оставляем максимум 1 видео ИЛИ максимум 2 картинки
+    let videoCount = 0;
+    let imageCount = 0;
+    
     for (const c of ordered) {
         if (!c.mediaUrl || isTrashUrl(c.mediaUrl) || seen.has(c.mediaUrl)) continue;
-        seen.add(c.mediaUrl); packet.push(c); if (packet.length >= MEDIA_PACKET_MAX) break;
+        if (c.mediaType === "video") {
+            if (videoCount >= 1) continue; // Берем только 1 видео
+            videoCount++;
+        } else if (c.mediaType === "image") {
+            if (videoCount > 0) continue; // Если есть видео, картинки не нужны
+            if (imageCount >= 2) continue; // Иначе берем только 2 картинки
+            imageCount++;
+        }
+        seen.add(c.mediaUrl); packet.push(c); 
     }
     return packet;
 }
@@ -561,7 +570,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v3.1: Запуск (Direct Style + Date Filter) ===");
+    console.log("=== ФАКТОР v3.2: Запуск (Direct Style + Date Filter) ===");
     const nextPostAllowedAt = Number((await kv.get(["factor", "next_post_allowed_at"])).value || 0);
     const isCooldownActive = Date.now() < nextPostAllowedAt;
     if (isCooldownActive) { const waitMin = Math.ceil((nextPostAllowedAt - Date.now()) / 60000); console.log(`⏳ Пауза между обычными публикациями: ещё около ${waitMin} мин. Срочные новости проверяются без ожидания.`); }
@@ -615,9 +624,7 @@ async function run(): Promise<boolean> {
             processedInThisCycle.add(candidateKey);
 
             if (isGibberish(item.title) || isGibberish(item.desc)) { resolvedQueueKeys.add(item.postKey || item.title); skippedDup++; continue; }
-            // Проверка на старую дату
             if (isOldNews(item.title, item.desc)) { console.log("⏭️ Пропуск: обнаружена старая дата в тексте."); resolvedQueueKeys.add(candidateKey); skippedPromo++; continue; }
-            
             if (isObviousLowValueOrPromo(item.title, item.desc)) { console.log("⏭️ Пропуск: короткий мусор или продвижение."); resolvedQueueKeys.add(candidateKey); skippedPromo++; continue; }
             const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(item.title)))).map(b => b.toString(16).padStart(2, "0")).join("");
             if ((await kv.get(["factor", "pub", hash])).value) { resolvedQueueKeys.add(item.postKey || item.title); skippedDup++; continue; }
