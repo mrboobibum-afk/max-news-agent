@@ -135,7 +135,16 @@ const NEWS_FEEDS = [
     { name: "TechInsider", url: "https://techinsider.ru/rss/" },
     { name: "Лайфхакер", url: "https://lifehacker.ru/feed/" },
     { name: "Мотор", url: "https://motor.ru/rss/news" },
-    { name: "РБК Стиль", url: "https://style.rbc.ru/rss" }
+    { name: "РБК Стиль", url: "https://style.rbc.ru/rss" },
+    // Дополнительное международное и региональное покрытие: в RSS этих редакций
+    // часто присутствуют собственные фото, видеоссылки и страницы с видеоплеерами.
+    { name: "N1 Serbia", url: "https://n1info.rs/feed/" },
+    { name: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml" },
+    { name: "Deutsche Welle", url: "https://rss.dw.com/rdf/rss-en-all" },
+    { name: "Euronews", url: "https://www.euronews.com/rss" },
+    { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml" },
+    { name: "Sky News World", url: "https://feeds.skynews.com/feeds/rss/world.xml" },
+    { name: "France 24", url: "https://www.france24.com/en/rss" }
 ];
 
 const BORING_TOPICS = [
@@ -537,58 +546,70 @@ function simpleHash(str: string): string {
     return Math.abs(h).toString(36);
 }
 
+function resolveMediaUrl(raw: string, pageUrl: string): string {
+    try { return new URL(raw.replace(/&amp;/g, "&"), pageUrl).toString(); } catch { return ""; }
+}
+
 async function extractMediaFromUrl(url: string): Promise<{ video: string[], image: string[] }> {
     const res = { video: [] as string[], image: [] as string[] };
     if (!url) return res;
-    
-    const proxies = [
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
-        `https://corsproxy.io/?${encodeURIComponent(url)}`,
-        url 
-    ];
+    const fetchTargets = [url, `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`];
 
-    for (const fetchUrl of proxies) {
+    for (const fetchUrl of fetchTargets) {
         try {
-            const r = await fetch(fetchUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(15000) });
+            const r = await fetch(fetchUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(12000) });
             if (!r.ok) continue;
             const html = await r.text();
+            const baseUrl = url;
+            const videoCandidates: string[] = [];
+            const imageCandidates: string[] = [];
 
-            const vMatches = [
-                ...html.matchAll(/<video[^>]+src=["']([^"']+)["']/gi),
-                ...html.matchAll(/<source[^>]+src=["']([^"']+)["']/gi)
-            ].map(m => m[1]);
-            
-            res.video = [...new Set(vMatches)].filter(u => !isTrashUrl(u));
+            // HTML5 players, including lazy-loaded publisher players.
+            for (const re of [
+                /<(?:video|source)\\b[^>]*?\\b(?:src|data-src)=["']([^"']+)["']/gi,
+                /<(?:video|source)\\b[^>]*?\\bposter=["']([^"']+)["']/gi
+            ]) {
+                for (const m of html.matchAll(re)) {
+                    const value = resolveMediaUrl(m[1], baseUrl);
+                    if (value) (re.source.includes("poster") ? imageCandidates : videoCandidates).push(value);
+                }
+            }
 
-            const iframeMatches = [...html.matchAll(/<iframe[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]);
-            for (const iframeSrc of iframeMatches) {
+            // OpenGraph, Twitter and common JSON-LD metadata used by news publishers.
+            for (const m of html.matchAll(/<meta[^>]+(?:property|name)=["'](?:og:video(?::url)?|twitter:player:stream)["'][^>]+content=["']([^"']+)["']/gi)) {
+                const value = resolveMediaUrl(m[1], baseUrl); if (value) videoCandidates.push(value);
+            }
+            for (const m of html.matchAll(/["'](?:contentUrl|embedUrl)["']\\s*:\\s*["']([^"']+)["']/gi)) {
+                const value = resolveMediaUrl(m[1].replace(/\\\\\\//g, "/"), baseUrl);
+                if (value && /(?:\\.mp4|\\.m3u8|video|player)/i.test(value)) videoCandidates.push(value);
+            }
+            for (const m of html.matchAll(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/gi)) {
+                const value = resolveMediaUrl(m[1], baseUrl); if (value) imageCandidates.push(value);
+            }
+
+            // Inspect only a few embedded player pages; never crawl an entire site.
+            const iframeUrls = [...html.matchAll(/<iframe[^>]+src=["']([^"']+)["']/gi)]
+                .map(m => resolveMediaUrl(m[1], baseUrl)).filter(Boolean).slice(0, 3);
+            for (const iframeUrl of iframeUrls) {
                 try {
-                    const iframeUrl = iframeSrc.startsWith("//") ? `https:${iframeSrc}` : iframeSrc;
-                    const ir = await fetch(iframeUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(10000) });
-                    if (ir.ok) {
-                        const iframeHtml = await ir.text();
-                        const iframeVideos = [
-                            ...iframeHtml.matchAll(/<video[^>]+src=["']([^"']+)["']/gi),
-                            ...iframeHtml.matchAll(/<source[^>]+src=["']([^"']+)["']/gi)
-                        ].map(m => m[1]);
-                        res.video.push(...iframeVideos.filter(u => !isTrashUrl(u)));
+                    const ir = await fetch(iframeUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(7000) });
+                    if (!ir.ok) continue;
+                    const iframeHtml = await ir.text();
+                    for (const m of iframeHtml.matchAll(/<(?:video|source)\\b[^>]*?\\b(?:src|data-src)=["']([^"']+)["']/gi)) {
+                        const value = resolveMediaUrl(m[1], iframeUrl); if (value) videoCandidates.push(value);
                     }
-                } catch (e) { }
+                    for (const m of iframeHtml.matchAll(/<meta[^>]+(?:property|name)=["'](?:og:video(?::url)?|twitter:player:stream)["'][^>]+content=["']([^"']+)["']/gi)) {
+                        const value = resolveMediaUrl(m[1], iframeUrl); if (value) videoCandidates.push(value);
+                    }
+                } catch { }
             }
 
-            const mainImgMatch = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/gi);
-            if (mainImgMatch) {
-                const imgs = mainImgMatch.map(m => {
-                    const match = m.match(/content=["']([^"']+)["']/i);
-                    return match ? match[1] : "";
-                }).filter(Boolean).filter(u => !isTrashUrl(u));
-                res.image = [...new Set(imgs)];
-            }
-
-            if (res.video.length > 0 || res.image.length > 0) {
-                break;
-            }
-        } catch (e) { }
+            res.video = [...new Set([...res.video, ...videoCandidates])]
+                .filter(u => !isTrashUrl(u) && /^(https?:)?\\/\\//i.test(u) && /(?:\\.mp4|\\.m3u8|\\.mov)(?:[?#]|$)|(?:video|stream|player)/i.test(u));
+            res.image = [...new Set([...res.image, ...imageCandidates])]
+                .filter(u => !isTrashUrl(u) && /^(https?:)?\\/\\//i.test(u));
+            if (res.video.length > 0 || res.image.length > 0) break;
+        } catch { }
     }
     return res;
 }
