@@ -1042,6 +1042,98 @@ async function fetchPexelsVideo(item: any, title: string): Promise<any | null> {
     }
 }
 
+
+function mediaTokens(value: string): Set<string> {
+    return new Set(String(value || "").toLowerCase().replace(/[^a-zа-яё0-9]+/gi, " ")
+        .split(/\s+/).filter(w => w.length >= 4 && !/^(новости|сообщили|заявил|сегодня|вчера|россия|сша|после|стало|известно)$/.test(w)));
+}
+
+function mediaRelevance(newsText: string, mediaText: string): number {
+    const a = mediaTokens(newsText);
+    const b = mediaTokens(mediaText);
+    if (!a.size || !b.size) return 0;
+    let hits = 0;
+    for (const word of a) if (b.has(word)) hits++;
+    return hits;
+}
+
+function officialMediaQuery(text: string): { query: string; source: "nasa" | "dvids" } | null {
+    const rules: Array<[RegExp, string, "nasa" | "dvids"]> = [
+        [/(?:космос|ракета|спутник|астронавт|наса|луна|марс|телескоп|орбита|космическ)/i, "space mission", "nasa"],
+        [/(?:ураган|шторм|наводнен|пожар|землетряс|извержен|климат|ледник|океан)/i, "earth observation", "nasa"],
+        [/(?:армия|военн|вооруж|учения|флот|авиац|военнослужащ|пентагон|минобороны|боев)/i, "military operation", "dvids"],
+        [/(?:корабл|эсмин|авианос|морск.*сил|военно-морск)/i, "naval operations", "dvids"],
+        [/(?:самолет|авиац|вертолет|истребител|воен.*авиац)/i, "military aviation", "dvids"]
+    ];
+    for (const [pattern, query, source] of rules) if (pattern.test(text)) return { query, source };
+    return null;
+}
+
+async function fetchNasaVideo(item: any): Promise<any | null> {
+    const topic = officialMediaQuery(item.title + " " + item.desc);
+    if (!topic || topic.source !== "nasa") return null;
+    try {
+        const searchUrl = \`https://images-api.nasa.gov/search?q=\${encodeURIComponent(topic.query)}&media_type=video&page_size=8\`;
+        const searchRes = await fetch(searchUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(12000) });
+        if (!searchRes.ok) return null;
+        const searchData = await searchRes.json();
+        const results = searchData?.collection?.items || [];
+        const ranked = results.map((entry: any) => {
+            const meta = entry?.data?.[0] || {};
+            return { entry, meta, score: mediaRelevance(item.title + " " + item.desc, [meta.title, meta.description, ...(meta.keywords || [])].join(" ")) };
+        }).filter((x: any) => x.meta.media_type === "video" && x.meta.nasa_id && x.score >= 2)
+          .sort((a: any, b: any) => b.score - a.score);
+        if (!ranked.length) return null;
+        const chosen = ranked[0];
+        const manifestRes = await fetch(\`https://images-api.nasa.gov/asset/\${encodeURIComponent(chosen.meta.nasa_id)}\`, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(12000) });
+        if (!manifestRes.ok) return null;
+        const manifest = await manifestRes.json();
+        const files = (manifest?.collection?.items || []).map((x: any) => x.href).filter((u: string) => typeof u === "string" && /\.(mp4|mov)(?:[?#]|$)/i.test(u));
+        const mediaUrl = files.find((u: string) => /\.mp4(?:[?#]|$)/i.test(u)) || files[0];
+        if (!mediaUrl) return null;
+        return { mediaUrl, mediaType: "video", sourceName: "NASA", sourceType: "official", mediaOrigin: "nasa", sourcePage: \`https://images.nasa.gov/details/\${encodeURIComponent(chosen.meta.nasa_id)}\`, postKey: item.postKey, postDate: item.postDate };
+    } catch (e: any) {
+        console.log(\`  ⚠️ NASA media search: \${e.message}\`);
+        return null;
+    }
+}
+
+async function fetchDvidsVideo(item: any): Promise<any | null> {
+    const apiKey = Deno.env.get("DVIDS_API_KEY");
+    const topic = officialMediaQuery(item.title + " " + item.desc);
+    if (!apiKey || !topic || topic.source !== "dvids") return null;
+    try {
+        const searchUrl = \`https://api.dvidshub.net/search?q=\${encodeURIComponent(topic.query)}&type=video&max_results=10&sort=publishdate&sortdir=desc&api_key=\${encodeURIComponent(apiKey)}\`;
+        const searchRes = await fetch(searchUrl, { headers: { "User-Agent": USER_AGENT, "Accept": "application/json" }, signal: AbortSignal.timeout(12000) });
+        if (!searchRes.ok) {
+            console.log(\`  ⚠️ DVIDS API: HTTP \${searchRes.status}\`);
+            return null;
+        }
+        const searchData = await searchRes.json();
+        const results = searchData?.results || [];
+        const ranked = results.map((entry: any) => ({
+            entry,
+            score: mediaRelevance(item.title + " " + item.desc, [entry.title, entry.short_description, entry.keywords].join(" "))
+        })).filter((x: any) => x.entry?.type === "video" && x.entry?.id && x.score >= 2)
+          .sort((a: any, b: any) => b.score - a.score);
+        if (!ranked.length) return null;
+        const chosen = ranked[0].entry;
+        const assetRes = await fetch(\`https://api.dvidshub.net/asset?id=\${encodeURIComponent(chosen.id)}&api_key=\${encodeURIComponent(apiKey)}\`, { headers: { "User-Agent": USER_AGENT, "Accept": "application/json" }, signal: AbortSignal.timeout(12000) });
+        if (!assetRes.ok) return null;
+        const assetData = await assetRes.json();
+        const asset = assetData?.results || {};
+        const files = Array.isArray(asset.files) ? asset.files : [];
+        const preferred = files.filter((x: any) => x.src && x.type === "video/mp4").sort((a: any, b: any) => (b.width || 0) - (a.width || 0));
+        const mediaUrl = preferred.find((x: any) => x.width >= 1280 && x.width <= 1920)?.src || preferred[0]?.src;
+        if (!mediaUrl) return null;
+        const credit = Array.isArray(asset.credit) ? asset.credit.map((x: any) => x.name).filter(Boolean).join(", ") : String(asset.credit || "");
+        return { mediaUrl, mediaType: "video", sourceName: credit ? \`DVIDS / \${credit}\` : "DVIDS", sourceType: "official", mediaOrigin: "dvids", sourcePage: asset.url || chosen.url, postKey: item.postKey, postDate: item.postDate };
+    } catch (e: any) {
+        console.log(\`  ⚠️ DVIDS media search: \${e.message}\`);
+        return null;
+    }
+}
+
 function getMediaPacket(item: any, candidates: any[]): any[] {
     const packet: any[] = [];
     const seen = new Set<string>();
@@ -1167,7 +1259,18 @@ async function run(): Promise<boolean> {
 
             console.log("\nОбработка: " + item.title);
 
+            const officialVideo = await fetchNasaVideo(item) || await fetchDvidsVideo(item);
+            if (officialVideo) mixedCandidates.push(officialVideo);
             let mediaPacket = getMediaPacket(item, mixedCandidates);
+            const hasOfficialVideo = mediaPacket.some((m: any) => m.mediaOrigin === "nasa" || m.mediaOrigin === "dvids");
+            const publisherVideoGap = Number((await kv.get(["factor", "publisher_video_gap"])).value ?? 4);
+            const lastPublisherSource = (await kv.get(["factor", "publisher_video_source"])).value || {};
+            mediaPacket = mediaPacket.filter((m: any) => {
+                if (!m.mediaOrigin?.startsWith("publisher-") || m.mediaType !== "video") return true;
+                if (hasOfficialVideo || publisherVideoGap < 4) return false;
+                const lastUsed = Number(lastPublisherSource[m.sourceName] || 0);
+                return Date.now() - lastUsed >= 24 * 60 * 60 * 1000;
+            });
             const post = await formatNewsPost(item.title, item.desc, lastPublishedTag);
 
             if (!post.headline || !post.body || post.body.length < 30) { 
@@ -1270,6 +1373,14 @@ async function run(): Promise<boolean> {
                 published++;
                 
                 await kv.set(["factor", "last_post_time"], Date.now());
+                const publisherVideo = mediaPacket.find((m: any) => m.mediaType === "video" && m.mediaOrigin?.startsWith("publisher-"));
+                const gap = Number((await kv.get(["factor", "publisher_video_gap"])).value ?? 4);
+                await kv.set(["factor", "publisher_video_gap"], publisherVideo ? 0 : Math.min(gap + 1, 100), { expireIn: HISTORY_TTL_MS });
+                if (publisherVideo) {
+                    const used = (await kv.get(["factor", "publisher_video_source"])).value || {};
+                    used[publisherVideo.sourceName] = Date.now();
+                    await kv.set(["factor", "publisher_video_source"], used, { expireIn: HISTORY_TTL_MS });
+                }
                 await kv.set(["factor", "last_tag"], post.hashtag);
                 
                 await kv.set(["factor", "pub", hash], true, { expireIn: HISTORY_TTL_MS });
