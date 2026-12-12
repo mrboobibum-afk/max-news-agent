@@ -953,10 +953,10 @@ ${cleanDesc}
 
             if (!bodyStr || bodyStr.trim().length < 12) {
                 // Резерв: кратко пересказываем только исходный текст, без добавления новых фактов.
-                const sourceFallback = sanitizeRawText(desc).replace(/\\s+/g, " ").trim();
+                const sourceFallback = sanitizeRawText(desc).replace(/\s+/g, " ").trim();
                 const fallbackText = sourceFallback.length >= 20 ? sourceFallback : sanitizeRawText(title).trim();
                 if (fallbackText.length >= 20) {
-                    bodyStr = "📍 " + fallbackText.slice(0, 420).replace(/[\\s,;:—-]+$/, "") + ".";
+                    bodyStr = "📍 " + fallbackText.slice(0, 420).replace(/[\s,;:—-]+$/, "") + ".";
                     console.log("🛟 Использован безопасный fallback: краткий текст собран из исходного материала.");
                 }
             }
