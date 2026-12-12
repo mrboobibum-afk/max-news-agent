@@ -614,7 +614,7 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
 
                 if (mediaUrls.length > 0) {
                     mediaUrls.forEach(media => {
-                        liveItems.push({ title: truncatedTitle, desc: sanitized, mediaUrl: media.mediaUrl, mediaType: media.mediaType, sourceName: ch, sourceType: "tg", postKey, postDate: postDate || 0 });
+                        liveItems.push({ title: truncatedTitle, desc: sanitized, mediaUrl: media.mediaUrl, mediaType: media.mediaType, sourceName: ch, sourceType: "tg", mediaOrigin: media.mediaType === "video" ? "publisher-channel-video" : "publisher-image", sourcePage: `https://t.me/${postKey}`, postKey, postDate: postDate || 0 });
                     });
                 } else {
                     liveItems.push({ title: truncatedTitle, desc: sanitized, mediaUrl: null, mediaType: "none", sourceName: ch, sourceType: "tg", postKey, postDate: postDate || 0 });
@@ -679,7 +679,7 @@ async function fetchRssFeeds(): Promise<any[]> {
 
                 if (mediaUrls.length > 0) {
                     mediaUrls.forEach(media => {
-                        items.push({ title: truncatedTitle, desc, mediaUrl: media.mediaUrl, mediaType: media.mediaType, sourceName: feed.name, sourceType: "rss", postKey, postDate: pubDate });
+                        items.push({ title: truncatedTitle, desc, mediaUrl: media.mediaUrl, mediaType: media.mediaType, sourceName: feed.name, sourceType: "rss", mediaOrigin: media.mediaType === "video" ? "publisher-rss-video" : "publisher-image", sourcePage: link, postKey, postDate: pubDate });
                     });
                 } else {
                     items.push({ title: truncatedTitle, desc, mediaUrl: null, mediaType: "none", sourceName: feed.name, sourceType: "rss", postKey, postDate: pubDate });
@@ -1048,9 +1048,10 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     if (!item.postKey) return [];
     const samePost = candidates.filter(c => c.postKey === item.postKey);
     
-    const vids = samePost.filter(c => c.mediaType === "video");
+    const officialVideos = samePost.filter(c => c.mediaType === "video" && (c.mediaOrigin === "nasa" || c.mediaOrigin === "dvids"));
+    const publisherVideos = samePost.filter(c => c.mediaType === "video" && c.mediaOrigin?.startsWith("publisher-"));
     const imgs = samePost.filter(c => c.mediaType === "image");
-    const ordered = [...vids, ...imgs];
+    const ordered = [...officialVideos, ...publisherVideos, ...imgs];
 
     for (const c of ordered) {
         if (!c.mediaUrl || isTrashUrl(c.mediaUrl)) continue;
@@ -1194,11 +1195,7 @@ async function run(): Promise<boolean> {
                 continue; 
             }
 
-            // Pexels вызывается только после редакторской, рекламной и пороговой фильтрации.
-            if (!mediaPacket.some((media: any) => media.mediaType === "video")) {
-                const stockVideo = await fetchPexelsVideo(item, post.headline || item.title);
-                if (stockVideo) mediaPacket = [stockVideo, ...mediaPacket].slice(0, MEDIA_PACKET_MAX);
-            }
+            // Случайный стоковый видеоряд не подставляем: только медиа, связанное с исходной публикацией или официальным архивом.
 
             let isTitleSimilar = false;
             for (const pastTitle of recentTitles) { if (isSimilar(post.headline, pastTitle)) { isTitleSimilar = true; break; } }
@@ -1253,7 +1250,10 @@ async function run(): Promise<boolean> {
             let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
             if (post.insight) postHtml += `📌 <b>Что это значит для вас:</b>\n${escapeHtml(post.insight)}\n\n`;
             postHtml += `⚡️ <b>ФАКТОР</b> | ${post.hashtag}`;
-            const pexelsClip = mediaPacket.find((media: any) => media.sourceType === "stock" && media.sourcePage);
+            const videoCredits = [...new Map(mediaPacket.filter((media: any) => media.mediaType === "video" && media.sourcePage).map((media: any) => [media.sourceName, media])).values()];
+            for (const media of videoCredits) {
+                postHtml += `\\n🎞️ Видео: <a href="${escapeHtml(media.sourcePage)}">${escapeHtml(media.sourceName || "Источник")}</a>`;
+            }
             if (pexelsClip) postHtml += `\n🎞️ Видеоряд: <a href="${pexelsClip.sourcePage}">Pexels${pexelsClip.photographer ? " — " + escapeHtml(pexelsClip.photographer) : ""}</a>`;
             
             if (post.disclaimer) {
