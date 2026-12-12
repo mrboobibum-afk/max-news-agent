@@ -708,12 +708,12 @@ async function fetchRssFeeds(): Promise<any[]> {
                 let uniqueImages = [...new Set([enclosureImg, ...mediaImages, mediaThumbnail].filter(Boolean).filter(u => !isTrashUrl(u)))];
                 let uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos].filter(Boolean).filter(u => !isTrashUrl(u)))];
 
-                // Если RSS дал только картинку (или вообще не дал медиа), дополнительно ищем
-                // встроенное видео на странице первоисточника; найденные материалы остаются привязаны к новости.
-                if (link && uniqueVideos.length === 0) {
+                // Глубокий поиск медиа выполняется позже только для отобранной новости,
+                // чтобы не запускать сотни дополнительных запросов ко всем RSS-материалам.
+                if (link && uniqueImages.length === 0 && uniqueVideos.length === 0) {
                     const deepMedia = await extractMediaFromUrl(link);
-                    if (deepMedia.image.length > 0) uniqueImages = [...new Set([...uniqueImages, ...deepMedia.image])];
-                    if (deepMedia.video.length > 0) uniqueVideos = [...new Set([...uniqueVideos, ...deepMedia.video])];
+                    if (deepMedia.image.length > 0) uniqueImages = deepMedia.image;
+                    if (deepMedia.video.length > 0) uniqueVideos = deepMedia.video;
                 }
 
                 const mediaUrls: any[] = [];
@@ -1292,6 +1292,14 @@ async function run(): Promise<boolean> {
             const officialVideo = await fetchNasaVideo(item);
             if (officialVideo) mixedCandidates.push(officialVideo);
             let mediaPacket = getMediaPacket(item, mixedCandidates);
+            // Для отобранной RSS-новости отдельно ищем встроенное видео на странице источника,
+            // даже если у неё уже есть картинка. Не обходим таким образом все RSS-материалы подряд.
+            if (item.sourceType === "rss" && item.sourcePage && !mediaPacket.some((m: any) => m.mediaType === "video")) {
+                const deepMedia = await extractMediaFromUrl(item.sourcePage);
+                for (const mediaUrl of deepMedia.video) mixedCandidates.push({ ...item, mediaUrl, mediaType: "video", mediaOrigin: "publisher-rss-deep-video" });
+                for (const mediaUrl of deepMedia.image) mixedCandidates.push({ ...item, mediaUrl, mediaType: "image", mediaOrigin: "publisher-image" });
+                mediaPacket = getMediaPacket(item, mixedCandidates);
+            }
             const hasOfficialVideo = mediaPacket.some((m: any) => m.mediaOrigin === "nasa");
             const publisherVideoGap = Number((await kv.get(["factor", "publisher_video_gap"])).value ?? 4);
             const lastPublisherSource = (await kv.get(["factor", "publisher_video_source"])).value || {};
