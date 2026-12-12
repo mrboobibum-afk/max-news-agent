@@ -23,7 +23,7 @@ const MAX_POST_AGE_MS = 12 * 60 * 60 * 1000;
 const MEDIA_PACKET_MAX = 10; 
 const MIN_IMPORTANCE = 5; 
 const DAILY_POST_LIMIT = 50; 
-const DAILY_MILITARY_LIMIT = 15; // Подняли лимит
+const DAILY_MILITARY_LIMIT = 15; 
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
 
 const STATE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
@@ -39,7 +39,7 @@ const MIN_VIDEO_BYTES = 50 * 1024;
 const MAX_VIDEO_BYTES = 25 * 1024 * 1024; 
 
 const DOWNLOAD_TIMEOUT_MS = 300000; 
-const LLM_TIMEOUT_MS = 25000; // Снизили до 25 сек, чтобы быстрее переключаться на других провайдеров
+const LLM_TIMEOUT_MS = 25000; 
 
 const NOW = new Date();
 const TODAY_STR = NOW.toLocaleDateString('ru-RU', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -66,6 +66,44 @@ const NEWS_FEEDS = [
 const BORING_TOPICS = [
     /(?:прямо\s+сейчас|в\s+эфире|радио|трансляци|стрим|смотрите|включайте)/i, /(?:сесси[яи]|форум|круглый\s+стол|конференци[яи]|совещани[ея]|заседани[ея]|брифинг)/i, /(?:рэц|экспортер|клиентск|госуслуг|росреестр)/i, /(?:гороскоп|погода|курс\s+валют|скидк|выходн)/i, /(?:запускаем|представляем)\s+(?:карту|сервис|бот|приложение|проект)/i, /(?:наш|этот)\s+(?:телеграм[- ]?канал|канал|проект)\s+(?:представля|запуска|открыва)/i, /мини[- ]?приложени/i, /подписывайтесь\s+(?:на|по)/i, /переходите\s+по\s+ссылк/i, /промокод/i, /спецпредложени/i, /реклама\s*[.:!]/i, /партнёрск(?:ий|ого)\s+материал/i, /(?:розыгрыш|разыгрыва|разыграем|приз[ыа]\b|выиграй|выиграть|конкурс|мерч|участвуй|призы\s+ждут|что\s+разыгрываем)/i, /^(?:новые|последние|свежие)\s+данные/i, /(?:по\s+ситуации|текущие\s+события|актуальные\s+события|по\s+последним\s+данным)/i, /(?:исторический\s+лот|на\s+аукционе\s+за\s+рекордную|аукционный\s+дом\s+опубликовал)/i, /(?:теперь\s+доступен\s+в\s+новом|расширяет\s+присутствие|платформа\s+становится\s+каналом|запускает\s+официальное\s+вещание)/i, /(?:продолжение\s+следует|читать\s+далее|часть\s+\d|подробности\s+на\s+сайте|источник\s+сообщает)/i, /^(?:друзья|ребята|дорогие\s+подписчики|всем\s+привет|увидела\s+интересное|увидел\s+интересное|нашел\s+интересное)/i, /(?:хачатурян|сестры\s+хачатурян)/i, /(?:дело\s+сестер|убийство\s+отца)/i, /(?:реквизиты|сбор\s+(?:средств|на)|номер\s+карты|перевод\s+на\s+карту|по\s+сбп|сбербанк|\bсбер\b|альфа-?банк|\bвтб\b|тинькофф)/i, /(?:\b\d{16}\b|\b\d{4}\s\d{4}\s\d{4}\s\d{4}\b|\(сбер|\(альфа|\(втб)/i, /(?:связь\s+и\s+отчеты|телеграм[- ]?канале|канале\s+в\s+макс|переходите\s+в|подписывайтесь\s+на\s+канал|t\.me)/i, /(?:сбор\s+на\s+пикапы|сбор\s+на\s+технику|автоколонна|тулели|помощь\s+подразделениям)/i, /(?:запустился\s+в|запуск\s+в|вышло\s+в\s+экосистему|новая\s+площадка|крупнейшее\s+деловое\s+медиа|адаптирован\s+под\s+формат|пуш-уведомления|эксклюзивные\s+разборы|читай\s+в\s+чатах)/i, /(?:запуск\s+(?:бота|канала|сервиса|приложения)|представляем\s+вашему\s+вниманию|пресс-релиз)/i, /(?:спортплатформа|в\s+один\s+клик|найти\s+команду|записаться\s+на\s+тренировку|протестировано\s+российскими\s+спортсменами)/i, /(?:информация\s+подтверждена\s+официальным\s+пресс-сообщением|подтверждает\s+оперативность)/i
 ];
+
+function getMoscowDateKey(): string {
+    const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Moscow", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+    const part = (type: string) => parts.find(p => p.type === type)?.value || "";
+    return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
+function isMilitaryTopic(title: string, desc: string): boolean {
+    const text = `${title || ""} ${desc || ""}`.toLowerCase();
+    return /(?:сво|специальн(?:ая|ой) военн(?:ая|ой) операц|военн(?:ый|ая|ые|ого|ой) действия|фронт|линия соприкосновения|минобороны|министерств[ао] оборон|вооруж[её]нн(?:ые|ых) сил|всу|арм(?:ия|ии|ейск)|военн(?:ый|ая|ое) объект|беспилотник|дрон|ракета|обстрел|пво|удар по военн|военкор|мобилизац|военн(?:ая|ой) техник)/i.test(text);
+}
+
+function isUrgentNews(title: string, desc: string): boolean {
+    const text = `${title || ""} ${desc || ""}`.toLowerCase();
+    return /(?:теракт|террористическ(?:ая|ий) атак|массов(?:ая|ый) гибел|захват заложник|крупн(?:ая|ый) авар|обрушен(?:ие|ие здания)|землетрясен(?:ие|ия) магнитуд|цунами|эвакуац(?:ия|ии) насел|режим(?:а)? чс|чрезвычайное положение|объявлена воздушная тревога|ракетн(?:ая|ый) атак|массированн(?:ая|ый) обстрел|удар по жил(?:ому|ым) дом|массов(?:ый|ая) налет беспилотник|закрыт воздушн(?:ый|ое) пространство|аварийн(?:ая|ое) остановк.*(?:аэс|электростанц)|погибли не менее \d{2}|десятки погибш)/i.test(text);
+}
+
+function getCandidatePriority(item: any): number {
+    const text = `${item.title || ""} ${item.desc || ""}`.toLowerCase();
+    let score = isUrgentNews(item.title, item.desc) ? 1000 : 0;
+    if (/(?:президент|правительств|государственн(?:ая|ое) дума|совет федерац|минфин|центробанк|цб рф|кремль|министерств|официально объявил|вступает в силу|подписал закон)/i.test(text)) score += 35;
+    if (/(?:санкц|ключев(?:ая|ую) ставк|инфляц|курс рубл|нефть|газ|мобилизац|переговор|международн(?:ая|ые) соглашен|запуск.*спутник|масштабн.*сбой)/i.test(text)) score += 20;
+    if (isMilitaryTopic(item.title, item.desc)) score += 8;
+    if (item.mediaType === "video") score += 2;
+    else if (item.mediaType === "image") score += 1;
+    return score;
+}
+
+function isObviousLowValueOrPromo(title: string, desc: string): boolean {
+    const text = `${title || ""} ${desc || ""}`.toLowerCase();
+    if (text.replace(/https?:\/\/\S+/g, "").replace(/[^а-яёa-z0-9]/gi, "").length < 30) return true;
+    const promo = [
+        /подписывайтесь на наш канал/, /подпишись на канал/, /читайте нас в (?:telegram|телеграм|мах|max)/,
+        /переходите по ссылке/, /реклама\s*[:—]/, /купите прямо сейчас/, /промокод\s+[a-z0-9]+/,
+        /сбор средств|сбор пожертвований|переводите на карту/
+    ];
+    return promo.some(pattern => pattern.test(text));
+}
 
 class FileKV {
     private file = ".factor-state.json";
@@ -417,7 +455,6 @@ ${cleanDesc}
             if (!validatedHeadline) { console.log(`❌ Пропуск: нет пригодного заголовка.`); return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false }; }
             const isEnglish = (bodyStr.match(/[a-zA-Z]/g) || []).length > (bodyStr.match(/[а-яА-Я]/g) || []).length;
             if (isEnglish) bodyStr = "";
-            // Аварийный фоллбэк (если ИИ вернул пустой body, но новость важная) - теперь безопасный, ставим только один маркер.
             if (!bodyStr || bodyStr.trim().length < 12) {
                 const sourceFallback = sanitizeRawText(desc).replace(/\s+/g, " ").trim();
                 const fallbackText = sourceFallback.length >= 20 ? sourceFallback : sanitizeRawText(title).trim();
@@ -476,7 +513,6 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
 async function commitStateToGit() {
     try {
         const runGit = async (args: string[]) => { const p = new Deno.Command("git", { args, stdout: "piped", stderr: "piped" }); return await p.output(); };
-        // На всякий случай прерываем незавершенные операции
         await runGit(["rebase", "--abort"]); 
         await runGit(["merge", "--abort"]);
         
@@ -488,7 +524,6 @@ async function commitStateToGit() {
         await runGit(["config", "user.email", "github-actions[bot]@users.noreply.github.com"]);
         await runGit(["commit", "-m", "Update state [skip ci]", "--no-verify"]);
         
-        // Принудительно забираем удаленные изменения, разрешая конфликты в пользу наших
         const pull = await runGit(["pull", "--rebase", "-X", "theirs", "origin", "main"]);
         if (!pull.success) {
             console.error("Git pull failed, trying to force push...", new TextDecoder().decode(pull.stderr));
