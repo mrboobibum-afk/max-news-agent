@@ -1246,11 +1246,13 @@ async function run(): Promise<boolean> {
             const candidatePriority = getCandidatePriority(item);
             if (!urgentItem && dailyStats.total >= DAILY_POST_LIMIT) {
                 skippedQuota++;
+                deferredQueue.push({ ...item, queuedAt: Date.now() });
                 if (deferredReasons.length < 10) deferredReasons.push({ title: item.title, reason: "достигнут суточный лимит", priority: candidatePriority });
                 continue;
             }
             if (militaryItem && !urgentItem && dailyStats.military >= DAILY_MILITARY_LIMIT) {
                 skippedQuota++;
+                deferredQueue.push({ ...item, queuedAt: Date.now() });
                 if (deferredReasons.length < 10) deferredReasons.push({ title: item.title, reason: "лимит военной тематики", priority: candidatePriority });
                 continue;
             }
