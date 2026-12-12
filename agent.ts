@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v6.0 - BUSINESS/NEWS STYLE + MILITARY)
+// MAX NEWS AGENT — «ФАКТОР» (v6.1 - STREAM MODE: NO LIMITS)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -24,8 +24,8 @@ const ORDINARY_COOLDOWN_MAX_MS = 35 * 60 * 1000;
 const MAX_POST_AGE_MS = 12 * 60 * 60 * 1000; 
 const MEDIA_PACKET_MAX = 10; 
 const MIN_IMPORTANCE = 5; 
-const DAILY_POST_LIMIT = 40; 
-const DAILY_MILITARY_LIMIT = 15; 
+const DAILY_POST_LIMIT = 150; // ПОДНЯТО (СТРИМ-РЕЖИМ)
+const DAILY_MILITARY_LIMIT = 30; // ПОДНЯТО
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
 
 const STATE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
@@ -43,8 +43,8 @@ const MAX_VIDEO_BYTES = 25 * 1024 * 1024;
 const DOWNLOAD_TIMEOUT_MS = 300000; 
 const LLM_TIMEOUT_MS = 25000; 
 
-// ЛИМИТ НА СРОЧНЫЕ (НЕ БОЛЕЕ 4 В ЧАС)
-const MAX_URGENT_PER_HOUR = 4;
+// ЛИМИТ НА СРОЧНЫЕ (ПОДНЯТ ДО 15 В ЧАС)
+const MAX_URGENT_PER_HOUR = 15;
 
 const NOW = new Date();
 const TODAY_STR = NOW.toLocaleDateString('ru-RU', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -52,7 +52,6 @@ const CURRENT_YEAR = NOW.getFullYear();
 const CURRENT_MONTH = NOW.getMonth();
 const CURRENT_DAY = NOW.getDate();
 
-// СПИСОК КАНАЛОВ ДЛЯ ПОДПИСИ (MASH, SHOT, БАЗА, ТАСС)
 const CREDIT_REQUIRED_CHANNELS = new Set(["mash", "shot_shot", "bazabazon", "tass_agency", "rbc_news", "rian_ru", "readovkanews", "dva_majors", "rybar", "wargonzo"]);
 
 const I_AGENTS_REGEX = /(?:медуза|meduza|deutsche welle|радио\s*свобода|svoboda|можем объяснить|the bell|thebell|insider|инсайдер|новая газета|yurydud|\bsota\b)/i;
@@ -63,7 +62,6 @@ const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная ново�
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
-// ДОБАВЛЕНЫ EXILENOVA И ДРУГИЕ "СЫРЫЕ" КАНАЛЫ
 const TG_LIVE_CHANNELS = [
     "government_rus", "news_kremlin", "kremlinpress", "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press", "genprocru", "rosgvardofficial", "duma_gov_ru", "sovfedofficial", "centralbank_russia", "minfin", "minec_russia", "mintsifry", "minenergo_official", "minpromtorg_ru", "mcx_ru", "mintrudrf", "minstroyrf", "minzdrav_ru", "minobrnaukiofficial", "minsport_russia", "mincultrussia", "mintransrussia", "prirodovedenie_rus", "minvostok",
     "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo", "rian_ru", "tass_agency", "rbc_news", "vesti_news", "rt_russian", "1tv_news", "ntvru", "izvestya", "rgru_news", "readovkanews", "shot_shot", "mash", "bezobrazie", "truexanews",
@@ -75,7 +73,6 @@ const NEWS_FEEDS = [
     { name: "ТАСС", url: "https://tass.ru/rss/v2.xml" }, { name: "РИА Новости", url: "https://ria.ru/export/rss2/archive/index.xml" }, { name: "Интерфакс", url: "https://www.interfax.ru/rss.asp" }, { name: "РБК", url: "https://rssexport.rbc.ru/rbcnews/news/30/full.rss" }, { name: "Российская газета", url: "https://rg.ru/xml/index.xml" }, { name: "АиФ", url: "https://aif.ru/rss/news.php" }, { name: "Коммерсантъ", url: "https://www.kommersant.ru/RSS/main.xml" }, { name: "Ведомости", url: "https://www.vedomosti.ru/rss/news" }, { name: "Известия", url: "https://iz.ru/xml/rss/all.xml" }, { name: "RT на русском", url: "https://russian.rt.com/rss" }, { name: "Газета.Ru", url: "https://www.gazeta.ru/export/rss/lenta.xml" }, { name: "Взгляд", url: "https://vz.ru/rss.xml" }, { name: "Вести", url: "https://www.vesti.ru/vesti.rss" }, { name: "НТВ", url: "https://www.ntv.ru/novosti/rss/" }, { name: "Первый канал", url: "https://www.1tv.ru/rss/news" }, { name: "Life.ru", url: "https://life.ru/s/rss/news" }, { name: "КП", url: "https://www.kp.ru/rss/allsections.xml" }, { name: "News.ru", url: "https://news.ru/rss/" }, { name: "360tv", url: "https://360tv.ru/rss/" }, { name: "РЕН ТВ", url: "https://ren.tv/rss" }, { name: "БФМ", url: "https://www.bfm.ru/rss.xml" }, { name: "URA.ру", url: "https://ura.news/rss" }, { name: "Правда.ру", url: "https://www.pravda.ru/export.xml" }, { name: "N+1", url: "https://nplus1.ru/rss" }, { name: "TechInsider", url: "https://techinsider.ru/rss/" }, { name: "Лайфхакер", url: "https://lifehacker.ru/feed/" }, { name: "Мотор", url: "https://motor.ru/rss/news" }, { name: "РБК Стиль", url: "https://style.rbc.ru/rss" }, { name: "N1 Serbia", url: "https://n1info.rs/feed/" }, { name: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml" }, { name: "Deutsche Welle", url: "https://rss.dw.com/rdf/rss-en-all" }, { name: "Euronews", url: "https://www.euronews.com/rss" }, { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml" }, { name: "Sky News World", url: "https://feeds.skynews.com/feeds/rss/world.xml" }, { name: "France 24", url: "https://www.france24.com/en/rss" }
 ];
 
-// ОЧИЩЕН ОТ "ГОРОДСКОГО" И "РАЗВЛЕКАТЕЛЬНОГО" МУСОРА, НО ОСТАВЛЕНЫ ЗАЩИТЫ ОТ РЕКЛАМЫ
 const BORING_TOPICS = [
     /(?:прямо\s+сейчас|в\s+эфире|радио|трансляци|стрим|смотрите|включайте)/i, /(?:сесси[яи]|форум|круглый\s+стол|конференци[яи]|совещани[ея]|заседани[ея]|брифинг)/i, /(?:рэц|экспортер|клиентск|госуслуг|росреестр)/i, /(?:гороскоп|погода|курс\s+валют|скидк|выходн)/i, /(?:запускаем|представляем)\s+(?:карту|сервис|бот|приложение|проект)/i, /(?:наш|этот)\s+(?:телеграм[- ]?канал|канал|проект)\s+(?:представля|запуска|открыва)/i, /мини[- ]?приложени/i, /подписывайтесь\s+(?:на|по)/i, /переходите\s+по\s+ссылк/i, /промокод/i, /спецпредложени/i, /реклама\s*[.:!]/i, /партнёрск(?:ий|ого)\s+материал/i, /(?:розыгрыш|разыгрыва|разыграем|приз[ыа]\b|выиграй|выиграть|конкурс|мерч|участвуй|призы\s+ждут|что\s+разыгрываем)/i, /^(?:новые|последние|свежие)\s+данные/i, /(?:по\s+ситуации|текущие\s+события|актуальные\s+события|по\s+последним\s+данным)/i, /(?:исторический\s+лот|на\s+аукционе\s+за\s+рекордную|аукционный\s+дом\s+опубликовал)/i, /(?:теперь\s+доступен\s+в\s+новом|расширяет\s+присутствие|платформа\s+становится\s+каналом|запускает\s+официальное\s+вещание)/i, /(?:продолжение\s+следует|читать\s+далее|часть\s+\d|подробности\s+на\s+сайте|источник\s+сообщает)/i, /^(?:друзья|ребята|дорогие\s+подписчики|всем\s+привет|увидела\s+интересное|увидел\s+интересное|нашел\s+интересное)/i, /(?:хачатурян|сестры\s+хачатурян)/i, /(?:дело\s+сестер|убийство\s+отца)/i, /(?:реквизиты|сбор\s+(?:средств|на)|номер\s+карты|перевод\s+на\s+карту|по\s+сбп|сбербанк|\bсбер\b|альфа-?банк|\bвтб\b|тинькофф)/i, /(?:\b\d{16}\b|\b\d{4}\s\d{4}\s\d{4}\s\d{4}\b|\(сбер|\(альфа|\(втб)/i, /(?:связь\s+и\s+отчеты|телеграм[- ]?канале|канале\s+в\s+макс|переходите\s+в|подписывайтесь\s+на\s+канал|t\.me)/i, /(?:сбор\s+на\s+пикапы|сбор\s+на\s+технику|автоколонна|тулели|помощь\s+подразделениям)/i, /(?:запустился\s+в|запуск\s+в|вышло\s+в\s+экосистему|новая\s+площадка|крупнейшее\s+деловое\s+медиа|адаптирован\s+под\s+формат|пуш-уведомления|эксклюзивные\s+разборы|читай\s+в\s+чатах)/i, /(?:запуск\s+(?:бота|канала|сервиса|приложения)|представляем\s+вашему\s+вниманию|пресс-релиз)/i, /(?:спортплатформа|в\s+один\s+клик|найти\s+команду|записаться\s+на\s+тренировку|протестировано\s+российскими\s+спортсменами)/i, /(?:информация\s+подтверждена\s+официальным\s+пресс-сообщением|подтверждает\s+оперативность)/i
 ];
@@ -128,7 +125,6 @@ function getCandidatePriority(item: any): number {
     const text = `${item.title || ""} ${item.desc || ""}`.toLowerCase();
     let score = isUrgentNews(item.title, item.desc) ? 1000 : 0;
     
-    // Приоритет для экономики, политики, бизнеса
     if (/(?:президент|правительств|государственн(?:ая|ое) дума|совет федерац|минфин|центробанк|цб рф|кремль|министерств|официально объявил|вступает в силу|подписал закон|ставк|инфляц|курс|санкц|нефть|газ|бизнес|корпорац|акци|рынок|инвест)/i.test(text)) score += 45;
     if (/(?:сво|военн|фронт|армия|минобороны|мобилизац|переговор|международн(?:ая|ые) соглашен|запуск.*спутник|масштабн.*сбой)/i.test(text)) score += 25;
     
@@ -306,7 +302,7 @@ function sanitizeRawText(raw: string): string {
 }
 
 async function applyBrandOverlay(bytes: Uint8Array): Promise<Uint8Array> {
-    // ОТКЛЮЧЕНО: Возвращаем исходные байты без наложения логотипа
+    // ОТКЛЮЧЕНО
     return bytes;
 }
 
@@ -364,7 +360,6 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                 let videos: string[] = [];
                 const postDirectVideos = [...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"']+\.mp4[^\s"']*/gi)].map(m => m[0]); videos.push(...postDirectVideos);
                 
-                // Усиленный поиск видео
                 if (postKey) {
                     try {
                         const embedUrl = `https://t.me/${postKey}?embed=1&mode=tme`;
@@ -423,7 +418,6 @@ async function formatNewsPost(title: string, desc: string, lastTag: string): Pro
         if (cleanDesc.length < 20) cleanDesc = sanitizeRawText(title);
         if (cleanDesc.length < 10) return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
 
-        // ОБНОВЛЕННЫЙ ПРОМПТ ПОД ЛОГОТИП (Бизнес, Политика, Экономика + Военка)
         const prompt = `Ты — главный редактор делового и новостного канала «ФАКТОР». Наш стиль — «Прямой Эфир»: оперативно, коротко, фактологично, как у РБК или Коммерсанта, но с динамикой Telegram. Мы пишем про Новости, Экономику, Политику, Бизнес и Мир. Также важно освещать военную тематику (СВО, армия, вооружение), так как это сейчас критически важно.
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}. ТЕКУЩИЙ ГОД: ${CURRENT_YEAR}.
@@ -597,7 +591,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v6.0: Запуск (Business Style + Military) ===");
+    console.log("=== ФАКТОР v6.1: Запуск (Stream Mode) ===");
     const nextPostAllowedAt = Number((await kv.get(["factor", "next_post_allowed_at"])).value || 0);
     const isCooldownActive = Date.now() < nextPostAllowedAt;
     if (isCooldownActive) { const waitMin = Math.ceil((nextPostAllowedAt - Date.now()) / 60000); console.log(`⏳ Пауза между обычными публикациями: ещё около ${waitMin} мин. Срочные новости проверяются без ожидания.`); }
