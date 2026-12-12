@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v3.2 - PRYAMOY EFIR FINAL)
+// MAX NEWS AGENT — «ФАКТОР» (v3.3 - PRYAMOY EFIR + RAW VIDEO)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -57,8 +57,16 @@ const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная ново�
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
+// 🔥 РАСШИРЕННЫЙ СПИСОК КАНАЛОВ (ДОБАВЛЕНЫ RAW-ИСТОЧНИКИ)
 const TG_LIVE_CHANNELS = [
-    "government_rus", "news_kremlin", "kremlinpress", "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press", "genprocru", "rosgvardofficial", "duma_gov_ru", "sovfedofficial", "centralbank_russia", "minfin", "minec_russia", "mintsifry", "minenergo_official", "minpromtorg_ru", "mcx_ru", "mintrudrf", "minstroyrf", "minzdrav_ru", "minobrnaukiofficial", "minsport_russia", "mincultrussia", "mintransrussia", "prirodovedenie_rus", "minvostok", "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo", "rian_ru", "tass_agency", "rbc_news", "vesti_news", "rt_russian", "1tv_news", "ntvru", "izvestya", "rgru_news", "readovkanews", "shot_shot", "mash", "bezobrazie", "truexanews", "realnuy_kiev", "ukraina_ru", "voenkor_kotenok", "rybar", "dva_majors", "boris_rozhin", "wargonzo", "ukrainian_news"
+    // Официальные
+    "government_rus", "news_kremlin", "kremlinpress", "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press", "genprocru", "rosgvardofficial", "duma_gov_ru", "sovfedofficial", "centralbank_russia", "minfin", "minec_russia", "mintsifry", "minenergo_official", "minpromtorg_ru", "mcx_ru", "mintrudrf", "minstroyrf", "minzdrav_ru", "minobrnaukiofficial", "minsport_russia", "mincultrussia", "mintransrussia", "prirodovedenie_rus", "minvostok",
+    // Крупные СМИ
+    "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo", "rian_ru", "tass_agency", "rbc_news", "vesti_news", "rt_russian", "1tv_news", "ntvru", "izvestya", "rgru_news", "readovkanews", "shot_shot", "mash", "bezobrazie", "truexanews",
+    // 🔥 RAW / ОПЕРАТИВНЫЕ ВИДЕО-ИСТОЧНИКИ
+    "exilenova_plus", "supernova_plus", "RVvoenkor", "voenkor_kotenok", "rybar", "dva_majors", "boris_rozhin", "wargonzo", "ukrainian_news", "realnuy_kiev", "ukraina_ru",
+    // Региональные "Труха" (часто выкладывают сырые кадры очевидцев)
+    "truexanewsua", "truexakropivnicky", "truexaodesa", "truexakharkiv", "truexadnipro", "truexazaporizhzhia"
 ];
 
 const NEWS_FEEDS = [
@@ -270,8 +278,8 @@ function validateHeadline(llmHead: string, fallbackHead: string): string {
 
 function sanitizeRawText(raw: string): string {
     let t = cleanText(raw);
-    t = t.replace(/(?:Как выяснил|Как выяснила|Как узнал|Как узнала|Как рассказал|Как рассказали|По данным|Об этом сообщает|Об этом сообщило|Об этом пишет)\s*[«"']?(?:SHOT|Mash|База|Баз[ыуе]|Readovka|ТАСС|РИА Новости|Интерфакс|Минобороны России)[»"']?/gi, "");
-    t = t.replace(/[«"']?(?:SHOT|Mash|База|Баз[ыуе]|Readovka)[»"']?/gi, "").replace(/#[a-zA-Zа-яА-Я0-9_]+/g, "").replace(/Новость дополняется/gi, "").replace(/Об этом сообщил[а-я]*/gi, "").replace(/Об этом заявил[а-я]*/gi, "").replace(/Смотреть на RuTube/gi, "").replace(/Смотреть в YouTube/gi, "").replace(/https?:\/\/[^\s]+/g, "");
+    t = t.replace(/(?:Как выяснил|Как выяснила|Как узнал|Как узнала|Как рассказал|Как рассказали|По данным|Об этом сообщает|Об этом сообщило|Об этом пишет)\s*[«"']?(?:SHOT|Mash|База|Баз[ыуе]|Readovka|ТАСС|РИА Новости|Интерфакс|Минобороны России|Exilenova|Supernova|Труха)[»"']?/gi, "");
+    t = t.replace(/[«"']?(?:SHOT|Mash|База|Баз[ыуе]|Readovka|Exilenova|Supernova|Труха)[»"']?/gi, "").replace(/#[a-zA-Zа-яА-Я0-9_]+/g, "").replace(/Новость дополняется/gi, "").replace(/Об этом сообщил[а-я]*/gi, "").replace(/Об этом заявил[а-я]*/gi, "").replace(/Смотреть на RuTube/gi, "").replace(/Смотреть в YouTube/gi, "").replace(/https?:\/\/[^\s]+/g, "");
     t = t.replace(/^(?:Новые|Последние|Свежие)\s+данные\s+(?:от\s+[А-Яа-яA-Za-z\s]+)?(?:по\s+ситуации)?[.:]?\s*/i, "").replace(/(?:Агентство\s+[А-Яа-яA-Za-z\s]+\s+опубликовало\s+информацию\s+со\s+ссылкой\s+на\s+собственные\s+источники)[.:]?\s*/gi, "");
     const markers = ["Подписаться", "Подпишись", "Подписывайтесь", "Мы в Максе", 'Мы в "Максе"', "Мы в «Максе»", "Наш канал в Максе", "Читайте нас в Максе", "Читайте в Максе", "Канал Минобороны", "Канал в МАКС", "Больше новостей", "Читайте также", "только для своих", "Источник:", "Фото:", "Видео:", "Прислать новость", "Предложить новость", "Присылайте"];
     for (const m of markers) { const idx = t.toLowerCase().indexOf(m.toLowerCase()); if (idx > 10) { let cutIdx = idx; const sub = t.slice(0, idx); const lastPunct = Math.max(sub.lastIndexOf('.'), sub.lastIndexOf('!'), sub.lastIndexOf('?')); if (lastPunct > 0) cutIdx = lastPunct + 1; t = t.slice(0, cutIdx); break; } }
@@ -528,11 +536,11 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     for (const c of ordered) {
         if (!c.mediaUrl || isTrashUrl(c.mediaUrl) || seen.has(c.mediaUrl)) continue;
         if (c.mediaType === "video") {
-            if (videoCount >= 1) continue; // Берем только 1 видео
+            if (videoCount >= 1) continue;
             videoCount++;
         } else if (c.mediaType === "image") {
-            if (videoCount > 0) continue; // Если есть видео, картинки не нужны
-            if (imageCount >= 2) continue; // Иначе берем только 2 картинки
+            if (videoCount > 0) continue;
+            if (imageCount >= 2) continue;
             imageCount++;
         }
         seen.add(c.mediaUrl); packet.push(c); 
@@ -570,7 +578,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v3.2: Запуск (Direct Style + Date Filter) ===");
+    console.log("=== ФАКТОР v3.3: Запуск (Direct Style + Raw Video) ===");
     const nextPostAllowedAt = Number((await kv.get(["factor", "next_post_allowed_at"])).value || 0);
     const isCooldownActive = Date.now() < nextPostAllowedAt;
     if (isCooldownActive) { const waitMin = Math.ceil((nextPostAllowedAt - Date.now()) / 60000); console.log(`⏳ Пауза между обычными публикациями: ещё около ${waitMin} мин. Срочные новости проверяются без ожидания.`); }
