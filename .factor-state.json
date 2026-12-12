@@ -6,8 +6,8 @@
         "factor",
         "next_post_allowed_at"
       ],
-      "value": 1797100706636.8342,
-      "expiresAt": 1797272559434
+      "value": 1797101704778.332,
+      "expiresAt": 1797273305781
     },
     "[\"factor\",\"daily_stats\"]": {
       "key": [
@@ -16,11 +16,11 @@
       ],
       "value": {
         "date": "2026-12-12",
-        "total": 37,
+        "total": 38,
         "military": 12,
         "urgent": 9
       },
-      "expiresAt": 1797272559432
+      "expiresAt": 1797273305777
     },
     "[\"factor\",\"recent_titles\"]": {
       "key": [
@@ -28,7 +28,6 @@
         "recent_titles"
       ],
       "value": [
-        "⚡️ На акции здоровья выявили факторы риска у участников",
         "⚡️ Бернем выступил с новым заявлением по Украине",
         "⚡️ Дюпон-Эньян призвал Францию вернуть российский газ",
         "⚡️ В Бельгии пройдут досрочные выборы",
@@ -47,9 +46,10 @@
         "⚠️ Пожар после взрывов: сообщают о погибших и пострадавших",
         "⚡️ Набор в ВСУ упал с 32 тысяч в месяц",
         "⚡️ Удар Израиля в Хан-Юнисе убил мирных супругов",
-        "📊 Добыча меди в Перу за январь-октябрь упала на 0,9%"
+        "📊 Добыча меди в Перу за январь-октябрь упала на 0,9%",
+        "Правительство обновило схему территориального планирования транспорта"
       ],
-      "expiresAt": 1797186159439
+      "expiresAt": 1797186905791
     },
     "[\"factor\",\"recent_descs\"]": {
       "key": [
@@ -57,7 +57,6 @@
         "recent_descs"
       ],
       "value": [
-        "🏥 в Ростовской области более 300 человек прошли профилактические обследования в рамках акции «Ночь здоровья»\nВ городской поликлинике № 16 прошел интерактивный квест «Ночь здоровья: собери свой ресурс».\nУчастники смогли пройти ЭКГ и флюорографию, определить уровень угарного газа в выдыхаемом воздухе с помощью смокелайзера, узнать состав своего тела, сдать кровь на глюкозу и холестерин, проверить зрение и даже попробовать йогу.\nПрограмма также включала мастер-классы по управлению стрессом, школу здорового образа жизни и вакцинацию.\n❤️ В ходе акции врачи выявляли факторы риска и определили, кому необходимо продолжить обследование. Участники, которым требуется дополнительное внимание, записаны к специалистам и взяты под диспансерное наблюдение.\n💬 Получить MAXимум пользы для здоровья\n ВПриоритете",
         "Скандальный британский премьер-министр Энди Бернем, призывавший недавно продлить украинский конфликт до 2029 года и организовать блокаду Калининграда в беседе с президентом Франции Эммануэлем Макроном, выступил с новым заявлением по Украине",
         "Франции необходимо снизить цены на энергоносители, возобновить импорт российского газа и выйти из европейского рынка электроэнергии для восстановления национальной экономики. Об этом «Известиям» заявил лидер партии «Вставай, Франция!», кандидат в президенты страны Николя Дюпон-Эньян",
         "Правительство Бельгии ушло в отставку\nКабинет министров Барта Де Вевера ушёл в отставку после провала переговоров о бюджете внутри правящей коалиции, сообщил королевский дворец. В стране пройдут досрочные выборы.\nПричиной раскола стали разногласия по поводу наполнения бюджета. Партия премьера настаивала на сокращении государственных расходов на €10 млрд и увеличении бюджетных доходов, тогда как социалисты требовали повысить налоги для состоятельных бельгийцев.\n🎉 Подписывайся на  в МАКС",
@@ -76,9 +75,10 @@
         "В жилом доме в Макеевке прогремели взрывы\nВ многоэтажке микрорайона Зелёный загорелась квартира. По словам очевидцев, перед пожаром прогремело несколько взрывов, а один из жильцов выпрыгнул с балкона. Возможной причиной ЧП называют взрыв бытового газа.\nНа месте работают пожарные и медики. Местные СМИ сообщают о погибших и пострадавших — их точное число неизвестно. Официального подтверждения этой информации пока нет.\n🎉 Подписывайся на  в МАКС",
         "Мобилизация на Украине провалилась, заявил секретарь комитета Рады по нацбезопасности и обороне Костенко.\nРаньше набирали около 32 тысяч человек в месяц, а сейчас темпы набора упали, отметил он, не уточнив точного числа рекрутов. И это создает большие проблемы для ВСУ",
         "Израильские военные сообщили, что целью удара в районе Мувази города Хан-Юнис был боевик, однако медицинские источники подтвердили гибель мирных супругов",
-        "Ключевое противоречие экономики Перу сегодня заключается в разрыве между стратегическим статусом страны как обладателя мировых запасов металлов и реальной динамикой их добычи. Согласно данным Министерства энергетики и горнорудной промышленности (Minem), по октябрь текущего года производство меди в стране составило 2,28 млн тонн чистого металла, что на 0,9% меньше показателей аналогичного периода прошлого года. При этом в октябре падение ускорилось до 8,5% (произведено 227,24 тыс. тонн), что указывает на краткосрочную волатильность в секторе, который должен обеспечивать долгосрочный рост.\nМеханизм зависимости: ресурсы против технологий\nПозиции Перу определяются его ролью в цепочке поставок \"критических минералов\" — сырья, без которого невозможны цифровая трансформация, оборонная промышленность и переход на зеленую энергетику. Организация экономического сотрудничества и развития (ОЭСР) — международный клуб наиболее развитых экономик, задающий глобальные стандарты регулирования, — выделяет Перу как одного из трех крупнейших в мире производителей и обладателей запасов меди. Кроме того, страна имеет значительный потенциал в добыче лития и редкоземельных элементов.\nОднако распределение ресурсов в этой индустрии неравномерно. Основные запасы и производственные мощности сосредоточены за пределами ОЭСР (включая Перу, Индонезию, Бразилию и Аргентину), в то время как капитал, технологии переработки и опыт управления проектами остаются внутри блока ОЭСР (США, Канада, Австралия, ЕС). Таким образом, экономический эффект от наличия ресурсов в Перу напрямую зависит от притока внешних инвестиций и способности страны интегрироваться в международные стандарты торговли"
+        "Ключевое противоречие экономики Перу сегодня заключается в разрыве между стратегическим статусом страны как обладателя мировых запасов металлов и реальной динамикой их добычи. Согласно данным Министерства энергетики и горнорудной промышленности (Minem), по октябрь текущего года производство меди в стране составило 2,28 млн тонн чистого металла, что на 0,9% меньше показателей аналогичного периода прошлого года. При этом в октябре падение ускорилось до 8,5% (произведено 227,24 тыс. тонн), что указывает на краткосрочную волатильность в секторе, который должен обеспечивать долгосрочный рост.\nМеханизм зависимости: ресурсы против технологий\nПозиции Перу определяются его ролью в цепочке поставок \"критических минералов\" — сырья, без которого невозможны цифровая трансформация, оборонная промышленность и переход на зеленую энергетику. Организация экономического сотрудничества и развития (ОЭСР) — международный клуб наиболее развитых экономик, задающий глобальные стандарты регулирования, — выделяет Перу как одного из трех крупнейших в мире производителей и обладателей запасов меди. Кроме того, страна имеет значительный потенциал в добыче лития и редкоземельных элементов.\nОднако распределение ресурсов в этой индустрии неравномерно. Основные запасы и производственные мощности сосредоточены за пределами ОЭСР (включая Перу, Индонезию, Бразилию и Аргентину), в то время как капитал, технологии переработки и опыт управления проектами остаются внутри блока ОЭСР (США, Канада, Австралия, ЕС). Таким образом, экономический эффект от наличия ресурсов в Перу напрямую зависит от притока внешних инвестиций и способности страны интегрироваться в международные стандарты торговли",
+        "Правительство внесло изменения в схему территориального планирования РФ в области федерального транспорта"
       ],
-      "expiresAt": 1797186159439
+      "expiresAt": 1797186905789
     },
     "[\"factor\",\"content\",\"83cb88e06ae5dce644def3fe960baed5e051a7274b4bcab81724c56481226bc9\"]": {
       "key": [
@@ -661,7 +661,7 @@
         "factor",
         "last_post_time"
       ],
-      "value": 1797099759434,
+      "value": 1797100505779,
       "expiresAt": null
     },
     "[\"factor\",\"last_tag\"]": {
@@ -669,7 +669,7 @@
         "factor",
         "last_tag"
       ],
-      "value": "#Экономика",
+      "value": "#Россия",
       "expiresAt": null
     },
     "[\"factor\",\"pub\",\"ea437eb4c4daa43f2e7e331dec3b86a50d6170cccc31d7faa070915dc33cec19\"]": {
@@ -735,6 +735,19 @@
       ],
       "value": [
         {
+          "title": "📃 в США освободили журналиста Первого канала\nРоссийский журналист Михаил Акинченко освобожден в США , сообщили в пресс-службе Министерства внутренней безопасности США",
+          "desc": "📃 в США освободили журналиста Первого канала\nРоссийский журналист Михаил Акинченко освобожден в США , сообщили в пресс-службе Министерства внутренней безопасности США. По версии США Акинченко нарушил условия въезда, передает телеканал «Известия",
+          "mediaUrl": "https://cdn4.telesco.pe/file/Kjehg8-RsfbnnmtgvX_-BQqQjUHMd3AlOJEcSqcD_9qA-uzejxkmluT4dN3uFjN3HmD2VPyKhHnCaDbuxmpgp4vLWcqtGP5zb3Re3PgSSG8sscf1kM3MRIbw7PY_1nJs3VFOmGNJoKAG8K5gACCtNpUVxlkG3OJ4pO6l8f3iWUWlLJ6JpiYGg_-oMQ6YT44TAZGsSQemNlLUX-LYwLp0MvgB4ZJ5hlUAg4oEtk3oC48mdARoI6c5F0-PKbe1JQistJ6056v8Wl1Hlh0Gvnr0FMuLyAAtPqsaQW596YqXABwX8stI1i9Hc1EfbKV7YkhnY7LTkIzOLrRkOiy3ZB38SQ.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-izvestya",
+          "sourcePage": "https://t.me/izvestya/575296",
+          "sourceName": "izvestya",
+          "sourceType": "tg",
+          "postKey": "izvestya/575296",
+          "postDate": 1797099609000,
+          "queuedAt": 1797100168293
+        },
+        {
           "title": "Защита Родины – сыновий долг, святая обязанность перед страной",
           "desc": "Защита Родины – сыновий долг, святая обязанность перед страной.\n«Клянусь свято соблюдать Конституцию Российской Федерации, строго выполнять требования воинских уставов, приказы командиров и начальников. Клянусь достойно исполнять воинский долг, мужественно защищать свободу, независимость и конституционный строй России, народ и Отечество».\n🇷🇺 Сегодня в России отмечается День Конституции .\n📑 Он установлен Указом Президента РФ от 19 сентября 1994 года. В 2005 году День Конституции РФ был включён в перечень памятных дат России.\n🔹 MAКС – территория СВОих",
           "mediaUrl": "https://cdn4.telesco.pe/file/iHOzsLWGE1kSHfAjeZTDxUMQaHHikDAUP-MmQCdFkovsXdmYrpsJO2ofmeNn_Z6Zsu0WNNgvPpebEE0aMwDvGbuSvV0CTtu2U-O575X6jwTSgRXGQnOdjlgxoy2HDl2u5uDkQeFpnYPFLCiWctXw5fcBtlF0gdNMz5VIUoIOJwrTTrXEtBDv8f09sQObQxQAVaSXvyBCJ_6pXjsKcIHSQLtdsDpYUqXkAV0Rlecfw9EvVCNElEeO6iYrjwQgKVzg8z7QXjfWau6XV9OzaDKDY4IGGSwoxqcNWn7NmJ1aKZjE-pBJLXEBpTYMyCg7AiqhBkzoJtBXYQYsPSAGt1BR7g.jpg",
@@ -796,9 +809,917 @@
           "postKey": "readovkanews/117818",
           "postDate": 1797098028000,
           "queuedAt": 1797099357175
+        },
+        {
+          "title": "Заклевали врага 🦅\nДроноводы «Центра» отработали по живой силе и сбили вражеских «птиц» на Днепропетровском направлении",
+          "desc": "Заклевали врага 🦅\nДроноводы «Центра» отработали по живой силе и сбили вражеских «птиц» на Днепропетровском направлении",
+          "mediaUrl": "https://cdn4.telesco.pe/file/c7d29b4b47.mp4?token=S_yrQH9SsLqkURrBfMl8F0PQn8sEIgc1vtUSYwkvSXf398EkE2HXLtc7N0QTfP2zfL8fdruxCpukoks9iLAepSgyVMuCszz6lpqt69LVY_f5m5qC7b-tQEr8JLcDvEWfU_Wa6NESKt9G-LaEOKv_cF7-CR0EpkbphoARucb6az3WO6mkrR_fm0zbwhw6KAYeVU_Brn-JIzwbdSIk77uKDz7NtfGrGsCmWIUgC3pvlLur9EZnap9mhf5cLNGkfhGVcEtWm9nb8OGWbSPSdsNjkFZ2_JKTzfQVEB5-nCjImc_cDXTHUY2m1z271ahj2vTY-GAwx7v4LgysB5djT8w97Q",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-mod_russia",
+          "sourcePage": "https://t.me/mod_russia/69835",
+          "sourceName": "mod_russia",
+          "sourceType": "tg",
+          "postKey": "mod_russia/69835",
+          "postDate": 1797099066000,
+          "queuedAt": 1797100177417
+        },
+        {
+          "title": "Очередной ВСУшник возомнил себя сапером и решил разминировать российский FPV.",
+          "desc": "Очередной ВСУшник возомнил себя сапером и решил разминировать российский FPV..\n- Тарасэ а если бабахнет?\nТа ни. Ну а как бабахнет я себе другую найду.\n- Голову",
+          "mediaUrl": "https://cdn4.telesco.pe/file/02deedea5e.mp4?token=JTy5cZhdzqDSlnS748v9Ng-SlF2fyNOJoFbJQEURle-0HbCp8Bb13TTS90m56DvmPPQgpMzjf1B5XcnMwgkDQlbG1covLfNI9v6sn9R1fTGWDxh9wWSMjBLJGzouSyyLR2w14KF9e46hJ63KMiYEF6hdtiUQUunfY7hLAVgKMX_6whuaIaQ6WLJ6VnGPn6fEbLp2YJnhQpiK1slj1anlD5xcBr1WFNTMP-biuMTUJBH-qxyibhV8M_dqFagMh_AoSXqI3PzjOlu00lkw8cG0ZQe_uGYUB1WD0lxqJr_iL_6x8OJPzweVk8EHpLxmfhlX3_Q5SWTCN54prf7KtjUnMg",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236739",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236739",
+          "postDate": 1797097621000,
+          "queuedAt": 1797100177418
+        },
+        {
+          "title": "Увидел, прицелился, с МОГ 🎯\nМобильные огневые группы добровольческого подразделения «Барс-Курск» в составе группировки «Север» ликвидируют беспилотники противника в Курском приграничье",
+          "desc": "Увидел, прицелился, с МОГ 🎯\nМобильные огневые группы добровольческого подразделения «Барс-Курск» в составе группировки «Север» ликвидируют беспилотники противника в Курском приграничье",
+          "mediaUrl": "https://cdn4.telesco.pe/file/7dcbd7575b.mp4?token=BIpsTkTpG4J-FfweFOQ-s4bFnI7Pr2I3oZ7N3-zOTbJJTdzxw9ERJsylYMbI23OS_QSUaQMqQAoFyOW4Oh2bf3Oc-N-PK3DeQmV87-Kt1b-50bvnKG_a9WEpTu6bdm737sxmohxOU8JfpS4jhQhRPQF1gIl3JfiHWJMLJxFt77LZcFCrnLkJW3c1lO_RIbyGZrwjUUj4AHnYMMUC75l20Dp6PqhRestD6sdFtnrV56UzyVo0SJenU5v97t8xRsddJ8p5rqnVb_-rSAha184JsOvBBytRMoIaUv1tpPGSube3r4nB6NgYQrIgWCRehddLeeXKH5XpJrjz44GGubC_gJCu294g2ogQsRTSoOOK8fQWLywtk-clIcHCPqN9EsBGJw1mULhqD9GfWYjSyBsIkmPC2X0mEV1MzbgClnLvylC29v6efi8ewjXoqjdpIm7pUzYDuJaptV8SF7WbsI90A4LawEb2m1WM3MJfQIKGtD4Y4-0AzNZ8Djn1BZfKbaGXnqnXGbW4yYPFZQ6SmuQcsirUc40ezxYOnW5MqUColCfU_u14qau08fBN3aveVWA8uKoR3KuhOgtaglfEB_FfyySDUE80-VaHAG1PjqDnKqFQyT5DAQRMO6c77LiKgFVL1xUtItY_GI7yCH73-pMnjV27FQxYcjOpI6LuqLR8Nts",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-mod_russia",
+          "sourcePage": "https://t.me/mod_russia/69834",
+          "sourceName": "mod_russia",
+          "sourceType": "tg",
+          "postKey": "mod_russia/69834",
+          "postDate": 1797096889000,
+          "queuedAt": 1797100177419
+        },
+        {
+          "title": "ВС РФ испытывают новые \"Герани\" для ударов по мостам на фрагментах разрушенного Антоновского моста",
+          "desc": "ВС РФ испытывают новые \"Герани\" для ударов по мостам на фрагментах разрушенного Антоновского моста. Весьма удобный способ проверять эффективность дронов против мостовых конструкций",
+          "mediaUrl": "https://cdn4.telesco.pe/file/bd60c78ded.mp4?token=uXDmVEMHhfoBC8gh4cwFlkmon83pSWcC8-mnwSv6XscaNvXXZaYxCSnOyV1mQiqtZp347lI9ZM01mLSkiizg53go_7e_Leg1b8hUq3dF1pRSsCOtv1OaOoOM6GYx8Fn3VWqvxONgSW76ONlGC-fnw6kFvjsQqxwn8UOP0qMSZasNGIdO6fhDxzC2WmMoHIbILDa_05uZb0o77m8A7GkSaXeOcsBXddfV6fQPvbfvTiadcEffkZZFpw00ogenEGGdT0JICnzyeUjLzgBObwTxJCLoPxlls3uDxqWqcJZyXVXIyiNlr50MvXG9AqmtbY0zrxfNDLG36BbwzCRWgX-IwQ",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236738",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236738",
+          "postDate": 1797096781000,
+          "queuedAt": 1797100177419
+        },
+        {
+          "title": "Херсонское направление\nПарни из 415го расчета \"Терех\" и \"Муш\" 4й военной  прислали нам кадры новой попытки ВСУ высадить на косу десант из НТРК под прикрытием дронов-камикадзе",
+          "desc": "Херсонское направление\nПарни из 415го расчета \"Терех\" и \"Муш\" 4й военной  прислали нам кадры новой попытки ВСУ высадить на косу десант из НТРК под прикрытием дронов-камикадзе.\nВ очередной раз попытка \"утонула\". В последний момент катер с FPV поднял дроны в воздух, но они быстро попадали в воду.\nДва майора",
+          "mediaUrl": "https://cdn4.telesco.pe/file/7689ad99a2.mp4?token=hza03c-BB3zCuzZWjnNhuw8PiBgkThMGEoHSMN6AKy5TWAVNhHuoG930kTBzWnOZiuH1fadcYo2496BJ4ZZ9K0t6P3kKSidOUMVagHwRgat4e1-CbIOyWa19TAJY_nWbgmMo3FkHEhOQ8ThN6uCsqCzuQv_LsJx2FFjWs4upev1MBl9krqi1ooe8oVLYzzjoSk7GQS-60OUZXJo8ZMFyaO4nPBeDtWG-mMAwYcoQn8JdCy-JrS0CETmuvwFjQFaiXtcCQNhSZD41ZOu4Rz-jK_SnHOA7Oe1MJ6QfvCcrw6CW3wD_yPsQ_TVktTbRDBk38slxND92CCVpaFwh6TFicg",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-dva_majors",
+          "sourcePage": "https://t.me/dva_majors/103359",
+          "sourceName": "dva_majors",
+          "sourceType": "tg",
+          "postKey": "dva_majors/103359",
+          "postDate": 1797096778000,
+          "queuedAt": 1797100177420
+        },
+        {
+          "title": "Кадры эффективной работы «Молнии-ПВО СПП» с техническим зрением в небе над Курском",
+          "desc": "Кадры эффективной работы «Молнии-ПВО СПП» с техническим зрением в небе над Курском.\nДрон-перехватчик выходит на охоту на низколетящие вражеские дроны с применением боевой части. «Молния-ПВО СПП»работает в автоматическом режиме захвата, сопровождения и донаведения на воздушную цель.\nС каждой версией БПЛА «Молния-ПВО» становится умнее и результативнее. Работа в автоматическом режиме - колоссальная помощь пилоту. Дешевизна и эффективность - главные преимущества российского дрона-перехватчика.\nДва майора ✨ Два майора в МАХ",
+          "mediaUrl": "https://cdn4.telesco.pe/file/48e0f32b0d.mp4?token=Zvuvn0WeU9ZnSTSwTBeTdSvjoLkaWBorGxIvo55LRWOPUUBPdl2CdwUYNC68mSfTQEy7N8sCt8lWUYQw8IOEdX9zEIlg_mTsLlVX2zfFl6_iLuzB-iPONItjsNH73GUwGkdxdywLfBwZKLC1re84dZt29eEhb_P6KgUQFp62hxHW9G67aT4_amJUMB-4rej0Jw9lPjqp_L4foQ6swbxNF933QTiaZmMVTa-dv5baOcTo3YbwDdUTOsxfQKB7G_NJx7-JfR0a7t7Nli0XoeOmYqN_rKB1yYxa-3c__qeoOZUVCggS4P9qcGzS4mFnwLfHT8OHArAqJXJ2UMq5RCAnJA",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-dva_majors",
+          "sourcePage": "https://t.me/dva_majors/103356",
+          "sourceName": "dva_majors",
+          "sourceType": "tg",
+          "postKey": "dva_majors/103356",
+          "postDate": 1797091289000,
+          "queuedAt": 1797100177421
+        },
+        {
+          "title": "у Мариуполя\n18+ Присутствует ненормальная лексика ",
+          "desc": "у Мариуполя\n18+ Присутствует ненормальная лексика .\nПротивник применил ФПВ-дрон для удара по кабине гражданской фуры.\nВо-первых, никаких признаков военной цели. Во-вторых: от фронта расстояние крайне внушительное. И применение врагом дронов тактического звена в нашем тылу заставляет все чаще задумываться о новых и новых мерах безопасности.\nДва майора",
+          "mediaUrl": "https://cdn4.telesco.pe/file/725e4c3429.mp4?token=LagjOBkDZKufbeoF-pnwR20xEgfYUAKcWbaLPlYoL6Gbx8g3_VR6BWLMkP1bKY7kNDivIgpbNGP31j0bAhwnoOjlxc9eekqfVJCzYfC0td8tYOiN8XWkKu2WMdIAddcyDamAZwb3OkoClA6YMsoHb9LiONQWhlu5EGk0t0xViuNohK8yCVw8bfF-j5n1Q7e59sw9KGNlE3vl_AByhIuCYOGEprbvVkJHu5gxfvYR7PwsxTPT1C2FdTNnEbCJmaAiTJ363gn83q1rkLSi6XVuCzAvnUAKackEQnLMsbQVN1zSkqpwiHDfoHY52qI0zEO4Xkf3TOig5jOoTrYZD7yiszxn4Kz4BJ8zUAua9KbzesACCU2mGNEETmwgGbQ5vsuN4jJDmGuyoPohw2eRDKeMODlZJ8OFvA2vMilgIw8raiPQmQ8QeexodQJDg40fCKyOA_DJO28cV38vF5peAVPK0gIPceOAaJ0qq2id9hzogbI-ET0oVYmrffL9LZSYS5P0TkaRKHfLfA7rFmK9Jd1pTDKQ_KTOeYnmHFeHvjUFR6IFDSzas6eFtqJ507s3GJ03j3Lhuj5rHFPsSRDfpdq5bdkx9OBvr4L5PFj6DY9OCpWuCOJJv9fY-l83D5tQLFsGCNOIjO24B1792mwcPKXUkH0Yyr9Hzu3C877B1pZOPe8",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-dva_majors",
+          "sourcePage": "https://t.me/dva_majors/103353",
+          "sourceName": "dva_majors",
+          "sourceType": "tg",
+          "postKey": "dva_majors/103353",
+          "postDate": 1797083068000,
+          "queuedAt": 1797100177422
+        },
+        {
+          "title": "«Герани» доводят логистику до грани\nРачеты БПЛА-К «Герань-4 Сикер» и «Герань-5 Сикер» поразили эстакаду Днепровской ГЭС в районе Запорожья",
+          "desc": "«Герани» доводят логистику до грани\nРачеты БПЛА-К «Герань-4 Сикер» и «Герань-5 Сикер» поразили эстакаду Днепровской ГЭС в районе Запорожья.\n БПС\n🔹 Минобороны России",
+          "mediaUrl": "https://cdn4.telesco.pe/file/9abc1ce75d.mp4?token=CteedaAUHwkVDvYkkFWX4m1G0y0gD7Y1GDX5FP9Po1LTSi8FngxTAmU6w4RoLmNKo5MurFFMen5AULl4-bqVRYVbt6gXT3W3x8toCCDa0GaeJ2T1c-jR7SWKPRaYtAz-Zrlj8aVWNaOdszNd8NVSFPqs2aV5_j4J8VotiRI8Vgi8tVfQJuOTELAnBDWVPmUgPEu2RYuD_5vrHiepj53hCRKQgf1TekEdp6Au5m3Z6g161ygH8KLETCQXgVOCZfsz3QdNHKDkL2I8sNKVX2W-uj5ztytqlzsD0y8fSRcTE02WCmFBS2ZcqoUvvEKuCLMOyXyaPKF3MIdHzMA9x1ru-TPqJFZ9keN8XuLpkY-IRqOJl7wYKHLn2fpBtteOURKAyLwHDzy_cCXhPGfg8A03DXZcQvNBixo_0NUJBCuLZ1mXgx9ESS5UoIFl5D6NZ9E5t7KAWt9KGnKnvIcgAjxs89_OCT8bNRTGIgzCBW_-m-izq7li7jxx7cS4f2-H3G4lGutOCj8xEDP7lzigEiztI20jX0vAzGvUnjEPvBfZpB9sU_BM_VN7DD7iNlXvEXsPkcBDRO86O2mmxxufWiq0XWssi78fF5JfSEpobHrXVgMgE_VJhFU7jiRr1kcqBuAb-E2FUUUgYo6Pl3d5xtnk0WSV-m5kQzaEzXwpFKlQSYc",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-mod_russia",
+          "sourcePage": "https://t.me/mod_russia/69815",
+          "sourceName": "mod_russia",
+          "sourceType": "tg",
+          "postKey": "mod_russia/69815",
+          "postDate": 1797073492000,
+          "queuedAt": 1797100177422
+        },
+        {
+          "title": "Херсонское направление\nНаши фронтовики делятся динамичными кадрами боевой работы в зоне ответственности 18-й ОА ГВ «Днепр», на которых, по сообщению источника, запечатлено поражение теплоэлектроцентрали",
+          "desc": "Херсонское направление\nНаши фронтовики делятся динамичными кадрами боевой работы в зоне ответственности 18-й ОА ГВ «Днепр», на которых, по сообщению источника, запечатлено поражение теплоэлектроцентрали.\nВ ролике представлены как кадры нанесения огневого поражения по объекту, так и результаты последующего объективного контроля.\n✨ Отопительный сезон уже в самом разгаре, а повреждение дорогостоящего оборудования ТЭЦ может существенно осложнить восстановление энергоснабжения и подачи тепла. Масштаб повреждений и сроки восстановления объекта пока неизвестны.\nДва майора ✨ От Мариуполя до Карпат",
+          "mediaUrl": "https://cdn4.telesco.pe/file/85df9c2051.mp4?token=YZSOrCJ7sDx21ZohlWl61tvTYBU0FJMNaTpEsWxbUvEbLpL-KkGrxHeknAnH9GsLDW8ixKupD8mCP0Hejax8Uj5aaBc-RM2pLZr8NRJP4ZxzI_F30MaUhIsmvXn1zO6XBnPTroIUhIXuxU2blAGsv2yXCGlZzGA66Zt91a47hZq4XnA-zR77U-Fc19VmXL4Kn0favcCbrV9MO5EFD_1lnPAMBxlvKLFzGg_NyBJk5Fyi5ZsuUlatcmR6Hl7fUmE4uonRRXf1fdQX_bl1HnpBFMO9vIzOwRYzWgBZRm0AYJHNtd8YlwxqYSa1zvZ2YEpQi9K9aAwpJKCmhiYeE6hUC2rKRDE7ypCLF6D7gLUYJ2VX-nHi4qrlQAwjAC2WPuAF7bzPyResIz8XiPdM4d6vP_HcihYcbtXGIblcEVgM18D8RQi5XKgbIt3gk02hXNtUzDCY7CqrPWSpNbFAp6EgQbfMTLGr26dqS1gNG1DYUPUa2Wr8fKqnfZWKrMaKO7bk9kga1_s1KP-_gnFV9vHNrQjjl9znGkFiOVse-fJohGZiq71B_I9bV25WKhLbBhUo96lKnIZ0_wmruoZzyUaRq82Fej2O_DxPbfpvjp-5g6BgJFM68lY3rNp1EsQm066SEr4fP-OtE2kRgKpCWAI5TTz6x0pnyUNeSUZHPc9pJpY",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-dva_majors",
+          "sourcePage": "https://t.me/dva_majors/103348",
+          "sourceName": "dva_majors",
+          "sourceType": "tg",
+          "postKey": "dva_majors/103348",
+          "postDate": 1797072310000,
+          "queuedAt": 1797100177423
+        },
+        {
+          "title": "Девятикомнатную квартиру Филиппа Киркорова в Москве переделывают в девять однушек",
+          "desc": "Девятикомнатную квартиру Филиппа Киркорова в Москве переделывают в девять однушек. Ту самую, из которой летом затопило клинику пластической хирургии, после чего с поп-короля потребовали больше 1,3 млн рублей.\n, ещё в феврале Бедросович продал хоромы на Земляном Валу строительной фирме. Компания решила разделить жилплощадь на небольшие квартиры и перепродать их дороже. Но юристы певца не переоформили недвижимость, поэтому теперь ему приходится отвечать по иску в суде. Также королю грозит налог на имущество и штраф за незаконную перепланировку.\nКвартиру артист собирал в 1990–2000-х — сначала купил трёшку, потом две соседние двушки и две однушки. В итоге получилось девять комнат. Сам Киркоров там так и не поселился, а после переезда перестал оплачивать охрану дома и уборку. Соседи обиделись, что остались без охраны и уборки, и подали на певца в суд — требовали освободить подвал от нераспроданных компакт-дисков.\n❗ Подписывайся на  в MAX | Telegram",
+          "mediaUrl": "https://cdn4.telesco.pe/file/90915166d3.mp4?token=eHBnmDBdeNzOQ0g8ZVsm61GdxdVQ5OUF8P8GbW0DXcS_-ZIF2Cv3Wl42CdDr3M-Qrgix29aFXN15YYaS9U8ZfsufgKhIr6GbEetlErFyQs4SCJahPiYm_JQClcYW9NqiM3Uknbg_FZwUndtOxeTJPDmZMhFeInxFVJHPe7jou0Fo-cgIxoT3NRGroTZ6PPFUoxmaZVBK2TXorhhIHlSGIU5K8c5kTFIuVfTzlRuuXVol1EHpd5KDyKah_LRQ5QNc0fqqeJxqIKG-UoX9FFEVBbSb7t1YagKmyyVRZIAJWq4yZU17MvxZSQxw4Syk5GCkuVi1xI7bU_5jYKj-18uJHTzoLYYGMqknLXWitR9ENcuYlvuH2_duRcW1gSNrDutwJRiNb4oohoOr2QiJZhWoYyGpijaw_6z9cGAq5qraeb67jIHbQJRGf3qFSIx1nXYKlYBH2IGEFbmyeDQT784STQ5YPI-eEt4U2NpNTzs5qqOhyJVQlX8AwFaoOXyE8JMF1U5N6F2kgYRk9lSL-fG7i4rS94h3rQJ8XKuOf9GXGF6tJT-wZRWgCS1AQJnzDxJQ0sz9GR52DM9Ho7mOsVJxsH0JrprSkZ-jLGCuNWz4izHcr0djjMAgjRxHVogYUkwXcmv5R27x7EdgEMGthHOr_gJwSqXM3BRMKCcD7HrBjy0",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-mash",
+          "sourcePage": "https://t.me/mash/80120",
+          "sourceName": "mash",
+          "sourceType": "tg",
+          "postKey": "mash/80120",
+          "postDate": 1797063088000,
+          "queuedAt": 1797100177424
+        },
+        {
+          "title": "Очевидец снял дыры от \"Гераней\" в эстакаде Днепро ГЭС",
+          "desc": "Житель Запорожья опубликовал кадры последствий удара реактивных беспилотников \"Герань-4/5\" по эстакаде Днепровской ГЭС",
+          "mediaUrl": "https://cdnstatic.rg.ru/uploads/images/2026/12/11/geran-3-istok_b55.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Российская газета",
+          "sourcePage": "https://rg.ru/2026/12/12/ochevidec-snial-dyry-ot-geranej-v-estakade-dneproges.html",
+          "sourceName": "Российская газета",
+          "sourceType": "rss",
+          "postKey": "российская газета_7g5hmz",
+          "postDate": 1797099728000,
+          "queuedAt": 1797100177425
+        },
+        {
+          "title": "Похождения в Орехове",
+          "desc": "Похождения в Орехове.\nШтурмовики 42 дивизии получили команду не трогать «звезд онлайн шоу», которые пробирались в город около двух суток и понаблюдать за их задачей с помощью Мавика. Обнулив одного из боевой тройки после сожжения российского триколора, наши операторы ФПВ-дронов решили показать оставшимся хохлам местные достопримечательности и погонять их по городу. Изрядно вымотавшись от экскурсии по русскому городу Орехов, хохол решил все-таки устроить привал в одном из домиков, куда и были направлены боевые птицы наших дроноводов.\nТри жизни за одно видео. Три абсолютно бессмысленные смерти в попытке отменить действительность, ради постановочного цирка. Такими категориями мыслит руководство ВСУ.\n@russian airborne",
+          "mediaUrl": "https://cdn4.telesco.pe/file/vnNlG0wAN4qBrN-9HexpIZk58Q1ziOpNH22f7s_hB89uuEjBMfqK91jfSJNTNYLmZao5cLX89HtG0hZpxLUJ9nXLBWJ2mbn_pMjdSLJpxCxYt28JvpAeRVFbo8p8rXqtjHOxiFI_unnavrinIVgCRw1_gkQUEKn0G6vMx_u0Bknlf4-gd9y8ch2V_qOvFNs79DCi4fNQ0qE6iSAciYrrGWkqdAK-m0bzVw_pVQoNBkuMGACN1oQkpvalh5xM5xDybhMJjTsSvB5aw6rcNWpBKA9vCJ4sq-qSaOXjxXBMQqmRr44U5JsQrCYw5l1jr5_VMGbGQ5pYOOKNIkJm8MDxHw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236741",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236741",
+          "postDate": 1797099307000,
+          "queuedAt": 1797100177426
+        },
+        {
+          "title": "В Тыве властям кожууна удалось расширить доступ к детским развивающим услугам",
+          "desc": "В Монгун-Тайгинском кожууне появилось место, где детство обретает свои яркие краски, а родители могут быть спокойны за досуг своих детей. Баян-Сагаан Кушкаш Буяновна открыла детский игровой зал \"Алдын оюн\", созданный специально для малышей до шести лет. Это не просто бизнес-проект, а ответ на насущную потребность местных семей в качественном пространстве для развития и игр.\nОт идеи к реальности через соцконтракт\nЗапуск \"Алдын оюн\" стал возможен благодаря механизму социального контракта. Государственная поддержка помогла превратить инициативу в реальное дело: помещение было оснащено оборудованием, которое учитывает интересы и физиологические потребности дошкольников. Для жителей кожууна появление такого центра — это важный шаг в доступности развивающих услуг, которые раньше могли быть недоступны или требовали поездок в более крупные центры.\nИстория Баян-Сагаан Буяновны подтверждает простую истину: чтобы создать что-то полезное для своих земляков, не всегда нужны миллионные инвестиции. Часто достаточно внимательности к нуждам окружающих, базовой предпринимательской смекалки и уверенности в своей идее",
+          "mediaUrl": "https://img.pravda.ru/image/preview/article/2/9/1/2458291_amp.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Правда.ру",
+          "sourcePage": "https://kyzyl.pravda.ru/news/2458291-detskiy-tsentr-mongun-tayga/",
+          "sourceName": "Правда.ру",
+          "sourceType": "rss",
+          "postKey": "правда.ру_gkjdgd",
+          "postDate": 1797099180000,
+          "queuedAt": 1797100177427
+        },
+        {
+          "title": "Рай заблокирован: циклон Каани превратил отдых на Мальдивах в ловушку в аэропорту",
+          "desc": "Поездка на Мальдивы в период штормовых предупреждений превращается в проверку на гибкость: даже если международный рейс приземлился, добраться до своего острова может оказаться невозможно. В начале декабря 2026 года архипелаг столкнулся с циклоном Каани, который привел к введению режима национального бедствия и массовым сбоям в транспортной логистике.\nТранспортный коллапс: от международных рейсов до гидропланов\nОсновной риск при таком сценарии — разрыв цепочки перемещений. Согласно сообщениям издания The Edition, циклон Кани привел к отмене 21 рейса, включая международные перелеты British Airways из Лондона и Qatar Airways из Дохи. Однако даже те пассажиры, чей самолет благополучно достиг Мале, столкнулись с проблемой \"последней мили\".\nКомпания Trans Maldivian Airways была вынуждена приостановить работу гидропланов. Это означает, что даже при действующем международном рейсе трансфер в отель может быть заблокирован из-за сильного ветра и высокого волнения моря. В аэропорту Велана была организована специальная зона ожидания для застрявших туристов, что подчеркивает масштаб проблемы с логистикой внутри страны",
+          "mediaUrl": "https://img.pravda.ru/image/preview/article/1/6/8/2458168_amp.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Правда.ру",
+          "sourcePage": "https://www.pravda.ru/news/travel/2458168-maldives-cyclone-kaani-travel/",
+          "sourceName": "Правда.ру",
+          "sourceType": "rss",
+          "postKey": "правда.ру_prtisi",
+          "postDate": 1797099060000,
+          "queuedAt": 1797100177428
+        },
+        {
+          "title": "Главврач Тазовской ЦРБ Эльдар Фараджев оценил переход из деревянного корпуса в современное здание",
+          "desc": "Для многих пациентов Тазовской центральной районной больницы привычный маршрут лечения изменился: терапевтическое отделение переехало. Из старого деревянного корпуса, где пространство было ограниченным, врачи и пациенты переместились в современное здание площадью более тысячи квадратных метров. Это не просто смена адреса, а качественный скачок в условиях, в которых люди проводят самые сложные дни своей болезни.\nРаньше отделение занимало около 700 квадратных метров, и в условиях северного климата и постоянного потока пациентов из отдаленных поселков и с промыслов каждый метр был на счету. Новое здание, которое изначально проектировалось как противотуберкулезный диспансер, прошло через переоборудование, чтобы стать полноценным терапевтическим блоком. Теперь здесь развернуто 16 коек, а пространство стало более функциональным и светлым.\n\"Небо и земля\"\nГлавный врач больницы Эльдар Фараджев не скрывает: разница между старым и новым корпусом колоссальна. Когда медицина переезжает из \"деревянных\" стен в капитальное современное строение, меняется не только эстетика, но и психологический климат. Врачи работают спокойнее, а пациенты, особенно те, кто попадает в больницу ежегодно и помнит прежние условия, отмечают реальный комфорт пребывания",
+          "mediaUrl": "https://img.pravda.ru/image/preview/article/2/8/8/2458288_amp.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Правда.ру",
+          "sourcePage": "https://salekhard.pravda.ru/news/2458288-tazovsky-hospital-modernization/",
+          "sourceName": "Правда.ру",
+          "sourceType": "rss",
+          "postKey": "правда.ру_qjrzor",
+          "postDate": 1797098880000,
+          "queuedAt": 1797100177430
+        },
+        {
+          "title": "Дмитрий Бивол защитил чемпионские пояса по версиям WBA, WBO и IBF",
+          "desc": "Обладатель титулов WBA, WBO, IBF в полутяжелом весе россиянин Дмитрий Бивол провел очередную успешную защиту своих чемпионских поясов",
+          "mediaUrl": "https://cdnstatic.rg.ru/uploads/images/2026/12/12/i---2026-12-12t210018151_98d.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Российская газета",
+          "sourcePage": "https://rg.ru/2026/12/12/dmitrij-bivol-zashchitil-chempionskie-poiasa-po-versiiam-wba-wbo-i-ibf.html",
+          "sourceName": "Российская газета",
+          "sourceType": "rss",
+          "postKey": "российская газета_ubofdl",
+          "postDate": 1797098821000,
+          "queuedAt": 1797100177431
+        },
+        {
+          "title": "Минобороны РФ сообщает о поражении в субботу 19 беспилотников",
+          "desc": "Минобороны России сообщило, что в течение дня в период с 8:00 до 20:00 дежурными силами ПВО перехвачены и уничтожены 19 украинских беспилотников",
+          "mediaUrl": "https://www.interfax.ru/aspimg/1135223.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Интерфакс",
+          "sourcePage": "https://www.interfax.ru/russia/1135223",
+          "sourceName": "Интерфакс",
+          "sourceType": "rss",
+          "postKey": "интерфакс_ybyzcy",
+          "postDate": 1797097500000,
+          "queuedAt": 1797100177432
+        },
+        {
+          "title": "Мирный житель погиб при атаке ВСУ на машину в российском регионе",
+          "desc": "В селе Шелаево Белгородской области беспилотник ВСУ атаковал автомобиль: один мужчина погиб, второй получил осколочные ранения",
+          "mediaUrl": "https://images.news.ru/2026/12/12/imB3M0HoYbcgs8Zz0rYddu2F8OSlbqPrfUGeyzLa_780.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/regions/mirnyj-zhitel-pogib-pri-atake-vsu-na-mashinu-v-rossijskom-regione",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_ft1qkx",
+          "postDate": 1797096841000,
+          "queuedAt": 1797100177433
+        },
+        {
+          "title": "Дипломатия вместо диплома\nПрямая линия Владимира Путина стала поводом для весьма своеобразного ответа российской студентке, подавшей заявку на обучение в Германии",
+          "desc": "Дипломатия вместо диплома\nПрямая линия Владимира Путина стала поводом для весьма своеобразного ответа российской студентке, подавшей заявку на обучение в Германии. Директор Мюнхенского международного летнего университета Кай Веде язвительно посоветовал девушке изучать Евросоюз в Китае или Иране , сообщила правозащитница Вера Угрюмова. Саркастически пересказывая заявления российского лидера о состоянии европейской экономики и риске военного конфликта, Веде предложил россиянке воздержаться от поездки в ЕС — дескать, ради её же безопасности.\nПосле вмешательства правозащитницы Веде попытался выдать свои выпады за «личную рекомендацию», а молчание девушки — за отсутствие претензий. Лишь после того, как история получила огласку, директор принёс россиянке извинения, заверил в отсутствии ограничений для российских студентов и подтвердил, что её заявка будет рассмотрена. Заодно Веде попросил больше не предавать эту историю публичности.\n🎉 Подписывайся на  в МАКС",
+          "mediaUrl": "https://cdn4.telesco.pe/file/P7f-9XPvu-NXc55xKls_t0_Cl_JvZt6ok64voIwmq7fwLvIypAvKnzwQiYxMUpFdUukfkTPezsE59Tx5GyKwLfsmKJ3uz4XAAine6BAiPzZQuOaf3Y9VwEeAYmNO2rTCAZos2gpra-NFLx0-cYrSySaDw5i5O-6bOiSMuY7yQySI5EVWUZcke8EnDR9fZSX1n4-OMTC4l1dPJvqTeTzeHHnnhJ8ggyw2hpCN5wV5ob7jrpEjp0brBK4CvWEh-GgOu4D-i52hclv9oADQLrm4eTtXM4J9sbp6YJsCC62yjzZnTiLfCeql7ezTvk6SWiTtLPaqEx2QaYuL4KbVcEzsiw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-readovkanews",
+          "sourcePage": "https://t.me/readovkanews/117817",
+          "sourceName": "readovkanews",
+          "sourceType": "tg",
+          "postKey": "readovkanews/117817",
+          "postDate": 1797096012000,
+          "queuedAt": 1797100177435
+        },
+        {
+          "title": "⚡️ В течение дня в период с 8.00 мск до 20.00 мск дежурными силами ПВО перехвачены и уничтожены 19 украинских беспилотных летательных аппаратов самолетного типа над территориями Белгородской, Курской, Орловской областей и над акваторией Черного моря",
+          "desc": "⚡️ В течение дня в период с 8.00 мск до 20.00 мск дежурными силами ПВО перехвачены и уничтожены 19 украинских беспилотных летательных аппаратов самолетного типа над территориями Белгородской, Курской, Орловской областей и над акваторией Черного моря.\n🔹 Минобороны России",
+          "mediaUrl": "https://cdn4.telesco.pe/file/T1TFxf2knXGC8USj6QZxANMWwJjf9RyLhn0_dzsZ9-27cbFckZO0Rs26WkLbkawuW_74L0VJa2rszeQoCUgkKrKI7PxwVheveF8qCbMEi2_v5U0vnd2IuVmGiGqfawG-YrbUvhV-96nm4i6ucwnebMHPZ0inrmRGHbfkNIca66bhRAWuscexoIWO-8AT77-_7lLUnzBGIAS94XsoiXkv3CHT92Dct-a4JC_CPGltLGVqTv0OR5IsNnFFVonwF-TDfnoNt3swh-4CuWXZvMk49P5w_W8Nt3cxhNrxb-eBddupxT-AX5WfrCZsfdsinv-dQPGRglkF3DeD9oUN0cRLiw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-mod_russia",
+          "sourcePage": "https://t.me/mod_russia/69833",
+          "sourceName": "mod_russia",
+          "sourceType": "tg",
+          "postKey": "mod_russia/69833",
+          "postDate": 1797095742000,
+          "queuedAt": 1797100177435
+        },
+        {
+          "title": "Три женщины пострадали при атаках дронов ВСУ в Белгородской области",
+          "desc": "ВСУ атаковали территорию Белгородской области при помощи БПЛА, ранив трех мирных жительниц",
+          "mediaUrl": "https://aif-s3.aif.ru/images/049/018/359ca10639fe91483a1d0de202c178a0.webp",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-АиФ",
+          "sourcePage": "https://aif.ru/society/tri-zhenshchiny-postradali-pri-atakah-dronov-vsu-v-belgorodskoy-oblasti",
+          "sourceName": "АиФ",
+          "sourceType": "rss",
+          "postKey": "аиф_2oin49",
+          "postDate": 1797095537000,
+          "queuedAt": 1797100177436
+        },
+        {
+          "title": "За день над регионами РФ сбиты 19 украинских БПЛА, сообщили в Минобороны",
+          "desc": "За день над регионами РФ сбиты 19 украинских БПЛА, сообщили в Минобороны",
+          "mediaUrl": "https://cdn4.telesco.pe/file/mY7gXK068zO-DiCCffk9XzfOaeqZmjtHNsMWfwnkshGj5ecWWbMlqaBQnvthaxM8woREjC6DcmSBQ-YVN_xaggHFRrT3kklMGfRy44dgXBtkV4FURU9C5PnEy0zEB5P71fkZuIxlZe_ycdOsqnAMBvNsRetAglsfB0IVg32LOMN33-6XXk4NaFgQFYgNXJhYcrw5i2sys6pREq7FKNjpybjyWjYPTF5loRomkC52aJNZnpltLmygl1bqSU2oPa4ulRcr8eBDtRucdAwzupgg00MilodVR3d0rxQGVQMBS57caknMo4rADwgP7XMG4mjPoKUWrzMgBcnJzgUYjq46Bw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-tass_agency",
+          "sourcePage": "https://t.me/tass_agency/410575",
+          "sourceName": "tass_agency",
+          "sourceType": "tg",
+          "postKey": "tass_agency/410575",
+          "postDate": 1797095524000,
+          "queuedAt": 1797100177437
+        },
+        {
+          "title": "Все страны бывшего Советского союза, которые развалили свою промышленность теперь хотят в Евросоюз",
+          "desc": "Все страны бывшего Советского союза, которые развалили свою промышленность теперь хотят в Евросоюз. Армения и Латвия лидируют в гонке по уничтожению советского производства, согласно данным Всемирного банка. Причём показатели у них даже хуже, чем Украины после нескольких лет боевых действий.\n@banksta",
+          "mediaUrl": "https://cdn4.telesco.pe/file/ME4YFtqKhJHkwRTHymepghYUaoeXG2FmNMyxg5KcWZBy9XeNeMXAqqibQMo9w_Kq8VxTiw44wMcO6nmKL7E99VglUdFZh9QGpYToUpQ1j61_eH8V2LtusDxQ4gEyPKN5Hl9iD7VaxcuoLQW0j658dyEFZYaBlpknyYXx1uArD-qds-IJEd9oCkQdVFah23dSJuVP4ctFkIHuQVgt4QcUZ2C_2q9scrmFO_yYHCIjXHDLCG7yt4RkRwpqpxgzv68mnBhT6PFJpkNmT1vasT-PmlA1yt5HJ4Q1mz0IWxvA_x7eqQvFgA9ODEP46oLQC7TEUzsUTW_esrTI0Uibj_6NOA.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236734",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236734",
+          "postDate": 1797094981000,
+          "queuedAt": 1797100177438
+        },
+        {
+          "title": "Знаменитый отряд ВСУ понес огромные потери: главная новость СВО 12 декабря",
+          "desc": "Потери батальона ВСУ «Скала» выросли вдвое: военные бегут из-за пыток и издевательств командиров. Эксперт Ян Гагин раскрыл систему ВСУ, где солдат — просто ресурс",
+          "mediaUrl": "https://aif-s3.aif.ru/images/049/018/a6c4f578cd75b7c175494c4fa4fe1c4d.webp",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-АиФ",
+          "sourcePage": "https://aif.ru/society/znamenityy-otryad-vsu-pones-ogromnye-poteri-glavnaya-novost-svo-12-dekabrya",
+          "sourceName": "АиФ",
+          "sourceType": "rss",
+          "postKey": "аиф_hg8sl3",
+          "postDate": 1797093791000,
+          "queuedAt": 1797100177439
+        },
+        {
+          "title": "Блогер MrBeast оказался в центре скандала из-за шоу в Колизее",
+          "desc": "YouTube‑блогер Джимми Дональдсон, известный как Мистер Бист (MrBeast), тайно снял выпуск своего реалити-шоу «Игры чудовищ» в Колизее. Древняя арена в Риме использовалась для соревнований впервые за 1500 лет",
+          "mediaUrl": "https://storage.360.ru/articles/hostvideo/2026/12/rol-kozel-kolizej-kp-357-tg_eXt9zck.mp4",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-360tv",
+          "sourcePage": "https://360.ru/news/mir/bloger-mrbeast-okazalsja-v-tsentre-skandala-iz-za-shou-v-kolizee/",
+          "sourceName": "360tv",
+          "sourceType": "rss",
+          "postKey": "360tv_imxxuz",
+          "postDate": 1797093360000,
+          "queuedAt": 1797100177440
+        },
+        {
+          "title": "От теории к реальному бою: как куется мастерство штурмовых подразделений ▫️\nНа полигоне резервного полка МВО кипит работа: военнослужащие, заключившие контракт с Минобороны, проходят интенсивную боевую подготовку",
+          "desc": "От теории к реальному бою: как куется мастерство штурмовых подразделений ▫️\nНа полигоне резервного полка МВО кипит работа: военнослужащие, заключившие контракт с Минобороны, проходят интенсивную боевую подготовку. Руководят занятиями инструкторы с реальным боевым опытом СВО.\nОтрабатывается:\n▫️ движение малыми тактическими группами,\n▫️ зачистка лесополос, городской застройки и опорников,\n▫️ полеты и корректировка огня с беспилотников,\n▫️ ремонт дронов,\n▫️ углубленная огневая, инженерная подготовка и тактическая медицина",
+          "mediaUrl": "https://cdn4.telesco.pe/file/T1TFxf2knXGC8USj6QZxANMWwJjf9RyLhn0_dzsZ9-27cbFckZO0Rs26WkLbkawuW_74L0VJa2rszeQoCUgkKrKI7PxwVheveF8qCbMEi2_v5U0vnd2IuVmGiGqfawG-YrbUvhV-96nm4i6ucwnebMHPZ0inrmRGHbfkNIca66bhRAWuscexoIWO-8AT77-_7lLUnzBGIAS94XsoiXkv3CHT92Dct-a4JC_CPGltLGVqTv0OR5IsNnFFVonwF-TDfnoNt3swh-4CuWXZvMk49P5w_W8Nt3cxhNrxb-eBddupxT-AX5WfrCZsfdsinv-dQPGRglkF3DeD9oUN0cRLiw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-mod_russia",
+          "sourcePage": "https://t.me/mod_russia/69832",
+          "sourceName": "mod_russia",
+          "sourceType": "tg",
+          "postKey": "mod_russia/69832",
+          "postDate": 1797093203000,
+          "queuedAt": 1797100177441
+        },
+        {
+          "title": "Участники обсудили особенности организации исполнения федерального бюджета на 2027–2029 годы",
+          "desc": "Участники обсудили особенности организации исполнения федерального бюджета на 2027–2029 годы.\nС приветственным словом выступил заместитель Министра финансов РФ Николай Бегчин , подчеркнув важность своевременного и качественного завершения всех подготовительных процедур до начала финансового года.\nВ числе основных тем семинара:\n🔹 особенности взаимодействия федерального центра и регионов при предоставлении межбюджетных трансфертов, повышение эффективности субсидий и внесение изменений в сводную бюджетную роспись;\n🔹 развитие системы «Электронный бюджет», в том числе применение искусственного интеллекта для проверки корректности бюджетных заявок;\n🔹 цифровизация администрирования доходов федерального бюджета и работа с дебиторской задолженностью;\n🔹 совершенствование механизмов финансирования инфраструктурных проектов, казначейского сопровождения и предоставления субсидий;\n🔹 изменения в организации финансово-хозяйственной деятельности государственных и муниципальных учреждений.\nПодробнее – по ссылке .\n Сообщает",
+          "mediaUrl": "https://cdn4.telesco.pe/file/osoJLocwYER90oH5MdyugisFSErlRiuTNSy1Dl8bZhEriSwRrHhJHFSZG_4vRkh0mzDbMIVhxo8LBDos5tQHMspqwP9B4A1fkPDjLty2KqsGnMUb4v6K2keGhMC-MCxQ7S4Xim20dSM1OkCyaigmFJ3Hd5rgA9XiXaE3VNmC0cpmCCcDsc9wBKGR_olk_0x-OpqpWJCqICgF5K0VnZIx3nVHvSNcOyl9Fc5zuGf0GhRvrJU5TRGIZqw9ti8z_bV4bY-hSTBJnyduRfDYpkxsBHhl_oFW2OteX2IOtvS233Wu4CEbKtqo2etSDMltm-8jPhm3Sj3Zgt5enRDfzmFx_Q.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-minfin",
+          "sourcePage": "https://t.me/minfin/9656",
+          "sourceName": "minfin",
+          "sourceType": "tg",
+          "postKey": "minfin/9656",
+          "postDate": 1797089417000,
+          "queuedAt": 1797100177443
+        },
+        {
+          "title": "🧪 Ученые выявили особенности вымывания химических элементов из городского снега\nУченые САФУ установили закономерности изменения концентраций химических элементов в талой воде",
+          "desc": "🧪 Ученые выявили особенности вымывания химических элементов из городского снега\nУченые САФУ установили закономерности изменения концентраций химических элементов в талой воде. В лаборатории исследователи смоделировали процесс таяния придорожного снега, собранного в Архангельске, и проследили, как химические вещества переходят из него в талую воду. Полученные результаты помогут точнее оценивать воздействие загрязняющих веществ на окружающую среду в весенний период.\n❄️ Почему это важно?\nСостав придорожного снега имеет значение для оценки экологической обстановки в городе. Некоторые из обнаруженных в пробах элементов при повышенном содержании могут представлять опасность для окружающей среды. Например, свинец и кадмий относятся к токсичным элементам и способны накапливаться в почве и живых организмах. Повышенные концентрации меди, цинка и никеля также могут оказывать негативное воздействие на растения и водные организмы. Поэтому при оценке экологических рисков важно учитывать, как меняется содержание этих веществ в талой воде на разных этапах снеготаяния.\n📉 Как исследовали?\nДля проведения эксперимента ученые собрали снег на одном из оживленных перекрестков Архангельска. В лаборатории исследователи смоделировали таяние снега и изучили кинетику высвобождения различных потенциально опасных элементов в растворенном виде и на твердых частицах, которые неизбежно попадают в снег городской агломерации.\n📑 Результаты показали, что пути поступления загрязняющих веществ на разных этапах снеготаяния различаются. В начале процесса с талой водой высвобождаются растворимые соединения, а ближе к его завершению возрастает роль веществ, связанных с твердыми частицами.\n✍️ Что дальше?\nАвторы отмечают, что контаминанты (вредные вещества) могут попадать в городские водоемы вместе с талыми водами, а после оседания — накапливаться в почве. Учет этих процессов поможет точнее оценивать экологическую нагрузку на городские территории в весенний период.\n👻 МАХ | 💙 ВК | 📝 ДЗЕН",
+          "mediaUrl": "https://cdn4.telesco.pe/file/dHi4uwjTTNR0BRU6sdkIsLECFp0KvycKBAEgLx-jWek1GUbMfFzyC69r52eiI0u-DVbOBhda5JR7GVivnt2TCnl7x-93DuE3glLACe3Jnbbnw84nsYfOTYk7IB495bI4u53gaH4W-4J2uE01WhvBx-OaqmMmadhs1bdtVyzhhnxkRK6ty-QT_QPFwAjlW-eWYfJ44Jq0V_uNsBuxuNFpzeYzf43FVBbHMc_CNAjBDcqvFAqhN4jGe0rTK_RLov1fvlqe3ZJ5cSk8yLs2np88HmRWxQs1qp6o_EMkWMXz_0Gf6AsDjy2v0umko71PNu-nCKLVHSurseD6rp8yxxJ8mQ.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-minobrnaukiofficial",
+          "sourcePage": "https://t.me/minobrnaukiofficial/22680",
+          "sourceName": "minobrnaukiofficial",
+          "sourceType": "tg",
+          "postKey": "minobrnaukiofficial/22680",
+          "postDate": 1797087644000,
+          "queuedAt": 1797100177445
+        },
+        {
+          "title": "🇷🇺 Вступай в корпус ПВО «Сталинских Соколов» и защищай стратегические объекты",
+          "desc": "🇷🇺 Вступай в корпус ПВО «Сталинских Соколов» и защищай стратегические объекты!\nМы предлагаем:\n- График: 2/2 (cмены по 12 часов);\n- Работа с современными технологиями противодействия вражеским БПЛА .\nКарьерный трек:\n🔺 665 000 руб на руки — Главный специалист МОГ / Командир смены FPV;\n🔺 617 000 руб на руки — Ведущий специалист МОГ / Ответственный за пост FPV;\n🔺 565 000 руб на руки — Специалист МОГ / Пилот FPV;\n🔺 513 000 руб на руки — Младший специалист МОГ / Техник FPV.\n🇷🇺 Присоединяйся к корпусу ПВО «Сталинских Соколов»\nНаш Telegram / Наш Max",
+          "mediaUrl": "https://cdn4.telesco.pe/file/UdBXGrbeZd3c_pjewMdV0zILZ3H7Fc-BvCJgH948gwsuwiABDN2TXvgLk85kk1jn2-UVXIXW3v_eGBNP4kYeEiSnCD7_C4fgw-5EhyAmJpbMulnYiYxGP5fc1_93Nnn9Dc6SE02IEGOJckAVblpD8X5E_1LDO6-9zll5rpwIuc2TieM1m-rqcBCoIzpNLVCQMwohA0iswaqFGJo1DxjiRUeWuJfXNYAKwdJcO-vMLatI95y6nx_0Huh1sn7FFeyUr-fI-NEOyrK_4WGFpYQFLD0vdnC6av1dzZZ-GnKE_brO0VkQjT_r7hizdjq2o0POFFtMQBHfb8jbayPtYgU1jw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-RVvoenkor",
+          "sourcePage": "https://t.me/RVvoenkor/129049",
+          "sourceName": "RVvoenkor",
+          "sourceType": "tg",
+          "postKey": "RVvoenkor/129049",
+          "postDate": 1797087482000,
+          "queuedAt": 1797100177446
+        },
+        {
+          "title": "Минобороны заявило о поражении электроподстанции \"Киевская\" в Киевской области",
+          "desc": "Российские военные в субботу днем нанесли удары беспилотниками и оружием воздушного базирования по электроподстанции \"Киевская\" в Киевской области, заявили в Минобороны РФ.\"В результате ударов поражена электроподстанция \"Киевская\" 750 к В (н.п",
+          "mediaUrl": "https://www.interfax.ru/aspimg/1135215.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Интерфакс",
+          "sourcePage": "https://www.interfax.ru/russia/1135215",
+          "sourceName": "Интерфакс",
+          "sourceType": "rss",
+          "postKey": "интерфакс_1dwx06",
+          "postDate": 1797086760000,
+          "queuedAt": 1797100177447
+        },
+        {
+          "title": "❗️ Сегодня днем Вооруженными Силами Российской Федерации нанесены удары высокоточным оружием воздушного базирования и беспилотными летательными аппаратами по объектам энергетики Украины, задействованным в интересах ВСУ",
+          "desc": "❗️ Сегодня днем Вооруженными Силами Российской Федерации нанесены удары высокоточным оружием воздушного базирования и беспилотными летательными аппаратами по объектам энергетики Украины, задействованным в интересах ВСУ.\n▪️ В результате ударов поражена электроподстанция «Киевская» 750 к В (н.п. Наливайковка), обеспечивающая переток электроэнергии и ее распределение для объектов военно-промышленного комплекса в Киеве и Киевской области.\n🔹 Минобороны России",
+          "mediaUrl": "https://cdn4.telesco.pe/file/T1TFxf2knXGC8USj6QZxANMWwJjf9RyLhn0_dzsZ9-27cbFckZO0Rs26WkLbkawuW_74L0VJa2rszeQoCUgkKrKI7PxwVheveF8qCbMEi2_v5U0vnd2IuVmGiGqfawG-YrbUvhV-96nm4i6ucwnebMHPZ0inrmRGHbfkNIca66bhRAWuscexoIWO-8AT77-_7lLUnzBGIAS94XsoiXkv3CHT92Dct-a4JC_CPGltLGVqTv0OR5IsNnFFVonwF-TDfnoNt3swh-4CuWXZvMk49P5w_W8Nt3cxhNrxb-eBddupxT-AX5WfrCZsfdsinv-dQPGRglkF3DeD9oUN0cRLiw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-mod_russia",
+          "sourcePage": "https://t.me/mod_russia/69830",
+          "sourceName": "mod_russia",
+          "sourceType": "tg",
+          "postKey": "mod_russia/69830",
+          "postDate": 1797086494000,
+          "queuedAt": 1797100177447
+        },
+        {
+          "title": "ВС России ударили по электроподстанции \"Киевская\" 750 к В - она использовалась для работы объектов ВПК в Киеве и Киевской области, заявило Минобороны",
+          "desc": "ВС России ударили по электроподстанции \"Киевская\" 750 к В - она использовалась для работы объектов ВПК в Киеве и Киевской области, заявило Минобороны",
+          "mediaUrl": "https://cdn4.telesco.pe/file/NjR2zAz9CegJ6jPx5c5-cCynm_n3nqit-Y3kWPuWUpHatXI4gq5Jr2TJaKpbOh_a36isfXbWdTa8wxK4eFXI7DEDuKOqN-_TYXRWwKbZElUU6EjwviiOTqiUkOC8uRxVPzCAGspX_6fcMEzS6OLJ3uJ_xiZghJJUFmoxetZi7aSONgAncg4K9sWp3dcwb0iFoPJYX-LAFaQpNByy1-aEDTFQ15_DSaYrUX6_xn8D4T4qZZxcWYNXflJ3OSjDiWRS92TZ9-VDiOWVdhRDT2ymRABnNMui1C7PXc0gc3tSPgU6OQI1DAdURYx8SfplcwpxMqlEBa3wnWWQT0h5YEHgrA.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-rian_ru",
+          "sourcePage": "https://t.me/rian_ru/351486",
+          "sourceName": "rian_ru",
+          "sourceType": "tg",
+          "postKey": "rian_ru/351486",
+          "postDate": 1797086392000,
+          "queuedAt": 1797100177448
+        },
+        {
+          "title": "📝 Бои у переправы 📝\nУкраинские формирования не оставляют попыток расширить зону контроля на центральном участке Дружковского направления ",
+          "desc": "📝 Бои у переправы 📝\nУкраинские формирования не оставляют попыток расширить зону контроля на центральном участке Дружковского направления . Их малые штурмовые группы регулярно пытаются просочиться в застройку северной части Константиновки .\nПрисутствие ВСУ в городе сконцентрировано в нескольких «вклинениях», через которые они медленно продвигаются к центру, чтобы создавать хаос на российских коммуникациях. Большая часть таких групп быстро обнаруживается российскими операторами БЛА и теряет боеспособность из-за невозможности снабжения.\nТем не менее из-за их присутствия подразделения группировки войск «Юг» пока не могут уверенно закрепиться на севере города. Это осложняет и переброску в Константиновку расчётов БЛА, которые могли бы наносить удары по коммуникациям ВСУ в окрестностях Дружковки .\n➡️ На левом фланге направления российские штурмовые группы планомерно продвигаются на территории Новогригоровки . Наступление здесь так же даётся тяжело из-за малого количества укрытий и необходимости снабжать подразделения через реку Казённый Торец .\n❗️ Вполне вероятно, что окончательно освободить Новогригоровку удастся лишь после закрепления в расположенном восточнее Райском . Это позволит взять под огневой контроль маршруты подхода подкреплений ВСУ со стороны Дружковки .\n📍 Карта в высоком разрешении\n📍 English version\n📍 Онлайн-карты доступны по подписке на map.rybar.ru\n    \n✉ MAX\n💸 Поддержать нас",
+          "mediaUrl": "https://cdn4.telesco.pe/file/pZQFbNoJVo6DUFQWm1KW7hGz4s7fsE22qV3XF9aVMu6FwsU2D8F9CHio90bc9sJ4qzLBId8zGJvOS34gXI9lK9JOuarmmQmBPLqW_P3Ic92H-nzC3wvPLRkcNoYdZthBoy9jjmzYhTtDXKR6K_VXmmV_9BIdtA3EcJH4rH7tjRrmg_Hehbr2tUwz-f8CKzQpq1Gy8lvwSV7jyBxItxtWzHJrXt70cIK85byF77ftFTFvE9iH2ht2G2u5iLUg5D__WyQngbFa1Kabx0ir7sC5I_yjLdXehD-EbdJgSJi_dSI2tHUEzEDZSEimt_v8DUC-sqv39VLchqPBBZX2JtK4iA.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-rybar",
+          "sourcePage": "https://t.me/rybar/85306",
+          "sourceName": "rybar",
+          "sourceType": "tg",
+          "postKey": "rybar/85306",
+          "postDate": 1797085240000,
+          "queuedAt": 1797100177449
+        },
+        {
+          "title": "День 260 лет назад, 12 декабря 1766 года, родился Николай Михайлович Карамзин – выдающийся русский писатель, историк, публицист и реформатор литературного языка, автор фундаментального труда «История государства Российского»",
+          "desc": "День 260 лет назад, 12 декабря 1766 года, родился Николай Михайлович Карамзин – выдающийся русский писатель, историк, публицист и реформатор литературного языка, автор фундаментального труда «История государства Российского».\nВ честь юбилейной даты делимся интересными фактами о его жизни и творчестве.\n◽️ Карамзин участвовал в издании первого русского журнала для детей «Детское чтение для сердца и разума», в котором опубликовал свою первую повесть «Евгений и Юлия».\n◽️ В 1789 году отправился в путешествие по Европе, где познакомился с философом Иммануилом Кантом. Впечатления от поездки легли в основу «Писем русского путешественника».\n◽️ Одним из первых начал использовать букву «ё». После выхода в 1796 году литературного альманаха «Аониды» ее стали активнее употреблять и другие издатели.\n💜 Больше интересных фактов — в канале Минкультуры России в МАКС",
+          "mediaUrl": "https://cdn4.telesco.pe/file/eB8P4As3tuK8TGZ9HJ7Eas_yoDM2HilxSP1pFpZPWKgxelDwQv4ure1qh3F04Ya3n-NCcmRc3NGG45xzNgxG2C1Mdo-H7F8ssEXtx5HcVsn1XCqoGTOhAdMAQOnJmqN7V9KHqnZAQDqfvDe7zmFq2axmT84FLW88yqp6xKS-9aW-JK28txrRQHhNw55AisCFfb07h4B64SHg6AuxCayv_gRQbWYu0Uetr7Wf_X6liunoLFQ_qzadPLJJK4G5NcxnAWu09xxKFHcMhK2vHz3qp6S3Mmkc9HYZToucIHwHdgZ3J59zMiUMkHMC9jEWVs_yKRIQ9Sbg-1iErWaX6h_Tkg.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-mincultrussia",
+          "sourcePage": "https://t.me/mincultrussia/26209",
+          "sourceName": "mincultrussia",
+          "sourceType": "tg",
+          "postKey": "mincultrussia/26209",
+          "postDate": 1797084259000,
+          "queuedAt": 1797100177450
+        },
+        {
+          "title": "Серебро из глубины веков\nВ петербургской Кунсткамере впервые показали серебряный клад Тиверского городка, обнаруженный этим летом в Ленинградской области",
+          "desc": "Серебро из глубины веков\nВ петербургской Кунсткамере впервые показали серебряный клад Тиверского городка, обнаруженный этим летом в Ленинградской области. По предварительным оценкам археологов, это самый богатый из известных на северо-западе России клад своего периода. Часть находок датируется XI–XV веками.\nС момента раскопок до открытия выставки прошло всего несколько месяцев. Реставрация клада ещё продолжается, поэтому посетители смогут увидеть как восстановленные предметы, так и находки практически в том виде, в котором их извлекли из земли.\n🎉 Подписывайся на  в МАКС",
+          "mediaUrl": "https://cdn4.telesco.pe/file/O_BCAsQFCj9kwXE9aq_oFqeZQKJLpicxxHqI_6Dn6AEU-eblZSCUtFj98VpScTfm_CLypA9TC7SQ_t0UhA6BPO7oOKtS6f4UEIyc0xbtM_2IMSOiv6TSJYPIbAXrisknO5ENHjbT-LVZTp8YVjr6s63P0huoO_-6LQMxM_F0omwDfNEaZB0TGWMcNFQFs1b4NhNLtYyIG1JhGsMUfFOKDtK6wsaV5WryqoegX9l0UVjXohlt952QHWfqWV8OBHFKg1IgCHEx_OsroOEpA8zRm4TlsFJ_Z-bhUEv-JV_1QNbSK4fZuVJw9b1bVltf9ijby8r1MJDMEZUqu-Z8GEzS5g.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-readovkanews",
+          "sourcePage": "https://t.me/readovkanews/117808",
+          "sourceName": "readovkanews",
+          "sourceType": "tg",
+          "postKey": "readovkanews/117808",
+          "postDate": 1797081762000,
+          "queuedAt": 1797100177451
+        },
+        {
+          "title": "Так держать, гвардейцы",
+          "desc": "Так держать, гвардейцы!\n▫️ Сегодня исполняется 85 лет со дня образования 27-й гвардейской мотострелковой дивизии группировки «Центр» . Юбилейную дату личный состав встречает на передовой в зоне СВО.\n▫️ С первых дней операции бойцы соединения действуют на самых сложных участках. После освобождения Авдеевки дивизия участвовала в освобождении Бердычей, Очеретино, Желанного, Новогродовки, Селидово и Красноармейска ДНР, а сейчас успешно выполняет задачи на Днепропетровском направлении.\n🤝 В преддверии своего юбилея, 1 декабря 2026 года, дивизия получила орден Жукова – высокую награду за мужество и профессионализм бойцов.\n🔹 MAКС – территория СВОих",
+          "mediaUrl": "https://cdn4.telesco.pe/file/T1TFxf2knXGC8USj6QZxANMWwJjf9RyLhn0_dzsZ9-27cbFckZO0Rs26WkLbkawuW_74L0VJa2rszeQoCUgkKrKI7PxwVheveF8qCbMEi2_v5U0vnd2IuVmGiGqfawG-YrbUvhV-96nm4i6ucwnebMHPZ0inrmRGHbfkNIca66bhRAWuscexoIWO-8AT77-_7lLUnzBGIAS94XsoiXkv3CHT92Dct-a4JC_CPGltLGVqTv0OR5IsNnFFVonwF-TDfnoNt3swh-4CuWXZvMk49P5w_W8Nt3cxhNrxb-eBddupxT-AX5WfrCZsfdsinv-dQPGRglkF3DeD9oUN0cRLiw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-mod_russia",
+          "sourcePage": "https://t.me/mod_russia/69818",
+          "sourceName": "mod_russia",
+          "sourceType": "tg",
+          "postKey": "mod_russia/69818",
+          "postDate": 1797079826000,
+          "queuedAt": 1797100177452
+        },
+        {
+          "title": "Двукратная олимпийская чемпионка в прыжках с шестом Елена Исинбаева переехала в Испанию ради своих детей , которые профессионально занимаются теннисом",
+          "desc": "Двукратная олимпийская чемпионка в прыжках с шестом Елена Исинбаева переехала в Испанию ради своих детей , которые профессионально занимаются теннисом. Об этом она рассказала на своем YouTube-канале. у Исинбевой двое детей: Еве 12 лет, Добрыне — восемь.\n«Здесь мы действовали по примеру наших лучших теннисистов. Мария Шарапова уехала в восемь лет. Мирра Андреева, которая сейчас блещет на мировой арене, в раннем возрасте уехала во Францию. Даниил Медведев, Андрей Рублев — все они тренируются за границей. Динара и Марат Сафины тоже росли в Испании», — сказала Исинбаева.\nПо словам Исинбаевой, это «протоптанная дорожка».\n«Мы сами придумать тут ничего не можем. Мы идем по следам наших лучших теннисистов, которые доказали, что этот метод эффективный», — добавила она",
+          "mediaUrl": "https://cdn4.telesco.pe/file/R8jhMjKTqekoAo7V4z6B02xiGt5lMm_8_a2ynV_BHToTS1k3rTKipSYLtu4HOSXmjEyF8hhH-WeZwqrTrc_r4FEKBIoA0Z2cxHP_m9ABU37c7kx3oczdQ9mpchcJqY5t9B0HXx9gE-eFBvPuazGNhBPjQFd8nNfes4r5WQwqMBVwou8z4WAJzpdjvR4xhRJ1MK9KfpmgbAiLTXPK2xiJEuaHtOyHBY8cQ9v7Q5Kl_VNzAiufZZaYp3z7y2qoIZ6TBXbfuAfsNYy8LnCpk0Jdjz8-PB-Qw17KTranCYzAiXAUYAOh27alpSXwe2JEjK47q4XxUqchedSNSc07jjLv4w.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-rbc_news",
+          "sourcePage": "https://t.me/rbc_news/162605",
+          "sourceName": "rbc_news",
+          "sourceType": "tg",
+          "postKey": "rbc_news/162605",
+          "postDate": 1797079622000,
+          "queuedAt": 1797100177453
+        },
+        {
+          "title": "Действия США относительно Кубы пока направлены на давление на Гавану, а не на скорое вторжение — эксперт Резерв армии США начал проверять готовность сил, необходимых для обеспечения возможной крупной военной операции в зоне Южного командования",
+          "desc": "Действия США относительно Кубы пока направлены на давление на Гавану, а не на скорое вторжение — эксперт Резерв армии США начал проверять готовность сил, необходимых для обеспечения возможной крупной военной операции в зоне Южного командования. В течение…",
+          "mediaUrl": "https://cdn4.telesco.pe/file/WaAZyZ0AxUWB4ID21MCrXGnNYSjX8UnRw8PmmJJGaIJ8JmRCjARDkObRO8BSoyqIka0MDTwAIfAkSa18pqRYxEgynWslVA478FGenlyA3muQI1QAHkSZhs4M7_3PX3uXHaMtUljoI8TymsYQo8cb2pbHylK1z9RBjdQXwLTssBRGWis6DKgF6OIXwz5T2Oe3XHxmTP06tg_AkdivX9-ubaB9ZPMhZJGfKbTVy6xM7Fv7lU3kzOGpBeL-Dyy7sVd_HTRSgp__hihqR34zalUfYJH_N1U3_1EbRJB_EV0xmnpsTxf3p9Loaa4nc2L-ZVVb3jGfUWx8HI5qqO6M67udTA.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-readovkanews",
+          "sourcePage": "https://t.me/readovkanews/117806",
+          "sourceName": "readovkanews",
+          "sourceType": "tg",
+          "postKey": "readovkanews/117806",
+          "postDate": 1797076898000,
+          "queuedAt": 1797100177454
+        },
+        {
+          "title": "16-летний подросток ранен после удара ВСУ в ЛНР\nУкраинские неонацисты ударили по легковому автомобилю на участке дороги Селезнёвка — Малоивановка в ЛНР",
+          "desc": "16-летний подросток ранен после удара ВСУ в ЛНР\nУкраинские неонацисты ударили по легковому автомобилю на участке дороги Селезнёвка — Малоивановка в ЛНР. Погиб 20-летний водитель, сообщил губернатор. в Троицком муниципальном округе неонацисты ударили по 16-летнему парню, который ехал на велосипеде. Подросток получил ранения и госпитализирован, ему оказывается необходимая медицинская помощь.\n@wargonzo",
+          "mediaUrl": "https://cdn4.telesco.pe/file/mv9uY3bYA6j3wvu0jtm4MrGIA9rTka0JLyUTndygR4PiMyaTmR8CAntDzU2NaVjGcbuzsrV39m3q64HIMBm4RlLeg43ij2fkqiN7PlKaTeq8BwqbqAsZN22Afup6vf8TpdHZNhkEkgd769XcYHtGkBjyau7YlhUm35cbEkqnGmt3D94VTlOk6Gggt9cyL8XcA53zTI6HLCEz5g-Gg090bcZu2Fe-88Ge9f4d1A2idtfoBrTVw48CApMw6cImi21Jt9jDJ_3AgzIiaMjJQjXzoW2W38dLd2hs1u136PadSGDgx8sMPqQGFYSHbNTBwGyk-rilohL_FYVgmlD3uBqejQ.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-wargonzo",
+          "sourcePage": "https://t.me/wargonzo/38983",
+          "sourceName": "wargonzo",
+          "sourceType": "tg",
+          "postKey": "wargonzo/38983",
+          "postDate": 1797076861000,
+          "queuedAt": 1797100177455
+        },
+        {
+          "title": "Два соседа ушли вместе на специальную военную операцию и работают в одном расчёте орудия «Гиацинт-Б» 11-го армейского корпуса",
+          "desc": "Два соседа ушли вместе на специальную военную операцию и работают в одном расчёте орудия «Гиацинт-Б» 11-го армейского корпуса.\nО своих боевых буднях рассказывают наводчик с позывным «Артист» и командир орудия с позывным «Хома» . Сегодня их боевая задача — расширение полосы безопасности вдоль госграницы на территории Сумской и Харьковской областей Украины, а также защита приграничных регионов нашей страны.\nРассказываем о наших военнослужащих в 📲 MAX , 📱 ВКонтакте и в 📱 Дзен",
+          "mediaUrl": "https://cdn4.telesco.pe/file/T1TFxf2knXGC8USj6QZxANMWwJjf9RyLhn0_dzsZ9-27cbFckZO0Rs26WkLbkawuW_74L0VJa2rszeQoCUgkKrKI7PxwVheveF8qCbMEi2_v5U0vnd2IuVmGiGqfawG-YrbUvhV-96nm4i6ucwnebMHPZ0inrmRGHbfkNIca66bhRAWuscexoIWO-8AT77-_7lLUnzBGIAS94XsoiXkv3CHT92Dct-a4JC_CPGltLGVqTv0OR5IsNnFFVonwF-TDfnoNt3swh-4CuWXZvMk49P5w_W8Nt3cxhNrxb-eBddupxT-AX5WfrCZsfdsinv-dQPGRglkF3DeD9oUN0cRLiw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-mod_russia",
+          "sourcePage": "https://t.me/mod_russia/69816",
+          "sourceName": "mod_russia",
+          "sourceType": "tg",
+          "postKey": "mod_russia/69816",
+          "postDate": 1797075601000,
+          "queuedAt": 1797100177456
+        },
+        {
+          "title": "«Да будет честь и слава нашему языку, который в самородном богатстве своём, почти без всякого чуждого примеса, течёт, как гордая, величественная река, — шумит, гремит, — и вдруг, если надобно, смягчается, журчит нежным ручейком и сладостно вливается в душу, образуя все меры, какие заключаются только в падении и возвышении человеческого голоса»\n(Николай Карамзин)\n12 декабря исполняется 260 лет со дня рождения Николая Михайловича Карамзина (1766-1826)",
+          "desc": "«Да будет честь и слава нашему языку, который в самородном богатстве своём, почти без всякого чуждого примеса, течёт, как гордая, величественная река, — шумит, гремит, — и вдруг, если надобно, смягчается, журчит нежным ручейком и сладостно вливается в душу, образуя все меры, какие заключаются только в падении и возвышении человеческого голоса»\n(Николай Карамзин)\n12 декабря исполняется 260 лет со дня рождения Николая Михайловича Карамзина (1766-1826).\nСреди его самых ярких художественных текстов – «Письма русского путешественника» – путевые очерки, которые принесли автору широкую известность. И повесть «Бедная Лиза» – признанный образец русского сентиментализма. Карамзин стал главой этого литературного направления, утверждая самоценность человеческой личности вне зависимости от сословия.\nВ 1803 году император Александр I назначил Карамзина придворным историографом с пенсионом 2000 рублей в год. Карамзин оставил доходный «Вестник Европы» и почти на четверть века погрузился в архивы. Результатом стал 12-томный труд «История государства Российского» (доведен до 1612 года). Первые 8 томов, вышедшие в 1818 году, разошлись всего за месяц, что сделало историю невероятно популярной. В работе над книгой Карамзин совершил и важные научные открытия, в частности нашел Ипатьевскую летопись.\nНе менее значима роль Карамзина в развитии русского языка. Он приблизил литературный стиль к живой речи, отказался от излишней церковнославянской «высокопарности». Многие слова, которые мы используем и сегодня, вошли в обиход благодаря ему: «впечатление», «трогательный», «влияние», «благотворительность», «промышленность», «ответственность» и другие. Кроме того, именно с издания 1797 года связывают активное появление в печати буквы «ё».\n   Как Жизнь",
+          "mediaUrl": "https://cdn4.telesco.pe/file/EcfxqP0Ammr1dJkjHTZuY4RN9__LhnFsa-78eAtBfJWDPziIsIGNuf68XHnBa4O2o5r3iYaBIT3N_GFRzEcY6vDaOyANPAwSF7hT2PC0Sdht9fJtd3nQXESAMz3aF-yxN1ZmlZoFSZ9taJo9XGO2QYN-mcXVovwpaNZRgOPueG1-YnuCuVEl6fX8PBU94IjGNF_vX5NqfFgHgGZgAdagchfJ1r_amIb9SwHG_C7vqC7SHz76dZyrLjfv4QMD7QHfEEfTHKmK-IYVLuYbOOpcCFdGtxKYEaA_CvBn628JXpT_plKL2NctDL2zH9F5gScVI52FvuwbmyQ77YznSewxdw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-MID_Russia",
+          "sourcePage": "https://t.me/MID_Russia/98001",
+          "sourceName": "MID_Russia",
+          "sourceType": "tg",
+          "postKey": "MID_Russia/98001",
+          "postDate": 1797073449000,
+          "queuedAt": 1797100177457
+        },
+        {
+          "title": "в ЛНР росгвардейцы передают гуманитарную помощь православным храмам\n🛡 Подразделения Росгвардии, выполняющие задачи специальной военной операции, совместно с Русской православной церковью участвуют в гуманитарных акциях",
+          "desc": "в ЛНР росгвардейцы передают гуманитарную помощь православным храмам\n🛡 Подразделения Росгвардии, выполняющие задачи специальной военной операции, совместно с Русской православной церковью участвуют в гуманитарных акциях. Росгвардейцы передают в православные храмы продукты питания и другие необходимые товары, которые священнослужители в дальнейшем распределяют среди нуждающихся граждан.\n⬇ Такая форма взаимодействия позволяет выстраивать системную работу по поддержке местного населения. Военнослужащие доставляют продовольствие, а священнослужители обеспечивают адресную передачу помощи тем, кто в ней нуждается.\n🤝 Сотрудничество Росгвардии и Русской православной церкви осуществляется в рамках соглашения о сотрудничестве, подписанного в 2024 году.\n Помощь\n🫡 @RosgvardOfficial\n👍 Росгвардия в МАКС",
+          "mediaUrl": "https://cdn4.telesco.pe/file/u-v7ZFQMHhhYXRKHQPfoJYgWNHBETfkTNt35EuyeyRUhj__uBEyJXi9N4VSb33ufEb6S1Lnk5B_6nXT_wEhP_cxDM2Sj7vYlv-N169uV_nIAJp-Gg-9ZzD6X_uVQ-y3Rrb4ZGJhCZk7hppgbkpBMtOq3RRULjzjzXoDKMsuLlq76HYo2xgZduMjn3AuiH7O3vBLlWCylaE8qbxvDML6_bsjpv8yifrWa8Fh8EDznrSqKsv1HNtAm3FP7Y3Enx_aeO70fcxL10FU32OchyinRVTTzDq9G1AIBA2R1BSA48s9oX9WcdH68FGdc6u--fCP06JWTa3Vw6u4wp4mj6lf3Dw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-rosgvardofficial",
+          "sourcePage": "https://t.me/RosgvardOfficial/16031",
+          "sourceName": "rosgvardofficial",
+          "sourceType": "tg",
+          "postKey": "RosgvardOfficial/16031",
+          "postDate": 1797073261000,
+          "queuedAt": 1797100177458
+        },
+        {
+          "title": "Рубрика «Будни солдата»",
+          "desc": "Рубрика «Будни солдата».\nРазбавим ленту фронтовыми котиками!\n—\nФронтовики, можете присылать нам фотографии/видео вашего быта: @media front bot , и мы их опубликуем (и отредактируем).\nДва майора ✨ Два майора в МАХ",
+          "mediaUrl": "https://cdn4.telesco.pe/file/kAE8vJRo9AwcI8pQU6qwiVHsfmWT7ofLi5HAsVpOu8LH5f9_xD7gA6Q8tD6c44uRWEpvsismNDvbdhXnRCyQlCD0GLo3s65xGTB6oWqcCNeiHtBkZbXFDonSZ0pLwfzfvWAmhdsADR8H0PEjC-dBtoSR-chaZ7PPSYco6w0IBSiNXJ1BXfgw88Ypq5X5HbF8XKrR6MkZQJU7iaTHF3g4LjgYkjDqv-kXn8pn1BWZpXQcMiwL9d6ED-UPF-HSgv5qGY9BRQJUju-OTWDWhDiuE0NQVxvlzgW5dE3U8ReCCs3rffrM78VVswoqYaJTdzud7QHoUQ0JjGuPRMeEwlW59Q.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-dva_majors",
+          "sourcePage": "https://t.me/dva_majors/103338",
+          "sourceName": "dva_majors",
+          "sourceType": "tg",
+          "postKey": "dva_majors/103338",
+          "postDate": 1797071398000,
+          "queuedAt": 1797100177459
+        },
+        {
+          "title": "❗️ Оперативно-тактической авиацией, ударными беспилотными летательными аппаратами, ракетными войсками и артиллерией группировок войск Вооруженных Сил Российской Федерации нанесено поражение объектам транспортной и энергетической инфраструктуры, используемым в интересах ВСУ, местам хранения и запуска беспилотных летательных аппаратов, военным аэродромам, а также пунктам временной дислокации украинских вооруженных формирований и иностранных наемников в 156 районах ",
+          "desc": "❗️ Оперативно-тактической авиацией, ударными беспилотными летательными аппаратами, ракетными войсками и артиллерией группировок войск Вооруженных Сил Российской Федерации нанесено поражение объектам транспортной и энергетической инфраструктуры, используемым в интересах ВСУ, местам хранения и запуска беспилотных летательных аппаратов, военным аэродромам, а также пунктам временной дислокации украинских вооруженных формирований и иностранных наемников в 156 районах .\nПодробнее о ходе проведения специальной военной операции ➡️ в МАКС",
+          "mediaUrl": "https://cdn4.telesco.pe/file/ZC2m2VclOvBt0VRj6jtkh09cD8bCtKPjQFyDHLTQ7Ae5cIB1LbwdjvjHnLHhyPBIO6tYJ67Wn1ggBZXLKJ2_aoxDGrrSy1SUAakjoUDOgw_uU9og63nHKXbHiIgPjsh_K4o2Oj_l8jWROzp9fAAvksq0uZeoXHL6xwF7aJThSMCPV6I-oyMv_CvipJ9at-10kuc5dt8_Hjgr5s5-VpGxmimEmg5ZnxrVBtPIpM6I1QwuVVA_VKv5Vurc3eSE_7EKRWqXcSmGvHp0B7taubUUrFrDnIohA6TBtBMO6h9_9sok4uM57eMnjxZNHMSfNWvsZVdOzLpuRMFqRBymFfzbtg.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-mod_russia",
+          "sourcePage": "https://t.me/mod_russia/69814",
+          "sourceName": "mod_russia",
+          "sourceType": "tg",
+          "postKey": "mod_russia/69814",
+          "postDate": 1797069139000,
+          "queuedAt": 1797100177462
+        },
+        {
+          "title": "Чистая работа: дроны «Варяга» кошмарят ВСУ 🔥\nРасчеты БПЛА бригады войск БПС «Варяг» поразили:\n▪️ САУ 2С22 «Богдана»,\n▪️ пункты временной дислокации личного состава,\n▪️ укрытия,\n▪️ блиндажи и другие фортификационные сооружения,\n▪️ элементы системы связи",
+          "desc": "Чистая работа: дроны «Варяга» кошмарят ВСУ 🔥\nРасчеты БПЛА бригады войск БПС «Варяг» поразили:\n▪️ САУ 2С22 «Богдана»,\n▪️ пункты временной дислокации личного состава,\n▪️ укрытия,\n▪️ блиндажи и другие фортификационные сооружения,\n▪️ элементы системы связи",
+          "mediaUrl": "https://cdn4.telesco.pe/file/T1TFxf2knXGC8USj6QZxANMWwJjf9RyLhn0_dzsZ9-27cbFckZO0Rs26WkLbkawuW_74L0VJa2rszeQoCUgkKrKI7PxwVheveF8qCbMEi2_v5U0vnd2IuVmGiGqfawG-YrbUvhV-96nm4i6ucwnebMHPZ0inrmRGHbfkNIca66bhRAWuscexoIWO-8AT77-_7lLUnzBGIAS94XsoiXkv3CHT92Dct-a4JC_CPGltLGVqTv0OR5IsNnFFVonwF-TDfnoNt3swh-4CuWXZvMk49P5w_W8Nt3cxhNrxb-eBddupxT-AX5WfrCZsfdsinv-dQPGRglkF3DeD9oUN0cRLiw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-mod_russia",
+          "sourcePage": "https://t.me/mod_russia/69813",
+          "sourceName": "mod_russia",
+          "sourceType": "tg",
+          "postKey": "mod_russia/69813",
+          "postDate": 1797065324000,
+          "queuedAt": 1797100177463
+        },
+        {
+          "title": "Министр культуры России Ольга Любимова поздравила с Днём Конституции Российской Федерации",
+          "desc": "Министр культуры России Ольга Любимова поздравила с Днём Конституции Российской Федерации!\nЭтот праздник напоминает нам о главном правовом документе нашей страны и торжестве закона – принципе, без которого невозможно развитие демократического общества.\n« Конституция выступает основой государства, объединяя многонациональный народ России вокруг общечеловеческих ценностей: справедливости, уважения и свободы. Она оберегает общую историческую память и охраняет бесценное культурное наследие », — отметила глава ведомства в своём канале в MAX .\nОльга Любимова подчеркнула, что российская культура открыта для всех. Люди самых разных возрастов сегодня имеют возможность реализовать себя в кино, музыке, театре, музейной деятельности, художественном образовании, креативных индустриях и во многих других областях",
+          "mediaUrl": "https://cdn4.telesco.pe/file/Ddo_q9MyqqSp8zb5xgBjD-GV6ntftzVkiRdGSSlUKvyLQaNYgHE8o-oVBzSNeCtS3GroQQDG_cUMij8QJYBxUVb7yGba_98qTjX-FOOr78KaPkkdbXXMxyzmJgtd4JFjLDN6SQh-YLdBa2EYqcyOcNb3uox8UNpY-oXeXrdd9iDOKrVcDzMuAJBQEVrKYPBNF2jgZFH3w0KBwl4_TH9Ogp3bXSBEL0DMtlYQ5_DlnTu9zydnilDph9H3W-dc_ivQf2fjLzJj1coENObHFVVw7AQ7HCP54JR6mjOqZfs1ORBOccOaNboJ_XhnGsY-vMrHJHJqTTrT_L80jEe7_tiQ2w.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-mincultrussia",
+          "sourcePage": "https://t.me/mincultrussia/26207",
+          "sourceName": "mincultrussia",
+          "sourceType": "tg",
+          "postKey": "mincultrussia/26207",
+          "postDate": 1797064472000,
+          "queuedAt": 1797100177464
+        },
+        {
+          "title": "Euronews: Украинский производитель дронов подвергся слежке и кибератакам в ФРГ",
+          "desc": "Украинская компания, выпускающая реактивные беспилотники \"Барс\" для ВСУ, заявила о кибератаках и попытках наблюдения за своими производственными объектами в Германии. Инциденты произошли вскоре после переноса части производства из Украины. Об этом сообщает Euronews (ресурс заблокирован на территории РФ) со ссылкой на представителя предприятия",
+          "mediaUrl": null,
+          "mediaType": "none",
+          "sourceName": "Российская газета",
+          "sourceType": "rss",
+          "postKey": "российская газета_kkbogu",
+          "postDate": 1797096302000,
+          "queuedAt": 1797100177466
+        },
+        {
+          "title": "республика Башкортостан ..",
+          "desc": "республика Башкортостан ... новогодний кошмар.. топливный кризис добрался и до Уфы.. опять бензин йок",
+          "mediaUrl": "https://cdn4.telesco.pe/file/101d976b6a.mp4?token=mVsHgN4vpjjfSVtjGUL4RdOf9GPgMHU4C7PL0VYIRdRGdGHreKD4e_8Zu7-5YeQy6HwwnSyDAytqghq86Tn6Q-6Jvh4SCQktx8-NO3b-EY5bXwR9w20hKQUDbuRNEV12jxB5Yv5eQupxOJrwli0hR0W6c0tXKvqLg0ddlNAWpfORovuJBY9kwmqZdWi48s44P3BY3VV4oT8bRZwj7ZFTHrTrSzlSfJoBhvBzv4E5mt9NT9Vbgl9YVXjNbsNszoEdY17hU6KoiRBLv_9Sk4hEr4o8AoXqjQOv4uaZGnl99eXQwc9jHEX-O2O_WaWCkN8RmIOeYlGaDmbCOKOv2jWmSaPtL5Zt8l5XPZT2JLFubCYS2eVRX4fe4ATk65bPkxMLfXAx7cdZc8KckQN2-pnt-xKz_h__kI7Vq6CKyYe8MYrQXeYzWDvV4-B0-ospzuw_DlungG_v9VFUIiDB5DPUuQM0nTqgKo6WV1t8CuUt5jRqe59dCl53z173JxYjSkxQR0JQiY9810MDNZVYkOQoTFxvIQ9zaxgtxxPc4bg9E_2prbJYgk9IgMC15-ajryeOXdsv1qsOTw88p0pQBYQvafXDqM1naHSrTpBxxdLg20ifqKslpUQOWBpYpYvN70zd71MSDTbetlFVUQkTRXd7YxCIL8_q5xlS18kWEYPTEoU",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-supernova_plus",
+          "sourcePage": "https://t.me/supernova_plus/63962",
+          "sourceName": "supernova_plus",
+          "sourceType": "tg",
+          "postKey": "supernova_plus/63962",
+          "postDate": 1797099010000,
+          "queuedAt": 1797100177467
+        },
+        {
+          "title": "Разрушения в районе взорвавшегося завода боеприпасов в Бариче",
+          "desc": "Разрушения в районе взорвавшегося завода боеприпасов в Бариче.\nНапоминает Вишневое под Киевом",
+          "mediaUrl": "https://cdn4.telesco.pe/file/f6ddb6d452.mp4?token=BsGF00CINezxUAcJn-itgtHp-ksJjVRIybKxNhoVXZlUp1-soyxc3dU-O0rkGM8XXZuy_4qQZMVpx2cUyoqH77GOyjnW9nhMbSZAHKXaUMKzteTWr_KhkB8dYCRZiT3HJ-QbkI5Baf3XwceOmHtLMuQAmXTo_6WwsZd_P7E7wb6ciwxr_o6GJw1lPBd4Zq6T8LOqFA-9g4fJ1rfTC0u_qH3ylKOM-HgbI075dlFMgkGgHG_n3nSjOsoIG7nV0dub40psYP3Aq2VYKHY2PBzFB9VIBlpyMndDpp0vVzzmjwy6VViWOVe2MeVFdzl4FZTz6KFpuP_cUJ4hMKhNnVKqmVmh0Li7vSu9x3PWDHBLsXFkzXuLrc-LtOKokZQP28Cx85CxW6uRjyDYJI8ovPx7aGtpiDZGnQRYzj_tSL_rLGTn0hSe4k-V-AtvlfzNoxhYu7HOlNsjMfbHePSb-ScKxPK1qs4FTCHntJOvPPuEhnSrS3HY2tgpAAezYjd9oQea6PnJR5ftzoAYRLkL23_VzfqJyA6nIGQCxb9t1CzFngiXjkeOImHAD0tgggKTH_zrEcuE5fuopXTuomI7LhwUvxxUk9JhCMa614byfjFJn1zXrDSpziZ8sVTatzhP6fuSJzBk28fVCTEoZnhaUir6oRQwMIKWYuRAkNAeHkeiUSE",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236737",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236737",
+          "postDate": 1797095707000,
+          "queuedAt": 1797100177467
+        },
+        {
+          "title": "Очередной горящий танкер в безопасном проливе Трампа",
+          "desc": "Очередной горящий танкер в безопасном проливе Трампа.\nТакже сообщается, что сегодня в Персидском заливе на мине подорвался танкер перевозивший 2 000 000 баррелей нефти.\nВчера иранцы сообщили, что США давят на владельцев танкеров, заставляя их идти на риски прорыва через минные поля и простреливаемые участки пролива",
+          "mediaUrl": "https://cdn4.telesco.pe/file/c63947745c.mp4?token=on0L6QdKXzhijhPr_U5IaVMTObPtZDEeIkVPArowunuD1nUR8179NQyJ3x7dvRn-6IEkj1v3UGqSax14lVVsWSwlL4Q1xYLjsmda1wT_MXSKDVdZ707zT3ICV0Ine6Fojyfqrk-I_hmJ0uintZAkJADLbp2zDL-QCkQw5nlL4ezgw-hszpZrGpf7exYfq4FjiW04VrABAYrtnPWouMcEiq7FPayM9khAE4FTEXDNLB9BS0bs6Vgi-ioAxqbMlDtXOrLWdquLzL2i3aHuGEgsMQ7KP46K8NbIGe1BbLc3DWYd4bFcH2GVL9HtlrUTvoZE3Zd5eK1jPbkrvmryokTVJQ",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236724",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236724",
+          "postDate": 1797090181000,
+          "queuedAt": 1797100177469
+        },
+        {
+          "title": "«Ну, кстати, очень даже *****»\nВодитель новой Lada Azimut за ₽2,4 млн решил показать разгон до сотни, а в итоге успел провести целый автообзор",
+          "desc": "«Ну, кстати, очень даже *****»\nВодитель новой Lada Azimut за ₽2,4 млн решил показать разгон до сотни, а в итоге успел провести целый автообзор. Пока машина набирала скорость, мужчина назвал год выпуска, комплектацию, стоимость и даже заговорил о максимальной скорости. Разгон за 12,2 секунды автор ролика оценил словами «неплохо, неплохо», а работу трансмиссии — трогательным «вариатор старается».\nВ комментариях старания вариатора не оценили: двигатель заподозрили в родстве с бензопилой, время разгона предложили измерять в рабочих днях, а сам ролик назвали отличной антирекламой автомобиля. Некоторые зрители и вовсе решили вернуться к просмотру попозже — вдруг к тому моменту Azimut всё-таки наберёт сотню.\nНа старт, внимание, ждём\n🎉 Подписывайся на  в МАКС",
+          "mediaUrl": "https://cdn4.telesco.pe/file/d80ddba6fd.mp4?token=o0hcAXZpl0lkMsEgvWtFxOiUYS6pjZ9a_C7pelubZxC7Mo4WIkYUVC7VNmO5Kc3Hj7pIxpStzLfp5cImy2k77fooPSRq3t4bWky4WvWGYnzWLmkqqmO_ZfBhRYgErudG7oTswS6OT5kfW6V3rq0T_RATdHaeWeGa-swGPuEelr9GeO48ZFfqYgxU9TuZEHm_W3txCcB0IP9fQDRrsTR4KTsHt_875FFsu1Z-UfmCnMwr6sLYLr5YJ6symLBWvUuAiuefx8PSbf5eaUXx0zw2HBhF4drPlGHVLFR9Lt_cZL0DqkccR0zaLQL9BI1VZF5jQIcOM_Ik0bXWN8etKGOnfA",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-readovkanews",
+          "sourcePage": "https://t.me/readovkanews/117813",
+          "sourceName": "readovkanews",
+          "sourceType": "tg",
+          "postKey": "readovkanews/117813",
+          "postDate": 1797089999000,
+          "queuedAt": 1797100177471
+        },
+        {
+          "title": "Зрительница потеряла сознание на концерте Анны ASTI в Краснодаре\n, прямо по ходу выступления певицы одной из девушек, стоявших неподалёку от сцены, стало плохо",
+          "desc": "Зрительница потеряла сознание на концерте Анны ASTI в Краснодаре\n, прямо по ходу выступления певицы одной из девушек, стоявших неподалёку от сцены, стало плохо. К ней тут же подбежала охрана и вынесла её за пределы зрительного зала. Сама Асти прервала концерт и поинтересовалась, нужна ли вода собравшимся, на что те ответили «да».\nКонцерт прошёл накануне во дворце спорта «Олимп». Билеты на него стоили от 3 до 10 тысяч рублей. Некоторые из зрителей жаловались на большую очередь и давку возле гардероба уже после выступления",
+          "mediaUrl": "https://cdn4.telesco.pe/file/98b6160cb2.mp4?token=QbA84QGhTLEVlFVth3pNrJF2D5YlbOXrav_i9QmF4fUK_yP4K9Gl3MVlwDkH19a0mHBcRrWRPqtIz98qztX8XOojaB0iqnZjCLn-d7ZFNFCUiAAlHFQLfOd1cuNHba9pzQ0ErOSj5QSNRxN3-aGQbRgzCmy-1iioo9LWs4Mc33vLMid8I9pzPoOCAYGu-qmzglP5Nfl40nyjhdBfP_gt70eBbQ-V8phq6AYliI0Y0hy2w-gdrTAJLUW8PtM_FiOYZv4I-Whq7mbBpljsQpWBwWK9sgDpdZ-MSRfwgNJMbB-ZCym5hZdhSrIqPxi_N65z0SOdjnLmUohb7MhXSZTv0g",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-shot_shot",
+          "sourcePage": "https://t.me/shot_shot/103077",
+          "sourceName": "shot_shot",
+          "sourceType": "tg",
+          "postKey": "shot_shot/103077",
+          "postDate": 1797065595000,
+          "queuedAt": 1797100177473
+        },
+        {
+          "title": "Снесем любые укрепы ▫️\nШтурмовики 74-й бригады группировки «Центр» готовятся к новым боевым задачам на Днепропетровском направлении",
+          "desc": "Снесем любые укрепы ▫️\nШтурмовики 74-й бригады группировки «Центр» готовятся к новым боевым задачам на Днепропетровском направлении.\nСменить язык: français ➡️",
+          "mediaUrl": "https://cdn4.telesco.pe/file/facec3c169.mp4?token=X_FANNQq7DKfWyMk1EH-ONeEzssKaepw6Hu-b6fmuo4G0kKS25hLugeDaoCvsDz2rcGl_DHeEtblBcMFFSjddPp9QH7SD8a7Wsa7vAadhitg8JWewNst1-a_cNqtLKFao5XeJHOOee69j40Ecxq2O9diJDD0CFREMq3n9PLR_Qe0FdnGO-zucDmvuv1sYXZcjUptZa13AE1zTpYC2mokXDJ5Jt5auFjuYvK5Ra3ewj3JHAGo_eX1AogNEOvzhRK0DuxYaOECFOYMc-6zIz5uYC27ha8Lh2rGFktrtiW4qYxhzrZOVPt8jRGZCwAoHjSUHv0553qJJFyAa22M-C_vnAwgeRMfCjNiEm-K3tYnAEwkpnTRYbVIfqfEqkeYfgx64JFzc2Ku2XHjdPdD8XSN7C15siZVKnk40goDXy8GBOKpim6xU6A6hgBhRtZn6wpGS65Yw6lhGCvoaKxrmUBrpZ21qFWxYTLg4dV2YD9w0cCY1J3go1IGUOdFzJt3b2yUfz82FfLJl5RcTiqNLLwqLx4YkMZkiOv6_NKomUb6rqG8KViDHSJyoaO3OsbIs6bsUVbjeWWsM7W1sR4zn8s-9iXhv-D98QlcnDsGJurJF5na74YvVG3--qKkPQvW3SGJxGLK65EsCMzU9jmgEoWIIBSwA0aNtsDMwkJeWDNHU80",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-mod_russia",
+          "sourcePage": "https://t.me/mod_russia/69812",
+          "sourceName": "mod_russia",
+          "sourceType": "tg",
+          "postKey": "mod_russia/69812",
+          "postDate": 1797061989000,
+          "queuedAt": 1797100177474
+        },
+        {
+          "title": "🏆 Победители всероссийского фестиваля по безопасности «Созвездие мужества - 2026»\nПризера в номинации «Лучший летчик-спасатель самолета» смотри тут ",
+          "desc": "🏆 Победители всероссийского фестиваля по безопасности «Созвездие мужества - 2026»\nПризера в номинации «Лучший летчик-спасатель самолета» смотри тут .\nПодписывайся на МЧС России в MAX | ВК",
+          "mediaUrl": "https://cdn4.telesco.pe/file/M0WvbuYfzW2lZYATSPMbva_TEPqVaRWpXRf1nFVp67Od3ISAdSCXcQKS-u6Gkc6uwLT6qYkp_0AcWgZU0Q98FCjYmQgAL9MZw6vcEFt1cwb4DhbALBtyJHfLhrW4XV1XrlLLbBqvj-puDZcL1DWpr_xwjXIEArzxfa-nw2Va9NNcbztCGsXSlsJzDMf1qdiNuNXYXATYEEeRBdcyziqVVidcrQBonlpeo0bRv5ryeOafI1z3AshwrB79mLv5S4uU_sq46WObQYDrW4mobOVuXkfM50n2IF_PwQmJ9JHEwQRe8mhfnvgUH6LEEAnqJgm6q-Wocbv8HfBmoPRweLzvuw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-mchs_official",
+          "sourcePage": "https://t.me/mchs_official/35152",
+          "sourceName": "mchs_official",
+          "sourceType": "tg",
+          "postKey": "mchs_official/35152",
+          "postDate": 1797099927000,
+          "queuedAt": 1797100177475
+        },
+        {
+          "title": "Германия потеряла 136 тысяч рабочих мест в автопрома с 2019 года",
+          "desc": "Германия потеряла 136 тысяч рабочих мест в автопрома с 2019 года. К апрелю 2026 года число сотрудников автомобильной промышленности Германии сократилось до 814 тысяч человек. По данным Института исследований рынка труда и профессий (IAB), сейчас отрасль ежемесячно теряет около четырех тысяч рабочих мест. BMW, Mercedes-Benz и Volkswagen продолжают сокращать персонал, предлагая сотрудникам компенсации за добровольное увольнение.\n@banksta\nДовольно примечательный способ уничтожения собственной автомобильной отрасли. Потом идут удивления, чего это уволенные идут и голосуют за Ад Г",
+          "mediaUrl": "https://cdn4.telesco.pe/file/EXcUGfZV7obsxyG62LjtD4rvQ8AYPymeJ8sNsZOKpD7puhbo_WRjvAqCs1i-BpYx9MquMByeVRg_nl_9ZlCfpbgLvmCu6KbNEADtzhn9U0KOln7cTVeYU7Y-FmFXi0xvRYpnPd_N_q7s6vfMuoPYUHa_WlYjY8Xyg7HDpFtG8sbIAAlsbGwK_M0kLgZokQuw2BY_0O9To3j2KgPaa87XJFrPFilsmWRIwTgQBZ6sGnllTYnhJIlufVNz1LFMksJBM0Efg3Zew7W8LF1uImwC04tmOD1rh9GtvmL1987xMXQhCD7yir2j3gIr6TshE6ToZkYXNn-doMAFZCIDRc1raQ.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236743",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236743",
+          "postDate": 1797099903000,
+          "queuedAt": 1797100177475
+        },
+        {
+          "title": "Axios назвал полиаморию препятствием для национализации ИИ в США",
+          "desc": "Власти США обсуждают «мягкую национализацию» ИИ. Препятствием могут стать трудности с получением допуска к секретной информации из-за иностранного гражданства и необычного образа жизни ведущих разработчиков",
+          "mediaUrl": "https://s0.rbk.ru/v6_top_pics/media/img/2/52/777970978168522.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-РБК",
+          "sourcePage": "https://www.rbc.ru/technology and media/12/12/2026/6b1d80b335c0208a5905b838",
+          "sourceName": "РБК",
+          "sourceType": "rss",
+          "postKey": "рбк_nvjd9g",
+          "postDate": 1797099868000,
+          "queuedAt": 1797100177476
+        },
+        {
+          "title": "Актер из «Крепкого орешка» и «Двойного удара» Эл Леонг умер в 74 года",
+          "desc": "Зрителям 74-летний актер запомнился по ролям злодеев в знаменитых боевиках Голливуда, включая картины «Крепкий орешек» и «Смертельное оружие",
+          "mediaUrl": "https://aif-s3.aif.ru/images/049/018/a198cf46ba750a7da47bcd47d90a26b3.webp",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-АиФ",
+          "sourcePage": "https://aif.ru/culture/person/akter-iz-krepkogo-oreshka-i-dvoynogo-udara-el-leong-umer-v-74-goda",
+          "sourceName": "АиФ",
+          "sourceType": "rss",
+          "postKey": "аиф_5e2cw5",
+          "postDate": 1797099697000,
+          "queuedAt": 1797100177476
+        },
+        {
+          "title": "Сафонов провел третий сухой матч подряд в чемпионате Франции за ПСЖ",
+          "desc": "ПСЖ победил «Париж» со счетом 2:0. Команда Сафонова возглавляет турнирную таблицу",
+          "mediaUrl": "https://s0.rbk.ru/v6_top_pics/media/img/5/31/777970991022315.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-РБК",
+          "sourcePage": "https://www.rbc.ru/sport/12/12/2026/6b1d8e361ebbf076261ad827",
+          "sourceName": "РБК",
+          "sourceType": "rss",
+          "postKey": "рбк_1ivf0t",
+          "postDate": 1797099653000,
+          "queuedAt": 1797100177477
+        },
+        {
+          "title": "В Словакии четырехлетний ребенок завел машину отца и врезался в столб",
+          "desc": "Четырехлетний мальчик взял ключи от отцовского Opel и самостоятельно завел автомобиль. Машина тронулась с места и врезалась в фонарный столб",
+          "mediaUrl": "https://aif-s3.aif.ru/images/049/018/158d0d0047f7cb62e6ffeb48992238df.webp",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-АиФ",
+          "sourcePage": "https://aif.ru/incidents/v-slovakii-chetyrehletniy-rebenok-zavel-mashinu-otca-i-vrezalsya-v-stolb",
+          "sourceName": "АиФ",
+          "sourceType": "rss",
+          "postKey": "аиф_7x6w1e",
+          "postDate": 1797099636000,
+          "queuedAt": 1797100177477
+        },
+        {
+          "title": "📃 Новогодний Десант Дедов Морозов\nВсероссийская акция «Новогодний десант» проходит в Москве",
+          "desc": "📃 Новогодний Десант Дедов Морозов\nВсероссийская акция «Новогодний десант» проходит в Москве. Снегурочки и Деды Морозы выходят на праздничный штурм в восьмой раз, передает телеканал «Известия» .\nДеды Морозы и Снегурочки посетили пациентов Российской детской клинической больницы. Сказочные персонажи спустились к детям прямо с крыши. Волшебников страховали 20 аккредитованных альпинистов. Кроме того, оркестр Дедов Морозов исполнил праздничные песни во дворе больницы",
+          "mediaUrl": "https://cdn4.telesco.pe/file/HU9zbZzWIPhanfnU-mE4QI2MXuZ_ZiFM-t38mweolAM_N3_j9jwM3LhzkE9D4fPKp5BGgNXMc6dOZ-5D33dsqmGWTcjyHHuqZkmhGU6sOvju8JiGOiQcnv2ai9F8H5amgh9t5SrXjO0Y-0MEnijR2kpLZk2xml8HVBCLg1Xh4T6cSAAN6fn2Ln4P8NydPrC7XWa7xlpynKgNfqyJF3SEmHjmdCI1Bofve1VgN-U72Kszj0YlZRdHMLDM1pZo_DezvH1Oiug9TyjUWkaUQb7OU6LwkbN1wcVTBCqmPnQSge1V9Jz79q5Y42GZM30wdEwj6eU10rePodnUCXfle4a_Iw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-izvestya",
+          "sourcePage": "https://t.me/izvestya/575293",
+          "sourceName": "izvestya",
+          "sourceType": "tg",
+          "postKey": "izvestya/575293",
+          "postDate": 1797099596000,
+          "queuedAt": 1797100177478
+        },
+        {
+          "title": "Турецкие врачи требуют миллионы за операцию 14-летней россиянке",
+          "desc": "Семья из Курска в Турции столкнулась с требованием больницы о 5,5 млн рублей за срочную пересадку печени 14-летней девочке. Врачи не разрешают возвращение, пока не будет оплачен счет",
+          "mediaUrl": "https://images.news.ru/2026/12/12/W9q0XDEGOueSTeAdDixIxYhuELfaIHZDXMxOS3tG_780.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/world/tureckie-vrachi-trebuyut-milliony-za-operaciyu-14-letnej-rossiyanke",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_fclp3s",
+          "postDate": 1797099528000,
+          "queuedAt": 1797100177479
+        },
+        {
+          "title": "Московские аэропорты продолжили работу, несмотря на снегопад",
+          "desc": "Аэропорты Внуково, Домодедово, Жуковский и Шереметьево продолжают работать, несмотря на сложные погодные условия. в Московском регионе бушует атлантический циклон «Сесилия",
+          "mediaUrl": "https://media.multiadminka.ru/get_resized/MIz1dcWtPyfjKn5zgK-58XClhrQ=/1200x630/filters:rs(fill-down):og(360tv.ru,%27%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82%D1%8B%20%D0%BF%D1%80%D0%BE%D0%B4%D0%BE%D0%BB%D0%B6%D0%B8%D0%BB%D0%B8%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%83,%20%D0%BD%D0%B5%D1%81%D0%BC%D0%BE%D1%82%D1%80%D1%8F%20%D0%BD%D0%B0%C2%A0%D1%81%D0%BD%D0%B5%D0%B3%D0%BE%D0%BF%D0%B0%D0%B4%27):format(jpg)/YXJ0aWNsZXMvaW1hZ2UvMjAyNi8xMi9yaWEtOTA4NTU2OG1yMTAwMC0xX01id0prY3AuanBn.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-360tv",
+          "sourcePage": "https://360.ru/news/obschestvo/moskovskie-aeroporty-prodolzhili-rabotu-nesmotrja-na-snegopad/",
+          "sourceName": "360tv",
+          "sourceType": "rss",
+          "postKey": "360tv_4bz27d",
+          "postDate": 1797099360000,
+          "queuedAt": 1797100177479
+        },
+        {
+          "title": "Пока инструмент был в теле пациента, роботу приложили к плечу пакеты со льдом",
+          "desc": "Посреди одной из операций команде пришлось остановиться и приложить к плечу робота пакеты со льдом. Сустав перегрелся, а инструмент в этот момент находился в теле пациента. Пациентом была свинья, а руку с инструментом держал человекоподобный робот ростом 1,3 метра — его движения из другого места задавал хирург. В июле 2026 года группа из Калифорнийского университета в Сан-Диего опубликовала в Nature отчёт об этом эксперименте: впервые операции выполнили телематически управляемые гуманоидные роботы. В ходе двух процедур им удалили желчный пузырь.\nЛедяной пакет на плече — деталь не из научного прорыва, а из инженерной реальности. И всё же именно она лучше всего объясняет, на каком этапе находится разговор о роботах в операционной: сначала техника должна перестать мешать хирургу, и только потом речь может зайти о пациентах.\nПроблема, ради которой всё затевалось\nМотивация авторов — не любопытство. Хирургические роботы уже работают в клиниках, но остаются дорогими и требовательными к помещению. Двадцатилетний лидер отрасли — система da Vinci компании Intuitive (Саннивейл, Калифорния): хирург сидит за пультом и управляет несколькими роботизированными руками и камерами, и таких операций насчитывается более 70, включая удаление матки и пластику грыж. Но весит установка около 1600 килограммов и занимает операционную, спроектированную под крупный аппарат",
+          "mediaUrl": "https://img.pravda.ru/image/preview/article/0/7/5/2458075_amp.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Правда.ру",
+          "sourcePage": "https://www.pravda.ru/news/health/2458075-humanoid-robot-surgery-ice-pack/",
+          "sourceName": "Правда.ру",
+          "sourceType": "rss",
+          "postKey": "правда.ру_tsi7z6",
+          "postDate": 1797099180000,
+          "queuedAt": 1797100177481
+        },
+        {
+          "title": "«Устал говорить \"спасибо\"»: Дмитриев о неблагодарном Зеленском",
+          "desc": "Кирилл Дмитриев заявил, что Владимир Зеленский неблагодарен. Глава РФПИ отметил, что политик устал говорить «спасибо» западным партнерам",
+          "mediaUrl": "https://images.news.ru/2026/12/06/PEbCsxwezcXGaT7iIRKvvlGyihRBPyBFkkrBOgMT_780.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/vlast/ustal-govorit-spasibo-dmitriev-o-neblagodarnom-zelenskom",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_57nik8",
+          "postDate": 1797098946000,
+          "queuedAt": 1797100177482
+        },
+        {
+          "title": "Атмосферный фильм ужасов \"Земля Нод\" получил первый трейлер",
+          "desc": "Студия A24 поделилась первым тизер-трейлером фильма \"Земля Нод\" (The Land of Nod) - нового фильма ужасов режиссера и сценариста Кайла Эдварда Болла, известного по нашумевшему хоррору \"Паранормальные явления. Скинамаринк\" (Skinamarink, 2022)",
+          "mediaUrl": "https://cdnstatic.rg.ru/uploads/images/2026/12/12/w1500_58995264-1_73d.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Российская газета",
+          "sourcePage": "https://rg.ru/2026/12/12/atmosfernyj-film-uzhasov-zemlia-nod-poluchil-pervyj-trejler.html",
+          "sourceName": "Российская газета",
+          "sourceType": "rss",
+          "postKey": "российская газета_klb76",
+          "postDate": 1797098769000,
+          "queuedAt": 1797100177482
+        },
+        {
+          "title": "Стало известно, защитил ли Бивол три чемпионских пояса",
+          "desc": "Дмитрий Бивол успешно защитил чемпионские титулы WBA, IBF и WBO в Екатеринбурге, победив Каллума Смита в 12-раундовом поединке",
+          "mediaUrl": "https://images.news.ru/2025/10/22/gojW63Qbna4dl3CzreKSy539iyPI3nauHtArdGcA_780.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/sport/stalo-izvestno-zashitil-li-bivol-tri-chempionskih-poyasa",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_usku7x",
+          "postDate": 1797098759000,
+          "queuedAt": 1797100177483
+        },
+        {
+          "title": "Сколько Криштиану Роналду осталось до 1000 голов",
+          "desc": "«Ан-Наср» обыграл «Аль-Шабаб» в чемпионате Саудовской Аравии. Криштиану Роналду отметился одним голом. Форварду осталось 11 забитых мячей до 1000 голов за карьеру",
+          "mediaUrl": "https://s0.rbk.ru/v6_top_pics/media/img/6/65/207927746026656.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-РБК",
+          "sourcePage": "https://www.rbc.ru/sport/23/10/2026/6adb918029605033db5b656c",
+          "sourceName": "РБК",
+          "sourceType": "rss",
+          "postKey": "рбк_xv2rws",
+          "postDate": 1797098700000,
+          "queuedAt": 1797100177483
+        },
+        {
+          "title": "🎉 Поздравление Посла России в Аргентине Д.В.Феоктистова\nлегендарному путешественнику Ф.Ф.Конюхову\nДорогой Фёдор Филиппович, примите самые сердечные поздравления по случаю 75-летнего юбилея",
+          "desc": "🎉 Поздравление Посла России в Аргентине Д.В.Феоктистова\nлегендарному путешественнику Ф.Ф.Конюхову\nДорогой Фёдор Филиппович, примите самые сердечные поздравления по случаю 75-летнего юбилея!\nВаше имя в нашей стране и далеко за её пределами прочно вошло в современную историю путешествий, а уникальные экспедиции и походы продолжают добрые традиции русских первооткрывателей. Вот и сегодня в Антарктиде Вы проводите важные научные изыскания, увлекая за собой неравнодушных соратников, преисполненных желания внести вклад в дальнейшее укрепление позиций России на шестом континенте.\nВаша биография – пример преданности призванию.\nВера, любознательность, бесстрашие и труд в полной мере позволили раскрыться Вам не только как профессиональному мореплавателю, но и самобытному художнику, писателю и подвижнику.\nЖелаю крепкого здоровья, неиссякаемого энтузиазма и\nбодрости духа – пусть покорятся любые вершины и океанические глубины!\nМы все Вами гордимся",
+          "mediaUrl": "https://cdn4.telesco.pe/file/fi83GNc56ZMqWnnFrEw5BaGyScayJrSFa4Emcl3J_PeZXMMT-veXp0ufUiqxGbRBRRZp6QpFRv15WRv13n6zm9kdPNg7BKfszRpYXyRzk36HeIteHz-CsTbOaFTRCfF0RxwUAVxJPTZ_nmzLbWXtV98EAdNrasuEiGnHG0jbjig_Bo-mIL97hHEXwcTe-GekinYNjPLOkJWs5Ap7qkEpRw0dDG5gT6FTKIRSewFCE1J5MkhPXj2_bBf0NVPW8jSL28dgmR4wdO7VIT5oOBfuNBxb4owurrSKoG5WfooYxUq0j9GrUUjudTlSr1NUAGhj9lqgk64QMRV0xy8yHN9hbw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-MID_Russia",
+          "sourcePage": "https://t.me/MID_Russia/98017",
+          "sourceName": "MID_Russia",
+          "sourceType": "tg",
+          "postKey": "MID_Russia/98017",
+          "postDate": 1797098630000,
+          "queuedAt": 1797100177484
+        },
+        {
+          "title": "📃 Трусова рассказала о перенесенной перед финалом Гран-при ISU операции\nРоссийская фигуристка Александра Игнатова (до замужества — Трусова) 12 декабря сообщила, что за две недели до финала Гран-при по фигурному катанию перенесла операцию на колене",
+          "desc": "📃 Трусова рассказала о перенесенной перед финалом Гран-при ISU операции\nРоссийская фигуристка Александра Игнатова (до замужества — Трусова) 12 декабря сообщила, что за две недели до финала Гран-при по фигурному катанию перенесла операцию на колене.\nФигуристка заняла пятое место в женском одиночном катании на турнире в китайском Чунцине. По словам Игнатовой, колено ее больше не беспокоит, а падения во время проката не связаны с последствиями хирургического вмешательства",
+          "mediaUrl": "https://cdn4.telesco.pe/file/fXkc0q-ja6z9jzmdrEvgGjMZFKHcWxuaM87-EhwHZnQl4UhSnQp8j0Poj2WzRcqnUs_iPO_xhkrHVTHrF8vdd8YudcYkQRrtRdX9Al8ZVW0pDngqqcc43y6Y00Fg0URTSa7QhgCArjuMenpS5lz-rzKDrpwP0RTaNBEhez4pCzXthR_9Q9VF0n1GWscf8bssFWyBS39rzSFeSF20r2YD_tw62i1_WXjATuzYyGMynEKJTzlQTwf1Sc-BygfMMsLOWBPP2GbGehV91IPu_xpT1Jra5kflYeh28l1pYXD44FRQSBMFyf51X3wyAnbLUCxZLwYSppbFHyrmUHU55w3cZA.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-izvestya",
+          "sourcePage": "https://t.me/izvestya/575289",
+          "sourceName": "izvestya",
+          "sourceType": "tg",
+          "postKey": "izvestya/575289",
+          "postDate": 1797098540000,
+          "queuedAt": 1797100177485
+        },
+        {
+          "title": "📃 Боксер Бивол победил британца Смита и защитил титулы WBA, IBF и WBO\nРоссийский боксер Дмитрий Бивол 12 декабря одержал победу над британцем Каллумом Смитом и защитил титулы чемпиона мира в полутяжелом весе по версиям Всемирной боксерской ассоциации (WBA), Международной боксерской федерации (IBF) и Всемирной боксерской организации (WBO)",
+          "desc": "📃 Боксер Бивол победил британца Смита и защитил титулы WBA, IBF и WBO\nРоссийский боксер Дмитрий Бивол 12 декабря одержал победу над британцем Каллумом Смитом и защитил титулы чемпиона мира в полутяжелом весе по версиям Всемирной боксерской ассоциации (WBA), Международной боксерской федерации (IBF) и Всемирной боксерской организации (WBO)",
+          "mediaUrl": "https://cdn4.telesco.pe/file/ab_ZyL3eulMAAPQF_gXiX7-xgIZZGbNTBcIFaeaQyy29DgItZz7Kxhb9y6e3wsVxcKV1jUXSTeDTnx4HmqPVfWzfrsqZshh2W5aYhrsxA-Tojt8_EaMLXhBcWSWLKHtJBDED7y-rDfyXnCiZsXuk_-ExsjtQPmPgdAa9x4iG3Pd00uOuv48DIVyZ1kbKNyC8eXaoEKFaGu3LFhWkHtlqlK4yml-I_zRwCmtxqAake1hvL-6-XaqOc35WLrZBNgo-wy-esWzFomeFY7HQXHirS5H-oGxFlVYXbM9Lvi0kwqfiud_NDTq7J_OrJoNvC_d7HCHGODzoYkXRM8NI6SkSUQ.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-izvestya",
+          "sourcePage": "https://t.me/izvestya/575288",
+          "sourceName": "izvestya",
+          "sourceType": "tg",
+          "postKey": "izvestya/575288",
+          "postDate": 1797098539000,
+          "queuedAt": 1797100177486
         }
       ],
-      "expiresAt": 1797142959441
+      "expiresAt": 1797143705794
     },
     "[\"factor\",\"formatted\",\"b312228b050158584ca4b37739e4e0c1902f6ab03702e5c5d05ee45cf9a4dc7e\"]": {
       "key": [
@@ -2085,6 +3006,141 @@
       ],
       "value": true,
       "expiresAt": 1797186159438
+    },
+    "[\"factor\",\"formatted\",\"1c44bdeaf6885f46555404a5d01ee79dcda081dd7ab0da30dd6291fc2aea643e\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "1c44bdeaf6885f46555404a5d01ee79dcda081dd7ab0da30dd6291fc2aea643e"
+      ],
+      "value": {
+        "headline": "США: Акинченко нарушил условия въезда",
+        "body": "📍 США считают, что Акинченко нарушил условия въезда. О позиции американской стороны сообщает телеканал «Известия».",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 6,
+        "is_ad": false,
+        "hashtag": "#Политика",
+        "is_fake": false
+      },
+      "expiresAt": 1797143368292
+    },
+    "[\"factor\",\"formatted\",\"f3cd4fbc727d5f4d3b4d30bc7a807e0f6b8da2743cf667f835826a1ea61b6a3f\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "f3cd4fbc727d5f4d3b4d30bc7a807e0f6b8da2743cf667f835826a1ea61b6a3f"
+      ],
+      "value": {
+        "headline": "Династия Мухамаевых: 40 лет в связи",
+        "body": "📍 Кашиф Мухамаев основал трудовую династию: сын Ильдус отдал связи 40 лет, внук Ренар работает в цехе электросвязи АО «Связьтранснефть».",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 3,
+        "is_ad": false,
+        "hashtag": "#Общество",
+        "is_fake": false
+      },
+      "expiresAt": 1797143373195
+    },
+    "[\"factor\",\"rejected\",\"f3cd4fbc727d5f4d3b4d30bc7a807e0f6b8da2743cf667f835826a1ea61b6a3f\"]": {
+      "key": [
+        "factor",
+        "rejected",
+        "f3cd4fbc727d5f4d3b4d30bc7a807e0f6b8da2743cf667f835826a1ea61b6a3f"
+      ],
+      "value": true,
+      "expiresAt": 1797143373196
+    },
+    "[\"factor\",\"formatted\",\"422bfe62efae1eb2cf24b9b7434d2f122357efa9698efb6c0bdd26d0832e2f28\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "422bfe62efae1eb2cf24b9b7434d2f122357efa9698efb6c0bdd26d0832e2f28"
+      ],
+      "value": {
+        "headline": "⚠️ Таможня РФ рассказала о контрабанде странных предметов",
+        "body": "⚡️ В 2026 году российские таможенники пресекали попытки контрабанды необычных предметов. О самых курьезных случаях ФТС рассказала «Газете.ru».",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 4,
+        "is_ad": false,
+        "hashtag": "#Происшествия",
+        "is_fake": false
+      },
+      "expiresAt": 1797143377414
+    },
+    "[\"factor\",\"rejected\",\"422bfe62efae1eb2cf24b9b7434d2f122357efa9698efb6c0bdd26d0832e2f28\"]": {
+      "key": [
+        "factor",
+        "rejected",
+        "422bfe62efae1eb2cf24b9b7434d2f122357efa9698efb6c0bdd26d0832e2f28"
+      ],
+      "value": true,
+      "expiresAt": 1797143377416
+    },
+    "[\"factor\",\"formatted\",\"7cb43becfb86083c7f5de5e3265f35c67b4e2dc4bc81e6bb273fb9708237dcb7\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "7cb43becfb86083c7f5de5e3265f35c67b4e2dc4bc81e6bb273fb9708237dcb7"
+      ],
+      "value": {
+        "headline": "Правительство обновило схему территориального планирования транспорта",
+        "body": "📍 Правительство РФ внесло изменения в схему территориального планирования в области федерального транспорта. Детали изменений в сообщении не раскрываются.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 7,
+        "is_ad": false,
+        "hashtag": "#Россия",
+        "is_fake": false
+      },
+      "expiresAt": 1797143702745
+    },
+    "[\"factor\",\"pub\",\"ff4903b5fb12cc3fdd8fb7755fd15485c4696758e145c11a3a6bce94289f60c3\"]": {
+      "key": [
+        "factor",
+        "pub",
+        "ff4903b5fb12cc3fdd8fb7755fd15485c4696758e145c11a3a6bce94289f60c3"
+      ],
+      "value": true,
+      "expiresAt": 1797186905784
+    },
+    "[\"factor\",\"topic\",\"ff4903b5fb12cc3fdd8fb7755fd15485c4696758e145c11a3a6bce94289f60c3\"]": {
+      "key": [
+        "factor",
+        "topic",
+        "ff4903b5fb12cc3fdd8fb7755fd15485c4696758e145c11a3a6bce94289f60c3"
+      ],
+      "value": {
+        "title": "Мощность \"Силы Сибири\" в Китай может вырасти до 44 млрд куб. м",
+        "roots": [
+          "мощнос",
+          "сибири",
+          "китай",
+          "может",
+          "выраст"
+        ]
+      },
+      "expiresAt": 1797186905785
+    },
+    "[\"factor\",\"texthash\",\"75919974e640645314c6c4dc3c74f9e05e304a19500ffb1a848e9be36495efd6\"]": {
+      "key": [
+        "factor",
+        "texthash",
+        "75919974e640645314c6c4dc3c74f9e05e304a19500ffb1a848e9be36495efd6"
+      ],
+      "value": true,
+      "expiresAt": 1797186905786
+    },
+    "[\"factor\",\"content\",\"b3f441f79fd4b265b11980361d3b5bc52e46029018b5c3c0d44462cfe9f304ae\"]": {
+      "key": [
+        "factor",
+        "content",
+        "b3f441f79fd4b265b11980361d3b5bc52e46029018b5c3c0d44462cfe9f304ae"
+      ],
+      "value": true,
+      "expiresAt": 1797186905788
     }
   }
 }
