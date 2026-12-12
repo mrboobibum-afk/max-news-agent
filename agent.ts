@@ -595,8 +595,11 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                     ...post.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)
                 ].map(m => m[1]).filter(u => !isTrashUrl(u) && !u.includes("avatar") && !u.includes("userpic"));
 
-                // Видео из Telegram-каналов не скачиваем: права на чужие ролики и отсутствие чужих логотипов не подтверждены.
-                let videos: string[] = [];
+                // Извлекаем видео из исходного поста; частота публикации ограничивается отдельно.
+                const videos = [
+                    ...post.matchAll(/<video[^>]+src=["']([^"']+)["']/gi),
+                    ...post.matchAll(/<source[^>]+src=["']([^"']+)["']/gi)
+                ].map(m => m[1]).filter(u => !isTrashUrl(u) && /\.(mp4|m3u8)(?:[?#]|$)/i.test(u));
 
 
                 if (videos.length > 0) {
@@ -611,7 +614,7 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
 
                 if (mediaUrls.length > 0) {
                     mediaUrls.forEach(media => {
-                        liveItems.push({ title: truncatedTitle, desc: sanitized, mediaUrl: media.mediaUrl, mediaType: media.mediaType, sourceName: ch, sourceType: "tg", postKey, postDate: postDate || 0 });
+                        liveItems.push({ title: truncatedTitle, desc: sanitized, mediaUrl: media.mediaUrl, mediaType: media.mediaType, sourceName: ch, sourceType: "tg", mediaOrigin: media.mediaType === "video" ? "publisher-channel-video" : "publisher-image", sourcePage: `https://t.me/${postKey}`, postKey, postDate: postDate || 0 });
                     });
                 } else {
                     liveItems.push({ title: truncatedTitle, desc: sanitized, mediaUrl: null, mediaType: "none", sourceName: ch, sourceType: "tg", postKey, postDate: postDate || 0 });
@@ -650,17 +653,28 @@ async function fetchRssFeeds(): Promise<any[]> {
                 const truncatedTitle = title;
                 const postKey = `${feed.name.toLowerCase()}_${simpleHash(title + (link || ""))}`;
                 
-                const enclosureImg = raw.match(/<enclosure[^>]+url=["']([^"']+)["'][^>]+type=["']image/i)?.[1];
-                const mediaContent = raw.match(/<media:content[^>]+url=["']([^"']+)["']/i)?.[1];
+                const enclosureAttrs = raw.match(/<enclosure\b([^>]*)\/?\s*>/i)?.[1] || "";
+                const enclosureUrl = enclosureAttrs.match(/url=["']([^"']+)["']/i)?.[1] || "";
+                const enclosureType = enclosureAttrs.match(/type=["']([^"']+)["']/i)?.[1] || "";
+                const mediaContents = [...raw.matchAll(/<media:content\b([^>]*)\/?\s*>/gi)];
+                const parsedMediaContents = mediaContents.map(m => ({
+                    url: m[1].match(/url=["']([^"']+)["']/i)?.[1] || "",
+                    type: m[1].match(/type=["']([^"']+)["']/i)?.[1] || ""
+                })).filter(x => x.url && !isTrashUrl(x.url));
+                const mediaImages = parsedMediaContents
+                    .filter(x => x.type.startsWith("image/") || /\.(jpe?g|png|webp|gif)(?:[?#]|$)/i.test(x.url)).map(x => x.url);
+                const mediaVideos = parsedMediaContents
+                    .filter(x => x.type.startsWith("video/") || /\.(mp4|m3u8|mov)(?:[?#]|$)/i.test(x.url)).map(x => x.url);
+                const enclosureImg = enclosureType.startsWith("image/") ? enclosureUrl : null;
+                const enclosureVideo = enclosureType.startsWith("video/") ? enclosureUrl : null;
                 const mediaThumbnail = raw.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i)?.[1];
-                
-                let uniqueImages = [...new Set([enclosureImg, mediaContent, mediaThumbnail].filter(Boolean).filter(u => !isTrashUrl(u)))];
-                let uniqueVideos: string[] = [];
+                let uniqueImages = [...new Set([enclosureImg, ...mediaImages, mediaThumbnail].filter(Boolean).filter(u => !isTrashUrl(u)))];
+                let uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos].filter(Boolean).filter(u => !isTrashUrl(u)))];
 
-                if (link && uniqueImages.length === 0) {
+                if (link && uniqueImages.length === 0 && uniqueVideos.length === 0) {
                     const deepMedia = await extractMediaFromUrl(link);
-                    // Видео с сайтов СМИ не переиспользуем; для видеоряда используем лицензированный Pexels API.
                     if (deepMedia.image.length > 0) uniqueImages = deepMedia.image;
+                    if (deepMedia.video.length > 0) uniqueVideos = deepMedia.video;
                 }
 
                 const mediaUrls: any[] = [];
@@ -669,7 +683,7 @@ async function fetchRssFeeds(): Promise<any[]> {
 
                 if (mediaUrls.length > 0) {
                     mediaUrls.forEach(media => {
-                        items.push({ title: truncatedTitle, desc, mediaUrl: media.mediaUrl, mediaType: media.mediaType, sourceName: feed.name, sourceType: "rss", postKey, postDate: pubDate });
+                        items.push({ title: truncatedTitle, desc, mediaUrl: media.mediaUrl, mediaType: media.mediaType, sourceName: feed.name, sourceType: "rss", mediaOrigin: media.mediaType === "video" ? "publisher-rss-video" : "publisher-image", sourcePage: link, postKey, postDate: pubDate });
                     });
                 } else {
                     items.push({ title: truncatedTitle, desc, mediaUrl: null, mediaType: "none", sourceName: feed.name, sourceType: "rss", postKey, postDate: pubDate });
@@ -982,52 +996,67 @@ async function sendPostToMax(text: string, media: Array<{ token: string, type: "
     return false;
 }
 
-// Лицензированный видеоряд: Pexels API. Запрос не использует LLM и не расходует токены модели.
-function buildStockVideoQuery(text: string): string {
-    const rules: Array<[RegExp, string]> = [
-        [/пожар|возгоран|дым|взрыв|авари|спасател/, "firefighters emergency response"],
-        [/завод|фабрик|производств|промышлен|станок/, "industrial factory manufacturing"],
-        [/робот|искусственн.*интеллект|ии\b|нейросет|компьютер|чип|микросхем/, "technology robotics computer chip"],
-        [/самолет|авиац|аэропорт|вертолет/, "airplane airport aviation"],
-        [/поезд|железн.*дорог|метро|транспорт|автомобил|дорог/, "public transport city traffic"],
-        [/строитель|здан|недвижим|инфраструктур/, "construction city infrastructure"],
-        [/экономик|бизнес|компан|рынок|банк|финанс|торговл/, "business finance stock market"],
-        [/врач|больниц|медицин|здоров|лекарств/, "hospital medical healthcare"],
-        [/спорт|футбол|баскетбол|теннис|соревнован/, "sports stadium competition"],
-        [/космос|спутник|ракета|астроном/, "space satellite rocket"],
-        [/наводнен|шторм|ураган|погод|снегопад/, "storm flood extreme weather"],
-        [/лес|эколог|природ|животн|океан|море/, "nature wildlife ocean"],
-        [/выбор|парламент|правительств|министр|дипломат|саммит|президент/, "government parliament diplomacy"],
-        [/полици|суд|следств|задержан|преступлен/, "police courthouse investigation"]
-    ];
-    for (const [pattern, query] of rules) if (pattern.test(text)) return query;
-    return "";
+
+function mediaTokens(value: string): Set<string> {
+    const words = String(value || "").toLowerCase().replace(/[^a-zа-яё0-9]+/gi, " ")
+        .split(/\s+/).filter(w => w.length >= 4 && !/^(новости|сообщили|заявил|сегодня|вчера|россия|сша|после|стало|известно)$/.test(w));
+    const synonyms: Record<string, string[]> = {
+        "космос": ["space"], "космический": ["space"], "ракета": ["rocket"], "ракеты": ["rocket"],
+        "спутник": ["satellite"], "спутники": ["satellite"], "астронавт": ["astronaut"], "астронавты": ["astronaut"],
+        "луна": ["moon"], "марс": ["mars"], "телескоп": ["telescope"], "орбита": ["orbit"],
+        "военный": ["military"], "военные": ["military"], "армия": ["army"], "флот": ["navy"],
+        "учения": ["exercise", "training"], "самолет": ["aircraft", "airplane"], "самолеты": ["aircraft"],
+        "вертолет": ["helicopter"], "танк": ["tank"], "танки": ["tank"], "корабль": ["ship"],
+        "корабли": ["ship"], "эсминец": ["destroyer"], "авианосец": ["carrier"], "пожар": ["fire"],
+        "ураган": ["hurricane"], "шторм": ["storm"], "наводнение": ["flood"], "землетрясение": ["earthquake"]
+    };
+    const expanded = new Set(words);
+    for (const word of words) for (const synonym of synonyms[word] || []) expanded.add(synonym);
+    return expanded;
 }
 
-async function fetchPexelsVideo(item: any, title: string): Promise<any | null> {
-    const apiKey = Deno.env.get("PEXELS_API_KEY");
-    if (!apiKey) return null;
-    const query = buildStockVideoQuery(title);
-    if (!query) return null;
+function mediaRelevance(newsText: string, mediaText: string): number {
+    const a = mediaTokens(newsText);
+    const b = mediaTokens(mediaText);
+    if (!a.size || !b.size) return 0;
+    let hits = 0;
+    for (const word of a) if (b.has(word)) hits++;
+    return hits;
+}
+
+function officialMediaQuery(text: string): { query: string; source: "nasa" } | null {
+    const rules: Array<[RegExp, string]> = [
+        [/(?:космос|ракета|спутник|астронавт|наса|луна|марс|телескоп|орбита|космическ)/i, "space mission"],
+        [/(?:ураган|шторм|наводнен|пожар|землетряс|извержен|климат|ледник|океан)/i, "earth observation"]
+    ];
+    for (const [pattern, query] of rules) if (pattern.test(text)) return { query, source: "nasa" };
+    return null;
+}
+
+async function fetchNasaVideo(item: any): Promise<any | null> {
+    const topic = officialMediaQuery(item.title + " " + item.desc);
+    if (!topic || topic.source !== "nasa") return null;
     try {
-        const url = `https://api.pexels.com/v1/videos/search?query=${encodeURIComponent(query)}&per_page=8&orientation=landscape`;
-        const response = await fetch(url, { headers: { Authorization: apiKey }, signal: AbortSignal.timeout(12000) });
-        if (!response.ok) {
-            console.log(`  ⚠️ Pexels API: HTTP ${response.status}`);
-            return null;
-        }
+        const url = `https://images-api.nasa.gov/search?q=${encodeURIComponent(topic.query)}&media_type=video&page_size=8`;
+        const response = await fetch(url, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(12000) });
+        if (!response.ok) return null;
         const data = await response.json();
-        const videos = Array.isArray(data.videos) ? data.videos : [];
-        const candidates = videos.flatMap((video: any) => (video.video_files || [])
-            .filter((file: any) => file.link && file.file_type?.includes("mp4") && file.width >= 1280 && file.width <= 1920)
-            .map((file: any) => ({ file, page: video.url, photographer: video.user?.name || "" })));
-        candidates.sort((a: any, b: any) => (b.file.width || 0) - (a.file.width || 0));
-        const chosen = candidates[0];
-        if (!chosen) return null;
-        console.log("  🎞️ Найден лицензионный тематический видеоряд Pexels.");
-        return { mediaUrl: chosen.file.link, mediaType: "video", sourceName: "Pexels", sourceType: "stock", sourcePage: chosen.page, photographer: chosen.photographer, postKey: item.postKey, postDate: item.postDate };
-    } catch (error: any) {
-        console.log(`  ⚠️ Поиск видео Pexels недоступен: ${error.message}`);
+        const ranked = (data?.collection?.items || []).map((entry: any) => {
+            const meta = entry?.data?.[0] || {};
+            return { meta, score: mediaRelevance(item.title + " " + item.desc, [meta.title, meta.description, ...(meta.keywords || [])].join(" ")) };
+        }).filter((x: any) => x.meta.media_type === "video" && x.meta.nasa_id && x.score >= 2)
+          .sort((a: any, b: any) => b.score - a.score);
+        if (!ranked.length) return null;
+        const chosen = ranked[0].meta;
+        const manifestRes = await fetch(`https://images-api.nasa.gov/asset/${encodeURIComponent(chosen.nasa_id)}`, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(12000) });
+        if (!manifestRes.ok) return null;
+        const manifest = await manifestRes.json();
+        const files = (manifest?.collection?.items || []).map((x: any) => x.href).filter((u: string) => typeof u === "string" && /\.(mp4|mov)(?:[?#]|$)/i.test(u));
+        const mediaUrl = files.find((u: string) => /\.mp4(?:[?#]|$)/i.test(u)) || files[0];
+        if (!mediaUrl) return null;
+        return { mediaUrl, mediaType: "video", sourceName: "NASA", sourceType: "official", mediaOrigin: "nasa", sourcePage: `https://images.nasa.gov/details/${encodeURIComponent(chosen.nasa_id)}`, postKey: item.postKey, postDate: item.postDate };
+    } catch (e: any) {
+        console.log(`  ⚠️ NASA media search: ${e.message}`);
         return null;
     }
 }
@@ -1038,9 +1067,10 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     if (!item.postKey) return [];
     const samePost = candidates.filter(c => c.postKey === item.postKey);
     
-    const vids = samePost.filter(c => c.mediaType === "video");
+    const officialVideos = samePost.filter(c => c.mediaType === "video" && (c.mediaOrigin === "nasa"));
+    const publisherVideos = samePost.filter(c => c.mediaType === "video" && c.mediaOrigin?.startsWith("publisher-"));
     const imgs = samePost.filter(c => c.mediaType === "image");
-    const ordered = [...vids, ...imgs];
+    const ordered = [...officialVideos, ...publisherVideos, ...imgs];
 
     for (const c of ordered) {
         if (!c.mediaUrl || isTrashUrl(c.mediaUrl)) continue;
@@ -1156,7 +1186,18 @@ async function run(): Promise<boolean> {
 
             console.log("\nОбработка: " + item.title);
 
+            const officialVideo = await fetchNasaVideo(item);
+            if (officialVideo) mixedCandidates.push(officialVideo);
             let mediaPacket = getMediaPacket(item, mixedCandidates);
+            const hasOfficialVideo = mediaPacket.some((m: any) => m.mediaOrigin === "nasa");
+            const publisherVideoGap = Number((await kv.get(["factor", "publisher_video_gap"])).value ?? 4);
+            const lastPublisherSource = (await kv.get(["factor", "publisher_video_source"])).value || {};
+            mediaPacket = mediaPacket.filter((m: any) => {
+                if (!m.mediaOrigin?.startsWith("publisher-") || m.mediaType !== "video") return true;
+                if (hasOfficialVideo || publisherVideoGap < 4) return false;
+                const lastUsed = Number(lastPublisherSource[m.sourceName] || 0);
+                return Date.now() - lastUsed >= 24 * 60 * 60 * 1000;
+            });
             const post = await formatNewsPost(item.title, item.desc, lastPublishedTag);
 
             if (!post.headline || !post.body || post.body.length < 30) { 
@@ -1184,11 +1225,7 @@ async function run(): Promise<boolean> {
                 continue; 
             }
 
-            // Pexels вызывается только после редакторской, рекламной и пороговой фильтрации.
-            if (!mediaPacket.some((media: any) => media.mediaType === "video")) {
-                const stockVideo = await fetchPexelsVideo(item, post.headline || item.title);
-                if (stockVideo) mediaPacket = [stockVideo, ...mediaPacket].slice(0, MEDIA_PACKET_MAX);
-            }
+            // Случайный стоковый видеоряд не подставляем: только медиа, связанное с исходной публикацией или официальным архивом.
 
             let isTitleSimilar = false;
             for (const pastTitle of recentTitles) { if (isSimilar(post.headline, pastTitle)) { isTitleSimilar = true; break; } }
@@ -1243,8 +1280,10 @@ async function run(): Promise<boolean> {
             let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
             if (post.insight) postHtml += `📌 <b>Что это значит для вас:</b>\n${escapeHtml(post.insight)}\n\n`;
             postHtml += `⚡️ <b>ФАКТОР</b> | ${post.hashtag}`;
-            const pexelsClip = mediaPacket.find((media: any) => media.sourceType === "stock" && media.sourcePage);
-            if (pexelsClip) postHtml += `\n🎞️ Видеоряд: <a href="${pexelsClip.sourcePage}">Pexels${pexelsClip.photographer ? " — " + escapeHtml(pexelsClip.photographer) : ""}</a>`;
+            const videoCredits = [...new Map(mediaPacket.filter((media: any) => media.mediaType === "video" && media.sourcePage).map((media: any) => [media.sourceName, media])).values()];
+            for (const media of videoCredits) {
+                postHtml += `\n🎞️ Видео: <a href="${escapeHtml(media.sourcePage)}">${escapeHtml(media.sourceName || "Источник")}</a>`;
+            } 
             
             if (post.disclaimer) {
                 if (post.is_fake) {
@@ -1260,6 +1299,14 @@ async function run(): Promise<boolean> {
                 published++;
                 
                 await kv.set(["factor", "last_post_time"], Date.now());
+                const publisherVideo = mediaPacket.find((m: any) => m.mediaType === "video" && m.mediaOrigin?.startsWith("publisher-"));
+                const gap = Number((await kv.get(["factor", "publisher_video_gap"])).value ?? 4);
+                await kv.set(["factor", "publisher_video_gap"], publisherVideo ? 0 : Math.min(gap + 1, 100), { expireIn: HISTORY_TTL_MS });
+                if (publisherVideo) {
+                    const used = (await kv.get(["factor", "publisher_video_source"])).value || {};
+                    used[publisherVideo.sourceName] = Date.now();
+                    await kv.set(["factor", "publisher_video_source"], used, { expireIn: HISTORY_TTL_MS });
+                }
                 await kv.set(["factor", "last_tag"], post.hashtag);
                 
                 await kv.set(["factor", "pub", hash], true, { expireIn: HISTORY_TTL_MS });
