@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v6.1 - STREAM MODE: NO LIMITS)
+// MAX NEWS AGENT — «ФАКТОР» (v6.2 - FINAL GOLDEN MEAN)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -17,15 +17,14 @@ const MAX_RUNTIME_MS = 3.75 * 60 * 60 * 1000;
 const LOOP_SLEEP_MIN_MS = 3 * 60 * 1000; 
 const LOOP_SLEEP_MAX_MS = 5 * 60 * 1000; 
 
-// ИНТЕРВАЛ 25-35 МИНУТ (ЛЕНТА ДЫШИТ)
 const ORDINARY_COOLDOWN_MIN_MS = 25 * 60 * 1000;
 const ORDINARY_COOLDOWN_MAX_MS = 35 * 60 * 1000; 
 
 const MAX_POST_AGE_MS = 12 * 60 * 60 * 1000; 
 const MEDIA_PACKET_MAX = 10; 
 const MIN_IMPORTANCE = 5; 
-const DAILY_POST_LIMIT = 150; // ПОДНЯТО (СТРИМ-РЕЖИМ)
-const DAILY_MILITARY_LIMIT = 30; // ПОДНЯТО
+const DAILY_POST_LIMIT = 150; 
+const DAILY_MILITARY_LIMIT = 30; 
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
 
 const STATE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
@@ -43,7 +42,6 @@ const MAX_VIDEO_BYTES = 25 * 1024 * 1024;
 const DOWNLOAD_TIMEOUT_MS = 300000; 
 const LLM_TIMEOUT_MS = 25000; 
 
-// ЛИМИТ НА СРОЧНЫЕ (ПОДНЯТ ДО 15 В ЧАС)
 const MAX_URGENT_PER_HOUR = 15;
 
 const NOW = new Date();
@@ -360,6 +358,7 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                 let videos: string[] = [];
                 const postDirectVideos = [...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"']+\.mp4[^\s"']*/gi)].map(m => m[0]); videos.push(...postDirectVideos);
                 
+                // Усиленный поиск видео
                 if (postKey) {
                     try {
                         const embedUrl = `https://t.me/${postKey}?embed=1&mode=tme`;
@@ -429,7 +428,7 @@ ${cleanDesc}
 1. is_absurd — true ТОЛЬКО при полном бреде, сборе денег/реквизитах, явной рекламе, ИЛИ если это архивная/старая новость. Не считай новость мусором из-за краткости.
 2. is_fake — true только при явных признаках опровержения.
 3. headline — точный, деловой заголовок до 9 слов, допускается один эмодзи (⚡️, 📍, 📊, 💰, 🌍, ⚠️, 🚨). Без многоточий.
-4. body — короткая новостная публикация. Основной формат: 1-2 коротких предложения (100-220 знаков). Если в исходнике есть конкретика (какие страны, какие сроки, кто именно), ОБЯЗАТЕЛЬНО добавь эти детали. Не пиши общие фразы («подвели итоги», «обсудили планы»). Пиши: кто, что сделал, где, когда. Максимум 4 предложения. Не пересказывай всю статью.
+4. body — новостная публикация. ЗОЛОТАЯ СЕРЕДИНА: если в исходнике МАЛО фактов (одно событие) — пиши 1-2 предложения. Если ЕСТЬ факты (цифры, сроки, кто, где, когда) — пиши 2-4 предложения, чтобы раскрыть суть. НЕ ПИШИ ОБЩИЕ ФРАЗЫ («подвели итоги», «обсудили планы»). Пиши: кто, что сделал, где, когда, какая цифра.
 5. Каждый абзац начинай с одного уместного маркера: 📍, 📊, 💰, ⚡️, 🛡, 💊 или 🌍. Короткой новости достаточно одного маркера. Один абзац — один новый факт.
 6. insight — ОСТАВЬ ПУСТЫМ (""). Нам не нужен блок "Что это значит для вас".
 7. importance — от 1 до 10. (9-10 — теракты, войны, ЧП; 7-8 — важная политика/экономика/бизнес; 5-6 — технологии, наука, общество; 3-4 — локальные события).
@@ -487,6 +486,13 @@ ${cleanDesc}
             bodyStr = bodyStr.replace(/(?:📍\s*)?Место не уточняется[.,]?\s*(—|и|но)?/gi, "").trim();
             if (bodyStr.startsWith('—') || bodyStr.startsWith('-')) bodyStr = bodyStr.slice(1).trim();
             bodyStr = bodyStr.replace(/\n\n+/g, "\n\n").trim();
+            
+            // УБИРАЕМ ДУБЛИРОВАНИЕ ЗАГОЛОВКА В ТЕКСТЕ
+            if (bodyStr.toLowerCase().startsWith(headlineStr.toLowerCase())) {
+                bodyStr = bodyStr.slice(headlineStr.length).trim();
+                bodyStr = bodyStr.replace(/^[-—:.\s]+/, '');
+            }
+
             const insightStr = String(llmResult.insight || "").replace(/<[^>]*>/g, "").trim(); let disclaimerStr = String(llmResult.disclaimer || "").trim();
             let hashtagStr = String(llmResult.hashtag || "").trim(); if (!hashtagStr || hashtagStr === "#Новости") hashtagStr = "#Актуально";
             const metaPhrases = ["новость не подтверждена", "публикация невозможна", "отсутствуют детали", "нет фактов", "без первоисточника", "детали неизвестны", "подробности не раскрываются", "не установлен", "уточняются"];
@@ -591,7 +597,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v6.1: Запуск (Stream Mode) ===");
+    console.log("=== ФАКТОР v6.2: Запуск (Golden Mean) ===");
     const nextPostAllowedAt = Number((await kv.get(["factor", "next_post_allowed_at"])).value || 0);
     const isCooldownActive = Date.now() < nextPostAllowedAt;
     if (isCooldownActive) { const waitMin = Math.ceil((nextPostAllowedAt - Date.now()) / 60000); console.log(`⏳ Пауза между обычными публикациями: ещё около ${waitMin} мин. Срочные новости проверяются без ожидания.`); }
