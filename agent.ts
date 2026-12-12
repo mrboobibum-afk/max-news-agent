@@ -407,16 +407,20 @@ async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array 
 }
 
 function validateHeadline(llmHead: string, fallbackHead: string): string {
-    let h = (llmHead || "").trim();
-    h = h.replace(/\.+$/, "").replace(/…$/, "");
-    if (h.length < 10 || h.length > 100 || h.endsWith("-") || h.endsWith(",") || h.endsWith("о том") || h.endsWith("что")) {
-        return "";
+    const clean = (value: string) => String(value || "").trim().replace(/\.+$/, "").replace(/…$/, "");
+    let h = clean(llmHead);
+    const valid = (value: string) => {
+        if (value.length < 8 || value.length > 110 || /[-,]$/.test(value) || /(?:о том|что)$/i.test(value)) return false;
+        const words = value.split(/\s+/).filter(w => w.length > 1);
+        if (words.length < 2 || words.length > 14) return false;
+        const vaguePhrases = ["работа сделана", "дело тонкое", "к ответу", "на частоте", "всем известно", "без комментариев", "шокирующая", "свершилось", "новые данные", "по ситуации"];
+        return !vaguePhrases.some(p => value.toLowerCase().includes(p)) && /[a-zA-Zа-яА-Я0-9]/.test(value);
+    };
+    if (!valid(h)) {
+        h = clean(fallbackHead).replace(/[|:;!?].*$/, "").trim();
+        if (!valid(h)) return "";
+        console.log("⚠️ Заголовок ИИ не прошёл проверку — используем заголовок исходной новости.");
     }
-    const words = h.split(/\s+/).filter(w => w.length > 2);
-    if (words.length < 3 || words.length > 12) return "";
-    const vaguePhrases = ["работа сделана", "дело тонкое", "к ответу", "на частоте", "всем известно", "без комментариев", "шокирующая", "свершилось", "новые данные", "по ситуации"];
-    if (vaguePhrases.some(p => h.toLowerCase().includes(p))) return "";
-    if (!/[a-zA-Zа-яА-Я0-9]/.test(h)) return "";
     return h.charAt(0).toUpperCase() + h.slice(1);
 }
 
@@ -694,6 +698,17 @@ async function fetchRssFeeds(): Promise<any[]> {
     return items;
 }
 
+function isObviousLowValueOrPromo(title: string, desc: string): boolean {
+    const text = `${title || ""} ${desc || ""}`.toLowerCase();
+    if (text.replace(/https?:\/\/\S+/g, "").replace(/[^а-яёa-z0-9]/gi, "").length < 55) return true;
+    const promo = [
+        /подписывайтесь на наш канал/, /подпишись на канал/, /читайте нас в (?:telegram|телеграм|мах|max)/,
+        /переходите по ссылке/, /реклама\s*[:—]/, /купите прямо сейчас/, /промокод\s+[a-z0-9]+/,
+        /сбор средств|сбор пожертвований|переводите на карту/
+    ];
+    return promo.some(pattern => pattern.test(text));
+}
+
 async function formatNewsPost(title: string, desc: string, lastTag: string): Promise<{ headline: string, body: string, insight: string, importance: number, is_ad: boolean, hashtag: string, disclaimer: string, is_fake: boolean }> {
     try {
         let cleanDesc = sanitizeRawText(desc);
@@ -712,7 +727,7 @@ async function formatNewsPost(title: string, desc: string, lastTag: string): Pro
             return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
         }
 
-        const prompt = `Ты — главный редактор новостного Telegram-канала «ФАКТОР». Создавай живую новостную ленту: быстрое чтение, высокая плотность фактов, ясная подача и аккуратная редактура. Публикации бывают короткими, средними и расширенными в зависимости от события. Не превращай каждую новость в одинаковую статью.
+        const prompt = `Ты — главный редактор универсального информационного канала «ФАКТОР». Лента должна быть разнообразной: крупные события России и мира, городская жизнь и транспорт, погода, происшествия, общество, экономика, наука, космос, технологии, полезные изменения, необычные случаи, животные и короткие позитивные истории. Не ограничивайся политикой и чрезвычайными происшествиями. Отбирай конкретные интересные факты, а не только громкие заголовки. Публикации бывают короткими, средними и расширенными в зависимости от события. Не превращай каждую новость в одинаковую статью.
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}. ТЕКУЩИЙ ГОД: ${CURRENT_YEAR}.
 
@@ -721,7 +736,7 @@ ${cleanDesc}
 
 ПРАВИЛА РЕДАКТИРОВАНИЯ:
 
-1. is_absurd — true, если исходник является бессмысленным набором символов, сбором денег/реквизитами, рекламой или самопродвижением приложения, сервиса, СМИ, блогера, Telegram/MAX/YouTube-канала либо другого сообщества; описывает взрыв/обстрел/теракт/гибель людей без указания города и страны; либо сообщает об эвакуации без указания места и причины. В частности, ВСЕГДА отклоняй публикации о запуске, появлении, доступности или приглашении подписаться на чужой канал/сообщество на любой платформе, а также сообщения с призывами читать, смотреть, вступать или переходить на чужой ресурс. Это реклама, даже если написана нейтральным новостным тоном. Не отклоняй обычные независимые новости о деятельности СМИ или платформ, если они не продвигают конкретный чужой канал/ресурс. Во всех остальных случаях false. Не отклоняй новость только из-за краткости или низкой значимости.
+1. is_absurd — true ТОЛЬКО если исходник бессмысленный/повреждённый, содержит сбор денег/реквизиты либо явно является рекламой или самопродвижением чужого канала, сообщества, сервиса или сайта. Не отклоняй обычную короткую городскую новость, сообщение о транспорте, погоде, необычном случае, животном, локальном событии или малозначимом факте. Не отклоняй материал лишь потому, что он не описывает чрезвычайное событие, имеет локальный масштаб или не содержит большого количества деталей. Если конкретный факт понятен, подготовь короткую публикацию. Для опасных происшествий без места не выдумывай географию: сохрани подтверждённые детали и нейтральную атрибуцию.
 
 2. is_fake — true только при конкретных признаках недостоверности или опровержения. Не объявляй новость фейком лишь потому, что исходный текст не содержит подтверждения. Не изображай проверку, которую фактически не проводил.
 
@@ -911,7 +926,7 @@ ${cleanDesc}
 
             const validatedHeadline = validateHeadline(headlineStr, fallbackHeadline);
             if (!validatedHeadline) {
-                console.log(`❌ Пропуск: заголовок не прошел валидацию (слишком длинный или обрывок).`);
+                console.log(`❌ Пропуск: нет пригодного заголовка ни от ИИ, ни в исходнике.`);
                 return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
             }
 
@@ -1166,6 +1181,11 @@ async function run(): Promise<boolean> {
             processedInThisCycle.add(item.postKey);
 
             if (isGibberish(item.title) || isGibberish(item.desc)) { skippedDup++; continue; }
+            if (isObviousLowValueOrPromo(item.title, item.desc)) {
+                console.log("⏭️ Пропуск до ИИ: короткий мусор или явное самопродвижение.");
+                skippedImportance++;
+                continue;
+            }
             const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(item.title)))).map(b => b.toString(16).padStart(2, "0")).join("");
             if ((await kv.get(["factor", "pub", hash])).value) { skippedDup++; continue; }
             if (await isDuplicate(item.title, item.desc)) { skippedDup++; continue; }
@@ -1184,6 +1204,9 @@ async function run(): Promise<boolean> {
                 continue;
             }
 
+            const rejectHash = await getTextHash(item.title + " " + item.desc);
+            if ((await kv.get(["factor", "rejected", rejectHash])).value) { skippedDup++; continue; }
+
             console.log("\nОбработка: " + item.title);
 
             const officialVideo = await fetchNasaVideo(item);
@@ -1200,23 +1223,22 @@ async function run(): Promise<boolean> {
             });
             const post = await formatNewsPost(item.title, item.desc, lastPublishedTag);
 
-            if (!post.headline || !post.body || post.body.length < 30) { 
-                console.log(`❌ Пропуск: пустой или слишком короткий пост.`);
-                skippedNoMedia++; 
-                continue; 
+            if (!post.headline || !post.body || post.body.trim().length < 12) {
+                console.log(`❌ Пропуск: ИИ не смог извлечь конкретный факт; результат сохранён от повторной оплаты.`);
+                await kv.set(["factor", "rejected", rejectHash], true, { expireIn: 12 * 60 * 60 * 1000 });
+                skippedNoMedia++;
+                continue;
             }
-            if (post.is_ad) { skippedImportance++; continue; }
+            if (post.is_ad) {
+                await kv.set(["factor", "rejected", rejectHash], true, { expireIn: 12 * 60 * 60 * 1000 });
+                skippedImportance++;
+                continue;
+            }
 
             let finalImportance = post.importance;
             if (isBreaking) {
                 finalImportance = 10;
                 console.log("🔥 ЭПИЧЕСКАЯ НОВОСТЬ (Важность 10). Игнорируем задержки!");
-            }
-
-            if (mediaPacket.length === 0 && finalImportance < 6) {
-                console.log(`❌ Пропуск: нет медиа, важность ${finalImportance} < 6.`);
-                skippedNoMedia++;
-                continue;
             }
 
             if (finalImportance < MIN_IMPORTANCE) { 
@@ -1266,13 +1288,7 @@ async function run(): Promise<boolean> {
 
             if (uploaded.length === 0 && mediaPacket.length > 0) {
                 console.log(`⚠️ Медиа не скачалось.`);
-                if (finalImportance < 7) {
-                    console.log(`❌ Пропуск: медиа не скачалось, а важность ${finalImportance} < 7.`);
-                    skippedNoMedia++;
-                    continue;
-                } else {
-                    console.log(`Публикуем без медиа (важность ${finalImportance} >= 7).`);
-                }
+                console.log("Публикуем текст без медиа: загрузка вложения не должна блокировать новость.");
             } else if (uploaded.length > 0) {
                 console.log(`✅ Успешно загружено медиа: ${uploaded.length}`);
             }
