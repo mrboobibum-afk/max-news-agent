@@ -75,60 +75,6 @@
       "value": "#Экономика",
       "expiresAt": null
     },
-    "[\"factor\",\"pub\",\"af5b6dd8bdb5faacb10adfcdff090746e2ec1e022fb863d41717584053bee490\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "af5b6dd8bdb5faacb10adfcdff090746e2ec1e022fb863d41717584053bee490"
-      ],
-      "value": true,
-      "expiresAt": 1797080168266
-    },
-    "[\"factor\",\"topic\",\"af5b6dd8bdb5faacb10adfcdff090746e2ec1e022fb863d41717584053bee490\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "af5b6dd8bdb5faacb10adfcdff090746e2ec1e022fb863d41717584053bee490"
-      ],
-      "value": {
-        "title": "Туристов из Екатеринбурга не пустили в самолёт в Австралии из-за российских паспортов — девушку с мужем сняли с рейса прямо у выхода к трапу",
-        "roots": [
-          "турист",
-          "екатер",
-          "пустил",
-          "самол",
-          "австра",
-          "россий",
-          "паспор",
-          "девушк",
-          "мужем",
-          "сняли",
-          "рейса",
-          "прямо",
-          "выхода",
-          "трапу"
-        ]
-      },
-      "expiresAt": 1797080168267
-    },
-    "[\"factor\",\"texthash\",\"90ec745bc90dab5c645701cfc82ec9923f5a5e126ce470d0093e8c86928dd529\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "90ec745bc90dab5c645701cfc82ec9923f5a5e126ce470d0093e8c86928dd529"
-      ],
-      "value": true,
-      "expiresAt": 1797080168268
-    },
-    "[\"factor\",\"content\",\"f9360fd95f1f3208ffd136e5e2a190ba89dfece39bd84814fd8482fa8ecc4fb6\"]": {
-      "key": [
-        "factor",
-        "content",
-        "f9360fd95f1f3208ffd136e5e2a190ba89dfece39bd84814fd8482fa8ecc4fb6"
-      ],
-      "value": true,
-      "expiresAt": 1797080168269
-    },
     "[\"factor\",\"pub\",\"825a0f9d6335ab97e8c43b47be967d8fda69582c70d4681b0e5285719642604c\"]": {
       "key": [
         "factor",
@@ -4436,6 +4382,195 @@
       ],
       "value": true,
       "expiresAt": 1797166544716
+    },
+    "[\"factor\",\"formatted\",\"735598d7601043a152b00563f4aa20924b1e757ce6940f5de730ab2742a39df6\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "735598d7601043a152b00563f4aa20924b1e757ce6940f5de730ab2742a39df6"
+      ],
+      "value": {
+        "headline": "⚠️ В Ленинске-Кузнецком прорыв теплотрассы оставил часть домов без тепла",
+        "body": "📍 В Ленинске-Кузнецком на ул. Водопьянова, 14 прорвало теплотрассу: часть домов и соцобъектов осталась без тепла и горячей воды.\n\n⚡️ На месте работает бригада «ЛКС», глава города Василий Мельник назвал работы штатным режимом.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 4,
+        "is_ad": false,
+        "hashtag": "#Происшествия",
+        "is_fake": false
+      },
+      "expiresAt": 1797123570220
+    },
+    "[\"factor\",\"rejected\",\"735598d7601043a152b00563f4aa20924b1e757ce6940f5de730ab2742a39df6\"]": {
+      "key": [
+        "factor",
+        "rejected",
+        "735598d7601043a152b00563f4aa20924b1e757ce6940f5de730ab2742a39df6"
+      ],
+      "value": true,
+      "expiresAt": 1797123570222
+    },
+    "[\"factor\",\"formatted\",\"906bf0611d84c86883e9e154e8a6ccfa39a926e5bff54d015f73d6b6598b7e9a\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "906bf0611d84c86883e9e154e8a6ccfa39a926e5bff54d015f73d6b6598b7e9a"
+      ],
+      "value": {
+        "headline": "Мастера указали, когда гипсовая шпаклевка лучше полимерной",
+        "body": "📍 В сухих жилых комнатах гипсовая шпаклевка выигрывает за счет минимальной усадки и возможности наносить плотный слой за один проход.\n\n📊 Полимерные смеси дороже, но это не всегда означает превосходство: опытные мастера продолжают использовать оба состава.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 2,
+        "is_ad": false,
+        "hashtag": "#Общество",
+        "is_fake": false
+      },
+      "expiresAt": 1797123577764
+    },
+    "[\"factor\",\"rejected\",\"906bf0611d84c86883e9e154e8a6ccfa39a926e5bff54d015f73d6b6598b7e9a\"]": {
+      "key": [
+        "factor",
+        "rejected",
+        "906bf0611d84c86883e9e154e8a6ccfa39a926e5bff54d015f73d6b6598b7e9a"
+      ],
+      "value": true,
+      "expiresAt": 1797123577766
+    },
+    "[\"factor\",\"formatted\",\"ce401692eb082b5020cfd4aad8c3d0fa34149aa0b51b7d0ffea0cb8cacdcd88d\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "ce401692eb082b5020cfd4aad8c3d0fa34149aa0b51b7d0ffea0cb8cacdcd88d"
+      ],
+      "value": {
+        "headline": "💰 Каршеринг продал коллекторам долги почти на 300 млн рублей",
+        "body": "📍 За 10 месяцев 2026 года сервисы каршеринга продали коллекторам долги почти на 300 млн рублей — в 4,6 раза больше, чем за весь 2025 год.\n\n📊 Лотов стало 4427 против 308, средний лот подешевел примерно до 68 тыс. рублей.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 5,
+        "is_ad": false,
+        "hashtag": "#Экономика",
+        "is_fake": false
+      },
+      "expiresAt": 1797123587102
+    },
+    "[\"factor\",\"formatted\",\"0c14f28e128af81bdf4dd8b87695bc8abcc66867fbcbd8dc9e9ef31230ed04d2\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "0c14f28e128af81bdf4dd8b87695bc8abcc66867fbcbd8dc9e9ef31230ed04d2"
+      ],
+      "value": {
+        "headline": "Huawei превысила миллион отгрузок чипов Ascend ⚡️",
+        "body": "📊 Huawei сообщила, что в 2026 году отгрузки ускорителей Ascend превысили 1 млн единиц.\n\n⚡️ В пятилетних планах — десятикратный рост за счет архитектурной оптимизации вместо гонки за нанометрами.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 6,
+        "is_ad": false,
+        "hashtag": "#Технологии",
+        "is_fake": false
+      },
+      "expiresAt": 1797123592583
+    },
+    "[\"factor\",\"formatted\",\"ba1836c9d1f794beb23cd5c7ddf2c8784752679964f997671c4c6715aed30a7a\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "ba1836c9d1f794beb23cd5c7ddf2c8784752679964f997671c4c6715aed30a7a"
+      ],
+      "value": {
+        "headline": "💰 Ставки по вкладам в крупных банках выросли к декабрю",
+        "body": "💰 К началу декабря крупнейшие банки повысили ставки по вкладам и накопительным счетам; отдельные предложения превышают ключевую ставку ЦБ в 14%.\n\n📊 По данным «Финуслуг», средняя ставка в топ-20 банков на 7 декабря составила 13,84% на три месяца и 12,94% на год.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 6,
+        "is_ad": false,
+        "hashtag": "#Экономика",
+        "is_fake": false
+      },
+      "expiresAt": 1797123598962
+    },
+    "[\"factor\",\"formatted\",\"0f2aa31f2641eec6589197932a2a85738bd4fe6398770f2664038b46eac59b8d\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "0f2aa31f2641eec6589197932a2a85738bd4fe6398770f2664038b46eac59b8d"
+      ],
+      "value": {
+        "headline": "Заявление: прекращение помощи Киеву помогло бы переговорам",
+        "body": "📍 В заявлении подчёркнуто: лучшим вкладом ЕС в переговоры стало бы прекращение любой помощи Киеву.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 4,
+        "is_ad": false,
+        "hashtag": "#Политика",
+        "is_fake": false
+      },
+      "expiresAt": 1797123604997
+    },
+    "[\"factor\",\"rejected\",\"0f2aa31f2641eec6589197932a2a85738bd4fe6398770f2664038b46eac59b8d\"]": {
+      "key": [
+        "factor",
+        "rejected",
+        "0f2aa31f2641eec6589197932a2a85738bd4fe6398770f2664038b46eac59b8d"
+      ],
+      "value": true,
+      "expiresAt": 1797123604999
+    },
+    "[\"factor\",\"formatted\",\"e5774b9db72aeb7e9e3fff31d383274cc8c9d6bb284b2f9347ceec29c0f851f0\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "e5774b9db72aeb7e9e3fff31d383274cc8c9d6bb284b2f9347ceec29c0f851f0"
+      ],
+      "value": {
+        "headline": "📊 Заполненность ПХГ Европы — минимум с 2011 года",
+        "body": "📊 С начала отопительного сезона Европа израсходовала рекордные 18 млрд куб. м газа из хранилищ.\n\n📍 На 10 декабря ПХГ были заполнены на 58,43% — минимум для этой даты с 2011 года.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 6,
+        "is_ad": false,
+        "hashtag": "#Экономика",
+        "is_fake": false
+      },
+      "expiresAt": 1797123612808
+    },
+    "[\"factor\",\"formatted\",\"a862761f7b6b9c3a339b1b6d26b97ce6348de6df8a50eb223e3bb286687c1aee\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "a862761f7b6b9c3a339b1b6d26b97ce6348de6df8a50eb223e3bb286687c1aee"
+      ],
+      "value": {
+        "headline": "Бернэм: Британия не станет отвечать на провокации",
+        "body": "⚡️ Премьер-министр Великобритании Энди Бернэм в интервью The Telegraph заявил, что страна не собирается отвечать на внешние провокации.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 6,
+        "is_ad": false,
+        "hashtag": "#Политика",
+        "is_fake": false
+      },
+      "expiresAt": 1797123630220
+    },
+    "[\"factor\",\"formatted\",\"b1f606bdb936e5f3e5e8a119cdb9b700225016501f24431e9d02207280e46913\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "b1f606bdb936e5f3e5e8a119cdb9b700225016501f24431e9d02207280e46913"
+      ],
+      "value": {
+        "headline": "Премьер Британии запасается водой и кормом для собак",
+        "body": "📍 Премьер-министр Великобритании Энди Бернэм рассказал газете The Daily Telegraph, что делает запасы воды и собачьего корма на случай гибридной атаки или масштабной кибератаки против страны.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 5,
+        "is_ad": false,
+        "hashtag": "#Мир",
+        "is_fake": false
+      },
+      "expiresAt": 1797123649945
     }
   }
 }
