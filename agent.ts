@@ -903,11 +903,8 @@ ${cleanDesc}
                 return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
             }
 
-            const bulletPointsCount = (bodyStr.match(/📍|📊|💰|⚡️|🛡|💊|🌍/g) || []).length;
-            if (bulletPointsCount < 2 || !insightStr || insightStr.length < 15) {
-                console.log(`❌ Пропуск: ИИ сгенерировал слишком короткий/неструктурированный пост или пустой вывод.`);
-                return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
-            }
+            // Короткие публикации могут содержать один пункт, а insight — быть пустым.
+            // Проверка фактического наличия текста выполняется ниже при обработке публикации.
 
             const validatedHeadline = validateHeadline(headlineStr, fallbackHeadline);
             if (!validatedHeadline) {
