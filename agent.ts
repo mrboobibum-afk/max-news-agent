@@ -377,7 +377,6 @@ async function formatNewsPost(title: string, desc: string, lastTag: string): Pro
         if (cleanDesc.length < 20) cleanDesc = sanitizeRawText(title);
         if (cleanDesc.length < 10) return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
 
-        // ПРОМПТ ПОД СТИЛЬ "ПРЯМОЙ ЭФИР"
         const prompt = `Ты — редактор новостного канала «ФАКТОР». Наш стиль — «Прямой Эфир». Мы публикуем оперативные, короткие и цепляющие новости. Главное правило: факты, конкретика, никакой воды и кликбейта. Читатель должен понять суть за 5 секунд.
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}. ТЕКУЩИЙ ГОД: ${CURRENT_YEAR}.
@@ -609,7 +608,6 @@ async function run(): Promise<boolean> {
             if ((await kv.get(["factor", "rejected", rejectHash])).value) { resolvedQueueKeys.add(item.postKey || item.title); skippedDup++; continue; }
 
             console.log("\nОбработка: " + item.title);
-            const officialVideo = await fetchNasaVideo(item); if (officialVideo) mixedCandidates.push(officialVideo);
             let mediaPacket = getMediaPacket(item, mixedCandidates);
             if (item.sourceType === "rss" && item.sourcePage && mediaPacket.length === 0) console.log(`  🔎 Ищем медиа на странице источника: ${item.sourceName}`);
             if (item.sourceType === "rss" && item.sourcePage && !mediaPacket.some((m: any) => m.mediaType === "video")) {
