@@ -16,13 +16,14 @@ const CHEAPDEV_API_URL = "https://cheapdev.ru/v1/chat/completions";
 const MAX_RUNTIME_MS = 3.75 * 60 * 60 * 1000; 
 const LOOP_SLEEP_MIN_MS = 3 * 60 * 1000; 
 const LOOP_SLEEP_MAX_MS = 5 * 60 * 1000; 
-const POST_COOLDOWN_MS = 7 * 60 * 1000; 
+const ORDINARY_COOLDOWN_MIN_MS = 12 * 60 * 1000;
+const ORDINARY_COOLDOWN_MAX_MS = 20 * 60 * 1000; 
 
 const MAX_POST_AGE_MS = 12 * 60 * 60 * 1000; 
 const MEDIA_PACKET_MAX = 10; 
 const MIN_IMPORTANCE = 2;
-const DAILY_POST_LIMIT = 25;
-const DAILY_MILITARY_LIMIT = 5; // не более 20% ленты
+const DAILY_POST_LIMIT = 40; // обычные публикации за московские сутки
+const DAILY_MILITARY_LIMIT = 10; // обычные публикации военной тематики; срочные исключения отдельно
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
 
 function getMoscowDateKey(): string {
@@ -36,6 +37,23 @@ function getMoscowDateKey(): string {
 function isMilitaryTopic(title: string, desc: string): boolean {
     const text = `${title || ""} ${desc || ""}`.toLowerCase();
     return /(?:сво|специальн(?:ая|ой) военн(?:ая|ой) операц|военн(?:ый|ая|ые|ого|ой) действия|фронт|линия соприкосновения|минобороны|министерств[ао] оборон|вооруж[её]нн(?:ые|ых) сил|всу|арм(?:ия|ии|ейск)|военн(?:ый|ая|ое) объект|беспилотник|дрон|ракета|обстрел|пво|удар по военн|военкор|мобилизац|военн(?:ая|ой) техник)/i.test(text);
+}
+
+// Экстренный приоритет получают только события с явными признаками немедленной угрозы.
+function isUrgentNews(title: string, desc: string): boolean {
+    const text = `${title || ""} ${desc || ""}`.toLowerCase();
+    return /(?:теракт|террористическ(?:ая|ий) атак|массов(?:ая|ый) гибел|захват заложник|крупн(?:ая|ый) авар|обрушен(?:ие|ие здания)|землетрясен(?:ие|ия) магнитуд|цунами|эвакуац(?:ия|ии) насел|режим(?:а)? чс|чрезвычайное положение|объявлена воздушная тревога|ракетн(?:ая|ый) атак|массированн(?:ая|ый) обстрел|удар по жил(?:ому|ым) дом|массов(?:ый|ая) налет беспилотник|закрыт воздушн(?:ый|ое) пространство|аварийн(?:ая|ое) остановк.*(?:аэс|электростанц)|погибли не менее \\d{2}|десятки погибш)/i.test(text);
+}
+
+function getCandidatePriority(item: any): number {
+    const text = `${item.title || ""} ${item.desc || ""}`.toLowerCase();
+    let score = isUrgentNews(item.title, item.desc) ? 1000 : 0;
+    if (/(?:президент|правительств|государственн(?:ая|ое) дума|совет федерац|минфин|центробанк|цб рф|кремль|министерств|официально объявил|вступает в силу|подписал закон)/i.test(text)) score += 35;
+    if (/(?:санкц|ключев(?:ая|ую) ставк|инфляц|курс рубл|нефть|газ|мобилизац|переговор|международн(?:ая|ые) соглашен|запуск.*спутник|масштабн.*сбой)/i.test(text)) score += 20;
+    if (isMilitaryTopic(item.title, item.desc)) score += 8;
+    if (item.mediaType === "video") score += 2;
+    else if (item.mediaType === "image") score += 1;
+    return score;
 }
 
 const STATE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
@@ -1148,13 +1166,11 @@ async function commitStateToGit() {
 async function run(): Promise<boolean> {
     console.log("=== ФАКТОР v220: Запуск (Direct Style) ===");
     
-    const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
-    const timeSinceLastPost = Date.now() - lastPostTime;
-    const isCooldownActive = timeSinceLastPost < POST_COOLDOWN_MS;
-
+    const nextPostAllowedAt = Number((await kv.get(["factor", "next_post_allowed_at"])).value || 0);
+    const isCooldownActive = Date.now() < nextPostAllowedAt;
     if (isCooldownActive) {
-        const waitMin = Math.round((POST_COOLDOWN_MS - timeSinceLastPost) / 60000);
-        console.log(`⏳ Замок активен. Ждем ${waitMin} мин. Но ищем экстренные новости...`);
+        const waitMin = Math.ceil((nextPostAllowedAt - Date.now()) / 60000);
+        console.log(`⏳ Пауза между обычными публикациями: ещё около ${waitMin} мин. Срочные новости проверяются без ожидания.`);
     }
 
     try {
@@ -1186,24 +1202,18 @@ async function run(): Promise<boolean> {
     }
 
     uniqueCandidates.sort((a, b) => {
-        const aMediaScore = a.mediaType === "video" ? 2 : (a.mediaType === "image" ? 1 : 0);
-        const bMediaScore = b.mediaType === "video" ? 2 : (b.mediaType === "image" ? 1 : 0);
-        const aScore = aMediaScore + (a.sourceType === "tg" ? 1 : 0); 
-        const bScore = bMediaScore + (b.sourceType === "tg" ? 1 : 0);
-        
-        if (aScore !== bScore) return bScore - aScore;
+        const priorityDiff = getCandidatePriority(b) - getCandidatePriority(a);
+        if (priorityDiff !== 0) return priorityDiff;
         return b.postDate - a.postDate;
     });
-
-    const topCandidates = uniqueCandidates.slice(0, 25);
+    const topCandidates = uniqueCandidates.slice(0, 100);
     const todayKey = getMoscowDateKey();
     let dailyStats = (await kv.get(["factor", "daily_stats"])).value || { date: todayKey, total: 0, military: 0 };
-    if (dailyStats.date !== todayKey) dailyStats = { date: todayKey, total: 0, military: 0 };
-    if (dailyStats.total >= DAILY_POST_LIMIT) {
-        console.log(`🛑 Суточный лимит достигнут: ${dailyStats.total}/${DAILY_POST_LIMIT}. Новых публикаций до следующего дня не будет.`);
-        return false;
-    }
-    console.log(`📊 Суточный счётчик: ${dailyStats.total}/${DAILY_POST_LIMIT}; военная тематика ${dailyStats.military}/${DAILY_MILITARY_LIMIT}.`);
+    if (dailyStats.date !== todayKey) dailyStats = { date: todayKey, total: 0, military: 0, urgent: 0 };
+    dailyStats.total = Number(dailyStats.total || 0);
+    dailyStats.military = Number(dailyStats.military || 0);
+    dailyStats.urgent = Number(dailyStats.urgent || 0);
+    console.log(`📊 Счётчик: обычные ${dailyStats.total}/${DAILY_POST_LIMIT}; военная тематика ${dailyStats.military}/${DAILY_MILITARY_LIMIT}; срочные ${dailyStats.urgent} (вне обычного лимита).`);
     let skippedDup = 0, skippedImportance = 0, skippedNoMedia = 0, published = 0;
     const recentDescs: string[] = (await kv.get(["factor", "recent_descs"])).value || [];
     const recentTitles: string[] = (await kv.get(["factor", "recent_titles"])).value || [];
@@ -1218,8 +1228,14 @@ async function run(): Promise<boolean> {
                 break;
             }
             const militaryItem = isMilitaryTopic(item.title, item.desc);
-            if (militaryItem && dailyStats.military >= DAILY_MILITARY_LIMIT) {
-                console.log(`⏭️ Военная тематика ограничена до ${DAILY_MILITARY_LIMIT} публикаций в сутки: ${item.title.slice(0, 80)}`);
+            const urgentItem = isUrgentNews(item.title, item.desc);
+            if (!urgentItem && dailyStats.total >= DAILY_POST_LIMIT) {
+                console.log(`⏭️ Лимит обычных публикаций достигнут (${DAILY_POST_LIMIT}); оставляем очередь только для срочных новостей.`);
+                skippedImportance++;
+                continue;
+            }
+            if (militaryItem && !urgentItem && dailyStats.military >= DAILY_MILITARY_LIMIT) {
+                console.log(`⏭️ Лимит обычной военной тематики достигнут (${DAILY_MILITARY_LIMIT}); пропускаем материал по приоритету: ${item.title.slice(0, 80)}`);
                 skippedImportance++;
                 continue;
             }
@@ -1242,7 +1258,7 @@ async function run(): Promise<boolean> {
             for (const pastDesc of recentDescs) { if (isSimilar(item.desc, pastDesc)) { isSimilarFound = true; break; } }
             if (isSimilarFound) { skippedDup++; continue; }
 
-            const isBreaking = /(?:бунт|восстание|переворот|концлагерь|массов.*беспорядк|бомбят|бомбежка|прилет|пво|сбили.*над москвой|атака.*на москву|теракт|подстанц|удар|обстрел|поражен|погиб|разрушен|всу|вс\s+рф|минобороны|фронт|сожгли|пожар|чп|убийство|убит|суд|уголовное|путин|кремль|взорвался|взорвалась|погибли|выросло)/i.test(item.desc);
+            const isBreaking = urgentItem;
             
             if (!isBreaking && isCooldownActive) {
                 console.log(`❌ Пропуск (кулдаун): ${item.title.slice(0, 50)}...`);
@@ -1360,12 +1376,18 @@ async function run(): Promise<boolean> {
             if (sent) {
                 console.log("🔥 ОПУБЛИКОВАНО: " + post.headline);
                 published++;
-                dailyStats.total++;
-                if (militaryItem) dailyStats.military++;
+                if (isBreaking) dailyStats.urgent++;
+                else {
+                    dailyStats.total++;
+                    if (militaryItem) dailyStats.military++;
+                }
                 await kv.set(["factor", "daily_stats"], dailyStats, { expireIn: 48 * 60 * 60 * 1000 });
-                console.log(`📈 Суточный счётчик после публикации: ${dailyStats.total}/${DAILY_POST_LIMIT}; военная тематика ${dailyStats.military}/${DAILY_MILITARY_LIMIT}.`);
+                console.log(`📈 Счётчик: обычные ${dailyStats.total}/${DAILY_POST_LIMIT}; военная тематика ${dailyStats.military}/${DAILY_MILITARY_LIMIT}; срочные ${dailyStats.urgent}.`);
 
-                await kv.set(["factor", "last_post_time"], Date.now());
+                const publishedAt = Date.now();
+                await kv.set(["factor", "last_post_time"], publishedAt);
+                const nextAllowedAt = isBreaking ? publishedAt : publishedAt + ORDINARY_COOLDOWN_MIN_MS + Math.random() * (ORDINARY_COOLDOWN_MAX_MS - ORDINARY_COOLDOWN_MIN_MS);
+                await kv.set(["factor", "next_post_allowed_at"], nextAllowedAt, { expireIn: 48 * 60 * 60 * 1000 });
                 const publisherVideo = mediaPacket.find((m: any) => m.mediaType === "video" && m.mediaOrigin?.startsWith("publisher-"));
                 const gap = Number((await kv.get(["factor", "publisher_video_gap"])).value ?? 4);
                 await kv.set(["factor", "publisher_video_gap"], publisherVideo ? 0 : Math.min(gap + 1, 100), { expireIn: HISTORY_TTL_MS });
