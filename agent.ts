@@ -1024,15 +1024,12 @@ function mediaRelevance(newsText: string, mediaText: string): number {
     return hits;
 }
 
-function officialMediaQuery(text: string): { query: string; source: "nasa" | "dvids" } | null {
-    const rules: Array<[RegExp, string, "nasa" | "dvids"]> = [
-        [/(?:космос|ракета|спутник|астронавт|наса|луна|марс|телескоп|орбита|космическ)/i, "space mission", "nasa"],
-        [/(?:ураган|шторм|наводнен|пожар|землетряс|извержен|климат|ледник|океан)/i, "earth observation", "nasa"],
-        [/(?:армия|военн|вооруж|учения|флот|авиац|военнослужащ|пентагон|минобороны|боев)/i, "military operation", "dvids"],
-        [/(?:корабл|эсмин|авианос|морск.*сил|военно-морск)/i, "naval operations", "dvids"],
-        [/(?:самолет|авиац|вертолет|истребител|воен.*авиац)/i, "military aviation", "dvids"]
+function officialMediaQuery(text: string): { query: string; source: "nasa" } | null {
+    const rules: Array<[RegExp, string]> = [
+        [/(?:космос|ракета|спутник|астронавт|наса|луна|марс|телескоп|орбита|космическ)/i, "space mission"],
+        [/(?:ураган|шторм|наводнен|пожар|землетряс|извержен|климат|ледник|океан)/i, "earth observation"]
     ];
-    for (const [pattern, query, source] of rules) if (pattern.test(text)) return { query, source };
+    for (const [pattern, query] of rules) if (pattern.test(text)) return { query, source: "nasa" };
     return null;
 }
 
@@ -1064,42 +1061,13 @@ async function fetchNasaVideo(item: any): Promise<any | null> {
     }
 }
 
-async function fetchDvidsVideo(item: any): Promise<any | null> {
-    const apiKey = Deno.env.get("DVIDS_API_KEY");
-    const topic = officialMediaQuery(item.title + " " + item.desc);
-    if (!apiKey || !topic || topic.source !== "dvids") return null;
-    try {
-        const url = `https://api.dvidshub.net/search?q=${encodeURIComponent(topic.query)}&type=video&max_results=10&sort=publishdate&sortdir=desc&api_key=${encodeURIComponent(apiKey)}`;
-        const response = await fetch(url, { headers: { "User-Agent": USER_AGENT, "Accept": "application/json" }, signal: AbortSignal.timeout(12000) });
-        if (!response.ok) { console.log(`  ⚠️ DVIDS API: HTTP ${response.status}`); return null; }
-        const data = await response.json();
-        const ranked = (data?.results || []).map((entry: any) => ({
-            entry, score: mediaRelevance(item.title + " " + item.desc, [entry.title, entry.short_description, entry.keywords].join(" "))
-        })).filter((x: any) => x.entry?.type === "video" && x.entry?.id && x.score >= 2)
-          .sort((a: any, b: any) => b.score - a.score);
-        if (!ranked.length) return null;
-        const chosen = ranked[0].entry;
-        const assetRes = await fetch(`https://api.dvidshub.net/asset?id=${encodeURIComponent(chosen.id)}&api_key=${encodeURIComponent(apiKey)}`, { headers: { "User-Agent": USER_AGENT, "Accept": "application/json" }, signal: AbortSignal.timeout(12000) });
-        if (!assetRes.ok) return null;
-        const asset = (await assetRes.json())?.results || {};
-        const files = (Array.isArray(asset.files) ? asset.files : []).filter((x: any) => x.src && x.type === "video/mp4").sort((a: any, b: any) => (b.width || 0) - (a.width || 0));
-        const mediaUrl = files.find((x: any) => x.width >= 1280 && x.width <= 1920)?.src || files[0]?.src;
-        if (!mediaUrl) return null;
-        const credit = Array.isArray(asset.credit) ? asset.credit.map((x: any) => x.name).filter(Boolean).join(", ") : String(asset.credit || "");
-        return { mediaUrl, mediaType: "video", sourceName: credit ? `DVIDS / ${credit}` : "DVIDS", sourceType: "official", mediaOrigin: "dvids", sourcePage: asset.url || chosen.url, postKey: item.postKey, postDate: item.postDate };
-    } catch (e: any) {
-        console.log(`  ⚠️ DVIDS media search: ${e.message}`);
-        return null;
-    }
-}
-
 function getMediaPacket(item: any, candidates: any[]): any[] {
     const packet: any[] = [];
     const seen = new Set<string>();
     if (!item.postKey) return [];
     const samePost = candidates.filter(c => c.postKey === item.postKey);
     
-    const officialVideos = samePost.filter(c => c.mediaType === "video" && (c.mediaOrigin === "nasa" || c.mediaOrigin === "dvids"));
+    const officialVideos = samePost.filter(c => c.mediaType === "video" && (c.mediaOrigin === "nasa"));
     const publisherVideos = samePost.filter(c => c.mediaType === "video" && c.mediaOrigin?.startsWith("publisher-"));
     const imgs = samePost.filter(c => c.mediaType === "image");
     const ordered = [...officialVideos, ...publisherVideos, ...imgs];
@@ -1218,10 +1186,10 @@ async function run(): Promise<boolean> {
 
             console.log("\nОбработка: " + item.title);
 
-            const officialVideo = await fetchNasaVideo(item) || await fetchDvidsVideo(item);
+            const officialVideo = await fetchNasaVideo(item);
             if (officialVideo) mixedCandidates.push(officialVideo);
             let mediaPacket = getMediaPacket(item, mixedCandidates);
-            const hasOfficialVideo = mediaPacket.some((m: any) => m.mediaOrigin === "nasa" || m.mediaOrigin === "dvids");
+            const hasOfficialVideo = mediaPacket.some((m: any) => m.mediaOrigin === "nasa");
             const publisherVideoGap = Number((await kv.get(["factor", "publisher_video_gap"])).value ?? 4);
             const lastPublisherSource = (await kv.get(["factor", "publisher_video_source"])).value || {};
             mediaPacket = mediaPacket.filter((m: any) => {
