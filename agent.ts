@@ -992,7 +992,6 @@ async function sendPostToMax(text: string, media: Array<{ token: string, type: "
     return false;
 }
 
-// Лицензированный видеоряд: Pexels API. Запрос не использует LLM и не расходует токены модели.
 
 function mediaTokens(value: string): Set<string> {
     const words = String(value || "").toLowerCase().replace(/[^a-zа-яё0-9]+/gi, " ")
@@ -1311,7 +1310,7 @@ async function run(): Promise<boolean> {
             postHtml += `⚡️ <b>ФАКТОР</b> | ${post.hashtag}`;
             const videoCredits = [...new Map(mediaPacket.filter((media: any) => media.mediaType === "video" && media.sourcePage).map((media: any) => [media.sourceName, media])).values()];
             for (const media of videoCredits) {
-                postHtml += `\\n🎞️ Видео: <a href="${escapeHtml(media.sourcePage)}">${escapeHtml(media.sourceName || "Источник")}</a>`;
+                postHtml += `\n🎞️ Видео: <a href="${escapeHtml(media.sourcePage)}">${escapeHtml(media.sourceName || "Источник")}</a>`;
             } 
             
             if (post.disclaimer) {
