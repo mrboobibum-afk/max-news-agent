@@ -1208,7 +1208,21 @@ async function run(): Promise<boolean> {
     });
     const topCandidates = uniqueCandidates.slice(0, 200);
     const deferredQueue: any[] = [];
+    const resolvedQueueKeys = new Set<string>();
     const deferredReasons: Array<{ title: string; reason: string; priority: number }> = [];
+    const saveEditorialQueue = async (excludeKey?: string) => {
+        const pendingByKey = new Map<string, any>();
+        for (const queued of [...savedQueue, ...deferredQueue]) {
+            const key = queued.postKey || queued.title;
+            if (!key || key === excludeKey || resolvedQueueKeys.has(key) || pendingByKey.has(key)) continue;
+            pendingByKey.set(key, { ...queued, queuedAt: queued.queuedAt || Date.now() });
+        }
+        const pending = [...pendingByKey.values()]
+            .sort((a, b) => getCandidatePriority(b) - getCandidatePriority(a) || (b.postDate || 0) - (a.postDate || 0))
+            .slice(0, 200);
+        await kv.set(["factor", "editorial_queue"], pending, { expireIn: 12 * 60 * 60 * 1000 });
+        return pending.length;
+    };
     const todayKey = getMoscowDateKey();
     let dailyStats = (await kv.get(["factor", "daily_stats"])).value || { date: todayKey, total: 0, military: 0 };
     if (dailyStats.date !== todayKey) dailyStats = { date: todayKey, total: 0, military: 0, urgent: 0 };
@@ -1240,24 +1254,24 @@ async function run(): Promise<boolean> {
                 if (deferredReasons.length < 10) deferredReasons.push({ title: item.title, reason: "лимит военной тематики", priority: candidatePriority });
                 continue;
             }
-            if (processedInThisCycle.has(item.postKey)) { skippedDup++; continue; }
+            if (processedInThisCycle.has(item.postKey)) { resolvedQueueKeys.add(item.postKey || item.title); skippedDup++; continue; }
             processedInThisCycle.add(item.postKey);
 
-            if (isGibberish(item.title) || isGibberish(item.desc)) { skippedDup++; continue; }
+            if (isGibberish(item.title) || isGibberish(item.desc)) { resolvedQueueKeys.add(item.postKey || item.title); skippedDup++; continue; }
             if (isObviousLowValueOrPromo(item.title, item.desc)) {
                 console.log("⏭️ Пропуск до ИИ: короткий мусор или явное самопродвижение.");
                 skippedPromo++;
                 continue;
             }
             const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(item.title)))).map(b => b.toString(16).padStart(2, "0")).join("");
-            if ((await kv.get(["factor", "pub", hash])).value) { skippedDup++; continue; }
-            if (await isDuplicate(item.title, item.desc)) { skippedDup++; continue; }
+            if ((await kv.get(["factor", "pub", hash])).value) { resolvedQueueKeys.add(item.postKey || item.title); skippedDup++; continue; }
+            if (await isDuplicate(item.title, item.desc)) { resolvedQueueKeys.add(item.postKey || item.title); skippedDup++; continue; }
             const contentHash = await getContentHash(item.desc);
-            if (contentHash && (await kv.get(["factor", "content", contentHash])).value) { skippedDup++; continue; }
+            if (contentHash && (await kv.get(["factor", "content", contentHash])).value) { resolvedQueueKeys.add(item.postKey || item.title); skippedDup++; continue; }
 
             let isSimilarFound = false;
             for (const pastDesc of recentDescs) { if (isSimilar(item.desc, pastDesc)) { isSimilarFound = true; break; } }
-            if (isSimilarFound) { skippedDup++; continue; }
+            if (isSimilarFound) { resolvedQueueKeys.add(item.postKey || item.title); skippedDup++; continue; }
 
             const isBreaking = urgentItem;
             const canCheckDuringCooldown = candidatePriority >= 20;
@@ -1269,7 +1283,7 @@ async function run(): Promise<boolean> {
             }
 
             const rejectHash = await getTextHash(item.title + " " + item.desc);
-            if ((await kv.get(["factor", "rejected", rejectHash])).value) { skippedDup++; continue; }
+            if ((await kv.get(["factor", "rejected", rejectHash])).value) { resolvedQueueKeys.add(item.postKey || item.title); skippedDup++; continue; }
 
             console.log("\nОбработка: " + item.title);
 
@@ -1290,12 +1304,14 @@ async function run(): Promise<boolean> {
             if (!post.headline || !post.body || post.body.trim().length < 12) {
                 console.log(`❌ Пропуск: ИИ не смог извлечь конкретный факт; результат сохранён от повторной оплаты.`);
                 await kv.set(["factor", "rejected", rejectHash], true, { expireIn: 12 * 60 * 60 * 1000 });
+                resolvedQueueKeys.add(item.postKey || item.title);
                 skippedNoMedia++;
                 continue;
             }
             if (post.is_ad) {
                 await kv.set(["factor", "rejected", rejectHash], true, { expireIn: 12 * 60 * 60 * 1000 });
-                skippedImportance++;
+                resolvedQueueKeys.add(item.postKey || item.title);
+                skippedPromo++;
                 continue;
             }
 
@@ -1308,6 +1324,7 @@ async function run(): Promise<boolean> {
             if (finalImportance < MIN_IMPORTANCE) {
                 console.log(`❌ Низкая значимость: ${finalImportance}/10; отклонено на 12 часов.`);
                 await kv.set(["factor", "rejected", rejectHash], true, { expireIn: 12 * 60 * 60 * 1000 });
+                resolvedQueueKeys.add(item.postKey || item.title);
                 skippedLowImportance++;
                 continue;
             }
@@ -1324,10 +1341,10 @@ async function run(): Promise<boolean> {
 
             let isTitleSimilar = false;
             for (const pastTitle of recentTitles) { if (isSimilar(post.headline, pastTitle)) { isTitleSimilar = true; break; } }
-            if (isTitleSimilar) { skippedDup++; continue; }
+            if (isTitleSimilar) { resolvedQueueKeys.add(item.postKey || item.title); skippedDup++; continue; }
 
             const textHash = await getTextHash(post.body);
-            if ((await kv.get(["factor", "texthash", textHash])).value) { skippedDup++; continue; }
+            if ((await kv.get(["factor", "texthash", textHash])).value) { resolvedQueueKeys.add(item.postKey || item.title); skippedDup++; continue; }
 
             // Проверяем исходник и готовый текст: ИИ мог сократить упоминание лица/организации.
             // Юридическую маркировку определяет детерминированный список, не ответ модели.
@@ -1418,6 +1435,7 @@ async function run(): Promise<boolean> {
                 recentTitles.push(post.headline); if (recentTitles.length > RECENT_HISTORY_LIMIT) recentTitles.shift();
                 await kv.set(["factor", "recent_titles"], recentTitles, { expireIn: HISTORY_TTL_MS });
 
+                await saveEditorialQueue(item.postKey || item.title);
                 await commitStateToGit();
                 return true; 
             } else {
@@ -1425,16 +1443,8 @@ async function run(): Promise<boolean> {
             }
         } catch (itemError) { console.error("Ошибка при обработке:", itemError); }
     }
-    const pendingByKey = new Map<string, any>();
-    for (const queued of [...savedQueue, ...deferredQueue]) {
-        const key = queued.postKey || queued.title;
-        if (key && !pendingByKey.has(key)) pendingByKey.set(key, { ...queued, queuedAt: queued.queuedAt || Date.now() });
-    }
-    const pending = [...pendingByKey.values()]
-        .sort((a, b) => getCandidatePriority(b) - getCandidatePriority(a) || (b.postDate || 0) - (a.postDate || 0))
-        .slice(0, 200);
-    await kv.set(["factor", "editorial_queue"], pending, { expireIn: 12 * 60 * 60 * 1000 });
-    console.log(`\nИтого: дубли ${skippedDup}; реклама/мусор ${skippedPromo}; низкая значимость ${skippedLowImportance}; кулдаун/отложено ${skippedCooldown}; суточные лимиты ${skippedQuota}; ошибка текста ${skippedNoMedia}; опубликовано ${published}; очередь ${pending.length}.`);
+    const pendingCount = await saveEditorialQueue();
+    console.log(`\nИтого: дубли ${skippedDup}; реклама/мусор ${skippedPromo}; низкая значимость ${skippedLowImportance}; кулдаун/отложено ${skippedCooldown}; суточные лимиты ${skippedQuota}; ошибка текста ${skippedNoMedia}; опубликовано ${published}; очередь ${pendingCount}.`);
     if (deferredReasons.length) {
         console.log("📌 Важные отложенные материалы (до 10):");
         for (const entry of deferredReasons.slice(0, 10)) console.log(`   [приоритет ${entry.priority}] ${entry.reason}: ${entry.title.slice(0, 110)}`);
