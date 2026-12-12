@@ -1037,7 +1037,7 @@ async function fetchNasaVideo(item: any): Promise<any | null> {
     const topic = officialMediaQuery(item.title + " " + item.desc);
     if (!topic || topic.source !== "nasa") return null;
     try {
-        const url = \`https://images-api.nasa.gov/search?q=\${encodeURIComponent(topic.query)}&media_type=video&page_size=8\`;
+        const url = `https://images-api.nasa.gov/search?q=${encodeURIComponent(topic.query)}&media_type=video&page_size=8`;
         const response = await fetch(url, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(12000) });
         if (!response.ok) return null;
         const data = await response.json();
@@ -1048,15 +1048,15 @@ async function fetchNasaVideo(item: any): Promise<any | null> {
           .sort((a: any, b: any) => b.score - a.score);
         if (!ranked.length) return null;
         const chosen = ranked[0].meta;
-        const manifestRes = await fetch(\`https://images-api.nasa.gov/asset/\${encodeURIComponent(chosen.nasa_id)}\`, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(12000) });
+        const manifestRes = await fetch(`https://images-api.nasa.gov/asset/${encodeURIComponent(chosen.nasa_id)}`, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(12000) });
         if (!manifestRes.ok) return null;
         const manifest = await manifestRes.json();
         const files = (manifest?.collection?.items || []).map((x: any) => x.href).filter((u: string) => typeof u === "string" && /\.(mp4|mov)(?:[?#]|$)/i.test(u));
         const mediaUrl = files.find((u: string) => /\.mp4(?:[?#]|$)/i.test(u)) || files[0];
         if (!mediaUrl) return null;
-        return { mediaUrl, mediaType: "video", sourceName: "NASA", sourceType: "official", mediaOrigin: "nasa", sourcePage: \`https://images.nasa.gov/details/\${encodeURIComponent(chosen.nasa_id)}\`, postKey: item.postKey, postDate: item.postDate };
+        return { mediaUrl, mediaType: "video", sourceName: "NASA", sourceType: "official", mediaOrigin: "nasa", sourcePage: `https://images.nasa.gov/details/${encodeURIComponent(chosen.nasa_id)}`, postKey: item.postKey, postDate: item.postDate };
     } catch (e: any) {
-        console.log(\`  ⚠️ NASA media search: \${e.message}\`);
+        console.log(`  ⚠️ NASA media search: ${e.message}`);
         return null;
     }
 }
@@ -1066,9 +1066,9 @@ async function fetchDvidsVideo(item: any): Promise<any | null> {
     const topic = officialMediaQuery(item.title + " " + item.desc);
     if (!apiKey || !topic || topic.source !== "dvids") return null;
     try {
-        const url = \`https://api.dvidshub.net/search?q=\${encodeURIComponent(topic.query)}&type=video&max_results=10&sort=publishdate&sortdir=desc&api_key=\${encodeURIComponent(apiKey)}\`;
+        const url = `https://api.dvidshub.net/search?q=${encodeURIComponent(topic.query)}&type=video&max_results=10&sort=publishdate&sortdir=desc&api_key=${encodeURIComponent(apiKey)}`;
         const response = await fetch(url, { headers: { "User-Agent": USER_AGENT, "Accept": "application/json" }, signal: AbortSignal.timeout(12000) });
-        if (!response.ok) { console.log(\`  ⚠️ DVIDS API: HTTP \${response.status}\`); return null; }
+        if (!response.ok) { console.log(`  ⚠️ DVIDS API: HTTP ${response.status}`); return null; }
         const data = await response.json();
         const ranked = (data?.results || []).map((entry: any) => ({
             entry, score: mediaRelevance(item.title + " " + item.desc, [entry.title, entry.short_description, entry.keywords].join(" "))
@@ -1076,16 +1076,16 @@ async function fetchDvidsVideo(item: any): Promise<any | null> {
           .sort((a: any, b: any) => b.score - a.score);
         if (!ranked.length) return null;
         const chosen = ranked[0].entry;
-        const assetRes = await fetch(\`https://api.dvidshub.net/asset?id=\${encodeURIComponent(chosen.id)}&api_key=\${encodeURIComponent(apiKey)}\`, { headers: { "User-Agent": USER_AGENT, "Accept": "application/json" }, signal: AbortSignal.timeout(12000) });
+        const assetRes = await fetch(`https://api.dvidshub.net/asset?id=${encodeURIComponent(chosen.id)}&api_key=${encodeURIComponent(apiKey)}`, { headers: { "User-Agent": USER_AGENT, "Accept": "application/json" }, signal: AbortSignal.timeout(12000) });
         if (!assetRes.ok) return null;
         const asset = (await assetRes.json())?.results || {};
         const files = (Array.isArray(asset.files) ? asset.files : []).filter((x: any) => x.src && x.type === "video/mp4").sort((a: any, b: any) => (b.width || 0) - (a.width || 0));
         const mediaUrl = files.find((x: any) => x.width >= 1280 && x.width <= 1920)?.src || files[0]?.src;
         if (!mediaUrl) return null;
         const credit = Array.isArray(asset.credit) ? asset.credit.map((x: any) => x.name).filter(Boolean).join(", ") : String(asset.credit || "");
-        return { mediaUrl, mediaType: "video", sourceName: credit ? \`DVIDS / \${credit}\` : "DVIDS", sourceType: "official", mediaOrigin: "dvids", sourcePage: asset.url || chosen.url, postKey: item.postKey, postDate: item.postDate };
+        return { mediaUrl, mediaType: "video", sourceName: credit ? `DVIDS / ${credit}` : "DVIDS", sourceType: "official", mediaOrigin: "dvids", sourcePage: asset.url || chosen.url, postKey: item.postKey, postDate: item.postDate };
     } catch (e: any) {
-        console.log(\`  ⚠️ DVIDS media search: \${e.message}\`);
+        console.log(`  ⚠️ DVIDS media search: ${e.message}`);
         return null;
     }
 }
@@ -1312,8 +1312,7 @@ async function run(): Promise<boolean> {
             const videoCredits = [...new Map(mediaPacket.filter((media: any) => media.mediaType === "video" && media.sourcePage).map((media: any) => [media.sourceName, media])).values()];
             for (const media of videoCredits) {
                 postHtml += `\\n🎞️ Видео: <a href="${escapeHtml(media.sourcePage)}">${escapeHtml(media.sourceName || "Источник")}</a>`;
-            }
-            if (pexelsClip) postHtml += `\n🎞️ Видеоряд: <a href="${pexelsClip.sourcePage}">Pexels${pexelsClip.photographer ? " — " + escapeHtml(pexelsClip.photographer) : ""}</a>`;
+            } 
             
             if (post.disclaimer) {
                 if (post.is_fake) {
