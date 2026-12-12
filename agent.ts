@@ -1002,7 +1002,7 @@ async function fetchPexelsVideo(item: any, title: string): Promise<any | null> {
     const query = buildStockVideoQuery(title);
     if (!query) return null;
     try {
-        const url = `https://api.pexels.com/videos/search?query=${encodeURIComponent(query)}&per_page=8&orientation=landscape`;
+        const url = `https://api.pexels.com/v1/videos/search?query=${encodeURIComponent(query)}&per_page=8&orientation=landscape`;
         const response = await fetch(url, { headers: { Authorization: apiKey }, signal: AbortSignal.timeout(12000) });
         if (!response.ok) {
             console.log(`  ⚠️ Pexels API: HTTP ${response.status}`);
@@ -1012,12 +1012,12 @@ async function fetchPexelsVideo(item: any, title: string): Promise<any | null> {
         const videos = Array.isArray(data.videos) ? data.videos : [];
         const candidates = videos.flatMap((video: any) => (video.video_files || [])
             .filter((file: any) => file.link && file.file_type?.includes("mp4") && file.width >= 1280 && file.width <= 1920)
-            .map((file: any) => ({ file, page: video.url })));
+            .map((file: any) => ({ file, page: video.url, photographer: video.user?.name || "" })));
         candidates.sort((a: any, b: any) => (b.file.width || 0) - (a.file.width || 0));
         const chosen = candidates[0];
         if (!chosen) return null;
         console.log("  🎞️ Найден лицензионный тематический видеоряд Pexels.");
-        return { mediaUrl: chosen.file.link, mediaType: "video", sourceName: "Pexels", sourceType: "stock", sourcePage: chosen.page, postKey: item.postKey, postDate: item.postDate };
+        return { mediaUrl: chosen.file.link, mediaType: "video", sourceName: "Pexels", sourceType: "stock", sourcePage: chosen.page, photographer: chosen.photographer, postKey: item.postKey, postDate: item.postDate };
     } catch (error: any) {
         console.log(`  ⚠️ Поиск видео Pexels недоступен: ${error.message}`);
         return null;
@@ -1231,6 +1231,8 @@ async function run(): Promise<boolean> {
             let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
             if (post.insight) postHtml += `📌 <b>Что это значит для вас:</b>\n${escapeHtml(post.insight)}\n\n`;
             postHtml += `⚡️ <b>ФАКТОР</b> | ${post.hashtag}`;
+            const pexelsClip = mediaPacket.find((media: any) => media.sourceType === "stock" && media.sourcePage);
+            if (pexelsClip) postHtml += `\n🎞️ Видеоряд: <a href="${pexelsClip.sourcePage}">Pexels${pexelsClip.photographer ? " — " + escapeHtml(pexelsClip.photographer) : ""}</a>`;
             
             if (post.disclaimer) {
                 if (post.is_fake) {
