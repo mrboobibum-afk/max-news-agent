@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v3.3 - PRYAMOY EFIR + RAW VIDEO)
+// MAX NEWS AGENT — «ФАКТОР» (v3.5 - PRYAMOY EFIR FINAL)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -57,15 +57,11 @@ const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная ново�
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
-// 🔥 РАСШИРЕННЫЙ СПИСОК КАНАЛОВ (ДОБАВЛЕНЫ RAW-ИСТОЧНИКИ)
 const TG_LIVE_CHANNELS = [
-    // Официальные
     "government_rus", "news_kremlin", "kremlinpress", "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press", "genprocru", "rosgvardofficial", "duma_gov_ru", "sovfedofficial", "centralbank_russia", "minfin", "minec_russia", "mintsifry", "minenergo_official", "minpromtorg_ru", "mcx_ru", "mintrudrf", "minstroyrf", "minzdrav_ru", "minobrnaukiofficial", "minsport_russia", "mincultrussia", "mintransrussia", "prirodovedenie_rus", "minvostok",
-    // Крупные СМИ
     "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo", "rian_ru", "tass_agency", "rbc_news", "vesti_news", "rt_russian", "1tv_news", "ntvru", "izvestya", "rgru_news", "readovkanews", "shot_shot", "mash", "bezobrazie", "truexanews",
-    // 🔥 RAW / ОПЕРАТИВНЫЕ ВИДЕО-ИСТОЧНИКИ
+    // RAW / ОПЕРАТИВНЫЕ ВИДЕО-ИСТОЧНИКИ
     "exilenova_plus", "supernova_plus", "RVvoenkor", "voenkor_kotenok", "rybar", "dva_majors", "boris_rozhin", "wargonzo", "ukrainian_news", "realnuy_kiev", "ukraina_ru",
-    // Региональные "Труха" (часто выкладывают сырые кадры очевидцев)
     "truexanewsua", "truexakropivnicky", "truexaodesa", "truexakharkiv", "truexadnipro", "truexazaporizhzhia"
 ];
 
@@ -76,6 +72,24 @@ const NEWS_FEEDS = [
 const BORING_TOPICS = [
     /(?:прямо\s+сейчас|в\s+эфире|радио|трансляци|стрим|смотрите|включайте)/i, /(?:сесси[яи]|форум|круглый\s+стол|конференци[яи]|совещани[ея]|заседани[ея]|брифинг)/i, /(?:рэц|экспортер|клиентск|госуслуг|росреестр)/i, /(?:гороскоп|погода|курс\s+валют|скидк|выходн)/i, /(?:запускаем|представляем)\s+(?:карту|сервис|бот|приложение|проект)/i, /(?:наш|этот)\s+(?:телеграм[- ]?канал|канал|проект)\s+(?:представля|запуска|открыва)/i, /мини[- ]?приложени/i, /подписывайтесь\s+(?:на|по)/i, /переходите\s+по\s+ссылк/i, /промокод/i, /спецпредложени/i, /реклама\s*[.:!]/i, /партнёрск(?:ий|ого)\s+материал/i, /(?:розыгрыш|разыгрыва|разыграем|приз[ыа]\b|выиграй|выиграть|конкурс|мерч|участвуй|призы\s+ждут|что\s+разыгрываем)/i, /^(?:новые|последние|свежие)\s+данные/i, /(?:по\s+ситуации|текущие\s+события|актуальные\s+события|по\s+последним\s+данным)/i, /(?:исторический\s+лот|на\s+аукционе\s+за\s+рекордную|аукционный\s+дом\s+опубликовал)/i, /(?:теперь\s+доступен\s+в\s+новом|расширяет\s+присутствие|платформа\s+становится\s+каналом|запускает\s+официальное\s+вещание)/i, /(?:продолжение\s+следует|читать\s+далее|часть\s+\d|подробности\s+на\s+сайте|источник\s+сообщает)/i, /^(?:друзья|ребята|дорогие\s+подписчики|всем\s+привет|увидела\s+интересное|увидел\s+интересное|нашел\s+интересное)/i, /(?:хачатурян|сестры\s+хачатурян)/i, /(?:дело\s+сестер|убийство\s+отца)/i, /(?:реквизиты|сбор\s+(?:средств|на)|номер\s+карты|перевод\s+на\s+карту|по\s+сбп|сбербанк|\bсбер\b|альфа-?банк|\bвтб\b|тинькофф)/i, /(?:\b\d{16}\b|\b\d{4}\s\d{4}\s\d{4}\s\d{4}\b|\(сбер|\(альфа|\(втб)/i, /(?:связь\s+и\s+отчеты|телеграм[- ]?канале|канале\s+в\s+макс|переходите\s+в|подписывайтесь\s+на\s+канал|t\.me)/i, /(?:сбор\s+на\s+пикапы|сбор\s+на\s+технику|автоколонна|тулели|помощь\s+подразделениям)/i, /(?:запустился\s+в|запуск\s+в|вышло\s+в\s+экосистему|новая\s+площадка|крупнейшее\s+деловое\s+медиа|адаптирован\s+под\s+формат|пуш-уведомления|эксклюзивные\s+разборы|читай\s+в\s+чатах)/i, /(?:запуск\s+(?:бота|канала|сервиса|приложения)|представляем\s+вашему\s+вниманию|пресс-релиз)/i, /(?:спортплатформа|в\s+один\s+клик|найти\s+команду|записаться\s+на\s+тренировку|протестировано\s+российскими\s+спортсменами)/i, /(?:информация\s+подтверждена\s+официальным\s+пресс-сообщением|подтверждает\s+оперативность)/i
 ];
+
+// НОВАЯ ФУНКЦИЯ: Жесткая проверка на русский язык
+function isRussianText(text: string): boolean {
+    if (!text) return false;
+    const clean = text.replace(/[^a-zA-Zа-яА-ЯёЁіІїЇєЄґҐ]/g, ""); // Оставляем только буквы
+    if (clean.length < 10) return false;
+    
+    // Считаем количество специфических украинских и латинских букв
+    const ukrSpecific = (text.match(/[іІїЇєЄґҐ]/g) || []).length;
+    const latinChars = (text.match(/[a-zA-Z]/g) || []).length;
+    const cyrillicChars = (text.match(/[а-яА-ЯёЁ]/g) || []).length;
+    
+    // Если есть украинские буквы или латиницы больше, чем кириллицы — это не наш текст
+    if (ukrSpecific > 0) return false;
+    if (latinChars > cyrillicChars * 0.5) return false;
+    
+    return true;
+}
 
 function isOldNews(title: string, desc: string): boolean {
     const text = `${title || ""} ${desc || ""}`.toLowerCase();
@@ -529,7 +543,6 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     const imgs = samePost.filter(c => c.mediaType === "image");
     const ordered = [...officialVideos, ...publisherVideos, ...imgs];
     
-    // Оставляем максимум 1 видео ИЛИ максимум 2 картинки
     let videoCount = 0;
     let imageCount = 0;
     
@@ -578,7 +591,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v3.3: Запуск (Direct Style + Raw Video) ===");
+    console.log("=== ФАКТОР v3.5: Запуск (Русский язык + Прямой Эфир) ===");
     const nextPostAllowedAt = Number((await kv.get(["factor", "next_post_allowed_at"])).value || 0);
     const isCooldownActive = Date.now() < nextPostAllowedAt;
     if (isCooldownActive) { const waitMin = Math.ceil((nextPostAllowedAt - Date.now()) / 60000); console.log(`⏳ Пауза между обычными публикациями: ещё около ${waitMin} мин. Срочные новости проверяются без ожидания.`); }
@@ -632,6 +645,7 @@ async function run(): Promise<boolean> {
             processedInThisCycle.add(candidateKey);
 
             if (isGibberish(item.title) || isGibberish(item.desc)) { resolvedQueueKeys.add(item.postKey || item.title); skippedDup++; continue; }
+            if (!isRussianText(item.desc)) { console.log("⏭️ Пропуск: текст не на русском языке."); resolvedQueueKeys.add(candidateKey); skippedPromo++; continue; }
             if (isOldNews(item.title, item.desc)) { console.log("⏭️ Пропуск: обнаружена старая дата в тексте."); resolvedQueueKeys.add(candidateKey); skippedPromo++; continue; }
             if (isObviousLowValueOrPromo(item.title, item.desc)) { console.log("⏭️ Пропуск: короткий мусор или продвижение."); resolvedQueueKeys.add(candidateKey); skippedPromo++; continue; }
             const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(item.title)))).map(b => b.toString(16).padStart(2, "0")).join("");
