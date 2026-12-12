@@ -6,8 +6,8 @@
         "factor",
         "next_post_allowed_at"
       ],
-      "value": 1797103189936.9978,
-      "expiresAt": 1797275129851
+      "value": 1797105629611.2446,
+      "expiresAt": 1797276907590
     },
     "[\"factor\",\"daily_stats\"]": {
       "key": [
@@ -16,11 +16,11 @@
       ],
       "value": {
         "date": "2026-12-12",
-        "total": 42,
-        "military": 12,
+        "total": 43,
+        "military": 13,
         "urgent": 9
       },
-      "expiresAt": 1797275129847
+      "expiresAt": 1797276907585
     },
     "[\"factor\",\"recent_titles\"]": {
       "key": [
@@ -28,7 +28,6 @@
         "recent_titles"
       ],
       "value": [
-        "⚡️ Сербия: взрыв на заводе взрывчатки, 700 пострадавших",
         "💰 Правительство выделило 6 млрд на тушение лесных пожаров",
         "⚡️ Хакеры взломали EVO: утекли данные трети населения Молдовы",
         "⚡️ В Таганроге найдены тела жертв атаки",
@@ -47,9 +46,10 @@
         "Трамп приедет на Украину «как только наступит мир»",
         "⚡️ Украина будет обогащать уран в Канаде",
         "⚡️ Трамп: США и Индия продвигаются к торговой сделке",
-        "🌍 Трамп поблагодарил Си Цзиньпина за «сделал это возможным»"
+        "🌍 Трамп поблагодарил Си Цзиньпина за «сделал это возможным»",
+        "США: Акинченко нарушил условия въезда"
       ],
-      "expiresAt": 1797188729863
+      "expiresAt": 1797190507605
     },
     "[\"factor\",\"recent_descs\"]": {
       "key": [
@@ -57,7 +57,6 @@
         "recent_descs"
       ],
       "value": [
-        "🇷🇸 🔥 в Сербии взорвался завод по производству взрывчатки\nВ ночь на 12 декабря 2026 года в Сербии произошла серия мощных взрывов на оборонном заводе «Прва искра – Наменска» (Prva Iskra-Namenska Proizvodnja, 20–25 км от Белграда) в посёлке Барич.\nПервый взрыв случился в цехе/блоке сушки взрывчатых веществ . После этого началась цепная реакция – последовали несколько более слабых детонаций в других корпусах. Сейсмологи зафиксировали толчки магнитудой около 2,5-2,8.\nЗавод практически полностью разрушен.\nПо данным МВД Сербии около 700 человек пострадали.\n✨ Сербское государство активно поставляет взрывчатку и боеприпасы Украине с самого начала войны. Прежний президент Сербии двустулый Вучич , строил из себя «братушку России» , а за спиной торговал с Украиной средствами убийства российских граждан.\nДва майора\nДва майора в МАХ",
         "Правительство выделило свыше шести миллиардов рублей регионам России для возмещения расходов на тушение лесных пожаров.  пресс-служба кабмина",
         "Российские хакеры получили личные данные 750 тысяч жителей Молдовы — это треть населения страны. В слитой  оказались президент Майя Санду, премьер Василе Тофан и другие высокопоставленные чиновники.\nХакеры Hitcore и PalachPro взломали платформу электронного правительства EVO и получили доступ к данным из разных государственных систем. В  — ФИО, телефоны, почты, фотографии, даты и места рождения, персональные айди-номера и сведения о семьях. Также там есть водительские удостоверения, свидетельства о браке, медицинские данные и информация о соцвыплатах и налогах.\nПосле взлома глава Агентства электронного управления подала в отставку. Премьер Василе Тофан объявил о создании Национального центра кибербезопасности.\nСреди тех, чьи данные оказались в , — президент Молдовы Майя Санду, премьер Василе Тофан, бывший премьер и экс-глава МВД Дорин Речан, а также бывшая вице-премьер Дойна Нистор, которая руководила крупными проектами технической помощи, в том числе при поддержке USAID.\n❗ Подписывайся на  в MAX | Telegram",
         "Найдены тела жертв атаки на Таганрог. Сколько тел нашли к утру 12 декабря, какую компенсацию дадут семьям, где были новые атаки",
@@ -76,9 +75,10 @@
         "Зеленский пригласил американского лидера на Украину, тот ответил ему, что это произойдет, «как только наступит мир». Трамп ни разу не посещал Украину в качестве президента США",
         "Украина приступила к проектированию завода по производству ядерного топлива для АЭС.  министр энергетики страны Денис Шмыгаль, его слова передает УНИАН.\nПри этом само обогащение уранового концентрата будет осуществляться в Канаде. Шмыгаль заявил, что Украина обладает крупнейшими запасами урана в Европе и занимает по этому показателю пятое место в мире.\n«Сейчас мы продолжаем развивать ядерную стратегию в направлении вертикальной интеграции. Поэтому был принят очень важный закон об объединении Восточного горно-обогатительного комбината, то есть наших уранодобывающих шахт, с «Энергоатомом», — заявил министр.\nРоссия настаивает на нейтральном и безъядерном статусе Украины. Президент Владимир Путин заявлял, что Москва не допустит появления ядерного оружия на Украине ни при каких обстоятельствах.\n▪ Канал РБК в « Максе",
         "Президент США Дональд Трамп заявил в субботу, что Вашингтон и Нью-Дели плодотворно продвигаются в подготовке двустороннего торгового соглашения, передает \"Интерфакс\".\"Мы проводим хорошую работу с Индией\", — сказал американский лидер журналистам в Вашингтоне, отвечая на вопрос о перспективах сделки",
-        "Президент США поблагодарил председателя КНР Си Цзиньпина за то, что \"он сделал это возможным"
+        "Президент США поблагодарил председателя КНР Си Цзиньпина за то, что \"он сделал это возможным",
+        "📃 в США освободили журналиста Первого канала\nРоссийский журналист Михаил Акинченко освобожден в США , сообщили в пресс-службе Министерства внутренней безопасности США. По версии США Акинченко нарушил условия въезда, передает телеканал «Известия"
       ],
-      "expiresAt": 1797188729861
+      "expiresAt": 1797190507603
     },
     "[\"factor\",\"content\",\"83cb88e06ae5dce644def3fe960baed5e051a7274b4bcab81724c56481226bc9\"]": {
       "key": [
@@ -661,7 +661,7 @@
         "factor",
         "last_post_time"
       ],
-      "value": 1797102329849,
+      "value": 1797104107588,
       "expiresAt": null
     },
     "[\"factor\",\"last_tag\"]": {
@@ -735,17 +735,30 @@
       ],
       "value": [
         {
-          "title": "📃 в США освободили журналиста Первого канала\nРоссийский журналист Михаил Акинченко освобожден в США , сообщили в пресс-службе Министерства внутренней безопасности США",
-          "desc": "📃 в США освободили журналиста Первого канала\nРоссийский журналист Михаил Акинченко освобожден в США , сообщили в пресс-службе Министерства внутренней безопасности США. По версии США Акинченко нарушил условия въезда, передает телеканал «Известия",
-          "mediaUrl": "https://cdn4.telesco.pe/file/Kjehg8-RsfbnnmtgvX_-BQqQjUHMd3AlOJEcSqcD_9qA-uzejxkmluT4dN3uFjN3HmD2VPyKhHnCaDbuxmpgp4vLWcqtGP5zb3Re3PgSSG8sscf1kM3MRIbw7PY_1nJs3VFOmGNJoKAG8K5gACCtNpUVxlkG3OJ4pO6l8f3iWUWlLJ6JpiYGg_-oMQ6YT44TAZGsSQemNlLUX-LYwLp0MvgB4ZJ5hlUAg4oEtk3oC48mdARoI6c5F0-PKbe1JQistJ6056v8Wl1Hlh0Gvnr0FMuLyAAtPqsaQW596YqXABwX8stI1i9Hc1EfbKV7YkhnY7LTkIzOLrRkOiy3ZB38SQ.jpg",
+          "title": "В Тыве властям кожууна удалось расширить доступ к детским развивающим услугам",
+          "desc": "В Монгун-Тайгинском кожууне появилось место, где детство обретает свои яркие краски, а родители могут быть спокойны за досуг своих детей. Баян-Сагаан Кушкаш Буяновна открыла детский игровой зал \"Алдын оюн\", созданный специально для малышей до шести лет. Это не просто бизнес-проект, а ответ на насущную потребность местных семей в качественном пространстве для развития и игр.\nОт идеи к реальности через соцконтракт\nЗапуск \"Алдын оюн\" стал возможен благодаря механизму социального контракта. Государственная поддержка помогла превратить инициативу в реальное дело: помещение было оснащено оборудованием, которое учитывает интересы и физиологические потребности дошкольников. Для жителей кожууна появление такого центра — это важный шаг в доступности развивающих услуг, которые раньше могли быть недоступны или требовали поездок в более крупные центры.\nИстория Баян-Сагаан Буяновны подтверждает простую истину: чтобы создать что-то полезное для своих земляков, не всегда нужны миллионные инвестиции. Часто достаточно внимательности к нуждам окружающих, базовой предпринимательской смекалки и уверенности в своей идее",
+          "mediaUrl": "https://img.pravda.ru/image/preview/article/2/9/1/2458291_amp.jpeg",
           "mediaType": "image",
-          "mediaOrigin": "publisher-image-izvestya",
-          "sourcePage": "https://t.me/izvestya/575296",
-          "sourceName": "izvestya",
+          "mediaOrigin": "publisher-image-Правда.ру",
+          "sourcePage": "https://kyzyl.pravda.ru/news/2458291-detskiy-tsentr-mongun-tayga/",
+          "sourceName": "Правда.ру",
+          "sourceType": "rss",
+          "postKey": "правда.ру_gkjdgd",
+          "postDate": 1797099180000,
+          "queuedAt": 1797100177427
+        },
+        {
+          "title": "⚡️ В течение дня в период с 8.00 мск до 20.00 мск дежурными силами ПВО перехвачены и уничтожены 19 украинских беспилотных летательных аппаратов самолетного типа над территориями Белгородской, Курской, Орловской областей и над акваторией Черного моря",
+          "desc": "⚡️ В течение дня в период с 8.00 мск до 20.00 мск дежурными силами ПВО перехвачены и уничтожены 19 украинских беспилотных летательных аппаратов самолетного типа над территориями Белгородской, Курской, Орловской областей и над акваторией Черного моря.\n🔹 Минобороны России",
+          "mediaUrl": "https://cdn4.telesco.pe/file/T1TFxf2knXGC8USj6QZxANMWwJjf9RyLhn0_dzsZ9-27cbFckZO0Rs26WkLbkawuW_74L0VJa2rszeQoCUgkKrKI7PxwVheveF8qCbMEi2_v5U0vnd2IuVmGiGqfawG-YrbUvhV-96nm4i6ucwnebMHPZ0inrmRGHbfkNIca66bhRAWuscexoIWO-8AT77-_7lLUnzBGIAS94XsoiXkv3CHT92Dct-a4JC_CPGltLGVqTv0OR5IsNnFFVonwF-TDfnoNt3swh-4CuWXZvMk49P5w_W8Nt3cxhNrxb-eBddupxT-AX5WfrCZsfdsinv-dQPGRglkF3DeD9oUN0cRLiw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-mod_russia",
+          "sourcePage": "https://t.me/mod_russia/69833",
+          "sourceName": "mod_russia",
           "sourceType": "tg",
-          "postKey": "izvestya/575296",
-          "postDate": 1797099609000,
-          "queuedAt": 1797100168293
+          "postKey": "mod_russia/69833",
+          "postDate": 1797095742000,
+          "queuedAt": 1797100177435
         },
         {
           "title": "Защита Родины – сыновий долг, святая обязанность перед страной",
@@ -761,6 +774,19 @@
           "queuedAt": 1797097966918
         },
         {
+          "title": "Серебро из глубины веков\nВ петербургской Кунсткамере впервые показали серебряный клад Тиверского городка, обнаруженный этим летом в Ленинградской области",
+          "desc": "Серебро из глубины веков\nВ петербургской Кунсткамере впервые показали серебряный клад Тиверского городка, обнаруженный этим летом в Ленинградской области. По предварительным оценкам археологов, это самый богатый из известных на северо-западе России клад своего периода. Часть находок датируется XI–XV веками.\nС момента раскопок до открытия выставки прошло всего несколько месяцев. Реставрация клада ещё продолжается, поэтому посетители смогут увидеть как восстановленные предметы, так и находки практически в том виде, в котором их извлекли из земли.\n🎉 Подписывайся на  в МАКС",
+          "mediaUrl": "https://cdn4.telesco.pe/file/O_BCAsQFCj9kwXE9aq_oFqeZQKJLpicxxHqI_6Dn6AEU-eblZSCUtFj98VpScTfm_CLypA9TC7SQ_t0UhA6BPO7oOKtS6f4UEIyc0xbtM_2IMSOiv6TSJYPIbAXrisknO5ENHjbT-LVZTp8YVjr6s63P0huoO_-6LQMxM_F0omwDfNEaZB0TGWMcNFQFs1b4NhNLtYyIG1JhGsMUfFOKDtK6wsaV5WryqoegX9l0UVjXohlt952QHWfqWV8OBHFKg1IgCHEx_OsroOEpA8zRm4TlsFJ_Z-bhUEv-JV_1QNbSK4fZuVJw9b1bVltf9ijby8r1MJDMEZUqu-Z8GEzS5g.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-readovkanews",
+          "sourcePage": "https://t.me/readovkanews/117808",
+          "sourceName": "readovkanews",
+          "sourceType": "tg",
+          "postKey": "readovkanews/117808",
+          "postDate": 1797081762000,
+          "queuedAt": 1797100177451
+        },
+        {
           "title": "Пропаганда до добра не довела\n63-летняя жительница Ставропольского края настолько увлеклась радикальными проукраинскими пабликами, что начала мечтать о бело-сине-белом флаге* над всей Россией",
           "desc": "Пропаганда до добра не довела\n63-летняя жительница Ставропольского края настолько увлеклась радикальными проукраинскими пабликами, что начала мечтать о бело-сине-белом флаге* над всей Россией. В чатах женщина призывала снести Кремль и сравнять его с землёй, называла его «проклятым местом» и «голгофой для рабсиян», а также писала о «мертвеце в мавзолее, которого давно пора закопать в землю». Чужие лозунги настолько затуманили ей голову, что она всерьёз желала разрушения собственной страны.\nСвои радикальные взгляды женщина выражала не только в интернете. Она записывала их в личный блокнот и даже в книги среди молитв. , после визита правоохранителей пыл женщины поубавился и она признала свои ошибки.\nЗа публичное оправдание терроризма в интернете её осудили по ч. 2 ст. 205.2 УК РФ. В октябре 2026 года апелляционный суд оставил приговор без изменений. Вот такой итог может дать радикальная пропаганда: вместо критического мышления — слепое повторение чужих идей, вместо собственных ориентиров — мечты о разрушении.\n* — символика террористического «Легиона \"Свобода России\"», запрещённого в РФ\n🎉 Подписывайся на  в МАКС",
           "mediaUrl": "https://cdn4.telesco.pe/file/Sy6jRxYNvwRyD5GgCLstE8OQeNQ1TsV6WSQ1dAnG0bPYwJCrzqRbHHjvPWOE3GaUey7jjssUR_Kv8kHMCO3NC-PtwCGb85O_YL8QNg3NO9C1FH6grKzvpdjt2NGYd7MLf3AiBgXC3UZQjq3u2VjfFiNXnR6wLC57xnMWZXFpdYzkRTRQH0w8oJI0bgjGd6VGFAbpigKrNuVGd9zT0dAgd3bHyRN1Vs9RC4AJ0yIboyOCwgE_7sBMUX5LDgF62bLf2xS0r-DJcjOmSCeKTeU646MYsk7yEizFvnPg_9K7GyJz4ymqpUR0Ml5ADOYLzhGLStVt-ULWvUhtghvdVnzrWg.jpg",
@@ -773,17 +799,17 @@
           "queuedAt": 1797093762973
         },
         {
-          "title": "Тысячи сторонников Нетаньяху вышли на акции протеста в Тель-Авиве против правительства Айзенкота",
-          "desc": "Тысячи сторонников Нетаньяху вышли на акции протеста в Тель-Авиве против правительства Айзенкота.\nМитингующие размахивают национальными флагами и выкрикивают лозунги в поддержку создания сионистского кабинета во главе с Нетаньяху.\n\"Правительство капитуляции перед исламистами\", — написано на плакатах у протестующих с отсылкой к новому кабмину",
-          "mediaUrl": "https://cdn4.telesco.pe/file/64b52000ed.mp4?token=sb_u-gtQtwaz3UvPO_CzDZ9cZMBrBc7v-1dgc5-tDiOVI2v3_EYOth8iXhoLlcgkgXp95ACirYUgsVPbZ6l2oeUCaUay-sAuwoHxMsRn54nbSl8GES9rD17-s7zqCcnDhdoUBBNBgl4TNBnmb6Nq7XFvZ-9W5ab6xri05VG5k57nnaCgZY_Aomf9GO6jznoSK_CDrTjHcCPfBypaWN6WISCdapo6x2yV0DarAh1Rvpk8lzXBgcupogj6mX6cUfmCx7d8qOJd17Z-pQmgzVZYPh7hIZzj709zamKRd3GKycPR6pHT9zhHqAvrn9yWodTzENMDuzqXErnHuUb_ISGZKoi-rc8JTn60jg3WQw8tSra5FJxajnlRbgTcvWPed9A7hoA88mFEYCu96vjiXAEZIAWkQueE-1qfgrnZIiKZoOLSGAUdxqESUh_wv6CWr27chfsCsgVoKSxYSAmHOwd9qM7iqlPdgl1WkxUyV4FV1b61Q8iTvryYmw13wykAZmAL84M8Ol7JirvcyAAKeOKp5D_ZEhqwoY_cuXrmIQkPFgzhCGz6UMwuTUnj_s4PDZe4dZ6NOvNp-dJRftmQqnzb8PDbBsTnn49KDphInnbCV3xZTrl6vLoFMz2QYxq3AZWfks8FtguR1kxPhFOt7Z_JSDXnBAlnUdZaDVx7DBCB7MQ",
-          "mediaType": "video",
-          "mediaOrigin": "publisher-tg-rian_ru",
-          "sourcePage": "https://t.me/rian_ru/351499",
-          "sourceName": "rian_ru",
+          "title": "в ЛНР росгвардейцы передают гуманитарную помощь православным храмам\n🛡 Подразделения Росгвардии, выполняющие задачи специальной военной операции, совместно с Русской православной церковью участвуют в гуманитарных акциях",
+          "desc": "в ЛНР росгвардейцы передают гуманитарную помощь православным храмам\n🛡 Подразделения Росгвардии, выполняющие задачи специальной военной операции, совместно с Русской православной церковью участвуют в гуманитарных акциях. Росгвардейцы передают в православные храмы продукты питания и другие необходимые товары, которые священнослужители в дальнейшем распределяют среди нуждающихся граждан.\n⬇ Такая форма взаимодействия позволяет выстраивать системную работу по поддержке местного населения. Военнослужащие доставляют продовольствие, а священнослужители обеспечивают адресную передачу помощи тем, кто в ней нуждается.\n🤝 Сотрудничество Росгвардии и Русской православной церкви осуществляется в рамках соглашения о сотрудничестве, подписанного в 2024 году.\n Помощь\n🫡 @RosgvardOfficial\n👍 Росгвардия в МАКС",
+          "mediaUrl": "https://cdn4.telesco.pe/file/u-v7ZFQMHhhYXRKHQPfoJYgWNHBETfkTNt35EuyeyRUhj__uBEyJXi9N4VSb33ufEb6S1Lnk5B_6nXT_wEhP_cxDM2Sj7vYlv-N169uV_nIAJp-Gg-9ZzD6X_uVQ-y3Rrb4ZGJhCZk7hppgbkpBMtOq3RRULjzjzXoDKMsuLlq76HYo2xgZduMjn3AuiH7O3vBLlWCylaE8qbxvDML6_bsjpv8yifrWa8Fh8EDznrSqKsv1HNtAm3FP7Y3Enx_aeO70fcxL10FU32OchyinRVTTzDq9G1AIBA2R1BSA48s9oX9WcdH68FGdc6u--fCP06JWTa3Vw6u4wp4mj6lf3Dw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-rosgvardofficial",
+          "sourcePage": "https://t.me/RosgvardOfficial/16031",
+          "sourceName": "rosgvardofficial",
           "sourceType": "tg",
-          "postKey": "rian_ru/351499",
-          "postDate": 1797101804000,
-          "queuedAt": 1797102324296
+          "postKey": "RosgvardOfficial/16031",
+          "postDate": 1797073261000,
+          "queuedAt": 1797100177458
         },
         {
           "title": "▶️ Около 100 тыс",
@@ -811,45 +837,6 @@
           "queuedAt": 1797094171823
         },
         {
-          "title": "Рождённый летать обречён ездить в США выставили на аукцион мотоцикл с двигателем от вертолёта",
-          "desc": "Рождённый летать обречён ездить в США выставили на аукцион мотоцикл с двигателем от вертолёта. Вместо привычного мотора в MTT 420GT установили газотурбинный Rolls-Royce Allison M250 мощностью 420 л. с. — такие ставили на вертолёты Bell 206 JetRanger. При весе в 230 кг байк теоретически способен разогнаться до 440 км/ч. Заправлять двухколёсного монстра можно дизелем, керосином или авиационным топливом.\nЭкземпляр выпустили в честь 25-летия компании MTT, а дизайн позаимствовали у суперкара Ford GT. Байк проехал менее 40 км, а ставки на аукционе уже достигли $136 тыс (₽11,2 млн). В комплекте с мотоциклом будущий владелец получит специальный инструктаж — всё-таки управлять вертолётом без винта ещё надо научиться.\n🎉 Подписывайся на  в МАКС",
-          "mediaUrl": "https://cdn4.telesco.pe/file/mS8tYwta1ufP5giNDUcqWhFPVzMlduc--6PMQ2hW5jCPwQ8_FP-rf9ns6xof8qJtil-aXg6d30HQON41uwoIrJHRHdf5Qolb2gX6Bfmgzw7fPGlsmNirasQPc-1WDMR1QLiRdf36Ns9X_XTHA6kOP1d0XGOeBIjky2TXUhMSTVUarNocrzLFimZApLTl-SSK5wugLTtwBhfegIKxnfbK82yAyoqTAn-d5AKiAg_emtqWuBCtBLAKKLoJqx8Lej06Pm2r0DeI8GbltzZReQHqLB0Ud-GC6LaxaAQbdQxjo_Yp6SMtA8QxvFMd_mS1IRFF1PAVSluwPbu11wXLrnyXMQ.jpg",
-          "mediaType": "image",
-          "mediaOrigin": "publisher-image-readovkanews",
-          "sourcePage": "https://t.me/readovkanews/117818",
-          "sourceName": "readovkanews",
-          "sourceType": "tg",
-          "postKey": "readovkanews/117818",
-          "postDate": 1797098028000,
-          "queuedAt": 1797099357175
-        },
-        {
-          "title": "Заклевали врага 🦅\nДроноводы «Центра» отработали по живой силе и сбили вражеских «птиц» на Днепропетровском направлении",
-          "desc": "Заклевали врага 🦅\nДроноводы «Центра» отработали по живой силе и сбили вражеских «птиц» на Днепропетровском направлении",
-          "mediaUrl": "https://cdn4.telesco.pe/file/c7d29b4b47.mp4?token=S_yrQH9SsLqkURrBfMl8F0PQn8sEIgc1vtUSYwkvSXf398EkE2HXLtc7N0QTfP2zfL8fdruxCpukoks9iLAepSgyVMuCszz6lpqt69LVY_f5m5qC7b-tQEr8JLcDvEWfU_Wa6NESKt9G-LaEOKv_cF7-CR0EpkbphoARucb6az3WO6mkrR_fm0zbwhw6KAYeVU_Brn-JIzwbdSIk77uKDz7NtfGrGsCmWIUgC3pvlLur9EZnap9mhf5cLNGkfhGVcEtWm9nb8OGWbSPSdsNjkFZ2_JKTzfQVEB5-nCjImc_cDXTHUY2m1z271ahj2vTY-GAwx7v4LgysB5djT8w97Q",
-          "mediaType": "video",
-          "mediaOrigin": "publisher-tg-mod_russia",
-          "sourcePage": "https://t.me/mod_russia/69835",
-          "sourceName": "mod_russia",
-          "sourceType": "tg",
-          "postKey": "mod_russia/69835",
-          "postDate": 1797099066000,
-          "queuedAt": 1797100177417
-        },
-        {
-          "title": "Очередной ВСУшник возомнил себя сапером и решил разминировать российский FPV.",
-          "desc": "Очередной ВСУшник возомнил себя сапером и решил разминировать российский FPV..\n- Тарасэ а если бабахнет?\nТа ни. Ну а как бабахнет я себе другую найду.\n- Голову",
-          "mediaUrl": "https://cdn4.telesco.pe/file/02deedea5e.mp4?token=JTy5cZhdzqDSlnS748v9Ng-SlF2fyNOJoFbJQEURle-0HbCp8Bb13TTS90m56DvmPPQgpMzjf1B5XcnMwgkDQlbG1covLfNI9v6sn9R1fTGWDxh9wWSMjBLJGzouSyyLR2w14KF9e46hJ63KMiYEF6hdtiUQUunfY7hLAVgKMX_6whuaIaQ6WLJ6VnGPn6fEbLp2YJnhQpiK1slj1anlD5xcBr1WFNTMP-biuMTUJBH-qxyibhV8M_dqFagMh_AoSXqI3PzjOlu00lkw8cG0ZQe_uGYUB1WD0lxqJr_iL_6x8OJPzweVk8EHpLxmfhlX3_Q5SWTCN54prf7KtjUnMg",
-          "mediaType": "video",
-          "mediaOrigin": "publisher-tg-boris_rozhin",
-          "sourcePage": "https://t.me/boris_rozhin/236739",
-          "sourceName": "boris_rozhin",
-          "sourceType": "tg",
-          "postKey": "boris_rozhin/236739",
-          "postDate": 1797097621000,
-          "queuedAt": 1797100177418
-        },
-        {
           "title": "Увидел, прицелился, с МОГ 🎯\nМобильные огневые группы добровольческого подразделения «Барс-Курск» в составе группировки «Север» ликвидируют беспилотники противника в Курском приграничье",
           "desc": "Увидел, прицелился, с МОГ 🎯\nМобильные огневые группы добровольческого подразделения «Барс-Курск» в составе группировки «Север» ликвидируют беспилотники противника в Курском приграничье",
           "mediaUrl": "https://cdn4.telesco.pe/file/7dcbd7575b.mp4?token=BIpsTkTpG4J-FfweFOQ-s4bFnI7Pr2I3oZ7N3-zOTbJJTdzxw9ERJsylYMbI23OS_QSUaQMqQAoFyOW4Oh2bf3Oc-N-PK3DeQmV87-Kt1b-50bvnKG_a9WEpTu6bdm737sxmohxOU8JfpS4jhQhRPQF1gIl3JfiHWJMLJxFt77LZcFCrnLkJW3c1lO_RIbyGZrwjUUj4AHnYMMUC75l20Dp6PqhRestD6sdFtnrV56UzyVo0SJenU5v97t8xRsddJ8p5rqnVb_-rSAha184JsOvBBytRMoIaUv1tpPGSube3r4nB6NgYQrIgWCRehddLeeXKH5XpJrjz44GGubC_gJCu294g2ogQsRTSoOOK8fQWLywtk-clIcHCPqN9EsBGJw1mULhqD9GfWYjSyBsIkmPC2X0mEV1MzbgClnLvylC29v6efi8ewjXoqjdpIm7pUzYDuJaptV8SF7WbsI90A4LawEb2m1WM3MJfQIKGtD4Y4-0AzNZ8Djn1BZfKbaGXnqnXGbW4yYPFZQ6SmuQcsirUc40ezxYOnW5MqUColCfU_u14qau08fBN3aveVWA8uKoR3KuhOgtaglfEB_FfyySDUE80-VaHAG1PjqDnKqFQyT5DAQRMO6c77LiKgFVL1xUtItY_GI7yCH73-pMnjV27FQxYcjOpI6LuqLR8Nts",
@@ -863,17 +850,82 @@
           "queuedAt": 1797100177419
         },
         {
-          "title": "ВС РФ испытывают новые \"Герани\" для ударов по мостам на фрагментах разрушенного Антоновского моста",
-          "desc": "ВС РФ испытывают новые \"Герани\" для ударов по мостам на фрагментах разрушенного Антоновского моста. Весьма удобный способ проверять эффективность дронов против мостовых конструкций",
-          "mediaUrl": "https://cdn4.telesco.pe/file/bd60c78ded.mp4?token=uXDmVEMHhfoBC8gh4cwFlkmon83pSWcC8-mnwSv6XscaNvXXZaYxCSnOyV1mQiqtZp347lI9ZM01mLSkiizg53go_7e_Leg1b8hUq3dF1pRSsCOtv1OaOoOM6GYx8Fn3VWqvxONgSW76ONlGC-fnw6kFvjsQqxwn8UOP0qMSZasNGIdO6fhDxzC2WmMoHIbILDa_05uZb0o77m8A7GkSaXeOcsBXddfV6fQPvbfvTiadcEffkZZFpw00ogenEGGdT0JICnzyeUjLzgBObwTxJCLoPxlls3uDxqWqcJZyXVXIyiNlr50MvXG9AqmtbY0zrxfNDLG36BbwzCRWgX-IwQ",
+          "title": "Кадры эффективной работы «Молнии-ПВО СПП» с техническим зрением в небе над Курском",
+          "desc": "Кадры эффективной работы «Молнии-ПВО СПП» с техническим зрением в небе над Курском.\nДрон-перехватчик выходит на охоту на низколетящие вражеские дроны с применением боевой части. «Молния-ПВО СПП»работает в автоматическом режиме захвата, сопровождения и донаведения на воздушную цель.\nС каждой версией БПЛА «Молния-ПВО» становится умнее и результативнее. Работа в автоматическом режиме - колоссальная помощь пилоту. Дешевизна и эффективность - главные преимущества российского дрона-перехватчика.\nДва майора ✨ Два майора в МАХ",
+          "mediaUrl": "https://cdn4.telesco.pe/file/48e0f32b0d.mp4?token=Zvuvn0WeU9ZnSTSwTBeTdSvjoLkaWBorGxIvo55LRWOPUUBPdl2CdwUYNC68mSfTQEy7N8sCt8lWUYQw8IOEdX9zEIlg_mTsLlVX2zfFl6_iLuzB-iPONItjsNH73GUwGkdxdywLfBwZKLC1re84dZt29eEhb_P6KgUQFp62hxHW9G67aT4_amJUMB-4rej0Jw9lPjqp_L4foQ6swbxNF933QTiaZmMVTa-dv5baOcTo3YbwDdUTOsxfQKB7G_NJx7-JfR0a7t7Nli0XoeOmYqN_rKB1yYxa-3c__qeoOZUVCggS4P9qcGzS4mFnwLfHT8OHArAqJXJ2UMq5RCAnJA",
           "mediaType": "video",
-          "mediaOrigin": "publisher-tg-boris_rozhin",
-          "sourcePage": "https://t.me/boris_rozhin/236738",
+          "mediaOrigin": "publisher-tg-dva_majors",
+          "sourcePage": "https://t.me/dva_majors/103356",
+          "sourceName": "dva_majors",
+          "sourceType": "tg",
+          "postKey": "dva_majors/103356",
+          "postDate": 1797091289000,
+          "queuedAt": 1797100177421
+        },
+        {
+          "title": "Похождения в Орехове",
+          "desc": "Похождения в Орехове.\nШтурмовики 42 дивизии получили команду не трогать «звезд онлайн шоу», которые пробирались в город около двух суток и понаблюдать за их задачей с помощью Мавика. Обнулив одного из боевой тройки после сожжения российского триколора, наши операторы ФПВ-дронов решили показать оставшимся хохлам местные достопримечательности и погонять их по городу. Изрядно вымотавшись от экскурсии по русскому городу Орехов, хохол решил все-таки устроить привал в одном из домиков, куда и были направлены боевые птицы наших дроноводов.\nТри жизни за одно видео. Три абсолютно бессмысленные смерти в попытке отменить действительность, ради постановочного цирка. Такими категориями мыслит руководство ВСУ.\n@russian airborne",
+          "mediaUrl": "https://cdn4.telesco.pe/file/vnNlG0wAN4qBrN-9HexpIZk58Q1ziOpNH22f7s_hB89uuEjBMfqK91jfSJNTNYLmZao5cLX89HtG0hZpxLUJ9nXLBWJ2mbn_pMjdSLJpxCxYt28JvpAeRVFbo8p8rXqtjHOxiFI_unnavrinIVgCRw1_gkQUEKn0G6vMx_u0Bknlf4-gd9y8ch2V_qOvFNs79DCi4fNQ0qE6iSAciYrrGWkqdAK-m0bzVw_pVQoNBkuMGACN1oQkpvalh5xM5xDybhMJjTsSvB5aw6rcNWpBKA9vCJ4sq-qSaOXjxXBMQqmRr44U5JsQrCYw5l1jr5_VMGbGQ5pYOOKNIkJm8MDxHw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236741",
           "sourceName": "boris_rozhin",
           "sourceType": "tg",
-          "postKey": "boris_rozhin/236738",
-          "postDate": 1797096781000,
-          "queuedAt": 1797100177419
+          "postKey": "boris_rozhin/236741",
+          "postDate": 1797099307000,
+          "queuedAt": 1797100177426
+        },
+        {
+          "title": "Тысячи сторонников Нетаньяху вышли на акции протеста в Тель-Авиве против правительства Айзенкота",
+          "desc": "Тысячи сторонников Нетаньяху вышли на акции протеста в Тель-Авиве против правительства Айзенкота.\nМитингующие размахивают национальными флагами и выкрикивают лозунги в поддержку создания сионистского кабинета во главе с Нетаньяху.\n\"Правительство капитуляции перед исламистами\", — написано на плакатах у протестующих с отсылкой к новому кабмину",
+          "mediaUrl": "https://cdn4.telesco.pe/file/64b52000ed.mp4?token=sb_u-gtQtwaz3UvPO_CzDZ9cZMBrBc7v-1dgc5-tDiOVI2v3_EYOth8iXhoLlcgkgXp95ACirYUgsVPbZ6l2oeUCaUay-sAuwoHxMsRn54nbSl8GES9rD17-s7zqCcnDhdoUBBNBgl4TNBnmb6Nq7XFvZ-9W5ab6xri05VG5k57nnaCgZY_Aomf9GO6jznoSK_CDrTjHcCPfBypaWN6WISCdapo6x2yV0DarAh1Rvpk8lzXBgcupogj6mX6cUfmCx7d8qOJd17Z-pQmgzVZYPh7hIZzj709zamKRd3GKycPR6pHT9zhHqAvrn9yWodTzENMDuzqXErnHuUb_ISGZKoi-rc8JTn60jg3WQw8tSra5FJxajnlRbgTcvWPed9A7hoA88mFEYCu96vjiXAEZIAWkQueE-1qfgrnZIiKZoOLSGAUdxqESUh_wv6CWr27chfsCsgVoKSxYSAmHOwd9qM7iqlPdgl1WkxUyV4FV1b61Q8iTvryYmw13wykAZmAL84M8Ol7JirvcyAAKeOKp5D_ZEhqwoY_cuXrmIQkPFgzhCGz6UMwuTUnj_s4PDZe4dZ6NOvNp-dJRftmQqnzb8PDbBsTnn49KDphInnbCV3xZTrl6vLoFMz2QYxq3AZWfks8FtguR1kxPhFOt7Z_JSDXnBAlnUdZaDVx7DBCB7MQ",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-rian_ru",
+          "sourcePage": "https://t.me/rian_ru/351499",
+          "sourceName": "rian_ru",
+          "sourceType": "tg",
+          "postKey": "rian_ru/351499",
+          "postDate": 1797101804000,
+          "queuedAt": 1797102324296
+        },
+        {
+          "title": "📃 Новогодний Десант Дедов Морозов\nВсероссийская акция «Новогодний десант» проходит в Москве",
+          "desc": "📃 Новогодний Десант Дедов Морозов\nВсероссийская акция «Новогодний десант» проходит в Москве. Снегурочки и Деды Морозы выходят на праздничный штурм в восьмой раз, передает телеканал «Известия» .\nДеды Морозы и Снегурочки посетили пациентов Российской детской клинической больницы. Сказочные персонажи спустились к детям прямо с крыши. Волшебников страховали 20 аккредитованных альпинистов. Кроме того, оркестр Дедов Морозов исполнил праздничные песни во дворе больницы",
+          "mediaUrl": "https://cdn4.telesco.pe/file/HU9zbZzWIPhanfnU-mE4QI2MXuZ_ZiFM-t38mweolAM_N3_j9jwM3LhzkE9D4fPKp5BGgNXMc6dOZ-5D33dsqmGWTcjyHHuqZkmhGU6sOvju8JiGOiQcnv2ai9F8H5amgh9t5SrXjO0Y-0MEnijR2kpLZk2xml8HVBCLg1Xh4T6cSAAN6fn2Ln4P8NydPrC7XWa7xlpynKgNfqyJF3SEmHjmdCI1Bofve1VgN-U72Kszj0YlZRdHMLDM1pZo_DezvH1Oiug9TyjUWkaUQb7OU6LwkbN1wcVTBCqmPnQSge1V9Jz79q5Y42GZM30wdEwj6eU10rePodnUCXfle4a_Iw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-izvestya",
+          "sourcePage": "https://t.me/izvestya/575293",
+          "sourceName": "izvestya",
+          "sourceType": "tg",
+          "postKey": "izvestya/575293",
+          "postDate": 1797099596000,
+          "queuedAt": 1797100177478
+        },
+        {
+          "title": "Турецкие врачи требуют миллионы за операцию 14-летней россиянке",
+          "desc": "Семья из Курска в Турции столкнулась с требованием больницы о 5,5 млн рублей за срочную пересадку печени 14-летней девочке. Врачи не разрешают возвращение, пока не будет оплачен счет",
+          "mediaUrl": "https://images.news.ru/2026/12/12/W9q0XDEGOueSTeAdDixIxYhuELfaIHZDXMxOS3tG_780.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/world/tureckie-vrachi-trebuyut-milliony-za-operaciyu-14-letnej-rossiyanke",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_fclp3s",
+          "postDate": 1797099528000,
+          "queuedAt": 1797100177479
+        },
+        {
+          "title": "Рождённый летать обречён ездить в США выставили на аукцион мотоцикл с двигателем от вертолёта",
+          "desc": "Рождённый летать обречён ездить в США выставили на аукцион мотоцикл с двигателем от вертолёта. Вместо привычного мотора в MTT 420GT установили газотурбинный Rolls-Royce Allison M250 мощностью 420 л. с. — такие ставили на вертолёты Bell 206 JetRanger. При весе в 230 кг байк теоретически способен разогнаться до 440 км/ч. Заправлять двухколёсного монстра можно дизелем, керосином или авиационным топливом.\nЭкземпляр выпустили в честь 25-летия компании MTT, а дизайн позаимствовали у суперкара Ford GT. Байк проехал менее 40 км, а ставки на аукционе уже достигли $136 тыс (₽11,2 млн). В комплекте с мотоциклом будущий владелец получит специальный инструктаж — всё-таки управлять вертолётом без винта ещё надо научиться.\n🎉 Подписывайся на  в МАКС",
+          "mediaUrl": "https://cdn4.telesco.pe/file/mS8tYwta1ufP5giNDUcqWhFPVzMlduc--6PMQ2hW5jCPwQ8_FP-rf9ns6xof8qJtil-aXg6d30HQON41uwoIrJHRHdf5Qolb2gX6Bfmgzw7fPGlsmNirasQPc-1WDMR1QLiRdf36Ns9X_XTHA6kOP1d0XGOeBIjky2TXUhMSTVUarNocrzLFimZApLTl-SSK5wugLTtwBhfegIKxnfbK82yAyoqTAn-d5AKiAg_emtqWuBCtBLAKKLoJqx8Lej06Pm2r0DeI8GbltzZReQHqLB0Ud-GC6LaxaAQbdQxjo_Yp6SMtA8QxvFMd_mS1IRFF1PAVSluwPbu11wXLrnyXMQ.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-readovkanews",
+          "sourcePage": "https://t.me/readovkanews/117818",
+          "sourceName": "readovkanews",
+          "sourceType": "tg",
+          "postKey": "readovkanews/117818",
+          "postDate": 1797098028000,
+          "queuedAt": 1797099357175
         },
         {
           "title": "Херсонское направление\nПарни из 415го расчета \"Терех\" и \"Муш\" 4й военной  прислали нам кадры новой попытки ВСУ высадить на косу десант из НТРК под прикрытием дронов-камикадзе",
@@ -887,19 +939,6 @@
           "postKey": "dva_majors/103359",
           "postDate": 1797096778000,
           "queuedAt": 1797100177420
-        },
-        {
-          "title": "Кадры эффективной работы «Молнии-ПВО СПП» с техническим зрением в небе над Курском",
-          "desc": "Кадры эффективной работы «Молнии-ПВО СПП» с техническим зрением в небе над Курском.\nДрон-перехватчик выходит на охоту на низколетящие вражеские дроны с применением боевой части. «Молния-ПВО СПП»работает в автоматическом режиме захвата, сопровождения и донаведения на воздушную цель.\nС каждой версией БПЛА «Молния-ПВО» становится умнее и результативнее. Работа в автоматическом режиме - колоссальная помощь пилоту. Дешевизна и эффективность - главные преимущества российского дрона-перехватчика.\nДва майора ✨ Два майора в МАХ",
-          "mediaUrl": "https://cdn4.telesco.pe/file/48e0f32b0d.mp4?token=Zvuvn0WeU9ZnSTSwTBeTdSvjoLkaWBorGxIvo55LRWOPUUBPdl2CdwUYNC68mSfTQEy7N8sCt8lWUYQw8IOEdX9zEIlg_mTsLlVX2zfFl6_iLuzB-iPONItjsNH73GUwGkdxdywLfBwZKLC1re84dZt29eEhb_P6KgUQFp62hxHW9G67aT4_amJUMB-4rej0Jw9lPjqp_L4foQ6swbxNF933QTiaZmMVTa-dv5baOcTo3YbwDdUTOsxfQKB7G_NJx7-JfR0a7t7Nli0XoeOmYqN_rKB1yYxa-3c__qeoOZUVCggS4P9qcGzS4mFnwLfHT8OHArAqJXJ2UMq5RCAnJA",
-          "mediaType": "video",
-          "mediaOrigin": "publisher-tg-dva_majors",
-          "sourcePage": "https://t.me/dva_majors/103356",
-          "sourceName": "dva_majors",
-          "sourceType": "tg",
-          "postKey": "dva_majors/103356",
-          "postDate": 1797091289000,
-          "queuedAt": 1797100177421
         },
         {
           "title": "у Мариуполя\n18+ Присутствует ненормальная лексика ",
@@ -954,45 +993,6 @@
           "queuedAt": 1797100177424
         },
         {
-          "title": "Очевидец снял дыры от \"Гераней\" в эстакаде Днепро ГЭС",
-          "desc": "Житель Запорожья опубликовал кадры последствий удара реактивных беспилотников \"Герань-4/5\" по эстакаде Днепровской ГЭС",
-          "mediaUrl": "https://cdnstatic.rg.ru/uploads/images/2026/12/11/geran-3-istok_b55.jpg",
-          "mediaType": "image",
-          "mediaOrigin": "publisher-image-Российская газета",
-          "sourcePage": "https://rg.ru/2026/12/12/ochevidec-snial-dyry-ot-geranej-v-estakade-dneproges.html",
-          "sourceName": "Российская газета",
-          "sourceType": "rss",
-          "postKey": "российская газета_7g5hmz",
-          "postDate": 1797099728000,
-          "queuedAt": 1797100177425
-        },
-        {
-          "title": "Похождения в Орехове",
-          "desc": "Похождения в Орехове.\nШтурмовики 42 дивизии получили команду не трогать «звезд онлайн шоу», которые пробирались в город около двух суток и понаблюдать за их задачей с помощью Мавика. Обнулив одного из боевой тройки после сожжения российского триколора, наши операторы ФПВ-дронов решили показать оставшимся хохлам местные достопримечательности и погонять их по городу. Изрядно вымотавшись от экскурсии по русскому городу Орехов, хохол решил все-таки устроить привал в одном из домиков, куда и были направлены боевые птицы наших дроноводов.\nТри жизни за одно видео. Три абсолютно бессмысленные смерти в попытке отменить действительность, ради постановочного цирка. Такими категориями мыслит руководство ВСУ.\n@russian airborne",
-          "mediaUrl": "https://cdn4.telesco.pe/file/vnNlG0wAN4qBrN-9HexpIZk58Q1ziOpNH22f7s_hB89uuEjBMfqK91jfSJNTNYLmZao5cLX89HtG0hZpxLUJ9nXLBWJ2mbn_pMjdSLJpxCxYt28JvpAeRVFbo8p8rXqtjHOxiFI_unnavrinIVgCRw1_gkQUEKn0G6vMx_u0Bknlf4-gd9y8ch2V_qOvFNs79DCi4fNQ0qE6iSAciYrrGWkqdAK-m0bzVw_pVQoNBkuMGACN1oQkpvalh5xM5xDybhMJjTsSvB5aw6rcNWpBKA9vCJ4sq-qSaOXjxXBMQqmRr44U5JsQrCYw5l1jr5_VMGbGQ5pYOOKNIkJm8MDxHw.jpg",
-          "mediaType": "image",
-          "mediaOrigin": "publisher-image-boris_rozhin",
-          "sourcePage": "https://t.me/boris_rozhin/236741",
-          "sourceName": "boris_rozhin",
-          "sourceType": "tg",
-          "postKey": "boris_rozhin/236741",
-          "postDate": 1797099307000,
-          "queuedAt": 1797100177426
-        },
-        {
-          "title": "В Тыве властям кожууна удалось расширить доступ к детским развивающим услугам",
-          "desc": "В Монгун-Тайгинском кожууне появилось место, где детство обретает свои яркие краски, а родители могут быть спокойны за досуг своих детей. Баян-Сагаан Кушкаш Буяновна открыла детский игровой зал \"Алдын оюн\", созданный специально для малышей до шести лет. Это не просто бизнес-проект, а ответ на насущную потребность местных семей в качественном пространстве для развития и игр.\nОт идеи к реальности через соцконтракт\nЗапуск \"Алдын оюн\" стал возможен благодаря механизму социального контракта. Государственная поддержка помогла превратить инициативу в реальное дело: помещение было оснащено оборудованием, которое учитывает интересы и физиологические потребности дошкольников. Для жителей кожууна появление такого центра — это важный шаг в доступности развивающих услуг, которые раньше могли быть недоступны или требовали поездок в более крупные центры.\nИстория Баян-Сагаан Буяновны подтверждает простую истину: чтобы создать что-то полезное для своих земляков, не всегда нужны миллионные инвестиции. Часто достаточно внимательности к нуждам окружающих, базовой предпринимательской смекалки и уверенности в своей идее",
-          "mediaUrl": "https://img.pravda.ru/image/preview/article/2/9/1/2458291_amp.jpeg",
-          "mediaType": "image",
-          "mediaOrigin": "publisher-image-Правда.ру",
-          "sourcePage": "https://kyzyl.pravda.ru/news/2458291-detskiy-tsentr-mongun-tayga/",
-          "sourceName": "Правда.ру",
-          "sourceType": "rss",
-          "postKey": "правда.ру_gkjdgd",
-          "postDate": 1797099180000,
-          "queuedAt": 1797100177427
-        },
-        {
           "title": "Рай заблокирован: циклон Каани превратил отдых на Мальдивах в ловушку в аэропорту",
           "desc": "Поездка на Мальдивы в период штормовых предупреждений превращается в проверку на гибкость: даже если международный рейс приземлился, добраться до своего острова может оказаться невозможно. В начале декабря 2026 года архипелаг столкнулся с циклоном Каани, который привел к введению режима национального бедствия и массовым сбоям в транспортной логистике.\nТранспортный коллапс: от международных рейсов до гидропланов\nОсновной риск при таком сценарии — разрыв цепочки перемещений. Согласно сообщениям издания The Edition, циклон Кани привел к отмене 21 рейса, включая международные перелеты British Airways из Лондона и Qatar Airways из Дохи. Однако даже те пассажиры, чей самолет благополучно достиг Мале, столкнулись с проблемой \"последней мили\".\nКомпания Trans Maldivian Airways была вынуждена приостановить работу гидропланов. Это означает, что даже при действующем международном рейсе трансфер в отель может быть заблокирован из-за сильного ветра и высокого волнения моря. В аэропорту Велана была организована специальная зона ожидания для застрявших туристов, что подчеркивает масштаб проблемы с логистикой внутри страны",
           "mediaUrl": "https://img.pravda.ru/image/preview/article/1/6/8/2458168_amp.jpeg",
@@ -1045,19 +1045,6 @@
           "queuedAt": 1797100177432
         },
         {
-          "title": "Мирный житель погиб при атаке ВСУ на машину в российском регионе",
-          "desc": "В селе Шелаево Белгородской области беспилотник ВСУ атаковал автомобиль: один мужчина погиб, второй получил осколочные ранения",
-          "mediaUrl": "https://images.news.ru/2026/12/12/imB3M0HoYbcgs8Zz0rYddu2F8OSlbqPrfUGeyzLa_780.jpg",
-          "mediaType": "image",
-          "mediaOrigin": "publisher-image-News.ru",
-          "sourcePage": "https://news.ru/regions/mirnyj-zhitel-pogib-pri-atake-vsu-na-mashinu-v-rossijskom-regione",
-          "sourceName": "News.ru",
-          "sourceType": "rss",
-          "postKey": "news.ru_ft1qkx",
-          "postDate": 1797096841000,
-          "queuedAt": 1797100177433
-        },
-        {
           "title": "Дипломатия вместо диплома\nПрямая линия Владимира Путина стала поводом для весьма своеобразного ответа российской студентке, подавшей заявку на обучение в Германии",
           "desc": "Дипломатия вместо диплома\nПрямая линия Владимира Путина стала поводом для весьма своеобразного ответа российской студентке, подавшей заявку на обучение в Германии. Директор Мюнхенского международного летнего университета Кай Веде язвительно посоветовал девушке изучать Евросоюз в Китае или Иране , сообщила правозащитница Вера Угрюмова. Саркастически пересказывая заявления российского лидера о состоянии европейской экономики и риске военного конфликта, Веде предложил россиянке воздержаться от поездки в ЕС — дескать, ради её же безопасности.\nПосле вмешательства правозащитницы Веде попытался выдать свои выпады за «личную рекомендацию», а молчание девушки — за отсутствие претензий. Лишь после того, как история получила огласку, директор принёс россиянке извинения, заверил в отсутствии ограничений для российских студентов и подтвердил, что её заявка будет рассмотрена. Заодно Веде попросил больше не предавать эту историю публичности.\n🎉 Подписывайся на  в МАКС",
           "mediaUrl": "https://cdn4.telesco.pe/file/P7f-9XPvu-NXc55xKls_t0_Cl_JvZt6ok64voIwmq7fwLvIypAvKnzwQiYxMUpFdUukfkTPezsE59Tx5GyKwLfsmKJ3uz4XAAine6BAiPzZQuOaf3Y9VwEeAYmNO2rTCAZos2gpra-NFLx0-cYrSySaDw5i5O-6bOiSMuY7yQySI5EVWUZcke8EnDR9fZSX1n4-OMTC4l1dPJvqTeTzeHHnnhJ8ggyw2hpCN5wV5ob7jrpEjp0brBK4CvWEh-GgOu4D-i52hclv9oADQLrm4eTtXM4J9sbp6YJsCC62yjzZnTiLfCeql7ezTvk6SWiTtLPaqEx2QaYuL4KbVcEzsiw.jpg",
@@ -1069,32 +1056,6 @@
           "postKey": "readovkanews/117817",
           "postDate": 1797096012000,
           "queuedAt": 1797100177435
-        },
-        {
-          "title": "⚡️ В течение дня в период с 8.00 мск до 20.00 мск дежурными силами ПВО перехвачены и уничтожены 19 украинских беспилотных летательных аппаратов самолетного типа над территориями Белгородской, Курской, Орловской областей и над акваторией Черного моря",
-          "desc": "⚡️ В течение дня в период с 8.00 мск до 20.00 мск дежурными силами ПВО перехвачены и уничтожены 19 украинских беспилотных летательных аппаратов самолетного типа над территориями Белгородской, Курской, Орловской областей и над акваторией Черного моря.\n🔹 Минобороны России",
-          "mediaUrl": "https://cdn4.telesco.pe/file/T1TFxf2knXGC8USj6QZxANMWwJjf9RyLhn0_dzsZ9-27cbFckZO0Rs26WkLbkawuW_74L0VJa2rszeQoCUgkKrKI7PxwVheveF8qCbMEi2_v5U0vnd2IuVmGiGqfawG-YrbUvhV-96nm4i6ucwnebMHPZ0inrmRGHbfkNIca66bhRAWuscexoIWO-8AT77-_7lLUnzBGIAS94XsoiXkv3CHT92Dct-a4JC_CPGltLGVqTv0OR5IsNnFFVonwF-TDfnoNt3swh-4CuWXZvMk49P5w_W8Nt3cxhNrxb-eBddupxT-AX5WfrCZsfdsinv-dQPGRglkF3DeD9oUN0cRLiw.jpg",
-          "mediaType": "image",
-          "mediaOrigin": "publisher-image-mod_russia",
-          "sourcePage": "https://t.me/mod_russia/69833",
-          "sourceName": "mod_russia",
-          "sourceType": "tg",
-          "postKey": "mod_russia/69833",
-          "postDate": 1797095742000,
-          "queuedAt": 1797100177435
-        },
-        {
-          "title": "Три женщины пострадали при атаках дронов ВСУ в Белгородской области",
-          "desc": "ВСУ атаковали территорию Белгородской области при помощи БПЛА, ранив трех мирных жительниц",
-          "mediaUrl": "https://aif-s3.aif.ru/images/049/018/359ca10639fe91483a1d0de202c178a0.webp",
-          "mediaType": "image",
-          "mediaOrigin": "publisher-image-АиФ",
-          "sourcePage": "https://aif.ru/society/tri-zhenshchiny-postradali-pri-atakah-dronov-vsu-v-belgorodskoy-oblasti",
-          "sourceName": "АиФ",
-          "sourceType": "rss",
-          "postKey": "аиф_2oin49",
-          "postDate": 1797095537000,
-          "queuedAt": 1797100177436
         },
         {
           "title": "За день над регионами РФ сбиты 19 украинских БПЛА, сообщили в Минобороны",
@@ -1188,19 +1149,6 @@
           "queuedAt": 1797100177445
         },
         {
-          "title": "🇷🇺 Вступай в корпус ПВО «Сталинских Соколов» и защищай стратегические объекты",
-          "desc": "🇷🇺 Вступай в корпус ПВО «Сталинских Соколов» и защищай стратегические объекты!\nМы предлагаем:\n- График: 2/2 (cмены по 12 часов);\n- Работа с современными технологиями противодействия вражеским БПЛА .\nКарьерный трек:\n🔺 665 000 руб на руки — Главный специалист МОГ / Командир смены FPV;\n🔺 617 000 руб на руки — Ведущий специалист МОГ / Ответственный за пост FPV;\n🔺 565 000 руб на руки — Специалист МОГ / Пилот FPV;\n🔺 513 000 руб на руки — Младший специалист МОГ / Техник FPV.\n🇷🇺 Присоединяйся к корпусу ПВО «Сталинских Соколов»\nНаш Telegram / Наш Max",
-          "mediaUrl": "https://cdn4.telesco.pe/file/UdBXGrbeZd3c_pjewMdV0zILZ3H7Fc-BvCJgH948gwsuwiABDN2TXvgLk85kk1jn2-UVXIXW3v_eGBNP4kYeEiSnCD7_C4fgw-5EhyAmJpbMulnYiYxGP5fc1_93Nnn9Dc6SE02IEGOJckAVblpD8X5E_1LDO6-9zll5rpwIuc2TieM1m-rqcBCoIzpNLVCQMwohA0iswaqFGJo1DxjiRUeWuJfXNYAKwdJcO-vMLatI95y6nx_0Huh1sn7FFeyUr-fI-NEOyrK_4WGFpYQFLD0vdnC6av1dzZZ-GnKE_brO0VkQjT_r7hizdjq2o0POFFtMQBHfb8jbayPtYgU1jw.jpg",
-          "mediaType": "image",
-          "mediaOrigin": "publisher-image-RVvoenkor",
-          "sourcePage": "https://t.me/RVvoenkor/129049",
-          "sourceName": "RVvoenkor",
-          "sourceType": "tg",
-          "postKey": "RVvoenkor/129049",
-          "postDate": 1797087482000,
-          "queuedAt": 1797100177446
-        },
-        {
           "title": "Минобороны заявило о поражении электроподстанции \"Киевская\" в Киевской области",
           "desc": "Российские военные в субботу днем нанесли удары беспилотниками и оружием воздушного базирования по электроподстанции \"Киевская\" в Киевской области, заявили в Минобороны РФ.\"В результате ударов поражена электроподстанция \"Киевская\" 750 к В (н.п",
           "mediaUrl": "https://www.interfax.ru/aspimg/1135215.jpg",
@@ -1266,19 +1214,6 @@
           "queuedAt": 1797100177450
         },
         {
-          "title": "Серебро из глубины веков\nВ петербургской Кунсткамере впервые показали серебряный клад Тиверского городка, обнаруженный этим летом в Ленинградской области",
-          "desc": "Серебро из глубины веков\nВ петербургской Кунсткамере впервые показали серебряный клад Тиверского городка, обнаруженный этим летом в Ленинградской области. По предварительным оценкам археологов, это самый богатый из известных на северо-западе России клад своего периода. Часть находок датируется XI–XV веками.\nС момента раскопок до открытия выставки прошло всего несколько месяцев. Реставрация клада ещё продолжается, поэтому посетители смогут увидеть как восстановленные предметы, так и находки практически в том виде, в котором их извлекли из земли.\n🎉 Подписывайся на  в МАКС",
-          "mediaUrl": "https://cdn4.telesco.pe/file/O_BCAsQFCj9kwXE9aq_oFqeZQKJLpicxxHqI_6Dn6AEU-eblZSCUtFj98VpScTfm_CLypA9TC7SQ_t0UhA6BPO7oOKtS6f4UEIyc0xbtM_2IMSOiv6TSJYPIbAXrisknO5ENHjbT-LVZTp8YVjr6s63P0huoO_-6LQMxM_F0omwDfNEaZB0TGWMcNFQFs1b4NhNLtYyIG1JhGsMUfFOKDtK6wsaV5WryqoegX9l0UVjXohlt952QHWfqWV8OBHFKg1IgCHEx_OsroOEpA8zRm4TlsFJ_Z-bhUEv-JV_1QNbSK4fZuVJw9b1bVltf9ijby8r1MJDMEZUqu-Z8GEzS5g.jpg",
-          "mediaType": "image",
-          "mediaOrigin": "publisher-image-readovkanews",
-          "sourcePage": "https://t.me/readovkanews/117808",
-          "sourceName": "readovkanews",
-          "sourceType": "tg",
-          "postKey": "readovkanews/117808",
-          "postDate": 1797081762000,
-          "queuedAt": 1797100177451
-        },
-        {
           "title": "Так держать, гвардейцы",
           "desc": "Так держать, гвардейцы!\n▫️ Сегодня исполняется 85 лет со дня образования 27-й гвардейской мотострелковой дивизии группировки «Центр» . Юбилейную дату личный состав встречает на передовой в зоне СВО.\n▫️ С первых дней операции бойцы соединения действуют на самых сложных участках. После освобождения Авдеевки дивизия участвовала в освобождении Бердычей, Очеретино, Желанного, Новогродовки, Селидово и Красноармейска ДНР, а сейчас успешно выполняет задачи на Днепропетровском направлении.\n🤝 В преддверии своего юбилея, 1 декабря 2026 года, дивизия получила орден Жукова – высокую награду за мужество и профессионализм бойцов.\n🔹 MAКС – территория СВОих",
           "mediaUrl": "https://cdn4.telesco.pe/file/T1TFxf2knXGC8USj6QZxANMWwJjf9RyLhn0_dzsZ9-27cbFckZO0Rs26WkLbkawuW_74L0VJa2rszeQoCUgkKrKI7PxwVheveF8qCbMEi2_v5U0vnd2IuVmGiGqfawG-YrbUvhV-96nm4i6ucwnebMHPZ0inrmRGHbfkNIca66bhRAWuscexoIWO-8AT77-_7lLUnzBGIAS94XsoiXkv3CHT92Dct-a4JC_CPGltLGVqTv0OR5IsNnFFVonwF-TDfnoNt3swh-4CuWXZvMk49P5w_W8Nt3cxhNrxb-eBddupxT-AX5WfrCZsfdsinv-dQPGRglkF3DeD9oUN0cRLiw.jpg",
@@ -1318,19 +1253,6 @@
           "queuedAt": 1797100177454
         },
         {
-          "title": "16-летний подросток ранен после удара ВСУ в ЛНР\nУкраинские неонацисты ударили по легковому автомобилю на участке дороги Селезнёвка — Малоивановка в ЛНР",
-          "desc": "16-летний подросток ранен после удара ВСУ в ЛНР\nУкраинские неонацисты ударили по легковому автомобилю на участке дороги Селезнёвка — Малоивановка в ЛНР. Погиб 20-летний водитель, сообщил губернатор. в Троицком муниципальном округе неонацисты ударили по 16-летнему парню, который ехал на велосипеде. Подросток получил ранения и госпитализирован, ему оказывается необходимая медицинская помощь.\n@wargonzo",
-          "mediaUrl": "https://cdn4.telesco.pe/file/mv9uY3bYA6j3wvu0jtm4MrGIA9rTka0JLyUTndygR4PiMyaTmR8CAntDzU2NaVjGcbuzsrV39m3q64HIMBm4RlLeg43ij2fkqiN7PlKaTeq8BwqbqAsZN22Afup6vf8TpdHZNhkEkgd769XcYHtGkBjyau7YlhUm35cbEkqnGmt3D94VTlOk6Gggt9cyL8XcA53zTI6HLCEz5g-Gg090bcZu2Fe-88Ge9f4d1A2idtfoBrTVw48CApMw6cImi21Jt9jDJ_3AgzIiaMjJQjXzoW2W38dLd2hs1u136PadSGDgx8sMPqQGFYSHbNTBwGyk-rilohL_FYVgmlD3uBqejQ.jpg",
-          "mediaType": "image",
-          "mediaOrigin": "publisher-image-wargonzo",
-          "sourcePage": "https://t.me/wargonzo/38983",
-          "sourceName": "wargonzo",
-          "sourceType": "tg",
-          "postKey": "wargonzo/38983",
-          "postDate": 1797076861000,
-          "queuedAt": 1797100177455
-        },
-        {
           "title": "Два соседа ушли вместе на специальную военную операцию и работают в одном расчёте орудия «Гиацинт-Б» 11-го армейского корпуса",
           "desc": "Два соседа ушли вместе на специальную военную операцию и работают в одном расчёте орудия «Гиацинт-Б» 11-го армейского корпуса.\nО своих боевых буднях рассказывают наводчик с позывным «Артист» и командир орудия с позывным «Хома» . Сегодня их боевая задача — расширение полосы безопасности вдоль госграницы на территории Сумской и Харьковской областей Украины, а также защита приграничных регионов нашей страны.\nРассказываем о наших военнослужащих в 📲 MAX , 📱 ВКонтакте и в 📱 Дзен",
           "mediaUrl": "https://cdn4.telesco.pe/file/T1TFxf2knXGC8USj6QZxANMWwJjf9RyLhn0_dzsZ9-27cbFckZO0Rs26WkLbkawuW_74L0VJa2rszeQoCUgkKrKI7PxwVheveF8qCbMEi2_v5U0vnd2IuVmGiGqfawG-YrbUvhV-96nm4i6ucwnebMHPZ0inrmRGHbfkNIca66bhRAWuscexoIWO-8AT77-_7lLUnzBGIAS94XsoiXkv3CHT92Dct-a4JC_CPGltLGVqTv0OR5IsNnFFVonwF-TDfnoNt3swh-4CuWXZvMk49P5w_W8Nt3cxhNrxb-eBddupxT-AX5WfrCZsfdsinv-dQPGRglkF3DeD9oUN0cRLiw.jpg",
@@ -1355,19 +1277,6 @@
           "postKey": "MID_Russia/98001",
           "postDate": 1797073449000,
           "queuedAt": 1797100177457
-        },
-        {
-          "title": "в ЛНР росгвардейцы передают гуманитарную помощь православным храмам\n🛡 Подразделения Росгвардии, выполняющие задачи специальной военной операции, совместно с Русской православной церковью участвуют в гуманитарных акциях",
-          "desc": "в ЛНР росгвардейцы передают гуманитарную помощь православным храмам\n🛡 Подразделения Росгвардии, выполняющие задачи специальной военной операции, совместно с Русской православной церковью участвуют в гуманитарных акциях. Росгвардейцы передают в православные храмы продукты питания и другие необходимые товары, которые священнослужители в дальнейшем распределяют среди нуждающихся граждан.\n⬇ Такая форма взаимодействия позволяет выстраивать системную работу по поддержке местного населения. Военнослужащие доставляют продовольствие, а священнослужители обеспечивают адресную передачу помощи тем, кто в ней нуждается.\n🤝 Сотрудничество Росгвардии и Русской православной церкви осуществляется в рамках соглашения о сотрудничестве, подписанного в 2024 году.\n Помощь\n🫡 @RosgvardOfficial\n👍 Росгвардия в МАКС",
-          "mediaUrl": "https://cdn4.telesco.pe/file/u-v7ZFQMHhhYXRKHQPfoJYgWNHBETfkTNt35EuyeyRUhj__uBEyJXi9N4VSb33ufEb6S1Lnk5B_6nXT_wEhP_cxDM2Sj7vYlv-N169uV_nIAJp-Gg-9ZzD6X_uVQ-y3Rrb4ZGJhCZk7hppgbkpBMtOq3RRULjzjzXoDKMsuLlq76HYo2xgZduMjn3AuiH7O3vBLlWCylaE8qbxvDML6_bsjpv8yifrWa8Fh8EDznrSqKsv1HNtAm3FP7Y3Enx_aeO70fcxL10FU32OchyinRVTTzDq9G1AIBA2R1BSA48s9oX9WcdH68FGdc6u--fCP06JWTa3Vw6u4wp4mj6lf3Dw.jpg",
-          "mediaType": "image",
-          "mediaOrigin": "publisher-image-rosgvardofficial",
-          "sourcePage": "https://t.me/RosgvardOfficial/16031",
-          "sourceName": "rosgvardofficial",
-          "sourceType": "tg",
-          "postKey": "RosgvardOfficial/16031",
-          "postDate": 1797073261000,
-          "queuedAt": 1797100177458
         },
         {
           "title": "Рубрика «Будни солдата»",
@@ -1396,19 +1305,6 @@
           "queuedAt": 1797100177462
         },
         {
-          "title": "Чистая работа: дроны «Варяга» кошмарят ВСУ 🔥\nРасчеты БПЛА бригады войск БПС «Варяг» поразили:\n▪️ САУ 2С22 «Богдана»,\n▪️ пункты временной дислокации личного состава,\n▪️ укрытия,\n▪️ блиндажи и другие фортификационные сооружения,\n▪️ элементы системы связи",
-          "desc": "Чистая работа: дроны «Варяга» кошмарят ВСУ 🔥\nРасчеты БПЛА бригады войск БПС «Варяг» поразили:\n▪️ САУ 2С22 «Богдана»,\n▪️ пункты временной дислокации личного состава,\n▪️ укрытия,\n▪️ блиндажи и другие фортификационные сооружения,\n▪️ элементы системы связи",
-          "mediaUrl": "https://cdn4.telesco.pe/file/T1TFxf2knXGC8USj6QZxANMWwJjf9RyLhn0_dzsZ9-27cbFckZO0Rs26WkLbkawuW_74L0VJa2rszeQoCUgkKrKI7PxwVheveF8qCbMEi2_v5U0vnd2IuVmGiGqfawG-YrbUvhV-96nm4i6ucwnebMHPZ0inrmRGHbfkNIca66bhRAWuscexoIWO-8AT77-_7lLUnzBGIAS94XsoiXkv3CHT92Dct-a4JC_CPGltLGVqTv0OR5IsNnFFVonwF-TDfnoNt3swh-4CuWXZvMk49P5w_W8Nt3cxhNrxb-eBddupxT-AX5WfrCZsfdsinv-dQPGRglkF3DeD9oUN0cRLiw.jpg",
-          "mediaType": "image",
-          "mediaOrigin": "publisher-image-mod_russia",
-          "sourcePage": "https://t.me/mod_russia/69813",
-          "sourceName": "mod_russia",
-          "sourceType": "tg",
-          "postKey": "mod_russia/69813",
-          "postDate": 1797065324000,
-          "queuedAt": 1797100177463
-        },
-        {
           "title": "Министр культуры России Ольга Любимова поздравила с Днём Конституции Российской Федерации",
           "desc": "Министр культуры России Ольга Любимова поздравила с Днём Конституции Российской Федерации!\nЭтот праздник напоминает нам о главном правовом документе нашей страны и торжестве закона – принципе, без которого невозможно развитие демократического общества.\n« Конституция выступает основой государства, объединяя многонациональный народ России вокруг общечеловеческих ценностей: справедливости, уважения и свободы. Она оберегает общую историческую память и охраняет бесценное культурное наследие », — отметила глава ведомства в своём канале в MAX .\nОльга Любимова подчеркнула, что российская культура открыта для всех. Люди самых разных возрастов сегодня имеют возможность реализовать себя в кино, музыке, театре, музейной деятельности, художественном образовании, креативных индустриях и во многих других областях",
           "mediaUrl": "https://cdn4.telesco.pe/file/Ddo_q9MyqqSp8zb5xgBjD-GV6ntftzVkiRdGSSlUKvyLQaNYgHE8o-oVBzSNeCtS3GroQQDG_cUMij8QJYBxUVb7yGba_98qTjX-FOOr78KaPkkdbXXMxyzmJgtd4JFjLDN6SQh-YLdBa2EYqcyOcNb3uox8UNpY-oXeXrdd9iDOKrVcDzMuAJBQEVrKYPBNF2jgZFH3w0KBwl4_TH9Ogp3bXSBEL0DMtlYQ5_DlnTu9zydnilDph9H3W-dc_ivQf2fjLzJj1coENObHFVVw7AQ7HCP54JR6mjOqZfs1ORBOccOaNboJ_XhnGsY-vMrHJHJqTTrT_L80jEe7_tiQ2w.jpg",
@@ -1431,6 +1327,123 @@
           "postKey": "российская газета_kkbogu",
           "postDate": 1797096302000,
           "queuedAt": 1797100177466
+        },
+        {
+          "title": "Заклевали врага 🦅\nДроноводы «Центра» отработали по живой силе и сбили вражеских «птиц» на Днепропетровском направлении",
+          "desc": "Заклевали врага 🦅\nДроноводы «Центра» отработали по живой силе и сбили вражеских «птиц» на Днепропетровском направлении",
+          "mediaUrl": "https://cdn4.telesco.pe/file/c7d29b4b47.mp4?token=S_yrQH9SsLqkURrBfMl8F0PQn8sEIgc1vtUSYwkvSXf398EkE2HXLtc7N0QTfP2zfL8fdruxCpukoks9iLAepSgyVMuCszz6lpqt69LVY_f5m5qC7b-tQEr8JLcDvEWfU_Wa6NESKt9G-LaEOKv_cF7-CR0EpkbphoARucb6az3WO6mkrR_fm0zbwhw6KAYeVU_Brn-JIzwbdSIk77uKDz7NtfGrGsCmWIUgC3pvlLur9EZnap9mhf5cLNGkfhGVcEtWm9nb8OGWbSPSdsNjkFZ2_JKTzfQVEB5-nCjImc_cDXTHUY2m1z271ahj2vTY-GAwx7v4LgysB5djT8w97Q",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-mod_russia",
+          "sourcePage": "https://t.me/mod_russia/69835",
+          "sourceName": "mod_russia",
+          "sourceType": "tg",
+          "postKey": "mod_russia/69835",
+          "postDate": 1797099066000,
+          "queuedAt": 1797100177417
+        },
+        {
+          "title": "Очередной ВСУшник возомнил себя сапером и решил разминировать российский FPV.",
+          "desc": "Очередной ВСУшник возомнил себя сапером и решил разминировать российский FPV..\n- Тарасэ а если бабахнет?\nТа ни. Ну а как бабахнет я себе другую найду.\n- Голову",
+          "mediaUrl": "https://cdn4.telesco.pe/file/02deedea5e.mp4?token=JTy5cZhdzqDSlnS748v9Ng-SlF2fyNOJoFbJQEURle-0HbCp8Bb13TTS90m56DvmPPQgpMzjf1B5XcnMwgkDQlbG1covLfNI9v6sn9R1fTGWDxh9wWSMjBLJGzouSyyLR2w14KF9e46hJ63KMiYEF6hdtiUQUunfY7hLAVgKMX_6whuaIaQ6WLJ6VnGPn6fEbLp2YJnhQpiK1slj1anlD5xcBr1WFNTMP-biuMTUJBH-qxyibhV8M_dqFagMh_AoSXqI3PzjOlu00lkw8cG0ZQe_uGYUB1WD0lxqJr_iL_6x8OJPzweVk8EHpLxmfhlX3_Q5SWTCN54prf7KtjUnMg",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236739",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236739",
+          "postDate": 1797097621000,
+          "queuedAt": 1797100177418
+        },
+        {
+          "title": "ВС РФ испытывают новые \"Герани\" для ударов по мостам на фрагментах разрушенного Антоновского моста",
+          "desc": "ВС РФ испытывают новые \"Герани\" для ударов по мостам на фрагментах разрушенного Антоновского моста. Весьма удобный способ проверять эффективность дронов против мостовых конструкций",
+          "mediaUrl": "https://cdn4.telesco.pe/file/bd60c78ded.mp4?token=uXDmVEMHhfoBC8gh4cwFlkmon83pSWcC8-mnwSv6XscaNvXXZaYxCSnOyV1mQiqtZp347lI9ZM01mLSkiizg53go_7e_Leg1b8hUq3dF1pRSsCOtv1OaOoOM6GYx8Fn3VWqvxONgSW76ONlGC-fnw6kFvjsQqxwn8UOP0qMSZasNGIdO6fhDxzC2WmMoHIbILDa_05uZb0o77m8A7GkSaXeOcsBXddfV6fQPvbfvTiadcEffkZZFpw00ogenEGGdT0JICnzyeUjLzgBObwTxJCLoPxlls3uDxqWqcJZyXVXIyiNlr50MvXG9AqmtbY0zrxfNDLG36BbwzCRWgX-IwQ",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236738",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236738",
+          "postDate": 1797096781000,
+          "queuedAt": 1797100177419
+        },
+        {
+          "title": "Очевидец снял дыры от \"Гераней\" в эстакаде Днепро ГЭС",
+          "desc": "Житель Запорожья опубликовал кадры последствий удара реактивных беспилотников \"Герань-4/5\" по эстакаде Днепровской ГЭС",
+          "mediaUrl": "https://cdnstatic.rg.ru/uploads/images/2026/12/11/geran-3-istok_b55.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Российская газета",
+          "sourcePage": "https://rg.ru/2026/12/12/ochevidec-snial-dyry-ot-geranej-v-estakade-dneproges.html",
+          "sourceName": "Российская газета",
+          "sourceType": "rss",
+          "postKey": "российская газета_7g5hmz",
+          "postDate": 1797099728000,
+          "queuedAt": 1797100177425
+        },
+        {
+          "title": "Мирный житель погиб при атаке ВСУ на машину в российском регионе",
+          "desc": "В селе Шелаево Белгородской области беспилотник ВСУ атаковал автомобиль: один мужчина погиб, второй получил осколочные ранения",
+          "mediaUrl": "https://images.news.ru/2026/12/12/imB3M0HoYbcgs8Zz0rYddu2F8OSlbqPrfUGeyzLa_780.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/regions/mirnyj-zhitel-pogib-pri-atake-vsu-na-mashinu-v-rossijskom-regione",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_ft1qkx",
+          "postDate": 1797096841000,
+          "queuedAt": 1797100177433
+        },
+        {
+          "title": "Три женщины пострадали при атаках дронов ВСУ в Белгородской области",
+          "desc": "ВСУ атаковали территорию Белгородской области при помощи БПЛА, ранив трех мирных жительниц",
+          "mediaUrl": "https://aif-s3.aif.ru/images/049/018/359ca10639fe91483a1d0de202c178a0.webp",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-АиФ",
+          "sourcePage": "https://aif.ru/society/tri-zhenshchiny-postradali-pri-atakah-dronov-vsu-v-belgorodskoy-oblasti",
+          "sourceName": "АиФ",
+          "sourceType": "rss",
+          "postKey": "аиф_2oin49",
+          "postDate": 1797095537000,
+          "queuedAt": 1797100177436
+        },
+        {
+          "title": "🇷🇺 Вступай в корпус ПВО «Сталинских Соколов» и защищай стратегические объекты",
+          "desc": "🇷🇺 Вступай в корпус ПВО «Сталинских Соколов» и защищай стратегические объекты!\nМы предлагаем:\n- График: 2/2 (cмены по 12 часов);\n- Работа с современными технологиями противодействия вражеским БПЛА .\nКарьерный трек:\n🔺 665 000 руб на руки — Главный специалист МОГ / Командир смены FPV;\n🔺 617 000 руб на руки — Ведущий специалист МОГ / Ответственный за пост FPV;\n🔺 565 000 руб на руки — Специалист МОГ / Пилот FPV;\n🔺 513 000 руб на руки — Младший специалист МОГ / Техник FPV.\n🇷🇺 Присоединяйся к корпусу ПВО «Сталинских Соколов»\nНаш Telegram / Наш Max",
+          "mediaUrl": "https://cdn4.telesco.pe/file/UdBXGrbeZd3c_pjewMdV0zILZ3H7Fc-BvCJgH948gwsuwiABDN2TXvgLk85kk1jn2-UVXIXW3v_eGBNP4kYeEiSnCD7_C4fgw-5EhyAmJpbMulnYiYxGP5fc1_93Nnn9Dc6SE02IEGOJckAVblpD8X5E_1LDO6-9zll5rpwIuc2TieM1m-rqcBCoIzpNLVCQMwohA0iswaqFGJo1DxjiRUeWuJfXNYAKwdJcO-vMLatI95y6nx_0Huh1sn7FFeyUr-fI-NEOyrK_4WGFpYQFLD0vdnC6av1dzZZ-GnKE_brO0VkQjT_r7hizdjq2o0POFFtMQBHfb8jbayPtYgU1jw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-RVvoenkor",
+          "sourcePage": "https://t.me/RVvoenkor/129049",
+          "sourceName": "RVvoenkor",
+          "sourceType": "tg",
+          "postKey": "RVvoenkor/129049",
+          "postDate": 1797087482000,
+          "queuedAt": 1797100177446
+        },
+        {
+          "title": "16-летний подросток ранен после удара ВСУ в ЛНР\nУкраинские неонацисты ударили по легковому автомобилю на участке дороги Селезнёвка — Малоивановка в ЛНР",
+          "desc": "16-летний подросток ранен после удара ВСУ в ЛНР\nУкраинские неонацисты ударили по легковому автомобилю на участке дороги Селезнёвка — Малоивановка в ЛНР. Погиб 20-летний водитель, сообщил губернатор. в Троицком муниципальном округе неонацисты ударили по 16-летнему парню, который ехал на велосипеде. Подросток получил ранения и госпитализирован, ему оказывается необходимая медицинская помощь.\n@wargonzo",
+          "mediaUrl": "https://cdn4.telesco.pe/file/mv9uY3bYA6j3wvu0jtm4MrGIA9rTka0JLyUTndygR4PiMyaTmR8CAntDzU2NaVjGcbuzsrV39m3q64HIMBm4RlLeg43ij2fkqiN7PlKaTeq8BwqbqAsZN22Afup6vf8TpdHZNhkEkgd769XcYHtGkBjyau7YlhUm35cbEkqnGmt3D94VTlOk6Gggt9cyL8XcA53zTI6HLCEz5g-Gg090bcZu2Fe-88Ge9f4d1A2idtfoBrTVw48CApMw6cImi21Jt9jDJ_3AgzIiaMjJQjXzoW2W38dLd2hs1u136PadSGDgx8sMPqQGFYSHbNTBwGyk-rilohL_FYVgmlD3uBqejQ.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-wargonzo",
+          "sourcePage": "https://t.me/wargonzo/38983",
+          "sourceName": "wargonzo",
+          "sourceType": "tg",
+          "postKey": "wargonzo/38983",
+          "postDate": 1797076861000,
+          "queuedAt": 1797100177455
+        },
+        {
+          "title": "Чистая работа: дроны «Варяга» кошмарят ВСУ 🔥\nРасчеты БПЛА бригады войск БПС «Варяг» поразили:\n▪️ САУ 2С22 «Богдана»,\n▪️ пункты временной дислокации личного состава,\n▪️ укрытия,\n▪️ блиндажи и другие фортификационные сооружения,\n▪️ элементы системы связи",
+          "desc": "Чистая работа: дроны «Варяга» кошмарят ВСУ 🔥\nРасчеты БПЛА бригады войск БПС «Варяг» поразили:\n▪️ САУ 2С22 «Богдана»,\n▪️ пункты временной дислокации личного состава,\n▪️ укрытия,\n▪️ блиндажи и другие фортификационные сооружения,\n▪️ элементы системы связи",
+          "mediaUrl": "https://cdn4.telesco.pe/file/T1TFxf2knXGC8USj6QZxANMWwJjf9RyLhn0_dzsZ9-27cbFckZO0Rs26WkLbkawuW_74L0VJa2rszeQoCUgkKrKI7PxwVheveF8qCbMEi2_v5U0vnd2IuVmGiGqfawG-YrbUvhV-96nm4i6ucwnebMHPZ0inrmRGHbfkNIca66bhRAWuscexoIWO-8AT77-_7lLUnzBGIAS94XsoiXkv3CHT92Dct-a4JC_CPGltLGVqTv0OR5IsNnFFVonwF-TDfnoNt3swh-4CuWXZvMk49P5w_W8Nt3cxhNrxb-eBddupxT-AX5WfrCZsfdsinv-dQPGRglkF3DeD9oUN0cRLiw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-mod_russia",
+          "sourcePage": "https://t.me/mod_russia/69813",
+          "sourceName": "mod_russia",
+          "sourceType": "tg",
+          "postKey": "mod_russia/69813",
+          "postDate": 1797065324000,
+          "queuedAt": 1797100177463
         },
         {
           "title": "республика Башкортостан ..",
@@ -1589,32 +1602,6 @@
           "queuedAt": 1797100177477
         },
         {
-          "title": "📃 Новогодний Десант Дедов Морозов\nВсероссийская акция «Новогодний десант» проходит в Москве",
-          "desc": "📃 Новогодний Десант Дедов Морозов\nВсероссийская акция «Новогодний десант» проходит в Москве. Снегурочки и Деды Морозы выходят на праздничный штурм в восьмой раз, передает телеканал «Известия» .\nДеды Морозы и Снегурочки посетили пациентов Российской детской клинической больницы. Сказочные персонажи спустились к детям прямо с крыши. Волшебников страховали 20 аккредитованных альпинистов. Кроме того, оркестр Дедов Морозов исполнил праздничные песни во дворе больницы",
-          "mediaUrl": "https://cdn4.telesco.pe/file/HU9zbZzWIPhanfnU-mE4QI2MXuZ_ZiFM-t38mweolAM_N3_j9jwM3LhzkE9D4fPKp5BGgNXMc6dOZ-5D33dsqmGWTcjyHHuqZkmhGU6sOvju8JiGOiQcnv2ai9F8H5amgh9t5SrXjO0Y-0MEnijR2kpLZk2xml8HVBCLg1Xh4T6cSAAN6fn2Ln4P8NydPrC7XWa7xlpynKgNfqyJF3SEmHjmdCI1Bofve1VgN-U72Kszj0YlZRdHMLDM1pZo_DezvH1Oiug9TyjUWkaUQb7OU6LwkbN1wcVTBCqmPnQSge1V9Jz79q5Y42GZM30wdEwj6eU10rePodnUCXfle4a_Iw.jpg",
-          "mediaType": "image",
-          "mediaOrigin": "publisher-image-izvestya",
-          "sourcePage": "https://t.me/izvestya/575293",
-          "sourceName": "izvestya",
-          "sourceType": "tg",
-          "postKey": "izvestya/575293",
-          "postDate": 1797099596000,
-          "queuedAt": 1797100177478
-        },
-        {
-          "title": "Турецкие врачи требуют миллионы за операцию 14-летней россиянке",
-          "desc": "Семья из Курска в Турции столкнулась с требованием больницы о 5,5 млн рублей за срочную пересадку печени 14-летней девочке. Врачи не разрешают возвращение, пока не будет оплачен счет",
-          "mediaUrl": "https://images.news.ru/2026/12/12/W9q0XDEGOueSTeAdDixIxYhuELfaIHZDXMxOS3tG_780.jpg",
-          "mediaType": "image",
-          "mediaOrigin": "publisher-image-News.ru",
-          "sourcePage": "https://news.ru/world/tureckie-vrachi-trebuyut-milliony-za-operaciyu-14-letnej-rossiyanke",
-          "sourceName": "News.ru",
-          "sourceType": "rss",
-          "postKey": "news.ru_fclp3s",
-          "postDate": 1797099528000,
-          "queuedAt": 1797100177479
-        },
-        {
           "title": "Московские аэропорты продолжили работу, несмотря на снегопад",
           "desc": "Аэропорты Внуково, Домодедово, Жуковский и Шереметьево продолжают работать, несмотря на сложные погодные условия. в Московском регионе бушует атлантический циклон «Сесилия",
           "mediaUrl": "https://media.multiadminka.ru/get_resized/MIz1dcWtPyfjKn5zgK-58XClhrQ=/1200x630/filters:rs(fill-down):og(360tv.ru,%27%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82%D1%8B%20%D0%BF%D1%80%D0%BE%D0%B4%D0%BE%D0%BB%D0%B6%D0%B8%D0%BB%D0%B8%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%83,%20%D0%BD%D0%B5%D1%81%D0%BC%D0%BE%D1%82%D1%80%D1%8F%20%D0%BD%D0%B0%C2%A0%D1%81%D0%BD%D0%B5%D0%B3%D0%BE%D0%BF%D0%B0%D0%B4%27):format(jpg)/YXJ0aWNsZXMvaW1hZ2UvMjAyNi8xMi9yaWEtOTA4NTU2OG1yMTAwMC0xX01id0prY3AuanBn.jpg",
@@ -1732,7 +1719,7 @@
           "queuedAt": 1797100177486
         }
       ],
-      "expiresAt": 1797145529867
+      "expiresAt": 1797147307619
     },
     "[\"factor\",\"formatted\",\"b312228b050158584ca4b37739e4e0c1902f6ab03702e5c5d05ee45cf9a4dc7e\"]": {
       "key": [
@@ -3429,6 +3416,60 @@
       ],
       "value": true,
       "expiresAt": 1797188729859
+    },
+    "[\"factor\",\"pub\",\"f76780ecc7b150a61ffff387d1b35466b674578e4f09aae0e036fac16ac3d66f\"]": {
+      "key": [
+        "factor",
+        "pub",
+        "f76780ecc7b150a61ffff387d1b35466b674578e4f09aae0e036fac16ac3d66f"
+      ],
+      "value": true,
+      "expiresAt": 1797190507595
+    },
+    "[\"factor\",\"topic\",\"f76780ecc7b150a61ffff387d1b35466b674578e4f09aae0e036fac16ac3d66f\"]": {
+      "key": [
+        "factor",
+        "topic",
+        "f76780ecc7b150a61ffff387d1b35466b674578e4f09aae0e036fac16ac3d66f"
+      ],
+      "value": {
+        "title": "📃 в США освободили журналиста Первого канала\nРоссийский журналист Михаил Акинченко освобожден в США , сообщили в пресс-службе Министерства внутренней безопасности США",
+        "roots": [
+          "освобо",
+          "журнал",
+          "первог",
+          "канала",
+          "россий",
+          "журнал",
+          "михаил",
+          "акинче",
+          "освобо",
+          "пресс",
+          "службе",
+          "минист",
+          "внутре",
+          "безопа"
+        ]
+      },
+      "expiresAt": 1797190507597
+    },
+    "[\"factor\",\"texthash\",\"df9387fb7916fef3b93f6df2fc91c7875f2d82044de6443f2b25f053eca75e1b\"]": {
+      "key": [
+        "factor",
+        "texthash",
+        "df9387fb7916fef3b93f6df2fc91c7875f2d82044de6443f2b25f053eca75e1b"
+      ],
+      "value": true,
+      "expiresAt": 1797190507599
+    },
+    "[\"factor\",\"content\",\"efa145b72433d67e33bc22c6d2aa57f39b53eb612090f9d90b909191900caf40\"]": {
+      "key": [
+        "factor",
+        "content",
+        "efa145b72433d67e33bc22c6d2aa57f39b53eb612090f9d90b909191900caf40"
+      ],
+      "value": true,
+      "expiresAt": 1797190507601
     }
   }
 }
