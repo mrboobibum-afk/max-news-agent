@@ -653,14 +653,18 @@ async function fetchRssFeeds(): Promise<any[]> {
                 const truncatedTitle = title;
                 const postKey = `${feed.name.toLowerCase()}_${simpleHash(title + (link || ""))}`;
                 
-                const enclosure = raw.match(/<enclosure[^>]+url=["']([^"']+)["'][^>]*type=["']([^"']+)["']/i);
-                const enclosureUrl = enclosure?.[1];
-                const enclosureType = enclosure?.[2] || "";
+                const enclosureAttrs = raw.match(/<enclosure\b([^>]*)\/?\s*>/i)?.[1] || "";
+                const enclosureUrl = enclosureAttrs.match(/url=["']([^"']+)["']/i)?.[1] || "";
+                const enclosureType = enclosureAttrs.match(/type=["']([^"']+)["']/i)?.[1] || "";
                 const mediaContents = [...raw.matchAll(/<media:content\b([^>]*)\/?\s*>/gi)];
-                const mediaImages = mediaContents.map(m => ({ attrs: m[1], url: m[1].match(/url=["']([^"']+)["']/i)?.[1], type: m[1].match(/type=["']([^"']+)["']/i)?.[1] || "" }))
-                    .filter(x => x.url && !isTrashUrl(x.url) && x.type.startsWith("image/")).map(x => x.url);
-                const mediaVideos = mediaContents.map(m => ({ attrs: m[1], url: m[1].match(/url=["']([^"']+)["']/i)?.[1], type: m[1].match(/type=["']([^"']+)["']/i)?.[1] || "" }))
-                    .filter(x => x.url && !isTrashUrl(x.url) && (x.type.startsWith("video/") || /\.(mp4|m3u8)(?:[?#]|$)/i.test(x.url))).map(x => x.url);
+                const parsedMediaContents = mediaContents.map(m => ({
+                    url: m[1].match(/url=["']([^"']+)["']/i)?.[1] || "",
+                    type: m[1].match(/type=["']([^"']+)["']/i)?.[1] || ""
+                })).filter(x => x.url && !isTrashUrl(x.url));
+                const mediaImages = parsedMediaContents
+                    .filter(x => x.type.startsWith("image/") || /\.(jpe?g|png|webp|gif)(?:[?#]|$)/i.test(x.url)).map(x => x.url);
+                const mediaVideos = parsedMediaContents
+                    .filter(x => x.type.startsWith("video/") || /\.(mp4|m3u8|mov)(?:[?#]|$)/i.test(x.url)).map(x => x.url);
                 const enclosureImg = enclosureType.startsWith("image/") ? enclosureUrl : null;
                 const enclosureVideo = enclosureType.startsWith("video/") ? enclosureUrl : null;
                 const mediaThumbnail = raw.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i)?.[1];
