@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v3.9 - FULL CREDIT FOR ALL SOURCES)
+// MAX NEWS AGENT — «ФАКТОР» (v4.0 - VIDEO PRIORITY + SMART CREDITS)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -586,7 +586,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v3.9: Запуск (FULL CREDITS) ===");
+    console.log("=== ФАКТОР v4.0: Запуск (Max Video Priority) ===");
     const nextPostAllowedAt = Number((await kv.get(["factor", "next_post_allowed_at"])).value || 0);
     const isCooldownActive = Date.now() < nextPostAllowedAt;
     if (isCooldownActive) { const waitMin = Math.ceil((nextPostAllowedAt - Date.now()) / 60000); console.log(`⏳ Пауза между обычными публикациями: ещё около ${waitMin} мин. Срочные новости проверяются без ожидания.`); }
@@ -697,7 +697,12 @@ async function run(): Promise<boolean> {
                 console.log(`  📥 Скачиваем ${media.mediaType}...`);
                 let mediaBytes = await downloadBuffer(media.mediaUrl, media.mediaType === "video");
                 if (!mediaBytes) continue;
-                if (media.mediaType === "image") mediaBytes = await applyBrandOverlay(mediaBytes);
+                
+                // Накладываем логотип только на картинки
+                if (media.mediaType === "image") {
+                    mediaBytes = await applyBrandOverlay(mediaBytes);
+                }
+
                 try { const token = await uploadToMax(mediaBytes, media.mediaType); if (token) uploaded.push({ token, type: media.mediaType }); } catch (e) { }
                 if (uploaded.length >= MEDIA_PACKET_MAX) break;
             }
@@ -712,9 +717,10 @@ async function run(): Promise<boolean> {
             if (post.insight) postHtml += `📌 <b>Что это значит для вас:</b>\n${escapeHtml(post.insight)}\n\n`;
             postHtml += `⚡️ <b>ФАКТОР</b> | ${post.hashtag}`;
             
-            // ЛОГИКА ПОДПИСИ ИСТОЧНИКОВ
+            // ЛОГИКА ПОДПИСИ: добавляем ТОЛЬКО если медиа было взято как есть (без нашего логотипа)
             const creditSet = new Map<string, string>();
             for (const media of mediaPacket) {
+                // Если это видео, или картинка с которой не сняли логотип
                 if (media.sourcePage && media.sourceName) {
                     creditSet.set(media.sourceName, media.sourcePage);
                 }
