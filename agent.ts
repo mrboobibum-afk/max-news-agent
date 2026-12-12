@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v4.1 - SMART CREDITS + VIDEO ONLY)
+// MAX NEWS AGENT — «ФАКТОР» (v6.0 - BUSINESS/NEWS STYLE + MILITARY)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -16,13 +16,15 @@ const CHEAPDEV_API_URL = "https://cheapdev.ru/v1/chat/completions";
 const MAX_RUNTIME_MS = 3.75 * 60 * 60 * 1000; 
 const LOOP_SLEEP_MIN_MS = 3 * 60 * 1000; 
 const LOOP_SLEEP_MAX_MS = 5 * 60 * 1000; 
-const ORDINARY_COOLDOWN_MIN_MS = 12 * 60 * 1000;
-const ORDINARY_COOLDOWN_MAX_MS = 20 * 60 * 1000; 
+
+// ИНТЕРВАЛ 25-35 МИНУТ (ЛЕНТА ДЫШИТ)
+const ORDINARY_COOLDOWN_MIN_MS = 25 * 60 * 1000;
+const ORDINARY_COOLDOWN_MAX_MS = 35 * 60 * 1000; 
 
 const MAX_POST_AGE_MS = 12 * 60 * 60 * 1000; 
 const MEDIA_PACKET_MAX = 10; 
 const MIN_IMPORTANCE = 5; 
-const DAILY_POST_LIMIT = 50; 
+const DAILY_POST_LIMIT = 40; 
 const DAILY_MILITARY_LIMIT = 15; 
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
 
@@ -41,22 +43,27 @@ const MAX_VIDEO_BYTES = 25 * 1024 * 1024;
 const DOWNLOAD_TIMEOUT_MS = 300000; 
 const LLM_TIMEOUT_MS = 25000; 
 
+// ЛИМИТ НА СРОЧНЫЕ (НЕ БОЛЕЕ 4 В ЧАС)
+const MAX_URGENT_PER_HOUR = 4;
+
 const NOW = new Date();
 const TODAY_STR = NOW.toLocaleDateString('ru-RU', { year: 'numeric', month: 'long', day: 'numeric' });
 const CURRENT_YEAR = NOW.getFullYear();
 const CURRENT_MONTH = NOW.getMonth();
 const CURRENT_DAY = NOW.getDate();
 
+// СПИСОК КАНАЛОВ ДЛЯ ПОДПИСИ (MASH, SHOT, БАЗА, ТАСС)
+const CREDIT_REQUIRED_CHANNELS = new Set(["mash", "shot_shot", "bazabazon", "tass_agency", "rbc_news", "rian_ru", "readovkanews", "dva_majors", "rybar", "wargonzo"]);
+
 const I_AGENTS_REGEX = /(?:медуза|meduza|deutsche welle|радио\s*свобода|svoboda|можем объяснить|the bell|thebell|insider|инсайдер|новая газета|yurydud|\bsota\b)/i;
 const I_AGENT_DISCLAIMER = "⚠️ Упомянутое лицо или организация включены Минюстом России в реестр иностранных агентов.";
-
 const BANNED_ORGS_REGEX = /(?:исламское государство|игил|аль-каида|аль каида|джебхат ан-нусра|хайят тахрир аш-шам|правый сектор|батальон азов|уна-унсо|свобода россии|легион свобода россии|\bрдк\b|русский добровольческий корпус)/i;
 const BANNED_ORG_DISCLAIMER = "⚠️ Упомянутая организация признана экстремистской или террористической; её деятельность запрещена на территории РФ.";
-
 const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная новость является непроверенным вбросом или фейком!</b>";
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
+// ДОБАВЛЕНЫ EXILENOVA И ДРУГИЕ "СЫРЫЕ" КАНАЛЫ
 const TG_LIVE_CHANNELS = [
     "government_rus", "news_kremlin", "kremlinpress", "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press", "genprocru", "rosgvardofficial", "duma_gov_ru", "sovfedofficial", "centralbank_russia", "minfin", "minec_russia", "mintsifry", "minenergo_official", "minpromtorg_ru", "mcx_ru", "mintrudrf", "minstroyrf", "minzdrav_ru", "minobrnaukiofficial", "minsport_russia", "mincultrussia", "mintransrussia", "prirodovedenie_rus", "minvostok",
     "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo", "rian_ru", "tass_agency", "rbc_news", "vesti_news", "rt_russian", "1tv_news", "ntvru", "izvestya", "rgru_news", "readovkanews", "shot_shot", "mash", "bezobrazie", "truexanews",
@@ -68,6 +75,7 @@ const NEWS_FEEDS = [
     { name: "ТАСС", url: "https://tass.ru/rss/v2.xml" }, { name: "РИА Новости", url: "https://ria.ru/export/rss2/archive/index.xml" }, { name: "Интерфакс", url: "https://www.interfax.ru/rss.asp" }, { name: "РБК", url: "https://rssexport.rbc.ru/rbcnews/news/30/full.rss" }, { name: "Российская газета", url: "https://rg.ru/xml/index.xml" }, { name: "АиФ", url: "https://aif.ru/rss/news.php" }, { name: "Коммерсантъ", url: "https://www.kommersant.ru/RSS/main.xml" }, { name: "Ведомости", url: "https://www.vedomosti.ru/rss/news" }, { name: "Известия", url: "https://iz.ru/xml/rss/all.xml" }, { name: "RT на русском", url: "https://russian.rt.com/rss" }, { name: "Газета.Ru", url: "https://www.gazeta.ru/export/rss/lenta.xml" }, { name: "Взгляд", url: "https://vz.ru/rss.xml" }, { name: "Вести", url: "https://www.vesti.ru/vesti.rss" }, { name: "НТВ", url: "https://www.ntv.ru/novosti/rss/" }, { name: "Первый канал", url: "https://www.1tv.ru/rss/news" }, { name: "Life.ru", url: "https://life.ru/s/rss/news" }, { name: "КП", url: "https://www.kp.ru/rss/allsections.xml" }, { name: "News.ru", url: "https://news.ru/rss/" }, { name: "360tv", url: "https://360tv.ru/rss/" }, { name: "РЕН ТВ", url: "https://ren.tv/rss" }, { name: "БФМ", url: "https://www.bfm.ru/rss.xml" }, { name: "URA.ру", url: "https://ura.news/rss" }, { name: "Правда.ру", url: "https://www.pravda.ru/export.xml" }, { name: "N+1", url: "https://nplus1.ru/rss" }, { name: "TechInsider", url: "https://techinsider.ru/rss/" }, { name: "Лайфхакер", url: "https://lifehacker.ru/feed/" }, { name: "Мотор", url: "https://motor.ru/rss/news" }, { name: "РБК Стиль", url: "https://style.rbc.ru/rss" }, { name: "N1 Serbia", url: "https://n1info.rs/feed/" }, { name: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml" }, { name: "Deutsche Welle", url: "https://rss.dw.com/rdf/rss-en-all" }, { name: "Euronews", url: "https://www.euronews.com/rss" }, { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml" }, { name: "Sky News World", url: "https://feeds.skynews.com/feeds/rss/world.xml" }, { name: "France 24", url: "https://www.france24.com/en/rss" }
 ];
 
+// ОЧИЩЕН ОТ "ГОРОДСКОГО" И "РАЗВЛЕКАТЕЛЬНОГО" МУСОРА, НО ОСТАВЛЕНЫ ЗАЩИТЫ ОТ РЕКЛАМЫ
 const BORING_TOPICS = [
     /(?:прямо\s+сейчас|в\s+эфире|радио|трансляци|стрим|смотрите|включайте)/i, /(?:сесси[яи]|форум|круглый\s+стол|конференци[яи]|совещани[ея]|заседани[ея]|брифинг)/i, /(?:рэц|экспортер|клиентск|госуслуг|росреестр)/i, /(?:гороскоп|погода|курс\s+валют|скидк|выходн)/i, /(?:запускаем|представляем)\s+(?:карту|сервис|бот|приложение|проект)/i, /(?:наш|этот)\s+(?:телеграм[- ]?канал|канал|проект)\s+(?:представля|запуска|открыва)/i, /мини[- ]?приложени/i, /подписывайтесь\s+(?:на|по)/i, /переходите\s+по\s+ссылк/i, /промокод/i, /спецпредложени/i, /реклама\s*[.:!]/i, /партнёрск(?:ий|ого)\s+материал/i, /(?:розыгрыш|разыгрыва|разыграем|приз[ыа]\b|выиграй|выиграть|конкурс|мерч|участвуй|призы\s+ждут|что\s+разыгрываем)/i, /^(?:новые|последние|свежие)\s+данные/i, /(?:по\s+ситуации|текущие\s+события|актуальные\s+события|по\s+последним\s+данным)/i, /(?:исторический\s+лот|на\s+аукционе\s+за\s+рекордную|аукционный\s+дом\s+опубликовал)/i, /(?:теперь\s+доступен\s+в\s+новом|расширяет\s+присутствие|платформа\s+становится\s+каналом|запускает\s+официальное\s+вещание)/i, /(?:продолжение\s+следует|читать\s+далее|часть\s+\d|подробности\s+на\s+сайте|источник\s+сообщает)/i, /^(?:друзья|ребята|дорогие\s+подписчики|всем\s+привет|увидела\s+интересное|увидел\s+интересное|нашел\s+интересное)/i, /(?:хачатурян|сестры\s+хачатурян)/i, /(?:дело\s+сестер|убийство\s+отца)/i, /(?:реквизиты|сбор\s+(?:средств|на)|номер\s+карты|перевод\s+на\s+карту|по\s+сбп|сбербанк|\bсбер\b|альфа-?банк|\bвтб\b|тинькофф)/i, /(?:\b\d{16}\b|\b\d{4}\s\d{4}\s\d{4}\s\d{4}\b|\(сбер|\(альфа|\(втб)/i, /(?:связь\s+и\s+отчеты|телеграм[- ]?канале|канале\s+в\s+макс|переходите\s+в|подписывайтесь\s+на\s+канал|t\.me)/i, /(?:сбор\s+на\s+пикапы|сбор\s+на\s+технику|автоколонна|тулели|помощь\s+подразделениям)/i, /(?:запустился\s+в|запуск\s+в|вышло\s+в\s+экосистему|новая\s+площадка|крупнейшее\s+деловое\s+медиа|адаптирован\s+под\s+формат|пуш-уведомления|эксклюзивные\s+разборы|читай\s+в\s+чатах)/i, /(?:запуск\s+(?:бота|канала|сервиса|приложения)|представляем\s+вашему\s+вниманию|пресс-релиз)/i, /(?:спортплатформа|в\s+один\s+клик|найти\s+команду|записаться\s+на\s+тренировку|протестировано\s+российскими\s+спортсменами)/i, /(?:информация\s+подтверждена\s+официальным\s+пресс-сообщением|подтверждает\s+оперативность)/i
 ];
@@ -119,8 +127,11 @@ function isUrgentNews(title: string, desc: string): boolean {
 function getCandidatePriority(item: any): number {
     const text = `${item.title || ""} ${item.desc || ""}`.toLowerCase();
     let score = isUrgentNews(item.title, item.desc) ? 1000 : 0;
-    if (/(?:президент|правительств|государственн(?:ая|ое) дума|совет федерац|минфин|центробанк|цб рф|кремль|министерств|официально объявил|вступает в силу|подписал закон)/i.test(text)) score += 35;
-    if (/(?:санкц|ключев(?:ая|ую) ставк|инфляц|курс рубл|нефть|газ|мобилизац|переговор|международн(?:ая|ые) соглашен|запуск.*спутник|масштабн.*сбой)/i.test(text)) score += 20;
+    
+    // Приоритет для экономики, политики, бизнеса
+    if (/(?:президент|правительств|государственн(?:ая|ое) дума|совет федерац|минфин|центробанк|цб рф|кремль|министерств|официально объявил|вступает в силу|подписал закон|ставк|инфляц|курс|санкц|нефть|газ|бизнес|корпорац|акци|рынок|инвест)/i.test(text)) score += 45;
+    if (/(?:сво|военн|фронт|армия|минобороны|мобилизац|переговор|международн(?:ая|ые) соглашен|запуск.*спутник|масштабн.*сбой)/i.test(text)) score += 25;
+    
     if (isMilitaryTopic(item.title, item.desc)) score += 8;
     if (item.mediaType === "video") score += 5;
     else if (item.mediaType === "image") score += 1;
@@ -295,12 +306,8 @@ function sanitizeRawText(raw: string): string {
 }
 
 async function applyBrandOverlay(bytes: Uint8Array): Promise<Uint8Array> {
-    try {
-        const img = await Image.decode(bytes); const logo = await Image.decode(await Deno.readFile("./logo.png"));
-        const logoW = Math.floor(img.width * 0.35); const logoH = Math.floor(logo.height * (logoW / logo.width)); const x = img.width - logoW - 10; const y = 10;
-        const bgWidth = logoW + 20; const bgHeight = logoH + 20; const bg = new Image(bgWidth, bgHeight); bg.fill(0x000000FF); bg.opacity = 0.8;
-        img.composite(bg, x - 10, y - 10); img.composite(logo.resize(logoW, logoH), x, y); return await img.encode();
-    } catch { return bytes; }
+    // ОТКЛЮЧЕНО: Возвращаем исходные байты без наложения логотипа
+    return bytes;
 }
 
 function extractPostDate(postHtml: string): number | null { const m = postHtml.match(/<time[^>]+datetime=["']([^"']+)["']/i); if (!m) return null; const t = Date.parse(m[1]); return isNaN(t) ? null : t; }
@@ -356,13 +363,16 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                 const images = [...post.matchAll(/<a[^>]+class="tgme_widget_message_photo_wrap[^"]*"[^>]+style="[^"]*background-image:url\('([^']+)'\)/gi), ...post.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]).filter(u => !isTrashUrl(u) && !u.includes("avatar") && !u.includes("userpic"));
                 let videos: string[] = [];
                 const postDirectVideos = [...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"']+\.mp4[^\s"']*/gi)].map(m => m[0]); videos.push(...postDirectVideos);
-                if (post.includes("tgme_widget_message_video") && postKey) {
+                
+                // Усиленный поиск видео
+                if (postKey) {
                     try {
                         const embedUrl = `https://t.me/${postKey}?embed=1&mode=tme`;
                         const vRes = await fetch(embedUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(8000) });
                         if (vRes.ok) { const vHtml = await vRes.text(); const embedDirectLinks = [...vHtml.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"']+\.mp4[^\s"']*/gi)].map(m => m[0]); const tagVideoLinks = [...vHtml.matchAll(/<video[^>]+src=["']([^"']+)["']/gi), ...vHtml.matchAll(/<source[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]); videos.push(...embedDirectLinks, ...tagVideoLinks); }
                     } catch(e) {}
                 }
+                
                 videos = [...new Set(videos)];
                 if (videos.length > 0) console.log(`  🎬 Найдено видео в посте: ${videos.length} шт.`);
                 const mediaUrls: any[] = []; const uniqueImages = [...new Set(images)];
@@ -413,7 +423,8 @@ async function formatNewsPost(title: string, desc: string, lastTag: string): Pro
         if (cleanDesc.length < 20) cleanDesc = sanitizeRawText(title);
         if (cleanDesc.length < 10) return { headline: "", body: "", insight: "", disclaimer: "", importance: 0, is_ad: false, hashtag: "", is_fake: false };
 
-        const prompt = `Ты — редактор новостного канала «ФАКТОР». Наш стиль — «Прямой Эфир». Мы публикуем оперативные, короткие и цепляющие новости. Главное правило: факты, конкретика, никакой воды и кликбейта. Читатель должен понять суть за 5 секунд.
+        // ОБНОВЛЕННЫЙ ПРОМПТ ПОД ЛОГОТИП (Бизнес, Политика, Экономика + Военка)
+        const prompt = `Ты — главный редактор делового и новостного канала «ФАКТОР». Наш стиль — «Прямой Эфир»: оперативно, коротко, фактологично, как у РБК или Коммерсанта, но с динамикой Telegram. Мы пишем про Новости, Экономику, Политику, Бизнес и Мир. Также важно освещать военную тематику (СВО, армия, вооружение), так как это сейчас критически важно.
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}. ТЕКУЩИЙ ГОД: ${CURRENT_YEAR}.
 
@@ -421,13 +432,13 @@ async function formatNewsPost(title: string, desc: string, lastTag: string): Pro
 ${cleanDesc}
 
 ПРАВИЛА:
-1. is_absurd — true ТОЛЬКО при полном бреде, сборе денег/реквизитах, явной рекламе, ИЛИ если это архивная/старая новость. Не считай новость мусором из-за краткости или локальности.
+1. is_absurd — true ТОЛЬКО при полном бреде, сборе денег/реквизитах, явной рекламе, ИЛИ если это архивная/старая новость. Не считай новость мусором из-за краткости.
 2. is_fake — true только при явных признаках опровержения.
-3. headline — точный заголовок до 9 слов, допускается один эмодзи (⚡️, 📍, 📊, 💰, 🌍, ⚠️, 🚨). Без многоточий.
+3. headline — точный, деловой заголовок до 9 слов, допускается один эмодзи (⚡️, 📍, 📊, 💰, 🌍, ⚠️, 🚨). Без многоточий.
 4. body — короткая новостная публикация. Основной формат: 1-2 коротких предложения (100-220 знаков). Если в исходнике есть конкретика (какие страны, какие сроки, кто именно), ОБЯЗАТЕЛЬНО добавь эти детали. Не пиши общие фразы («подвели итоги», «обсудили планы»). Пиши: кто, что сделал, где, когда. Максимум 4 предложения. Не пересказывай всю статью.
 5. Каждый абзац начинай с одного уместного маркера: 📍, 📊, 💰, ⚡️, 🛡, 💊 или 🌍. Короткой новости достаточно одного маркера. Один абзац — один новый факт.
 6. insight — ОСТАВЬ ПУСТЫМ (""). Нам не нужен блок "Что это значит для вас".
-7. importance — от 1 до 10. (9-10 — теракты, войны, ЧП; 7-8 — важная политика/экономика; 5-6 — технологии, наука, общество; 3-4 — локальные события).
+7. importance — от 1 до 10. (9-10 — теракты, войны, ЧП; 7-8 — важная политика/экономика/бизнес; 5-6 — технологии, наука, общество; 3-4 — локальные события).
 8. is_ad — true, если это реклама.
 9. hashtag — один тег: #Политика, #Экономика, #Мир, #Происшествия, #Технологии, #Наука, #Общество, #Россия.
 10. disclaimer — оставь пустым. Юридическую маркировку добавит код.
@@ -586,7 +597,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v4.1: Запуск (Smart Credits) ===");
+    console.log("=== ФАКТОР v6.0: Запуск (Business Style + Military) ===");
     const nextPostAllowedAt = Number((await kv.get(["factor", "next_post_allowed_at"])).value || 0);
     const isCooldownActive = Date.now() < nextPostAllowedAt;
     if (isCooldownActive) { const waitMin = Math.ceil((nextPostAllowedAt - Date.now()) / 60000); console.log(`⏳ Пауза между обычными публикациями: ещё около ${waitMin} мин. Срочные новости проверяются без ожидания.`); }
@@ -623,7 +634,11 @@ async function run(): Promise<boolean> {
     let dailyStats = (await kv.get(["factor", "daily_stats"])).value || { date: todayKey, total: 0, military: 0 };
     if (dailyStats.date !== todayKey) dailyStats = { date: todayKey, total: 0, military: 0, urgent: 0 };
     dailyStats.total = Number(dailyStats.total || 0); dailyStats.military = Number(dailyStats.military || 0); dailyStats.urgent = Number(dailyStats.urgent || 0);
-    console.log(`📊 Счётчик: обычные ${dailyStats.total}/${DAILY_POST_LIMIT}; военная тематика ${dailyStats.military}/${DAILY_MILITARY_LIMIT}; срочные ${dailyStats.urgent}.`);
+    
+    const urgentHourKey = `urgent_${new Date().getHours()}`;
+    let urgentThisHour = (await kv.get(["factor", urgentHourKey])).value || 0;
+
+    console.log(`📊 Счётчик: обычные ${dailyStats.total}/${DAILY_POST_LIMIT}; военная тематика ${dailyStats.military}/${DAILY_MILITARY_LIMIT}; срочные ${dailyStats.urgent}; срочные в этот час ${urgentThisHour}/${MAX_URGENT_PER_HOUR}.`);
     let skippedDup = 0, skippedNoText = 0, skippedLowImportance = 0, skippedPromo = 0, skippedCooldown = 0, skippedQuota = 0, mediaUnavailable = 0, mediaDownloadFailures = 0, published = 0;
     const recentDescs: string[] = (await kv.get(["factor", "recent_descs"])).value || [];
     const recentTitles: string[] = (await kv.get(["factor", "recent_titles"])).value || [];
@@ -632,7 +647,9 @@ async function run(): Promise<boolean> {
 
     for (const item of topCandidates) {
         try {
-            const militaryItem = isMilitaryTopic(item.title, item.desc); const urgentItem = isUrgentNews(item.title, item.desc); const candidatePriority = getCandidatePriority(item);
+            const militaryItem = isMilitaryTopic(item.title, item.desc); 
+            const urgentItem = isUrgentNews(item.title, item.desc) && urgentThisHour < MAX_URGENT_PER_HOUR;
+            const candidatePriority = getCandidatePriority(item);
             if (!urgentItem && dailyStats.total >= DAILY_POST_LIMIT) { skippedQuota++; deferredQueue.push({ ...item, queuedAt: Date.now() }); if (deferredReasons.length < 10) deferredReasons.push({ title: item.title, reason: "достигнут суточный лимит", priority: candidatePriority }); continue; }
             if (militaryItem && !urgentItem && dailyStats.military >= DAILY_MILITARY_LIMIT) { skippedQuota++; deferredQueue.push({ ...item, queuedAt: Date.now() }); if (deferredReasons.length < 10) deferredReasons.push({ title: item.title, reason: "лимит военной тематики", priority: candidatePriority }); continue; }
             const candidateKey = item.postKey || item.title;
@@ -697,10 +714,6 @@ async function run(): Promise<boolean> {
                 console.log(`  📥 Скачиваем ${media.mediaType}...`);
                 let mediaBytes = await downloadBuffer(media.mediaUrl, media.mediaType === "video");
                 if (!mediaBytes) continue;
-                
-                if (media.mediaType === "image") {
-                    mediaBytes = await applyBrandOverlay(mediaBytes);
-                }
 
                 try { const token = await uploadToMax(mediaBytes, media.mediaType); if (token) uploaded.push({ token, type: media.mediaType }); } catch (e) { }
                 if (uploaded.length >= MEDIA_PACKET_MAX) break;
@@ -716,9 +729,7 @@ async function run(): Promise<boolean> {
             if (post.insight) postHtml += `📌 <b>Что это значит для вас:</b>\n${escapeHtml(post.insight)}\n\n`;
             postHtml += `⚡️ <b>ФАКТОР</b> | ${post.hashtag}`;
             
-            // ЛОГИКА ПОДПИСИ: добавляем ТОЛЬКО если медиа было взято как есть (видео или картинки без нашего логотипа)
-            // Но мы не знаем, есть ли логотип. Поэтому ставим подпись только для ВИДЕО.
-            const videoCredit = mediaPacket.find((m: any) => m.mediaType === "video" && m.sourcePage);
+            const videoCredit = mediaPacket.find((m: any) => m.mediaType === "video" && CREDIT_REQUIRED_CHANNELS.has(m.sourceName?.toLowerCase()));
             if (videoCredit) {
                 postHtml += `\n\n🎞️ Видео: <a href="${escapeHtml(videoCredit.sourcePage)}">${escapeHtml(videoCredit.sourceName || "Источник")}</a>`;
             }
@@ -729,9 +740,16 @@ async function run(): Promise<boolean> {
             if (sent) {
                 console.log("🔥 ОПУБЛИКОВАНО: " + post.headline);
                 published++;
-                if (isBreaking) dailyStats.urgent++; else { dailyStats.total++; if (militaryItem) dailyStats.military++; }
+                if (isBreaking) {
+                    dailyStats.urgent++;
+                    urgentThisHour++;
+                    await kv.set(["factor", urgentHourKey], urgentThisHour, { expireIn: 60 * 60 * 1000 });
+                } else {
+                    dailyStats.total++;
+                    if (militaryItem) dailyStats.military++;
+                }
                 await kv.set(["factor", "daily_stats"], dailyStats, { expireIn: 48 * 60 * 60 * 1000 });
-                console.log(`📈 Счётчик: обычные ${dailyStats.total}/${DAILY_POST_LIMIT}; военная тематика ${dailyStats.military}/${DAILY_MILITARY_LIMIT}; срочные ${dailyStats.urgent}.`);
+                console.log(`📈 Счётчик: обычные ${dailyStats.total}/${DAILY_POST_LIMIT}; военная тематика ${dailyStats.military}/${DAILY_MILITARY_LIMIT}; срочные ${dailyStats.urgent}; срочные в этот час ${urgentThisHour}/${MAX_URGENT_PER_HOUR}.`);
 
                 const publishedAt = Date.now(); await kv.set(["factor", "last_post_time"], publishedAt);
                 const nextAllowedAt = isBreaking ? publishedAt : publishedAt + ORDINARY_COOLDOWN_MIN_MS + Math.random() * (ORDINARY_COOLDOWN_MAX_MS - ORDINARY_COOLDOWN_MIN_MS);
