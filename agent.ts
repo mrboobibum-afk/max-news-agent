@@ -1157,13 +1157,15 @@ async function run(): Promise<boolean> {
             const textHash = await getTextHash(post.body);
             if ((await kv.get(["factor", "texthash", textHash])).value) { skippedDup++; continue; }
 
-            const combinedText = (post.headline + " " + post.body + " " + post.insight).toLowerCase();
-            let finalDisclaimer = post.disclaimer;
+            // Проверяем и исходник, и готовый текст: ИИ мог сократить упоминание лица/организации.
+            // Маркировку определяет только этот детерминированный список, не ответ модели.
+            const legalCheckText = (item.title + " " + item.desc + " " + post.headline + " " + post.body + " " + post.insight).toLowerCase();
+            let finalDisclaimer = "";
 
-            if (BANNED_ORGS_REGEX.test(combinedText) && !finalDisclaimer.includes("запрещена")) {
-                finalDisclaimer = finalDisclaimer ? `${finalDisclaimer}\n${BANNED_ORG_DISCLAIMER}` : BANNED_ORG_DISCLAIMER;
+            if (BANNED_ORGS_REGEX.test(legalCheckText)) {
+                finalDisclaimer = BANNED_ORG_DISCLAIMER;
             }
-            if (I_AGENTS_REGEX.test(combinedText) && !finalDisclaimer.includes("иностранным агентом")) {
+            if (I_AGENTS_REGEX.test(legalCheckText)) {
                 finalDisclaimer = finalDisclaimer ? `${finalDisclaimer}\n${I_AGENT_DISCLAIMER}` : I_AGENT_DISCLAIMER;
             }
             if (post.is_fake) {
