@@ -42,7 +42,11 @@ const NOW = new Date();
 const TODAY_STR = NOW.toLocaleDateString('ru-RU', { year: 'numeric', month: 'long', day: 'numeric' });
 const CURRENT_YEAR = NOW.getFullYear();
 
-// 🛡 РЕЕСТР ИНОАГЕНТОВ
+// 🛡 Локальный список известных статусов (резервная проверка, НЕ полная синхронизация реестра).
+// Официальные источники для последующего автоматического обновления:
+// Минюст — иноагенты: https://minjust.gov.ru/ru/pages/reestr-inostryannykh-agentov/
+// Минюст — экстремистские организации: https://minjust.gov.ru/ru/pages/perechen-organizacij-priznannyh-v-sootvetstvii-s-zakonodatelstvom-rossijskoj-federacii-ekstremistskimi/
+// ФСБ — террористические организации: http://www.fsb.ru/fsb/npd/terror.htm
 const I_AGENTS_REGEX = /(?:медуза|meduza|deutsche welle|радио\s*свобода|svoboda|можем объяснить|the bell|thebell|insider|инсайдер|новая газета|yurydud|\bsota\b)/i;
 const I_AGENT_DISCLAIMER = "⚠️ Упомянутое лицо или организация включены Минюстом России в реестр иностранных агентов.";
 
