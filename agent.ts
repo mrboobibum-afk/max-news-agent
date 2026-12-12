@@ -21,7 +21,7 @@ const ORDINARY_COOLDOWN_MAX_MS = 20 * 60 * 1000;
 
 const MAX_POST_AGE_MS = 12 * 60 * 60 * 1000; 
 const MEDIA_PACKET_MAX = 10; 
-const MIN_IMPORTANCE = 2;
+const MIN_IMPORTANCE = 5; // публикуем новости с оценкой 5/10 и выше
 const DAILY_POST_LIMIT = 40; // обычные публикации за московские сутки
 const DAILY_MILITARY_LIMIT = 10; // обычные публикации военной тематики; срочные исключения отдельно
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
@@ -704,8 +704,9 @@ async function fetchRssFeeds(): Promise<any[]> {
                 
                 if (isGibberish(title) || isGibberish(desc)) continue;
                 if (BORING_TOPICS.some(r => r.test(`${title} ${desc}`))) continue;
-                if (!title || desc.endsWith("...") || desc.endsWith("…") || desc.length < 150) continue;
-                if (desc.length < 80) continue;
+                if (!title || desc.endsWith("...") || desc.endsWith("…")) continue;
+                // Короткие сообщения тоже могут быть полноценными новостями: факт раскрывает ИИ.
+                if (desc.length < 30 && title.length < 35) continue;
                 
                 const truncatedTitle = title;
                 const postKey = `${feed.name.toLowerCase()}_${simpleHash(title + (link || ""))}`;
@@ -728,13 +729,8 @@ async function fetchRssFeeds(): Promise<any[]> {
                 let uniqueImages = [...new Set([enclosureImg, ...mediaImages, mediaThumbnail].filter(Boolean).filter(u => !isTrashUrl(u)))];
                 let uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos].filter(Boolean).filter(u => !isTrashUrl(u)))];
 
-                // Глубокий поиск медиа выполняется позже только для отобранной новости,
-                // чтобы не запускать сотни дополнительных запросов ко всем RSS-материалам.
-                if (link && uniqueImages.length === 0 && uniqueVideos.length === 0) {
-                    const deepMedia = await extractMediaFromUrl(link);
-                    if (deepMedia.image.length > 0) uniqueImages = deepMedia.image;
-                    if (deepMedia.video.length > 0) uniqueVideos = deepMedia.video;
-                }
+                // Глубокий поиск на странице запускается только после редакционного отбора,
+                // а не для каждой RSS-записи: экономим время и сетевые запросы.
 
                 const mediaUrls: any[] = [];
                 uniqueVideos.forEach(v => mediaUrls.push({ mediaUrl: v, mediaType: "video" }));
@@ -797,11 +793,7 @@ ${cleanDesc}
 
 3. headline — точный заголовок до 9 слов, допускается один уместный эмодзи из набора ⚡️ 📍 📊 💰 🌍 ⚠️ 🚨. Без многоточий, кликбейта и эмоциональных преувеличений. Не дублируй им дословно body.
 
-4. body — короткая новостная публикация, а не мини-статья. САМОСТОЯТЕЛЬНО ВЫБИРАЙ ФОРМАТ ПО СОДЕРЖАНИЮ:
-   • КОРОТКИЙ — простое городское сообщение, транспорт, погода, необычный случай: ориентир 50–120 знаков, максимум 2 смысловых пункта.
-   • СРЕДНИЙ — нужны обстоятельства или важная конкретика: ориентир 120–250 знаков, максимум 3 пункта.
-   • БОЛЬШОЙ — действительно крупное или сложное событие: ориентир 250–450 знаков, максимум 4 пункта.
-   Указанные объёмы — верхние ориентиры, а не цель. Не растягивай текст до диапазона, если факт можно изложить короче. Не добавляй фон, общие рассуждения и пояснения, которые читатель может пропустить без потери сути. Если исходник содержит мало фактов, публикуй коротко; не выдумывай недостающие детали.
+4. body — короткая новостная публикация. Основной формат — 1–2 коротких предложения, примерно 100–220 знаков. Максимум 3 предложения только для действительно крупного события. Сразу сообщи, что произошло, и добавь главную конкретику: место, цифру, решение или последствие. Не пересказывай всю статью, не добавляй фон и общие рассуждения. Читатель должен понять новость за несколько секунд.
 
 5. Каждый пункт начинай с одного уместного маркера: 📍, 📊, 💰, ⚡️, 🛡, 💊 или 🌍. Не создавай пункты ради соблюдения количества: короткой новости достаточно одного-двух, средней — максимум трёх, большой — максимум четырёх. Один пункт — один новый факт. Не повторяй информацию другими словами.
 
@@ -823,7 +815,7 @@ ${cleanDesc}
 
 8. ЯЗЫК И ТОН: только русский. Нейтрально, конкретно, без канцелярита, пафоса и эмоциональной накрутки. Не используй «шокирующая новость», «все в ужасе», «сенсация», «это конец», «власти скрывают» без прямого фактического основания. Избегай пустых вводных фраз «как известно», «стоит отметить», «напомним». Эмодзи — маркеры пунктов и максимум один уместный знак в заголовке.
 
-9. insight — заполняй, когда из новости можно сделать конкретный, понятный и подтверждённый вывод для повседневной жизни, кошелька, безопасности, работы или планов читателя. Одно короткое предложение, без повторения body. Не выдумывай последствия и не строй прогнозы. Если практического вывода действительно нет — оставь пустую строку.
+9. insight — обычно оставляй пустым. Добавляй только если есть конкретное и важное практическое последствие, которого ещё нет в body. Не повторяй новость другими словами.
 
 10. importance — целое от 1 до 10 по реальной значимости: 9–10 — чрезвычайные события с крупными последствиями; 7–8 — важные политические, геополитические и экономические решения; 5–6 — заметные новости технологий, науки, бизнеса и общества; 3–4 — локальные или узкоспециальные события; 1–2 — малозначимые сообщения. Не завышай оценку ради внимания.
 
@@ -1334,7 +1326,17 @@ async function run(): Promise<boolean> {
                 const lastUsed = Number(lastPublisherSource[m.sourceName] || 0);
                 return Date.now() - lastUsed >= 24 * 60 * 60 * 1000;
             });
-            const post = await formatNewsPost(item.title, item.desc, lastPublishedTag);
+            // Сохраняем результат редакторской оценки: ожидание интервала не должно
+            // заставлять оплачивать повторный вызов модели для той же новости.
+            let post = (await kv.get(["factor", "formatted", rejectHash])).value as any;
+            if (post) {
+                console.log("♻️ Используем сохранённую редакторскую оценку — повторный вызов ИИ не нужен.");
+            } else {
+                post = await formatNewsPost(item.title, item.desc, lastPublishedTag);
+                if (post?.headline && post?.body) {
+                    await kv.set(["factor", "formatted", rejectHash], post, { expireIn: 12 * 60 * 60 * 1000 });
+                }
+            }
 
             if (!post.headline || !post.body || post.body.trim().length < 12) {
                 console.log(`❌ Пропуск: ИИ не смог извлечь конкретный факт; результат сохранён от повторной оплаты.`);
@@ -1363,14 +1365,14 @@ async function run(): Promise<boolean> {
                 skippedLowImportance++;
                 continue;
             }
-            const highImportance = finalImportance >= 8;
+            const highImportance = finalImportance >= 7;
             if (!isBreaking && isCooldownActive && !highImportance) {
                 skippedCooldown++;
                 deferredQueue.push({ ...item, queuedAt: Date.now() });
                 if (deferredReasons.length < 10) deferredReasons.push({ title: item.title, reason: `оценка ${finalImportance}/10 — ждёт интервала`, priority: candidatePriority });
                 continue;
             }
-            if (highImportance && !isBreaking) console.log(`⭐ Высокая важность ${finalImportance}/10: публикация вне обычной паузы.`);
+            if (highImportance && !isBreaking) console.log(`⭐ Важная новость ${finalImportance}/10: публикация вне обычной паузы.`);
 
             // Случайный стоковый видеоряд не подставляем: только медиа, связанное с исходной публикацией или официальным архивом.
 
