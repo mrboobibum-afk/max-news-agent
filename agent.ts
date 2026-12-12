@@ -595,8 +595,11 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                     ...post.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)
                 ].map(m => m[1]).filter(u => !isTrashUrl(u) && !u.includes("avatar") && !u.includes("userpic"));
 
-                // Видео из Telegram-каналов не скачиваем: права на чужие ролики и отсутствие чужих логотипов не подтверждены.
-                let videos: string[] = [];
+                // Извлекаем видео из исходного поста; частота публикации ограничивается отдельно.
+                const videos = [
+                    ...post.matchAll(/<video[^>]+src=["']([^"']+)["']/gi),
+                    ...post.matchAll(/<source[^>]+src=["']([^"']+)["']/gi)
+                ].map(m => m[1]).filter(u => !isTrashUrl(u) && /\.(mp4|m3u8)(?:[?#]|$)/i.test(u));
 
 
                 if (videos.length > 0) {
@@ -650,17 +653,24 @@ async function fetchRssFeeds(): Promise<any[]> {
                 const truncatedTitle = title;
                 const postKey = `${feed.name.toLowerCase()}_${simpleHash(title + (link || ""))}`;
                 
-                const enclosureImg = raw.match(/<enclosure[^>]+url=["']([^"']+)["'][^>]+type=["']image/i)?.[1];
-                const mediaContent = raw.match(/<media:content[^>]+url=["']([^"']+)["']/i)?.[1];
+                const enclosure = raw.match(/<enclosure[^>]+url=["']([^"']+)["'][^>]*type=["']([^"']+)["']/i);
+                const enclosureUrl = enclosure?.[1];
+                const enclosureType = enclosure?.[2] || "";
+                const mediaContents = [...raw.matchAll(/<media:content\b([^>]*)\/?\s*>/gi)];
+                const mediaImages = mediaContents.map(m => ({ attrs: m[1], url: m[1].match(/url=["']([^"']+)["']/i)?.[1], type: m[1].match(/type=["']([^"']+)["']/i)?.[1] || "" }))
+                    .filter(x => x.url && !isTrashUrl(x.url) && x.type.startsWith("image/")).map(x => x.url);
+                const mediaVideos = mediaContents.map(m => ({ attrs: m[1], url: m[1].match(/url=["']([^"']+)["']/i)?.[1], type: m[1].match(/type=["']([^"']+)["']/i)?.[1] || "" }))
+                    .filter(x => x.url && !isTrashUrl(x.url) && (x.type.startsWith("video/") || /\.(mp4|m3u8)(?:[?#]|$)/i.test(x.url))).map(x => x.url);
+                const enclosureImg = enclosureType.startsWith("image/") ? enclosureUrl : null;
+                const enclosureVideo = enclosureType.startsWith("video/") ? enclosureUrl : null;
                 const mediaThumbnail = raw.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i)?.[1];
-                
-                let uniqueImages = [...new Set([enclosureImg, mediaContent, mediaThumbnail].filter(Boolean).filter(u => !isTrashUrl(u)))];
-                let uniqueVideos: string[] = [];
+                let uniqueImages = [...new Set([enclosureImg, ...mediaImages, mediaThumbnail].filter(Boolean).filter(u => !isTrashUrl(u)))];
+                let uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos].filter(Boolean).filter(u => !isTrashUrl(u)))];
 
-                if (link && uniqueImages.length === 0) {
+                if (link && uniqueImages.length === 0 && uniqueVideos.length === 0) {
                     const deepMedia = await extractMediaFromUrl(link);
-                    // Видео с сайтов СМИ не переиспользуем; для видеоряда используем лицензированный Pexels API.
                     if (deepMedia.image.length > 0) uniqueImages = deepMedia.image;
+                    if (deepMedia.video.length > 0) uniqueVideos = deepMedia.video;
                 }
 
                 const mediaUrls: any[] = [];
