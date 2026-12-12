@@ -1150,11 +1150,6 @@ async function run(): Promise<boolean> {
 
             let mediaPacket = getMediaPacket(item, mixedCandidates);
             const post = await formatNewsPost(item.title, item.desc, lastPublishedTag);
-            if (!mediaPacket.some((media: any) => media.mediaType === "video")) {
-                const stockVideo = await fetchPexelsVideo(item, post.headline || item.title);
-                if (stockVideo) mediaPacket = [stockVideo, ...mediaPacket].slice(0, MEDIA_PACKET_MAX);
-            }
-
             if (!post.headline || !post.body || post.body.length < 30) { 
                 console.log(`❌ Пропуск: пустой или слишком короткий пост.`);
                 skippedNoMedia++; 
@@ -1178,6 +1173,12 @@ async function run(): Promise<boolean> {
                 console.log(`❌ Пропуск: важность ${finalImportance} < ${MIN_IMPORTANCE}.`);
                 skippedImportance++; 
                 continue; 
+            }
+
+            // Pexels вызывается только после редакторской, рекламной и пороговой фильтрации.
+            if (!mediaPacket.some((media: any) => media.mediaType === "video")) {
+                const stockVideo = await fetchPexelsVideo(item, post.headline || item.title);
+                if (stockVideo) mediaPacket = [stockVideo, ...mediaPacket].slice(0, MEDIA_PACKET_MAX);
             }
 
             let isTitleSimilar = false;
