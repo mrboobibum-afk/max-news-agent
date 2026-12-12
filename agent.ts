@@ -553,49 +553,48 @@ function resolveMediaUrl(raw: string, pageUrl: string): string {
 async function extractMediaFromUrl(url: string): Promise<{ video: string[], image: string[] }> {
     const res = { video: [] as string[], image: [] as string[] };
     if (!url) return res;
-    const fetchTargets = [url, `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`];
+    const fetchTargets = [url, \`https://api.allorigins.win/raw?url=\${encodeURIComponent(url)}\`];
 
     for (const fetchUrl of fetchTargets) {
         try {
             const r = await fetch(fetchUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(12000) });
             if (!r.ok) continue;
             const html = await r.text();
-            const baseUrl = url;
             const videoCandidates: string[] = [];
             const imageCandidates: string[] = [];
 
             // HTML5 players, including lazy-loaded publisher players.
             for (const re of [
-                /<(?:video|source)\\b[^>]*?\\b(?:src|data-src)=["']([^"']+)["']/gi,
-                /<(?:video|source)\\b[^>]*?\\bposter=["']([^"']+)["']/gi
+                /<(?:video|source)\b[^>]*?\b(?:src|data-src)=["']([^"']+)["']/gi,
+                /<video\b[^>]*?\bposter=["']([^"']+)["']/gi
             ]) {
                 for (const m of html.matchAll(re)) {
-                    const value = resolveMediaUrl(m[1], baseUrl);
+                    const value = resolveMediaUrl(m[1], url);
                     if (value) (re.source.includes("poster") ? imageCandidates : videoCandidates).push(value);
                 }
             }
 
             // OpenGraph, Twitter and common JSON-LD metadata used by news publishers.
             for (const m of html.matchAll(/<meta[^>]+(?:property|name)=["'](?:og:video(?::url)?|twitter:player:stream)["'][^>]+content=["']([^"']+)["']/gi)) {
-                const value = resolveMediaUrl(m[1], baseUrl); if (value) videoCandidates.push(value);
+                const value = resolveMediaUrl(m[1], url); if (value) videoCandidates.push(value);
             }
-            for (const m of html.matchAll(/["'](?:contentUrl|embedUrl)["']\\s*:\\s*["']([^"']+)["']/gi)) {
-                const value = resolveMediaUrl(m[1].replace(/\\\\\\//g, "/"), baseUrl);
-                if (value && /(?:\\.mp4|\\.m3u8|video|player)/i.test(value)) videoCandidates.push(value);
+            for (const m of html.matchAll(/["'](?:contentUrl|embedUrl)["']\s*:\s*["']([^"']+)["']/gi)) {
+                const value = resolveMediaUrl(m[1].replace(/\\\//g, "/"), url);
+                if (value && /(?:\.mp4|\.m3u8|video|player)/i.test(value)) videoCandidates.push(value);
             }
             for (const m of html.matchAll(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/gi)) {
-                const value = resolveMediaUrl(m[1], baseUrl); if (value) imageCandidates.push(value);
+                const value = resolveMediaUrl(m[1], url); if (value) imageCandidates.push(value);
             }
 
             // Inspect only a few embedded player pages; never crawl an entire site.
             const iframeUrls = [...html.matchAll(/<iframe[^>]+src=["']([^"']+)["']/gi)]
-                .map(m => resolveMediaUrl(m[1], baseUrl)).filter(Boolean).slice(0, 3);
+                .map(m => resolveMediaUrl(m[1], url)).filter(Boolean).slice(0, 3);
             for (const iframeUrl of iframeUrls) {
                 try {
                     const ir = await fetch(iframeUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(7000) });
                     if (!ir.ok) continue;
                     const iframeHtml = await ir.text();
-                    for (const m of iframeHtml.matchAll(/<(?:video|source)\\b[^>]*?\\b(?:src|data-src)=["']([^"']+)["']/gi)) {
+                    for (const m of iframeHtml.matchAll(/<(?:video|source)\b[^>]*?\b(?:src|data-src)=["']([^"']+)["']/gi)) {
                         const value = resolveMediaUrl(m[1], iframeUrl); if (value) videoCandidates.push(value);
                     }
                     for (const m of iframeHtml.matchAll(/<meta[^>]+(?:property|name)=["'](?:og:video(?::url)?|twitter:player:stream)["'][^>]+content=["']([^"']+)["']/gi)) {
@@ -604,10 +603,10 @@ async function extractMediaFromUrl(url: string): Promise<{ video: string[], imag
                 } catch { }
             }
 
-            res.video = [...new Set([...res.video, ...videoCandidates])]
-                .filter(u => !isTrashUrl(u) && /^(https?:)?\\/\\//i.test(u) && /(?:\\.mp4|\\.m3u8|\\.mov)(?:[?#]|$)|(?:video|stream|player)/i.test(u));
-            res.image = [...new Set([...res.image, ...imageCandidates])]
-                .filter(u => !isTrashUrl(u) && /^(https?:)?\\/\\//i.test(u));
+            res.video = [...new Set(videoCandidates)]
+                .filter(u => !isTrashUrl(u) && /^https?:\/\//i.test(u) && /(?:\.mp4|\.m3u8|\.mov)(?:[?#]|$)|(?:video|stream|player)/i.test(u));
+            res.image = [...new Set(imageCandidates)]
+                .filter(u => !isTrashUrl(u) && /^https?:\/\//i.test(u));
             if (res.video.length > 0 || res.image.length > 0) break;
         } catch { }
     }
