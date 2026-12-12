@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v3.0 - PRYAMOY EFIR HYBRID)
+// MAX NEWS AGENT — «ФАКТОР» (v3.1 - PRYAMOY EFIR + DATE FILTER)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -44,6 +44,8 @@ const LLM_TIMEOUT_MS = 25000;
 const NOW = new Date();
 const TODAY_STR = NOW.toLocaleDateString('ru-RU', { year: 'numeric', month: 'long', day: 'numeric' });
 const CURRENT_YEAR = NOW.getFullYear();
+const CURRENT_MONTH = NOW.getMonth();
+const CURRENT_DAY = NOW.getDate();
 
 const I_AGENTS_REGEX = /(?:медуза|meduza|deutsche welle|радио\s*свобода|svoboda|можем объяснить|the bell|thebell|insider|инсайдер|новая газета|yurydud|\bsota\b)/i;
 const I_AGENT_DISCLAIMER = "⚠️ Упомянутое лицо или организация включены Минюстом России в реестр иностранных агентов.";
@@ -66,6 +68,26 @@ const NEWS_FEEDS = [
 const BORING_TOPICS = [
     /(?:прямо\s+сейчас|в\s+эфире|радио|трансляци|стрим|смотрите|включайте)/i, /(?:сесси[яи]|форум|круглый\s+стол|конференци[яи]|совещани[ея]|заседани[ея]|брифинг)/i, /(?:рэц|экспортер|клиентск|госуслуг|росреестр)/i, /(?:гороскоп|погода|курс\s+валют|скидк|выходн)/i, /(?:запускаем|представляем)\s+(?:карту|сервис|бот|приложение|проект)/i, /(?:наш|этот)\s+(?:телеграм[- ]?канал|канал|проект)\s+(?:представля|запуска|открыва)/i, /мини[- ]?приложени/i, /подписывайтесь\s+(?:на|по)/i, /переходите\s+по\s+ссылк/i, /промокод/i, /спецпредложени/i, /реклама\s*[.:!]/i, /партнёрск(?:ий|ого)\s+материал/i, /(?:розыгрыш|разыгрыва|разыграем|приз[ыа]\b|выиграй|выиграть|конкурс|мерч|участвуй|призы\s+ждут|что\s+разыгрываем)/i, /^(?:новые|последние|свежие)\s+данные/i, /(?:по\s+ситуации|текущие\s+события|актуальные\s+события|по\s+последним\s+данным)/i, /(?:исторический\s+лот|на\s+аукционе\s+за\s+рекордную|аукционный\s+дом\s+опубликовал)/i, /(?:теперь\s+доступен\s+в\s+новом|расширяет\s+присутствие|платформа\s+становится\s+каналом|запускает\s+официальное\s+вещание)/i, /(?:продолжение\s+следует|читать\s+далее|часть\s+\d|подробности\s+на\s+сайте|источник\s+сообщает)/i, /^(?:друзья|ребята|дорогие\s+подписчики|всем\s+привет|увидела\s+интересное|увидел\s+интересное|нашел\s+интересное)/i, /(?:хачатурян|сестры\s+хачатурян)/i, /(?:дело\s+сестер|убийство\s+отца)/i, /(?:реквизиты|сбор\s+(?:средств|на)|номер\s+карты|перевод\s+на\s+карту|по\s+сбп|сбербанк|\bсбер\b|альфа-?банк|\bвтб\b|тинькофф)/i, /(?:\b\d{16}\b|\b\d{4}\s\d{4}\s\d{4}\s\d{4}\b|\(сбер|\(альфа|\(втб)/i, /(?:связь\s+и\s+отчеты|телеграм[- ]?канале|канале\s+в\s+макс|переходите\s+в|подписывайтесь\s+на\s+канал|t\.me)/i, /(?:сбор\s+на\s+пикапы|сбор\s+на\s+технику|автоколонна|тулели|помощь\s+подразделениям)/i, /(?:запустился\s+в|запуск\s+в|вышло\s+в\s+экосистему|новая\s+площадка|крупнейшее\s+деловое\s+медиа|адаптирован\s+под\s+формат|пуш-уведомления|эксклюзивные\s+разборы|читай\s+в\s+чатах)/i, /(?:запуск\s+(?:бота|канала|сервиса|приложения)|представляем\s+вашему\s+вниманию|пресс-релиз)/i, /(?:спортплатформа|в\s+один\s+клик|найти\s+команду|записаться\s+на\s+тренировку|протестировано\s+российскими\s+спортсменами)/i, /(?:информация\s+подтверждена\s+официальным\s+пресс-сообщением|подтверждает\s+оперативность)/i
 ];
+
+// Функция проверки на старые даты (например, "9 декабря")
+function isOldNews(title: string, desc: string): boolean {
+    const text = `${title || ""} ${desc || ""}`.toLowerCase();
+    const months = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+    const regex = new RegExp(`(\\d{1,2})\\s+(${months.join("|")})`, "gi");
+    const match = regex.exec(text);
+    if (match) {
+        const day = parseInt(match[1]);
+        const monthName = match[2].toLowerCase();
+        const month = months.indexOf(monthName);
+        // Если день и месяц совпадают с сегодняшними — всё ок
+        if (day === CURRENT_DAY && month === CURRENT_MONTH) return false;
+        // Если в тексте есть "сегодня" или "вчера" — тоже ок
+        if (text.includes("сегодня") || text.includes("вчера")) return false;
+        // Иначе считаем новость старой
+        return true;
+    }
+    return false;
+}
 
 function getMoscowDateKey(): string {
     const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Moscow", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
@@ -385,10 +407,10 @@ async function formatNewsPost(title: string, desc: string, lastTag: string): Pro
 ${cleanDesc}
 
 ПРАВИЛА:
-1. is_absurd — true ТОЛЬКО при полном бреде, сборе денег/реквизитах или явной рекламе. Не считай новость мусором из-за краткости или локальности.
+1. is_absurd — true ТОЛЬКО при полном бреде, сборе денег/реквизитах, явной рекламе, ИЛИ если это архивная/старая новость (в тексте упоминаются события давностью более 1-2 дней). Не считай новость мусором из-за краткости или локальности.
 2. is_fake — true только при явных признаках опровержения.
 3. headline — точный заголовок до 9 слов, допускается один эмодзи (⚡️, 📍, 📊, 💰, 🌍, ⚠️, 🚨). Без многоточий.
-4. body — короткая новостная публикация. Основной формат: 1-2 коротких предложения (100-220 знаков). Если событие крупное — до 3-4 предложений. Сразу сообщи, что произошло, и добавь главную конкретику (место, цифру, решение). Не пересказывай всю статью.
+4. body — короткая новостная публикация. Основной формат: 1-2 коротких предложения (100-220 знаков). Если событие крупное — до 3-4 предложений. Сразу сообщи, что произошло, и добавь главную конкретику (место, цифру, решение). Не пересказывай всю статью. Не пиши даты, если они не сегодняшние.
 5. Каждый абзац начинай с одного уместного маркера: 📍, 📊, 💰, ⚡️, 🛡, 💊 или 🌍. Короткой новости достаточно одного маркера. Один абзац — один новый факт.
 6. insight — ОСТАВЬ ПУСТЫМ (""). Нам не нужен блок "Что это значит для вас".
 7. importance — от 1 до 10. (9-10 — теракты, войны, ЧП; 7-8 — важная политика/экономика; 5-6 — технологии, наука, общество; 3-4 — локальные события).
@@ -539,7 +561,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v3.0: Запуск (Direct Style + Media) ===");
+    console.log("=== ФАКТОР v3.1: Запуск (Direct Style + Date Filter) ===");
     const nextPostAllowedAt = Number((await kv.get(["factor", "next_post_allowed_at"])).value || 0);
     const isCooldownActive = Date.now() < nextPostAllowedAt;
     if (isCooldownActive) { const waitMin = Math.ceil((nextPostAllowedAt - Date.now()) / 60000); console.log(`⏳ Пауза между обычными публикациями: ещё около ${waitMin} мин. Срочные новости проверяются без ожидания.`); }
@@ -593,6 +615,9 @@ async function run(): Promise<boolean> {
             processedInThisCycle.add(candidateKey);
 
             if (isGibberish(item.title) || isGibberish(item.desc)) { resolvedQueueKeys.add(item.postKey || item.title); skippedDup++; continue; }
+            // Проверка на старую дату
+            if (isOldNews(item.title, item.desc)) { console.log("⏭️ Пропуск: обнаружена старая дата в тексте."); resolvedQueueKeys.add(candidateKey); skippedPromo++; continue; }
+            
             if (isObviousLowValueOrPromo(item.title, item.desc)) { console.log("⏭️ Пропуск: короткий мусор или продвижение."); resolvedQueueKeys.add(candidateKey); skippedPromo++; continue; }
             const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(item.title)))).map(b => b.toString(16).padStart(2, "0")).join("");
             if ((await kv.get(["factor", "pub", hash])).value) { resolvedQueueKeys.add(item.postKey || item.title); skippedDup++; continue; }
