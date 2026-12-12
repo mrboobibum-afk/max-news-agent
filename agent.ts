@@ -591,28 +591,9 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                     ...post.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)
                 ].map(m => m[1]).filter(u => !isTrashUrl(u) && !u.includes("avatar") && !u.includes("userpic"));
 
+                // Видео из Telegram-каналов не скачиваем: права на чужие ролики и отсутствие чужих логотипов не подтверждены.
                 let videos: string[] = [];
-                
-                const postDirectVideos = [...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"']+\.mp4[^\s"']*/gi)].map(m => m[0]);
-                videos.push(...postDirectVideos);
 
-                if (post.includes("tgme_widget_message_video") && postKey) {
-                    try {
-                        const embedUrl = `https://t.me/${postKey}?embed=1&mode=tme`;
-                        const vRes = await fetch(embedUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(8000) });
-                        if (vRes.ok) {
-                            const vHtml = await vRes.text();
-                            const embedDirectLinks = [...vHtml.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"']+\.mp4[^\s"']*/gi)].map(m => m[0]);
-                            const tagVideoLinks = [
-                                ...vHtml.matchAll(/<video[^>]+src=["']([^"']+)["']/gi),
-                                ...vHtml.matchAll(/<source[^>]+src=["']([^"']+)["']/gi)
-                            ].map(m => m[1]);
-                            videos.push(...embedDirectLinks, ...tagVideoLinks);
-                        }
-                    } catch(e) {}
-                }
-                
-                videos = [...new Set(videos)];
 
                 if (videos.length > 0) {
                     console.log(`  🎬 Найдено видео в посте: ${videos.length} шт.`);
@@ -674,7 +655,7 @@ async function fetchRssFeeds(): Promise<any[]> {
 
                 if (link && uniqueImages.length === 0) {
                     const deepMedia = await extractMediaFromUrl(link);
-                    if (deepMedia.video.length > 0) uniqueVideos = deepMedia.video;
+                    // Видео с сайтов СМИ не переиспользуем; для видеоряда используем лицензированный Pexels API.
                     if (deepMedia.image.length > 0) uniqueImages = deepMedia.image;
                 }
 
@@ -993,6 +974,56 @@ async function sendPostToMax(text: string, media: Array<{ token: string, type: "
     return false;
 }
 
+// Лицензированный видеоряд: Pexels API. Запрос не использует LLM и не расходует токены модели.
+function buildStockVideoQuery(text: string): string {
+    const rules: Array<[RegExp, string]> = [
+        [/пожар|возгоран|дым|взрыв|авари|спасател/, "firefighters emergency response"],
+        [/завод|фабрик|производств|промышлен|станок/, "industrial factory manufacturing"],
+        [/робот|искусственн.*интеллект|ии\b|нейросет|компьютер|чип|микросхем/, "technology robotics computer chip"],
+        [/самолет|авиац|аэропорт|вертолет/, "airplane airport aviation"],
+        [/поезд|железн.*дорог|метро|транспорт|автомобил|дорог/, "public transport city traffic"],
+        [/строитель|здан|недвижим|инфраструктур/, "construction city infrastructure"],
+        [/экономик|бизнес|компан|рынок|банк|финанс|торговл/, "business finance stock market"],
+        [/врач|больниц|медицин|здоров|лекарств/, "hospital medical healthcare"],
+        [/спорт|футбол|баскетбол|теннис|соревнован/, "sports stadium competition"],
+        [/космос|спутник|ракета|астроном/, "space satellite rocket"],
+        [/наводнен|шторм|ураган|погод|снегопад/, "storm flood extreme weather"],
+        [/лес|эколог|природ|животн|океан|море/, "nature wildlife ocean"],
+        [/выбор|парламент|правительств|министр|дипломат|саммит|президент/, "government parliament diplomacy"],
+        [/полици|суд|следств|задержан|преступлен/, "police courthouse investigation"]
+    ];
+    for (const [pattern, query] of rules) if (pattern.test(text)) return query;
+    return "";
+}
+
+async function fetchPexelsVideo(item: any, title: string): Promise<any | null> {
+    const apiKey = Deno.env.get("PEXELS_API_KEY");
+    if (!apiKey) return null;
+    const query = buildStockVideoQuery(title);
+    if (!query) return null;
+    try {
+        const url = `https://api.pexels.com/v1/videos/search?query=${encodeURIComponent(query)}&per_page=8&orientation=landscape`;
+        const response = await fetch(url, { headers: { Authorization: apiKey }, signal: AbortSignal.timeout(12000) });
+        if (!response.ok) {
+            console.log(`  ⚠️ Pexels API: HTTP ${response.status}`);
+            return null;
+        }
+        const data = await response.json();
+        const videos = Array.isArray(data.videos) ? data.videos : [];
+        const candidates = videos.flatMap((video: any) => (video.video_files || [])
+            .filter((file: any) => file.link && file.file_type?.includes("mp4") && file.width >= 1280 && file.width <= 1920)
+            .map((file: any) => ({ file, page: video.url, photographer: video.user?.name || "" })));
+        candidates.sort((a: any, b: any) => (b.file.width || 0) - (a.file.width || 0));
+        const chosen = candidates[0];
+        if (!chosen) return null;
+        console.log("  🎞️ Найден лицензионный тематический видеоряд Pexels.");
+        return { mediaUrl: chosen.file.link, mediaType: "video", sourceName: "Pexels", sourceType: "stock", sourcePage: chosen.page, photographer: chosen.photographer, postKey: item.postKey, postDate: item.postDate };
+    } catch (error: any) {
+        console.log(`  ⚠️ Поиск видео Pexels недоступен: ${error.message}`);
+        return null;
+    }
+}
+
 function getMediaPacket(item: any, candidates: any[]): any[] {
     const packet: any[] = [];
     const seen = new Set<string>();
@@ -1117,9 +1148,8 @@ async function run(): Promise<boolean> {
 
             console.log("\nОбработка: " + item.title);
 
-            const mediaPacket = getMediaPacket(item, mixedCandidates);
+            let mediaPacket = getMediaPacket(item, mixedCandidates);
             const post = await formatNewsPost(item.title, item.desc, lastPublishedTag);
-
             if (!post.headline || !post.body || post.body.length < 30) { 
                 console.log(`❌ Пропуск: пустой или слишком короткий пост.`);
                 skippedNoMedia++; 
@@ -1143,6 +1173,12 @@ async function run(): Promise<boolean> {
                 console.log(`❌ Пропуск: важность ${finalImportance} < ${MIN_IMPORTANCE}.`);
                 skippedImportance++; 
                 continue; 
+            }
+
+            // Pexels вызывается только после редакторской, рекламной и пороговой фильтрации.
+            if (!mediaPacket.some((media: any) => media.mediaType === "video")) {
+                const stockVideo = await fetchPexelsVideo(item, post.headline || item.title);
+                if (stockVideo) mediaPacket = [stockVideo, ...mediaPacket].slice(0, MEDIA_PACKET_MAX);
             }
 
             let isTitleSimilar = false;
@@ -1196,6 +1232,8 @@ async function run(): Promise<boolean> {
             let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
             if (post.insight) postHtml += `📌 <b>Что это значит для вас:</b>\n${escapeHtml(post.insight)}\n\n`;
             postHtml += `⚡️ <b>ФАКТОР</b> | ${post.hashtag}`;
+            const pexelsClip = mediaPacket.find((media: any) => media.sourceType === "stock" && media.sourcePage);
+            if (pexelsClip) postHtml += `\n🎞️ Видеоряд: <a href="${pexelsClip.sourcePage}">Pexels${pexelsClip.photographer ? " — " + escapeHtml(pexelsClip.photographer) : ""}</a>`;
             
             if (post.disclaimer) {
                 if (post.is_fake) {
