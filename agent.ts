@@ -553,7 +553,7 @@ function resolveMediaUrl(raw: string, pageUrl: string): string {
 async function extractMediaFromUrl(url: string): Promise<{ video: string[], image: string[] }> {
     const res = { video: [] as string[], image: [] as string[] };
     if (!url) return res;
-    const fetchTargets = [url, \`https://api.allorigins.win/raw?url=\${encodeURIComponent(url)}\`];
+    const fetchTargets = [url, "https://api.allorigins.win/raw?url=" + encodeURIComponent(url)];
 
     for (const fetchUrl of fetchTargets) {
         try {
