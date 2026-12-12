@@ -1230,8 +1230,8 @@ async function run(): Promise<boolean> {
     dailyStats.military = Number(dailyStats.military || 0);
     dailyStats.urgent = Number(dailyStats.urgent || 0);
     console.log(`📊 Счётчик: обычные ${dailyStats.total}/${DAILY_POST_LIMIT}; военная тематика ${dailyStats.military}/${DAILY_MILITARY_LIMIT}; срочные ${dailyStats.urgent} (вне обычного лимита).`);
-    let skippedDup = 0, skippedImportance = 0, skippedNoMedia = 0, skippedLowImportance = 0;
-    let skippedPromo = 0, skippedCooldown = 0, skippedQuota = 0, published = 0;
+    let skippedDup = 0, skippedNoText = 0, skippedLowImportance = 0;
+    let skippedPromo = 0, skippedCooldown = 0, skippedQuota = 0, mediaUnavailable = 0, mediaDownloadFailures = 0, published = 0;
     const recentDescs: string[] = (await kv.get(["factor", "recent_descs"])).value || [];
     const recentTitles: string[] = (await kv.get(["factor", "recent_titles"])).value || [];
     const lastPublishedTag: string = (await kv.get(["factor", "last_tag"])).value || "";
@@ -1254,12 +1254,14 @@ async function run(): Promise<boolean> {
                 if (deferredReasons.length < 10) deferredReasons.push({ title: item.title, reason: "лимит военной тематики", priority: candidatePriority });
                 continue;
             }
-            if (processedInThisCycle.has(item.postKey)) { resolvedQueueKeys.add(item.postKey || item.title); skippedDup++; continue; }
-            processedInThisCycle.add(item.postKey);
+            const candidateKey = item.postKey || item.title;
+            if (processedInThisCycle.has(candidateKey)) { resolvedQueueKeys.add(candidateKey); skippedDup++; continue; }
+            processedInThisCycle.add(candidateKey);
 
             if (isGibberish(item.title) || isGibberish(item.desc)) { resolvedQueueKeys.add(item.postKey || item.title); skippedDup++; continue; }
             if (isObviousLowValueOrPromo(item.title, item.desc)) {
                 console.log("⏭️ Пропуск до ИИ: короткий мусор или явное самопродвижение.");
+                resolvedQueueKeys.add(candidateKey);
                 skippedPromo++;
                 continue;
             }
@@ -1305,7 +1307,7 @@ async function run(): Promise<boolean> {
                 console.log(`❌ Пропуск: ИИ не смог извлечь конкретный факт; результат сохранён от повторной оплаты.`);
                 await kv.set(["factor", "rejected", rejectHash], true, { expireIn: 12 * 60 * 60 * 1000 });
                 resolvedQueueKeys.add(item.postKey || item.title);
-                skippedNoMedia++;
+                skippedNoText++;
                 continue;
             }
             if (post.is_ad) {
@@ -1363,6 +1365,7 @@ async function run(): Promise<boolean> {
 
             post.disclaimer = finalDisclaimer;
 
+            if (mediaPacket.length === 0) mediaUnavailable++;
             const uploaded: Array<{ token: string; type: "image" | "video" }> = [];
             for (const media of mediaPacket) {
                 console.log(`  📥 Скачиваем ${media.mediaType}...`);
@@ -1377,6 +1380,7 @@ async function run(): Promise<boolean> {
             }
 
             if (uploaded.length === 0 && mediaPacket.length > 0) {
+                mediaDownloadFailures++;
                 console.log(`⚠️ Медиа не скачалось.`);
                 console.log("Публикуем текст без медиа: загрузка вложения не должна блокировать новость.");
             } else if (uploaded.length > 0) {
@@ -1444,7 +1448,7 @@ async function run(): Promise<boolean> {
         } catch (itemError) { console.error("Ошибка при обработке:", itemError); }
     }
     const pendingCount = await saveEditorialQueue();
-    console.log(`\nИтого: дубли ${skippedDup}; реклама/мусор ${skippedPromo}; низкая значимость ${skippedLowImportance}; кулдаун/отложено ${skippedCooldown}; суточные лимиты ${skippedQuota}; ошибка текста ${skippedNoMedia}; опубликовано ${published}; очередь ${pendingCount}.`);
+    console.log(`\nИтого: дубли ${skippedDup}; реклама/мусор ${skippedPromo}; низкая значимость ${skippedLowImportance}; кулдаун/отложено ${skippedCooldown}; суточные лимиты ${skippedQuota}; не удалось извлечь текст ${skippedNoText}; без медиаисточника ${mediaUnavailable}; ошибка загрузки медиа ${mediaDownloadFailures}; опубликовано ${published}; очередь ${pendingCount}.`);
     if (deferredReasons.length) {
         console.log("📌 Важные отложенные материалы (до 10):");
         for (const entry of deferredReasons.slice(0, 10)) console.log(`   [приоритет ${entry.priority}] ${entry.reason}: ${entry.title.slice(0, 110)}`);
