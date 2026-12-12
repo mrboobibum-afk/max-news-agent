@@ -595,28 +595,9 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                     ...post.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)
                 ].map(m => m[1]).filter(u => !isTrashUrl(u) && !u.includes("avatar") && !u.includes("userpic"));
 
+                // Видео из Telegram-каналов не скачиваем: права на чужие ролики и отсутствие чужих логотипов не подтверждены.
                 let videos: string[] = [];
-                
-                const postDirectVideos = [...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"']+\.mp4[^\s"']*/gi)].map(m => m[0]);
-                videos.push(...postDirectVideos);
 
-                if (post.includes("tgme_widget_message_video") && postKey) {
-                    try {
-                        const embedUrl = `https://t.me/${postKey}?embed=1&mode=tme`;
-                        const vRes = await fetch(embedUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(8000) });
-                        if (vRes.ok) {
-                            const vHtml = await vRes.text();
-                            const embedDirectLinks = [...vHtml.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"']+\.mp4[^\s"']*/gi)].map(m => m[0]);
-                            const tagVideoLinks = [
-                                ...vHtml.matchAll(/<video[^>]+src=["']([^"']+)["']/gi),
-                                ...vHtml.matchAll(/<source[^>]+src=["']([^"']+)["']/gi)
-                            ].map(m => m[1]);
-                            videos.push(...embedDirectLinks, ...tagVideoLinks);
-                        }
-                    } catch(e) {}
-                }
-                
-                videos = [...new Set(videos)];
 
                 if (videos.length > 0) {
                     console.log(`  🎬 Найдено видео в посте: ${videos.length} шт.`);
@@ -678,7 +659,7 @@ async function fetchRssFeeds(): Promise<any[]> {
 
                 if (link && uniqueImages.length === 0) {
                     const deepMedia = await extractMediaFromUrl(link);
-                    if (deepMedia.video.length > 0) uniqueVideos = deepMedia.video;
+                    // Видео с сайтов СМИ не переиспользуем; для видеоряда используем лицензированный Pexels API.
                     if (deepMedia.image.length > 0) uniqueImages = deepMedia.image;
                 }
 
@@ -1001,7 +982,324 @@ async function sendPostToMax(text: string, media: Array<{ token: string, type: "
     return false;
 }
 
+// Лицензированный видеоряд: Pexels API. Запрос не использует LLM и не расходует токены модели.
+function buildStockVideoQuery(text: string): string {
+    const rules: Array<[RegExp, string]> = [
+        [/пожар|возгоран|дым|взрыв|авари|спасател/, "firefighters emergency response"],
+        [/завод|фабрик|производств|промышлен|станок/, "industrial factory manufacturing"],
+        [/робот|искусственн.*интеллект|ии\b|нейросет|компьютер|чип|микросхем/, "technology robotics computer chip"],
+        [/самолет|авиац|аэропорт|вертолет/, "airplane airport aviation"],
+        [/поезд|железн.*дорог|метро|транспорт|автомобил|дорог/, "public transport city traffic"],
+        [/строитель|здан|недвижим|инфраструктур/, "construction city infrastructure"],
+        [/экономик|бизнес|компан|рынок|банк|финанс|торговл/, "business finance stock market"],
+        [/врач|больниц|медицин|здоров|лекарств/, "hospital medical healthcare"],
+        [/спорт|футбол|баскетбол|теннис|соревнован/, "sports stadium competition"],
+        [/космос|спутник|ракета|астроном/, "space satellite rocket"],
+        [/наводнен|шторм|ураган|погод|снегопад/, "storm flood extreme weather"],
+        [/лес|эколог|природ|животн|океан|море/, "nature wildlife ocean"],
+        [/выбор|парламент|правительств|министр|дипломат|саммит|президент/, "government parliament diplomacy"],
+        [/полици|суд|следств|задержан|преступлен/, "police courthouse investigation"]
+    ];
+    for (const [pattern, query] of rules) if (pattern.test(text)) return query;
+    return "";
+}
+
+async function fetchPexelsVideo(item: any, title: string): Promise<any | null> {
+    const apiKey = Deno.env.get("PEXELS_API_KEY");
+    if (!apiKey) return null;
+    const query = buildStockVideoQuery(title);
+    if (!query) return null;
+    try {
+        const url = `https://api.pexels.com/v1/videos/search?query=${encodeURIComponent(query)}&per_page=8&orientation=landscape`;
+        const response = await fetch(url, { headers: { Authorization: apiKey }, signal: AbortSignal.timeout(12000) });
+        if (!response.ok) {
+            console.log(`  ⚠️ Pexels API: HTTP ${response.status}`);
+            return null;
+        }
+        const data = await response.json();
+        const videos = Array.isArray(data.videos) ? data.videos : [];
+        const candidates = videos.flatMap((video: any) => (video.video_files || [])
+            .filter((file: any) => file.link && file.file_type?.includes("mp4") && file.width >= 1280 && file.width <= 1920)
+            .map((file: any) => ({ file, page: video.url, photographer: video.user?.name || "" })));
+        candidates.sort((a: any, b: any) => (b.file.width || 0) - (a.file.width || 0));
+        const chosen = candidates[0];
+        if (!chosen) return null;
+        console.log("  🎞️ Найден лицензионный тематический видеоряд Pexels.");
+        return { mediaUrl: chosen.file.link, mediaType: "video", sourceName: "Pexels", sourceType: "stock", sourcePage: chosen.page, photographer: chosen.photographer, postKey: item.postKey, postDate: item.postDate };
+    } catch (error: any) {
+        console.log(`  ⚠️ Поиск видео Pexels недоступен: ${error.message}`);
+        return null;
+    }
+}
+
 function getMediaPacket(item: any, candidates: any[]): any[] {
+    const packet: any[] = [];
+    const seen = new Set<string>();
+    if (!item.postKey) return [];
+    const samePost = candidates.filter(c => c.postKey === item.postKey);
+    
+    const vids = samePost.filter(c => c.mediaType === "video");
+    const imgs = samePost.filter(c => c.mediaType === "image");
+    const ordered = [...vids, ...imgs];
+
+    for (const c of ordered) {
+        if (!c.mediaUrl || isTrashUrl(c.mediaUrl)) continue;
+        if (seen.has(c.mediaUrl)) continue;
+        seen.add(c.mediaUrl);
+        packet.push(c);
+        if (packet.length >= MEDIA_PACKET_MAX) break;
+    }
+    return packet;
+}
+
+async function commitStateToGit() {
+    try {
+        const runGit = async (args: string[]) => { const p = new Deno.Command("git", { args, stdout: "piped", stderr: "piped" }); return await p.output(); };
+        await runGit(["add", ".factor-state.json"]);
+        const diff = await runGit(["diff", "--cached", "--quiet"]);
+        if (diff.success) return; 
+
+        await runGit(["config", "user.name", "github-actions[bot]"]);
+        await runGit(["config", "user.email", "github-actions[bot]@users.noreply.github.com"]);
+        await runGit(["commit", "-m", "Update state [skip ci]", "--no-verify"]);
+        
+        const pull = await runGit(["pull", "--rebase", "origin", "main"]);
+        if (!pull.success) console.error("Git pull failed:", new TextDecoder().decode(pull.stderr));
+        
+        const push = await runGit(["push", "origin", "main"]);
+        if (!push.success) console.error("Git push failed:", new TextDecoder().decode(push.stderr));
+        else console.log("💾 Прогресс сохранен в GitHub");
+    } catch (e) { console.error("Ошибка коммита:", e); }
+}
+
+async function run(): Promise<boolean> {
+    console.log("=== ФАКТОР v220: Запуск (Direct Style) ===");
+    
+    const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
+    const timeSinceLastPost = Date.now() - lastPostTime;
+    const isCooldownActive = timeSinceLastPost < POST_COOLDOWN_MS;
+
+    if (isCooldownActive) {
+        const waitMin = Math.round((POST_COOLDOWN_MS - timeSinceLastPost) / 60000);
+        console.log(`⏳ Замок активен. Ждем ${waitMin} мин. Но ищем экстренные новости...`);
+    }
+
+    try {
+        const stat = await kv.cleanup();
+        console.log(`Очистка state: оставлено ${stat.kept}`);
+    } catch (e) { }
+
+    const tgCandidates = await fetchTelegramLiveFeed();
+    const rssCandidates = await fetchRssFeeds();
+    console.log(`Кандидатов: TG ${tgCandidates.length}, RSS ${rssCandidates.length}`);
+
+    tgCandidates.sort((a, b) => b.postDate - a.postDate);
+    rssCandidates.sort((a, b) => b.postDate - a.postDate);
+    
+    const mixedCandidates: any[] = [];
+    const maxLen = Math.max(tgCandidates.length, rssCandidates.length);
+    for (let i = 0; i < maxLen; i++) {
+        if (i < tgCandidates.length) mixedCandidates.push(tgCandidates[i]);
+        if (i < rssCandidates.length) mixedCandidates.push(rssCandidates[i]);
+    }
+
+    const seenPostKeys = new Set<string>();
+    const uniqueCandidates: any[] = [];
+    for (const c of mixedCandidates) {
+        const key = c.postKey || c.title;
+        if (seenPostKeys.has(key)) continue;
+        seenPostKeys.add(key);
+        uniqueCandidates.push(c);
+    }
+
+    uniqueCandidates.sort((a, b) => {
+        const aMediaScore = a.mediaType === "video" ? 2 : (a.mediaType === "image" ? 1 : 0);
+        const bMediaScore = b.mediaType === "video" ? 2 : (b.mediaType === "image" ? 1 : 0);
+        const aScore = aMediaScore + (a.sourceType === "tg" ? 1 : 0); 
+        const bScore = bMediaScore + (b.sourceType === "tg" ? 1 : 0);
+        
+        if (aScore !== bScore) return bScore - aScore;
+        return b.postDate - a.postDate;
+    });
+
+    const topCandidates = uniqueCandidates.slice(0, 25);
+    let skippedDup = 0, skippedImportance = 0, skippedNoMedia = 0, published = 0;
+    const recentDescs: string[] = (await kv.get(["factor", "recent_descs"])).value || [];
+    const recentTitles: string[] = (await kv.get(["factor", "recent_titles"])).value || [];
+    const lastPublishedTag: string = (await kv.get(["factor", "last_tag"])).value || "";
+
+    const processedInThisCycle = new Set<string>();
+
+    for (const item of topCandidates) {
+        try {
+            if (processedInThisCycle.has(item.postKey)) { skippedDup++; continue; }
+            processedInThisCycle.add(item.postKey);
+
+            if (isGibberish(item.title) || isGibberish(item.desc)) { skippedDup++; continue; }
+            const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(item.title)))).map(b => b.toString(16).padStart(2, "0")).join("");
+            if ((await kv.get(["factor", "pub", hash])).value) { skippedDup++; continue; }
+            if (await isDuplicate(item.title, item.desc)) { skippedDup++; continue; }
+            const contentHash = await getContentHash(item.desc);
+            if (contentHash && (await kv.get(["factor", "content", contentHash])).value) { skippedDup++; continue; }
+
+            let isSimilarFound = false;
+            for (const pastDesc of recentDescs) { if (isSimilar(item.desc, pastDesc)) { isSimilarFound = true; break; } }
+            if (isSimilarFound) { skippedDup++; continue; }
+
+            const isBreaking = /(?:бунт|восстание|переворот|концлагерь|массов.*беспорядк|бомбят|бомбежка|прилет|пво|сбили.*над москвой|атака.*на москву|теракт|подстанц|удар|обстрел|поражен|погиб|разрушен|всу|вс\s+рф|минобороны|фронт|сожгли|пожар|чп|убийство|убит|суд|уголовное|путин|кремль|взорвался|взорвалась|погибли|выросло)/i.test(item.desc);
+            
+            if (!isBreaking && isCooldownActive) {
+                console.log(`❌ Пропуск (кулдаун): ${item.title.slice(0, 50)}...`);
+                skippedImportance++;
+                continue;
+            }
+
+            console.log("\nОбработка: " + item.title);
+
+            let mediaPacket = getMediaPacket(item, mixedCandidates);
+            const post = await formatNewsPost(item.title, item.desc, lastPublishedTag);
+
+            if (!post.headline || !post.body || post.body.length < 30) { 
+                console.log(`❌ Пропуск: пустой или слишком короткий пост.`);
+                skippedNoMedia++; 
+                continue; 
+            }
+            if (post.is_ad) { skippedImportance++; continue; }
+
+            let finalImportance = post.importance;
+            if (isBreaking) {
+                finalImportance = 10;
+                console.log("🔥 ЭПИЧЕСКАЯ НОВОСТЬ (Важность 10). Игнорируем задержки!");
+            }
+
+            if (mediaPacket.length === 0 && finalImportance < 6) {
+                console.log(`❌ Пропуск: нет медиа, важность ${finalImportance} < 6.`);
+                skippedNoMedia++;
+                continue;
+            }
+
+            if (finalImportance < MIN_IMPORTANCE) { 
+                console.log(`❌ Пропуск: важность ${finalImportance} < ${MIN_IMPORTANCE}.`);
+                skippedImportance++; 
+                continue; 
+            }
+
+            // Pexels вызывается только после редакторской, рекламной и пороговой фильтрации.
+            if (!mediaPacket.some((media: any) => media.mediaType === "video")) {
+                const stockVideo = await fetchPexelsVideo(item, post.headline || item.title);
+                if (stockVideo) mediaPacket = [stockVideo, ...mediaPacket].slice(0, MEDIA_PACKET_MAX);
+            }
+
+            let isTitleSimilar = false;
+            for (const pastTitle of recentTitles) { if (isSimilar(post.headline, pastTitle)) { isTitleSimilar = true; break; } }
+            if (isTitleSimilar) { skippedDup++; continue; }
+
+            const textHash = await getTextHash(post.body);
+            if ((await kv.get(["factor", "texthash", textHash])).value) { skippedDup++; continue; }
+
+            // Проверяем исходник и готовый текст: ИИ мог сократить упоминание лица/организации.
+            // Юридическую маркировку определяет детерминированный список, не ответ модели.
+            const legalCheckText = (item.title + " " + item.desc + " " + post.headline + " " + post.body + " " + post.insight).toLowerCase();
+            let finalDisclaimer = "";
+
+            if (BANNED_ORGS_REGEX.test(legalCheckText)) {
+                finalDisclaimer = BANNED_ORG_DISCLAIMER;
+            }
+            if (I_AGENTS_REGEX.test(legalCheckText)) {
+                finalDisclaimer = finalDisclaimer ? `${finalDisclaimer}\n${I_AGENT_DISCLAIMER}` : I_AGENT_DISCLAIMER;
+            }
+            if (post.is_fake) {
+                finalDisclaimer = finalDisclaimer ? `${finalDisclaimer}\n${FAKE_NEWS_DISCLAIMER}` : FAKE_NEWS_DISCLAIMER;
+            }
+
+            post.disclaimer = finalDisclaimer;
+
+            const uploaded: Array<{ token: string; type: "image" | "video" }> = [];
+            for (const media of mediaPacket) {
+                console.log(`  📥 Скачиваем ${media.mediaType}...`);
+                let mediaBytes = await downloadBuffer(media.mediaUrl, media.mediaType === "video");
+                if (!mediaBytes) continue;
+                if (media.mediaType === "image") mediaBytes = await applyBrandOverlay(mediaBytes);
+                try {
+                    const token = await uploadToMax(mediaBytes, media.mediaType);
+                    if (token) uploaded.push({ token, type: media.mediaType });
+                } catch (e) { }
+                if (uploaded.length >= MEDIA_PACKET_MAX) break;
+            }
+
+            if (uploaded.length === 0 && mediaPacket.length > 0) {
+                console.log(`⚠️ Медиа не скачалось.`);
+                if (finalImportance < 7) {
+                    console.log(`❌ Пропуск: медиа не скачалось, а важность ${finalImportance} < 7.`);
+                    skippedNoMedia++;
+                    continue;
+                } else {
+                    console.log(`Публикуем без медиа (важность ${finalImportance} >= 7).`);
+                }
+            } else if (uploaded.length > 0) {
+                console.log(`✅ Успешно загружено медиа: ${uploaded.length}`);
+            }
+
+            let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
+            if (post.insight) postHtml += `📌 <b>Что это значит для вас:</b>\n${escapeHtml(post.insight)}\n\n`;
+            postHtml += `⚡️ <b>ФАКТОР</b> | ${post.hashtag}`;
+            const pexelsClip = mediaPacket.find((media: any) => media.sourceType === "stock" && media.sourcePage);
+            if (pexelsClip) postHtml += `\n🎞️ Видеоряд: <a href="${pexelsClip.sourcePage}">Pexels${pexelsClip.photographer ? " — " + escapeHtml(pexelsClip.photographer) : ""}</a>`;
+            
+            if (post.disclaimer) {
+                if (post.is_fake) {
+                    postHtml += `\n\n${post.disclaimer}`;
+                } else {
+                    postHtml += `\n\n${escapeHtml(post.disclaimer)}`;
+                }
+            }
+
+            const sent = await sendPostToMax(postHtml, uploaded);
+            if (sent) {
+                console.log("🔥 ОПУБЛИКОВАНО: " + post.headline);
+                published++;
+                
+                await kv.set(["factor", "last_post_time"], Date.now());
+                await kv.set(["factor", "last_tag"], post.hashtag);
+                
+                await kv.set(["factor", "pub", hash], true, { expireIn: HISTORY_TTL_MS });
+                await kv.set(["factor", "topic", hash], { title: item.title, roots: getRoots(item.title) }, { expireIn: HISTORY_TTL_MS });
+                await kv.set(["factor", "texthash", textHash], true, { expireIn: HISTORY_TTL_MS });
+                if (contentHash) await kv.set(["factor", "content", contentHash], true, { expireIn: HISTORY_TTL_MS });
+
+                recentDescs.push(item.desc); if (recentDescs.length > RECENT_HISTORY_LIMIT) recentDescs.shift();
+                await kv.set(["factor", "recent_descs"], recentDescs, { expireIn: HISTORY_TTL_MS });
+                recentTitles.push(post.headline); if (recentTitles.length > RECENT_HISTORY_LIMIT) recentTitles.shift();
+                await kv.set(["factor", "recent_titles"], recentTitles, { expireIn: HISTORY_TTL_MS });
+
+                await commitStateToGit();
+                return true; 
+            } else {
+                console.log(`❌ Не удалось отправить пост в MAX. Пропускаем.`);
+            }
+        } catch (itemError) { console.error("Ошибка при обработке:", itemError); }
+    }
+    console.log(`\nИтого: дублей ${skippedDup}, неважных ${skippedImportance}, без медиа ${skippedNoMedia}, опубликовано ${published}`);
+    return false;
+}
+
+const startTime = Date.now();
+while (Date.now() - startTime < MAX_RUNTIME_MS) {
+    let posted = false;
+    try { posted = await run(); } catch (globalError) { console.error("🚨 ГЛОБАЛЬНАЯ ОШИБКА:", globalError); }
+    if (posted) {
+        console.log(`\n😴 Ждем 7 минут...`);
+        await new Promise(r => setTimeout(r, LOOP_SLEEP_MIN_MS));
+    } else {
+        const sleepMs = LOOP_SLEEP_MIN_MS + Math.random() * (LOOP_SLEEP_MAX_MS - LOOP_SLEEP_MIN_MS);
+        console.log(`\n💤 Новых новостей нет. Ожидание ${Math.round(sleepMs / 60000)} мин...`);
+        await new Promise(r => setTimeout(r, sleepMs));
+    }
+}
+await commitStateToGit();
+console.log("=== Время истекло. ===");
+Deno.exit(0);
+
     const packet: any[] = [];
     const seen = new Set<string>();
     if (!item.postKey) return [];
