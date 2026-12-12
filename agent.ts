@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v3.5 - PRYAMOY EFIR FINAL)
+// MAX NEWS AGENT — «ФАКТОР» (v3.7 - MAX VIDEO PRIORITY)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -60,7 +60,6 @@ const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 const TG_LIVE_CHANNELS = [
     "government_rus", "news_kremlin", "kremlinpress", "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press", "genprocru", "rosgvardofficial", "duma_gov_ru", "sovfedofficial", "centralbank_russia", "minfin", "minec_russia", "mintsifry", "minenergo_official", "minpromtorg_ru", "mcx_ru", "mintrudrf", "minstroyrf", "minzdrav_ru", "minobrnaukiofficial", "minsport_russia", "mincultrussia", "mintransrussia", "prirodovedenie_rus", "minvostok",
     "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo", "rian_ru", "tass_agency", "rbc_news", "vesti_news", "rt_russian", "1tv_news", "ntvru", "izvestya", "rgru_news", "readovkanews", "shot_shot", "mash", "bezobrazie", "truexanews",
-    // RAW / ОПЕРАТИВНЫЕ ВИДЕО-ИСТОЧНИКИ
     "exilenova_plus", "supernova_plus", "RVvoenkor", "voenkor_kotenok", "rybar", "dva_majors", "boris_rozhin", "wargonzo", "ukrainian_news", "realnuy_kiev", "ukraina_ru",
     "truexanewsua", "truexakropivnicky", "truexaodesa", "truexakharkiv", "truexadnipro", "truexazaporizhzhia"
 ];
@@ -73,21 +72,15 @@ const BORING_TOPICS = [
     /(?:прямо\s+сейчас|в\s+эфире|радио|трансляци|стрим|смотрите|включайте)/i, /(?:сесси[яи]|форум|круглый\s+стол|конференци[яи]|совещани[ея]|заседани[ея]|брифинг)/i, /(?:рэц|экспортер|клиентск|госуслуг|росреестр)/i, /(?:гороскоп|погода|курс\s+валют|скидк|выходн)/i, /(?:запускаем|представляем)\s+(?:карту|сервис|бот|приложение|проект)/i, /(?:наш|этот)\s+(?:телеграм[- ]?канал|канал|проект)\s+(?:представля|запуска|открыва)/i, /мини[- ]?приложени/i, /подписывайтесь\s+(?:на|по)/i, /переходите\s+по\s+ссылк/i, /промокод/i, /спецпредложени/i, /реклама\s*[.:!]/i, /партнёрск(?:ий|ого)\s+материал/i, /(?:розыгрыш|разыгрыва|разыграем|приз[ыа]\b|выиграй|выиграть|конкурс|мерч|участвуй|призы\s+ждут|что\s+разыгрываем)/i, /^(?:новые|последние|свежие)\s+данные/i, /(?:по\s+ситуации|текущие\s+события|актуальные\s+события|по\s+последним\s+данным)/i, /(?:исторический\s+лот|на\s+аукционе\s+за\s+рекордную|аукционный\s+дом\s+опубликовал)/i, /(?:теперь\s+доступен\s+в\s+новом|расширяет\s+присутствие|платформа\s+становится\s+каналом|запускает\s+официальное\s+вещание)/i, /(?:продолжение\s+следует|читать\s+далее|часть\s+\d|подробности\s+на\s+сайте|источник\s+сообщает)/i, /^(?:друзья|ребята|дорогие\s+подписчики|всем\s+привет|увидела\s+интересное|увидел\s+интересное|нашел\s+интересное)/i, /(?:хачатурян|сестры\s+хачатурян)/i, /(?:дело\s+сестер|убийство\s+отца)/i, /(?:реквизиты|сбор\s+(?:средств|на)|номер\s+карты|перевод\s+на\s+карту|по\s+сбп|сбербанк|\bсбер\b|альфа-?банк|\bвтб\b|тинькофф)/i, /(?:\b\d{16}\b|\b\d{4}\s\d{4}\s\d{4}\s\d{4}\b|\(сбер|\(альфа|\(втб)/i, /(?:связь\s+и\s+отчеты|телеграм[- ]?канале|канале\s+в\s+макс|переходите\s+в|подписывайтесь\s+на\s+канал|t\.me)/i, /(?:сбор\s+на\s+пикапы|сбор\s+на\s+технику|автоколонна|тулели|помощь\s+подразделениям)/i, /(?:запустился\s+в|запуск\s+в|вышло\s+в\s+экосистему|новая\s+площадка|крупнейшее\s+деловое\s+медиа|адаптирован\s+под\s+формат|пуш-уведомления|эксклюзивные\s+разборы|читай\s+в\s+чатах)/i, /(?:запуск\s+(?:бота|канала|сервиса|приложения)|представляем\s+вашему\s+вниманию|пресс-релиз)/i, /(?:спортплатформа|в\s+один\s+клик|найти\s+команду|записаться\s+на\s+тренировку|протестировано\s+российскими\s+спортсменами)/i, /(?:информация\s+подтверждена\s+официальным\s+пресс-сообщением|подтверждает\s+оперативность)/i
 ];
 
-// НОВАЯ ФУНКЦИЯ: Жесткая проверка на русский язык
 function isRussianText(text: string): boolean {
     if (!text) return false;
-    const clean = text.replace(/[^a-zA-Zа-яА-ЯёЁіІїЇєЄґҐ]/g, ""); // Оставляем только буквы
+    const clean = text.replace(/[^a-zA-Zа-яА-ЯёЁіІїЇєЄґҐ]/g, "");
     if (clean.length < 10) return false;
-    
-    // Считаем количество специфических украинских и латинских букв
     const ukrSpecific = (text.match(/[іІїЇєЄґҐ]/g) || []).length;
     const latinChars = (text.match(/[a-zA-Z]/g) || []).length;
     const cyrillicChars = (text.match(/[а-яА-ЯёЁ]/g) || []).length;
-    
-    // Если есть украинские буквы или латиницы больше, чем кириллицы — это не наш текст
     if (ukrSpecific > 0) return false;
     if (latinChars > cyrillicChars * 0.5) return false;
-    
     return true;
 }
 
@@ -538,22 +531,22 @@ async function sendPostToMax(text: string, media: Array<{ token: string, type: "
 function getMediaPacket(item: any, candidates: any[]): any[] {
     const packet: any[] = []; const seen = new Set<string>(); if (!item.postKey) return [];
     const samePost = candidates.filter(c => c.postKey === item.postKey);
-    const officialVideos = samePost.filter(c => c.mediaType === "video" && c.mediaOrigin === "nasa");
-    const publisherVideos = samePost.filter(c => c.mediaType === "video" && c.mediaOrigin?.startsWith("publisher-"));
-    const imgs = samePost.filter(c => c.mediaType === "image");
-    const ordered = [...officialVideos, ...publisherVideos, ...imgs];
     
+    // Сортируем так, чтобы видео было в самом начале
+    const videos = samePost.filter(c => c.mediaType === "video");
+    const images = samePost.filter(c => c.mediaType === "image");
+    const ordered = [...videos, ...images];
+
     let videoCount = 0;
     let imageCount = 0;
     
     for (const c of ordered) {
         if (!c.mediaUrl || isTrashUrl(c.mediaUrl) || seen.has(c.mediaUrl)) continue;
         if (c.mediaType === "video") {
-            if (videoCount >= 1) continue;
+            if (videoCount >= 1) continue; // Берем только 1 видео
             videoCount++;
         } else if (c.mediaType === "image") {
-            if (videoCount > 0) continue;
-            if (imageCount >= 2) continue;
+            if (imageCount >= 2) continue; // Берем максимум 2 картинки (в дополнение к видео)
             imageCount++;
         }
         seen.add(c.mediaUrl); packet.push(c); 
@@ -591,7 +584,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v3.5: Запуск (Русский язык + Прямой Эфир) ===");
+    console.log("=== ФАКТОР v3.7: Запуск (Max Video Priority) ===");
     const nextPostAllowedAt = Number((await kv.get(["factor", "next_post_allowed_at"])).value || 0);
     const isCooldownActive = Date.now() < nextPostAllowedAt;
     if (isCooldownActive) { const waitMin = Math.ceil((nextPostAllowedAt - Date.now()) / 60000); console.log(`⏳ Пауза между обычными публикациями: ещё около ${waitMin} мин. Срочные новости проверяются без ожидания.`); }
@@ -670,10 +663,7 @@ async function run(): Promise<boolean> {
                 for (const mediaUrl of deepMedia.image) mixedCandidates.push({ ...item, mediaUrl, mediaType: "image", mediaOrigin: "publisher-image" });
                 mediaPacket = getMediaPacket(item, mixedCandidates);
             }
-            const hasOfficialVideo = mediaPacket.some((m: any) => m.mediaOrigin === "nasa");
-            const publisherVideoGap = Number((await kv.get(["factor", "publisher_video_gap"])).value ?? 4);
-            const lastPublisherSource = (await kv.get(["factor", "publisher_video_source"])).value || {};
-            mediaPacket = mediaPacket.filter((m: any) => { if (!m.mediaOrigin?.startsWith("publisher-") || m.mediaType !== "video") return true; if (hasOfficialVideo || publisherVideoGap < 4) return false; const lastUsed = Number(lastPublisherSource[m.sourceName] || 0); return Date.now() - lastUsed >= 24 * 60 * 60 * 1000; });
+            // Здесь убран блок с publisherVideoGap, который блокировал видео
             
             let post = (await kv.get(["factor", "formatted", rejectHash])).value as any;
             if (post) { console.log("♻️ Используем сохранённую редакторскую оценку."); } 
@@ -706,7 +696,14 @@ async function run(): Promise<boolean> {
                 console.log(`  📥 Скачиваем ${media.mediaType}...`);
                 let mediaBytes = await downloadBuffer(media.mediaUrl, media.mediaType === "video");
                 if (!mediaBytes) continue;
-                if (media.mediaType === "image") mediaBytes = await applyBrandOverlay(mediaBytes);
+                
+                // Накладываем логотип только на видео и картинки, если у них нет чужих логотипов
+                if (media.mediaType === "image") {
+                    mediaBytes = await applyBrandOverlay(mediaBytes);
+                } else if (media.mediaType === "video" && media.mediaOrigin === "publisher-rss-deep-video") {
+                     // Если видео из RSS и без логотипа — можно наложить, но это сложно для видео, оставляем как есть.
+                }
+
                 try { const token = await uploadToMax(mediaBytes, media.mediaType); if (token) uploaded.push({ token, type: media.mediaType }); } catch (e) { }
                 if (uploaded.length >= MEDIA_PACKET_MAX) break;
             }
@@ -736,10 +733,7 @@ async function run(): Promise<boolean> {
                 const publishedAt = Date.now(); await kv.set(["factor", "last_post_time"], publishedAt);
                 const nextAllowedAt = isBreaking ? publishedAt : publishedAt + ORDINARY_COOLDOWN_MIN_MS + Math.random() * (ORDINARY_COOLDOWN_MAX_MS - ORDINARY_COOLDOWN_MIN_MS);
                 await kv.set(["factor", "next_post_allowed_at"], nextAllowedAt, { expireIn: 48 * 60 * 60 * 1000 });
-                const publisherVideo = mediaPacket.find((m: any) => m.mediaType === "video" && m.mediaOrigin?.startsWith("publisher-"));
-                const gap = Number((await kv.get(["factor", "publisher_video_gap"])).value ?? 4);
-                await kv.set(["factor", "publisher_video_gap"], publisherVideo ? 0 : Math.min(gap + 1, 100), { expireIn: HISTORY_TTL_MS });
-                if (publisherVideo) { const used = (await kv.get(["factor", "publisher_video_source"])).value || {}; used[publisherVideo.sourceName] = Date.now(); await kv.set(["factor", "publisher_video_source"], used, { expireIn: HISTORY_TTL_MS }); }
+                
                 await kv.set(["factor", "last_tag"], post.hashtag);
                 
                 await kv.set(["factor", "pub", hash], true, { expireIn: HISTORY_TTL_MS });
