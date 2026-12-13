@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v8.0 - PREMIUM CONTEXT + ANTI-DUP)
+// MAX NEWS AGENT — «ФАКТОР» (v8.1 - STRICT CONTEXT)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -976,7 +976,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v8.0: Запуск (Premium Context) ===");
+    console.log("=== ФАКТОР v8.1: Запуск (Strict Context) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
