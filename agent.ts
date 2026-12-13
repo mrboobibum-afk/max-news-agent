@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v7.5 - FIXED RUN)
+// MAX NEWS AGENT — «ФАКТОР» (v8.0 - PREMIUM CONTEXT + ANTI-DUP)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -302,6 +302,7 @@ function isSimilar(text1: string, text2: string): boolean {
     return similarity > SIMILARITY_THRESHOLD;
 }
 
+// УМНАЯ ПРОВЕРКА НА ДУБЛИ (по сути, а не только по словам)
 async function isDuplicate(title: string, desc?: string): Promise<boolean> {
     const titleRoots = getRoots(title);
     const allRoots = [...new Set([...titleRoots, ...(desc ? getRoots(desc) : [])])];
@@ -700,7 +701,7 @@ async function formatNewsPost(title: string, desc: string, lastTag: string): Pro
 ${cleanDesc}
 
 ПРАВИЛА:
-1. is_absurd — true ТОЛЬКО при полном бреде, сборе денег/реквизитах, явной рекламе, ИЛИ если в исходнике нет конкретного события (кто, что, где, когда). Не выдумывай новость из воздуха. Если исходник — просто упоминание канала или общие слова, верни is_absurd: true.
+1. is_absurd — true ТОЛЬКО при полном бреде, сборе денег/реквизитах, явной рекламе. Не считай новость мусором из-за краткости или локальности. Если в исходнике нет конкретного события (кто, что, где, когда) — попытайся найти его, но если это просто набор слов — верни true.
 2. is_fake — true только при явных признаках опровержения.
 3. headline — точный, деловой заголовок до 9 слов, допускается один эмодзи (⚡️, 📍, 📊, 💰, 🌍, ⚠️, 🚨). Без многоточий.
 4. body — новостная публикация. ОБЯЗАТЕЛЬНО отвечай на вопросы: Кто? Что? Где? Когда? (например: «В Москве на Ленинградском шоссе...», «В ночь на 14 декабря жители Земли смогут увидеть...»). Если в исходнике нет места или времени, используй общие формулировки («в мире», «на планете»). Если событие неясно из текста, но есть на видео (огонь, дым), напиши «Появилось видео с места событий в [Страна/Город]». Не пиши просто «120 метеоров», пиши «Жители Земли смогут увидеть до 120 метеоров в час в ночь на 14 декабря».
@@ -975,7 +976,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v7.5: Запуск (Fixed Run) ===");
+    console.log("=== ФАКТОР v8.0: Запуск (Premium Context) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
