@@ -6,8 +6,8 @@
         "factor",
         "next_post_allowed_at"
       ],
-      "value": 1797120653961.879,
-      "expiresAt": 1797291908685
+      "value": 1797122609929.818,
+      "expiresAt": 1797293745917
     },
     "[\"factor\",\"daily_stats\"]": {
       "key": [
@@ -16,11 +16,11 @@
       ],
       "value": {
         "date": "2026-12-13",
-        "total": 20,
-        "military": 8,
+        "total": 21,
+        "military": 9,
         "urgent": 2
       },
-      "expiresAt": 1797291908680
+      "expiresAt": 1797293745912
     },
     "[\"factor\",\"recent_titles\"]": {
       "key": [
@@ -28,7 +28,6 @@
         "recent_titles"
       ],
       "value": [
-        "⚡️ Давление демократов на Трампа по Ирану не сработало",
         "📍 Врачи выявили факторы риска на акции здоровья",
         "📍 12 декабря — День Конституции России",
         "⚡️ Nvidia переходит от продажи чипов к аренде серверов",
@@ -47,9 +46,10 @@
         "⚡️ Эксперт заявил о падении обороноспособности ВСУ",
         "⚡️ Российские войска охватывают украинских военных в Запорожской области",
         "⚡️ Темпы набора в ВСУ резко упали",
-        "⚠️ КНДР пригрозила Японии ударами по военным объектам"
+        "⚠️ КНДР пригрозила Японии ударами по военным объектам",
+        "⚡️ РТК устанавливает противодроновые модули на маршрутах военной техники"
       ],
-      "expiresAt": 1797205508697
+      "expiresAt": 1797207345933
     },
     "[\"factor\",\"recent_descs\"]": {
       "key": [
@@ -57,7 +57,6 @@
         "recent_descs"
       ],
       "value": [
-        "Трамп зафиксировал свою тактическую победу, приняв бюджет США в желаемой форме. Демократы пытались шантажировать его прекращением финансирования войны против Ирана, но на данном этапе у них это не прокатило. Этим уже займутся после января. Дем.партия хочет зафиксировать поражение Трампа в войне с Ираном, чтобы использовать это поражение по полной во внутренней политике",
         "🏥 в Ростовской области более 300 человек прошли профилактические обследования в рамках акции «Ночь здоровья»\nВ городской поликлинике № 16 прошел интерактивный квест «Ночь здоровья: собери свой ресурс».\nУчастники смогли пройти ЭКГ и флюорографию, определить уровень угарного газа в выдыхаемом воздухе с помощью смокелайзера, узнать состав своего тела, сдать кровь на глюкозу и холестерин, проверить зрение и даже попробовать йогу.\nПрограмма также включала мастер-классы по управлению стрессом, школу здорового образа жизни и вакцинацию.\n❤️ В ходе акции врачи выявляли факторы риска и определили, кому необходимо продолжить обследование. Участники, которым требуется дополнительное внимание, записаны к специалистам и взяты под диспансерное наблюдение.\n💬 Получить MAXимум пользы для здоровья\n ВПриоритете",
         "🇷🇺 С праздником!\n12 декабря – день Конституции России, основного закона нашей страны, который закрепляет права и свободы граждан, определяет основы государственного устройства и служит фундаментом для развития России.\nНасколько хорошо вы знаете ее историю?\n👉 Проверьте себя в нашем опросе в MAX .\n Интерактив  Поздравляет",
         "Nvidia пересматривает модель дистрибуции AI-инфраструктуры, переходя от прямой продажи чипов к аренде полноценных серверов для ряда региональных облачных провайдеров. Новая схема, которая начнет действовать с платформой Vera Rubin, предполагает, что компания сохраняет право собственности на оборудование на протяжении всего жизненного цикла системы.\nИзменение контроля над оборудованием\nОсновным operational consequence этой смены модели становится жесткий контроль за движением ресурсов. Поскольку облачный провайдер перестает быть владельцем сервера, исключается возможность несанкционированной перепродажи мощностей. Инструментарий контроля включает регулярные инспекции, техническую верификацию ID графических процессоров и обязательное раскрытие конечных пользователей для получения экспортных лицензий.\nЭкономические и системные риски\nСмещение модели с продажи на аренду переносит финансовое бремя на Nvidia: компания теперь берет на себя амортизацию, техническое обслуживание и риски дефолта клиентов. Специфика ежегодного цикла обновления флагманских чипов создает внутренний конфликт в архитектуре активов — выход новых поколений GPU будет ускорять обесценивание собственного парка серверов, находящихся в аренде",
@@ -76,9 +75,10 @@
         "Обороноспособность ВСУ падает, в то время как ВС РФ наращивает темпы наступления, заявил военный эксперт",
         "Российские войска также берут в охват украинских военнослужащих на территории Запорожской области, отметил военный эксперт",
         "Мобилизация на Украине провалилась, заявил секретарь комитета Рады по нацбезопасности и обороне Костенко.\nРаньше набирали около 32 тысяч человек в месяц, а сейчас темпы набора упали, отметил он, не уточнив точного числа рекрутов. И это создает большие проблемы для ВСУ",
-        "КНДР выступила с предупреждением о том, что японские военные объекты, на которых размещены новые средства поражения большой дальности, станут целями для ее стратегического оружия, сообщает северокорейское государственное информационное агентство ЦТАК"
+        "КНДР выступила с предупреждением о том, что японские военные объекты, на которых размещены новые средства поражения большой дальности, станут целями для ее стратегического оружия, сообщает северокорейское государственное информационное агентство ЦТАК",
+        "На выставке «Интерполитех‑2026» показали робототехнический комплекс (РТК) с модулем для инженерных работ.\nРТК применяют для установки каркасно‑модульных инженерных конструкций (КМИК) они защищают маршруты военной техники от БПЛА.\nВ состав КМИК входят противодроновая сеть, винтовые сваи и оголовники с тросовой фиксацией.\nКомплекс оснащён сменными модулями для бурения грунта и вкручивания свай. Его используют для инженерных (бурение, земляные работы, вывоз грунта) и логистических задач.\nОсновные характеристики:\n- масса 780 кг;\n-грузоподъёмность 700 кг;\n- запас хода 30 км (на бездорожье — 25 км);\n-габариты 1,51 × 1,96 × 0,97 м;\n- два электродвигателя по 5,5 к Вт;\n- дистанционное управление через выносную антенну.\n@battle technic"
       ],
-      "expiresAt": 1797205508696
+      "expiresAt": 1797207345931
     },
     "[\"factor\",\"content\",\"220ad7062585620c390a804d9faa3dcb7cf6dad2e2ab25e2ab44619978aefe44\"]": {
       "key": [
@@ -663,7 +663,7 @@
         "factor",
         "last_post_time"
       ],
-      "value": 1797119108683,
+      "value": 1797120945915,
       "expiresAt": null
     },
     "[\"factor\",\"last_tag\"]": {
@@ -671,7 +671,7 @@
         "factor",
         "last_tag"
       ],
-      "value": "#Мир",
+      "value": "#Технологии",
       "expiresAt": null
     },
     "[\"factor\",\"pub\",\"3c62c0d43719e3c4aa88770e638424c13946fac56d7a6207fe59147834de40d6\"]": {
@@ -738,19 +738,6 @@
         "editorial_queue"
       ],
       "value": [
-        {
-          "title": "На выставке «Интерполитех‑2026» показали робототехнический комплекс (РТК) с модулем для инженерных работ",
-          "desc": "На выставке «Интерполитех‑2026» показали робототехнический комплекс (РТК) с модулем для инженерных работ.\nРТК применяют для установки каркасно‑модульных инженерных конструкций (КМИК) они защищают маршруты военной техники от БПЛА.\nВ состав КМИК входят противодроновая сеть, винтовые сваи и оголовники с тросовой фиксацией.\nКомплекс оснащён сменными модулями для бурения грунта и вкручивания свай. Его используют для инженерных (бурение, земляные работы, вывоз грунта) и логистических задач.\nОсновные характеристики:\n- масса 780 кг;\n-грузоподъёмность 700 кг;\n- запас хода 30 км (на бездорожье — 25 км);\n-габариты 1,51 × 1,96 × 0,97 м;\n- два электродвигателя по 5,5 к Вт;\n- дистанционное управление через выносную антенну.\n@battle technic",
-          "mediaUrl": "https://cdn4.telesco.pe/file/CdnZIpqGdMimQGdBq4Pxr3p_COQP6dOaV4hBxzld0TQqTcYdfmBx9o1fowaxKe37BKLeD_jl96vU42DzYX5fOCS6I7XZw2OJJQv75bqPG4VbXJNPpfrxqdsgM29ac3caP3nQfDZbgaO8CfSpRLnIZpNoumIylYvwrqnhGS3L-peJBB8At2IdeQ5bSQyKF0xoVeIYtbQFQ5aSf6C_eP-IXfOnLTF7OfSqGyPYiWsvd7A8dLVGGh2Y1bSsEZ1mttG6RDqV2uKCOvA9m7PM-7E8NGspHa3iY6p4zV-qAuBiqrslK5nEzgMvp5LySyA8Y_Dfej09h05xigxsdNXJ8bjhqg.jpg",
-          "mediaType": "image",
-          "mediaOrigin": "publisher-image-boris_rozhin",
-          "sourcePage": "https://t.me/boris_rozhin/236761",
-          "sourceName": "boris_rozhin",
-          "sourceType": "tg",
-          "postKey": "boris_rozhin/236761",
-          "postDate": 1797112981000,
-          "queuedAt": 1797113315542
-        },
         {
           "title": "Японцы снова взялись за аэродинамику: Toyota Prius готовят к странному преображению в 2028 году",
           "desc": "Японский автогигант Toyota готовит масштабное обновление для пятого поколения своего флагманского гибрида Prius. Ожидается, что рестайлинговая версия выйдет на рынок в 2028 году. Несмотря на то, что нынешняя генерация модели дебютировала относительно недавно, в 2023 году, стратегия компании подразумевает постоянную оптимизацию эффективности, которая в случае с Prius традиционно опирается не только на двигатель, но и на физику движения.\nС точки зрения институциональной логики Toyota, Prius остается ключевым инструментом в переходный период к полной электрификации. Вместо радикальной смены платформы — в основе обновленной модели останется проверенная архитектура TNGA GA-C — инженеры сосредоточились на снижении трансакционных издержек самой системы: потерь энергии при движении на высоких скоростях.\nАэродинамика как основной ресурс экономии\nГлавным технологическим новшеством может стать работа с воздушными потоками. Согласно предварительным данным, Toyota планирует внедрить специализированные 17-дюймовые колесные диски с аэродинамическими закрылками. Это решение направлено на решение классической проблемы электрокаров и гибридов — резкого падения эффективности на трассе из-за сопротивления воздуха",
@@ -973,6 +960,17 @@
           "queuedAt": 1797115708403
         },
         {
+          "title": "«Глобализму конец»: Дмитриев отреагировал на слова Вэнса",
+          "desc": "Глава Российского фонда прямых инвестиций Кирилл Дмитриев в соцсети X о завершении эпохи глобализма",
+          "mediaUrl": null,
+          "mediaType": "none",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_ntzfkd",
+          "postDate": 1797120000000,
+          "queuedAt": 1797120294019
+        },
+        {
           "title": "На Камчатке для трех вулканов действуют коды авиационной опасности",
           "desc": "Извержение Шивелуча продолжается и сопровождается мощной парогазовой активностью",
           "mediaUrl": null,
@@ -1082,9 +1080,477 @@
           "postKey": "minobrnaukiofficial/22680",
           "postDate": 1797087644000,
           "queuedAt": 1797117739953
+        },
+        {
+          "title": "Заклевали врага 🦅\nДроноводы «Центра» отработали по живой силе и сбили вражеских «птиц» на Днепропетровском направлении",
+          "desc": "Заклевали врага 🦅\nДроноводы «Центра» отработали по живой силе и сбили вражеских «птиц» на Днепропетровском направлении",
+          "mediaUrl": "https://cdn4.telesco.pe/file/c7d29b4b47.mp4?token=S_yrQH9SsLqkURrBfMl8F0PQn8sEIgc1vtUSYwkvSXf398EkE2HXLtc7N0QTfP2zfL8fdruxCpukoks9iLAepSgyVMuCszz6lpqt69LVY_f5m5qC7b-tQEr8JLcDvEWfU_Wa6NESKt9G-LaEOKv_cF7-CR0EpkbphoARucb6az3WO6mkrR_fm0zbwhw6KAYeVU_Brn-JIzwbdSIk77uKDz7NtfGrGsCmWIUgC3pvlLur9EZnap9mhf5cLNGkfhGVcEtWm9nb8OGWbSPSdsNjkFZ2_JKTzfQVEB5-nCjImc_cDXTHUY2m1z271ahj2vTY-GAwx7v4LgysB5djT8w97Q",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-mod_russia",
+          "sourcePage": "https://t.me/mod_russia/69835",
+          "sourceName": "mod_russia",
+          "sourceType": "tg",
+          "postKey": "mod_russia/69835",
+          "postDate": 1797099066000,
+          "queuedAt": 1797119514822
+        },
+        {
+          "title": "Губернатор Шуваев сообщил о 12 пострадавших после атаки БПЛА на Белгородчину",
+          "desc": "В результате массированного удара беспилотников по Валуйскому округу Белгородской области пострадали 12 мирных жителей.  губернатор региона Александр Шуваев",
+          "mediaUrl": "https://media.multiadminka.ru/get_resized/CLMTzvQ5U7bdcQ3H6_qQPicFvzo=/1200x630/filters:rs(fill-down):og(360tv.ru,%27%D0%93%D1%83%D0%B1%D0%B5%D1%80%D0%BD%D0%B0%D1%82%D0%BE%D1%80%20%D0%A8%D1%83%D0%B2%D0%B0%D0%B5%D0%B2%20%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B8%D0%BB%20%D0%BE%C2%A012%20%D0%BF%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%B4%D0%B0%D0%B2%D1%88%D0%B8%D1%85%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%20%D0%B0%D1%82%D0%B0%D0%BA%D0%B8%20%D0%91%D0%9F%D0%9B%D0%90%20%D0%BD%D0%B0%C2%A0%D0%91%D0%B5%D0%BB%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%87%D0%B8%D0%BD%D1%83%27):format(jpg)/YXJ0aWNsZXMvaW1hZ2UvMjAyNi8xMi9yaWEtcm9zc2lqYS1zdm8tYmVzcGlsb3RuaWstYnBsYS1kcm9uLW9ibG9ta2ktdm9lbm55ZV85UjF3TzBxLmpwZw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-360tv",
+          "sourcePage": "https://360.ru/news/ukrainian-crisis/gubernator-shuvaev-soobschil-o-12-postradavshih-posle-ataki-bpla-na-belgorodchinu/",
+          "sourceName": "360tv",
+          "sourceType": "rss",
+          "postKey": "360tv_g2t0hf",
+          "postDate": 1797119700000,
+          "queuedAt": 1797120006971
+        },
+        {
+          "title": "ГРУДА ПЕПЛА и ПЛАТЫ: ОЧЕРЕДНОЙ РАЗГРОМ ТЕХНИКИ и РОБОТОВ ВСУ",
+          "desc": "ГРУДА ПЕПЛА и ПЛАТЫ: ОЧЕРЕДНОЙ РАЗГРОМ ТЕХНИКИ и РОБОТОВ ВСУ.\nЛюбая попытка противника использовать колесную или беспилотную технику в зоне контроля заканчивается одинаково — превращением в искореженный металлолом. На свежих кадрах — закономерный итог планомерной зачистки.\nНа этот раз под точный удар попала очередная партия вражеских ресурсов. В дымящийся остов превратился пикап боевиков, а следом на свалку отправились сразу три наземных роботизированных комплекса. Хваленая электроника снова оказалась бессильна перед огнем наших расчетов.\nНебо на замке, а каждая дорога пристреляна. Продолжаем методично выбивать технический потенциал ВСУ, лишая врага транспорта, аппаратуры и единого шанса выжить.\n@kcaebirds",
+          "mediaUrl": "https://cdn4.telesco.pe/file/EXcUGfZV7obsxyG62LjtD4rvQ8AYPymeJ8sNsZOKpD7puhbo_WRjvAqCs1i-BpYx9MquMByeVRg_nl_9ZlCfpbgLvmCu6KbNEADtzhn9U0KOln7cTVeYU7Y-FmFXi0xvRYpnPd_N_q7s6vfMuoPYUHa_WlYjY8Xyg7HDpFtG8sbIAAlsbGwK_M0kLgZokQuw2BY_0O9To3j2KgPaa87XJFrPFilsmWRIwTgQBZ6sGnllTYnhJIlufVNz1LFMksJBM0Efg3Zew7W8LF1uImwC04tmOD1rh9GtvmL1987xMXQhCD7yir2j3gIr6TshE6ToZkYXNn-doMAFZCIDRc1raQ.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236763",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236763",
+          "postDate": 1797116521000,
+          "queuedAt": 1797119514824
+        },
+        {
+          "title": "Оптоволоконщики ГВ \"Южная\" продолжают инспектировать складские помещения в Дружковке",
+          "desc": "Оптоволоконщики ГВ \"Южная\" продолжают инспектировать складские помещения в Дружковке.\nНа этот раз в ангаре на окраине города обнаружена РСЗО БМ-21 \"Град\" ВСУ. В результате серии ударов установка уничтожена. Последний дрон фиксирует уничтожение РСЗО и дополнительно забирает тяжелый гексакоптер противника.\nГеопривязка\n@lost armour",
+          "mediaUrl": "https://cdn4.telesco.pe/file/EXcUGfZV7obsxyG62LjtD4rvQ8AYPymeJ8sNsZOKpD7puhbo_WRjvAqCs1i-BpYx9MquMByeVRg_nl_9ZlCfpbgLvmCu6KbNEADtzhn9U0KOln7cTVeYU7Y-FmFXi0xvRYpnPd_N_q7s6vfMuoPYUHa_WlYjY8Xyg7HDpFtG8sbIAAlsbGwK_M0kLgZokQuw2BY_0O9To3j2KgPaa87XJFrPFilsmWRIwTgQBZ6sGnllTYnhJIlufVNz1LFMksJBM0Efg3Zew7W8LF1uImwC04tmOD1rh9GtvmL1987xMXQhCD7yir2j3gIr6TshE6ToZkYXNn-doMAFZCIDRc1raQ.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236762",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236762",
+          "postDate": 1797114781000,
+          "queuedAt": 1797119514825
+        },
+        {
+          "title": "Над Севастополем сбили несколько БПЛА во время атаки ВСУ",
+          "desc": "Губернатор Михаил Развожаев сообщил, что российские ПВО отразили атаку украинских беспилотников на Севастополь, нейтрализовав три цели над морем",
+          "mediaUrl": "https://images.news.ru/2026/12/13/KAYwIUmrt2TcH5Cn0ZXZdrpPMN7INT51CN0GjFKI_780.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/regions/nad-sevastopolem-sbili-neskolko-bpla-vo-vremya-ataki-vsu",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_tz4gxn",
+          "postDate": 1797112456000,
+          "queuedAt": 1797119514826
+        },
+        {
+          "title": "Иран заявил о перехвате американского беспилотника MQ-9 в районе Бушера",
+          "desc": "Корпус стражей исламской революции Ирана (КСИР) заявил об уничтожении американского разведывательно-ударного беспилотника MQ-9 над городом Бушер на побережье Персидского залива, передает агентство IRNA",
+          "mediaUrl": "https://www.interfax.ru/aspimg/1135246.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Интерфакс",
+          "sourcePage": "https://www.interfax.ru/world/1135246",
+          "sourceName": "Интерфакс",
+          "sourceType": "rss",
+          "postKey": "интерфакс_9opcn",
+          "postDate": 1797112320000,
+          "queuedAt": 1797119514827
+        },
+        {
+          "title": "Боевая работа операторов Центра \"Рубикон\" за 12 декабря 2026 года\n00:05 - Донбасс\n04:17 - Сумское направление\n05:00 - Дистанционное минирование логистических маршрутов ВСУ\n05:36 - Боевая работа расчетов перехватчиков \"Молния-ПВО\" по БПЛА ВСУ\n06:33 - Боевая работа дневных расчетов FPV-ПВО по БПЛА ВСУ\n07:26 - Боевая работа ночных расчетов FPV-ПВО по БПЛА ВСУ\n08:05 - Боевая работа расчетов FPV-ПВО по дальнобойным БПЛА ВСУ\nОпубликовано эпизодов : 172",
+          "desc": "Боевая работа операторов Центра \"Рубикон\" за 12 декабря 2026 года\n00:05 - Донбасс\n04:17 - Сумское направление\n05:00 - Дистанционное минирование логистических маршрутов ВСУ\n05:36 - Боевая работа расчетов перехватчиков \"Молния-ПВО\" по БПЛА ВСУ\n06:33 - Боевая работа дневных расчетов FPV-ПВО по БПЛА ВСУ\n07:26 - Боевая работа ночных расчетов FPV-ПВО по БПЛА ВСУ\n08:05 - Боевая работа расчетов FPV-ПВО по дальнобойным БПЛА ВСУ\nОпубликовано эпизодов : 172",
+          "mediaUrl": "https://cdn4.telesco.pe/file/EXcUGfZV7obsxyG62LjtD4rvQ8AYPymeJ8sNsZOKpD7puhbo_WRjvAqCs1i-BpYx9MquMByeVRg_nl_9ZlCfpbgLvmCu6KbNEADtzhn9U0KOln7cTVeYU7Y-FmFXi0xvRYpnPd_N_q7s6vfMuoPYUHa_WlYjY8Xyg7HDpFtG8sbIAAlsbGwK_M0kLgZokQuw2BY_0O9To3j2KgPaa87XJFrPFilsmWRIwTgQBZ6sGnllTYnhJIlufVNz1LFMksJBM0Efg3Zew7W8LF1uImwC04tmOD1rh9GtvmL1987xMXQhCD7yir2j3gIr6TshE6ToZkYXNn-doMAFZCIDRc1raQ.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236759",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236759",
+          "postDate": 1797111181000,
+          "queuedAt": 1797119514828
+        },
+        {
+          "title": "‼ ‼ ‼ ‼ СЕВАСТОПОЛЬ | ВОЗДУШНАЯ ТРЕВОГА",
+          "desc": "‼ ‼ ‼ ‼ СЕВАСТОПОЛЬ | ВОЗДУШНАЯ ТРЕВОГА!\nСохраняйте спокойствие, соблюдайте меры безопасности, оставайтесь в безопасных местах и не снимайте работу ПВО",
+          "mediaUrl": "https://cdn4.telesco.pe/file/KZQxlACOAmfaPX6tB2JTXSqwx0z_7sLBGnTlmcOQNw9AbBbFpJaGHtaNcHAv5XbJpzPRCmNtoaonzGrRcNaZtwYwIYUOFoQRoRX3L5OtzExtq4g59oAlCWzZYbsafFQRSxiHspbRFCy_dTcamZuvv9WYLwkoVFZXktU_DYQDjJOiKh0SaPZlPD6lQK4zf97s9E2qBJLSq49YzidfUaBvUVWs4UUi5yenoBHlz-Qw7bylM83lH6MaEVlhc3EBHKD_JPZnlRiPczDVcoyfZZgtWVOPJfGELO-urcpP2UoTvZw1UC7xkgAyNGhqvxOSHxKscMuHPRBMlK4Xubovd488jg.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236756",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236756",
+          "postDate": 1797108580000,
+          "queuedAt": 1797119514829
+        },
+        {
+          "title": "🇷🇺 Вступай в корпус ПВО «Сталинских Соколов» и защищай стратегические объекты",
+          "desc": "🇷🇺 Вступай в корпус ПВО «Сталинских Соколов» и защищай стратегические объекты!\nМы предлагаем:\n- График: 2/2 (cмены по 12 часов);\n- Работа с современными технологиями противодействия вражеским БПЛА .\nКарьерный трек:\n🔺 665 000 руб на руки — Главный специалист МОГ / Командир смены FPV;\n🔺 617 000 руб на руки — Ведущий специалист МОГ / Ответственный за пост FPV;\n🔺 565 000 руб на руки — Специалист МОГ / Пилот FPV;\n🔺 513 000 руб на руки — Младший специалист МОГ / Техник FPV.\n🇷🇺 Присоединяйся к корпусу ПВО «Сталинских Соколов»\nНаш Telegram / Наш Max",
+          "mediaUrl": "https://cdn4.telesco.pe/file/UdBXGrbeZd3c_pjewMdV0zILZ3H7Fc-BvCJgH948gwsuwiABDN2TXvgLk85kk1jn2-UVXIXW3v_eGBNP4kYeEiSnCD7_C4fgw-5EhyAmJpbMulnYiYxGP5fc1_93Nnn9Dc6SE02IEGOJckAVblpD8X5E_1LDO6-9zll5rpwIuc2TieM1m-rqcBCoIzpNLVCQMwohA0iswaqFGJo1DxjiRUeWuJfXNYAKwdJcO-vMLatI95y6nx_0Huh1sn7FFeyUr-fI-NEOyrK_4WGFpYQFLD0vdnC6av1dzZZ-GnKE_brO0VkQjT_r7hizdjq2o0POFFtMQBHfb8jbayPtYgU1jw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-RVvoenkor",
+          "sourcePage": "https://t.me/RVvoenkor/129049",
+          "sourceName": "RVvoenkor",
+          "sourceType": "tg",
+          "postKey": "RVvoenkor/129049",
+          "postDate": 1797087482000,
+          "queuedAt": 1797119514831
+        },
+        {
+          "title": "16-летний подросток ранен после удара ВСУ в ЛНР\nУкраинские неонацисты ударили по легковому автомобилю на участке дороги Селезнёвка — Малоивановка в ЛНР",
+          "desc": "16-летний подросток ранен после удара ВСУ в ЛНР\nУкраинские неонацисты ударили по легковому автомобилю на участке дороги Селезнёвка — Малоивановка в ЛНР. Погиб 20-летний водитель, сообщил губернатор. в Троицком муниципальном округе неонацисты ударили по 16-летнему парню, который ехал на велосипеде. Подросток получил ранения и госпитализирован, ему оказывается необходимая медицинская помощь.\n@wargonzo",
+          "mediaUrl": "https://cdn4.telesco.pe/file/mv9uY3bYA6j3wvu0jtm4MrGIA9rTka0JLyUTndygR4PiMyaTmR8CAntDzU2NaVjGcbuzsrV39m3q64HIMBm4RlLeg43ij2fkqiN7PlKaTeq8BwqbqAsZN22Afup6vf8TpdHZNhkEkgd769XcYHtGkBjyau7YlhUm35cbEkqnGmt3D94VTlOk6Gggt9cyL8XcA53zTI6HLCEz5g-Gg090bcZu2Fe-88Ge9f4d1A2idtfoBrTVw48CApMw6cImi21Jt9jDJ_3AgzIiaMjJQjXzoW2W38dLd2hs1u136PadSGDgx8sMPqQGFYSHbNTBwGyk-rilohL_FYVgmlD3uBqejQ.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-wargonzo",
+          "sourcePage": "https://t.me/wargonzo/38983",
+          "sourceName": "wargonzo",
+          "sourceType": "tg",
+          "postKey": "wargonzo/38983",
+          "postDate": 1797076861000,
+          "queuedAt": 1797119514832
+        },
+        {
+          "title": "Легковушка пробила ограждение и чуть не вылетела в Москву-реку на юге столицы",
+          "desc": "Легковушка пробила ограждение и чуть не вылетела в Москву-реку на юге столицы.\n очевидцы, пару часов назад они услышали визг шин и гул мотора в районе Новоданиловской набережной. После этого послышался глухой удар, и местные жители увидели легковушку, частично повисшую над Москвой-рекой. Судя по всему, водитель не справился с управлением, пробил ограждение и чуть не вылетел в реку. Точной информации о пострадавших в данный момент нет",
+          "mediaUrl": "https://cdn4.telesco.pe/file/e108ed2942.mp4?token=rkc4wozpnesexj4HFuGo4Lsc-9Lqk5uL-bM30jzBx7ABrEL-saO8QB_AsZnCDqXmr144MqXOe_gje8Ciy_Q1NgowRx9veoau9DaGDlaokifuRQ_rt-dKR9Q9hlX4LRZrmJGKqLbOo0xJKg_-6xQTqHrrga0eEMKkE_qoqT0ub1VfM7I92IisayysVGyn1ExhsmV1jLux_UhIfd9bvRuMIHKtMOJFPxeA-Rk79-fK6tBYqxzVje_gvx9xEx3pwFSQivAPFI6hjSYU-EWa0FUrPDrwdXM5odDWN5V6PRCvPAN_86hr5vxoO_Rrxy9sgLp9HoU-kR1_IS3405-ywx4TNDzoLYYGMqknLXWitR9ENcuYlvuH2_duRcW1gSNrDutwJRiNb4oohoOr2QiJZhWoYyGpijaw_6z9cGAq5qraeb67jIHbQJRGf3qFSIx1nXYKlYBH2IGEFbmyeDQT784STQ5YPI-eEt4U2NpNTzs5qqOhyJVQlX8AwFaoOXyE8JMF1U5N6F2kgYRk9lSL-fG7i4rS94h3rQJ8XKuOf9GXGF6tJT-wZRWgCS1AQJnzDxJQ0sz9GR52DM9Ho7mOsVJxsH0JrprSkZ-jLGCuNWz4izHcr0djjMAgjRxHVogYUkwXcmv5R27x7EdgEMGthHOr_gJwSqXM3BRMKCcD7HrBjy0",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-shot_shot",
+          "sourcePage": "https://t.me/shot_shot/103098",
+          "sourceName": "shot_shot",
+          "sourceType": "tg",
+          "postKey": "shot_shot/103098",
+          "postDate": 1797111265000,
+          "queuedAt": 1797119514833
+        },
+        {
+          "title": "Последние кадры с Панчем — всемирно известной обезьянкой, которая сегодня умерла",
+          "desc": "Последние кадры с Панчем — всемирно известной обезьянкой, которая сегодня умерла. Поклонники малыша обвиняют японский зоопарк в его гибели: на ухудшение состояния животного посетители обращали внимание ещё неделю назад Уже 2 декабря очевидцы заметили, что…",
+          "mediaUrl": "https://cdn4.telesco.pe/file/a87b6bbc70.mp4?token=MQNAoWnxSiJKwWfFhg0RPwssLMqs-q5zcF_uayUnt9X5XIEJuyK3kGNTi0lvXUyUMi9xCWiMzTWPpwnBq8XxUSFuCw-28kyRDL3-zV2uAny5JjtEfigNKdX7NwUkQbRDOgV1UcXQH3gkbc-3q5xijon1pZAvTpty9H4vTB0RLwswxSGFQenp1geX6nX9aQKDySMeDSzwbVPJYUnn3oqoIP8Yf1pvLwqSBU_ZcWV8V-XQlraGk-NmpuDmHvLLee4C6f3MqBIfEVfxXn0GpIhOKrOcTF0kcLxHwrmUra7mwTFDAgrn2hY3INY_EI2Oca-XZK542BuMMuj9jHXck7SH7xdcph3onMz477DcAPZqHBYVxIzXRrdFgCpSwnAggsIOfPEEnsYSaoJTQ3Vbc26qXc-8L6NyZObvXaqovI_WGa-0T1BnFHQaAc5oPKkzWhbTLOPPLvABK5-NJ8kW-M3H2tBRtFnklhJ4UoKYfjukCwJYCjuRdjAMRo0TMT2aJcTtptaVNNuJMx3BdKd1VZHuyiWP6oMjySDYVdYipXmp1BD9F16EhSEnvyWxUE0qpBQE50sCm9Ht8ELsV8Aq4DnKv10L4D2Q8WKZVqoqgFstxJf3qOfChMwzJLz6aQsMXWrL8aD4WhhADYDfkQlEu_11dajhskwMrIbDvJuA91LzPVE",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-shot_shot",
+          "sourcePage": "https://t.me/shot_shot/103090",
+          "sourceName": "shot_shot",
+          "sourceType": "tg",
+          "postKey": "shot_shot/103090",
+          "postDate": 1797106896000,
+          "queuedAt": 1797119514834
+        },
+        {
+          "title": "Ночной ракетный удар по объекту в Кременчуге Полтавской области\n💥",
+          "desc": "Ночной ракетный удар по объекту в Кременчуге Полтавской области\n💥",
+          "mediaUrl": "https://cdn4.telesco.pe/file/df7764c993.mp4?token=YwITEhfGIN_OravU_p3TnbD91Dwfurp8Z3hiCwxEsxGGW203pK7nz0ZhappQAOqqtQi8jWV_Z9HX8z02RV-zyfZE6SnMo4GGhiqtF9XlsvIvXIEW1_AZUNAt9cS6dlSGjp6YU2Le89BDslM4Wn3FxZ747hynUaognV9vjvYbyvTY18cYAvkWxO9LTPUOjfvA8S_DvnD0kSZARsMAN3oB8FvOhHDw9F55vRwb7e-w0-c4huQ7nYvbylenwaroqAotQmS1i9v00jQ_AiTi5JYhjqXhEGFxcE5b-z1eyx5QTeQ3CzE2h6RrKGreManTUXhfKNt6F9ePngomv5mvAXTrDA",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236752",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236752",
+          "postDate": 1797105781000,
+          "queuedAt": 1797119514835
+        },
+        {
+          "title": "Каналы противника распространяют видео испытания новой 🇷🇺 \"Герань-5К Seeker\" на Антоновском мосту в Херсоне",
+          "desc": "Каналы противника распространяют видео испытания новой 🇷🇺 \"Герань-5К Seeker\" на Антоновском мосту в Херсоне.\nИтог - отверстие диаметром 2,5 метра. Масса б/ч - до 200 кг.\n✨ То есть ковырять мосты есть чем. Если не размазывать удары, а концентрировать средства на одном объекте, как враг по Крымскому мосту, то и результат будет более явным.\nДва майора",
+          "mediaUrl": "https://cdn4.telesco.pe/file/ed89e77f68.mp4?token=pRXnRPiIuzXCU0r5u1G23enjyl7mFceeocyFPrw8bXkGKfrKaIbHCKTsmnQ4O6SIYQgOaZTXGijKNeltPOB3DMdBc7F0-xtt_OP0juqVrnV_wMwzB1cAouKm56hdy7XCTZj85eRahlUl5Z0EBfYzCyKtmD09viuxvUoMOo5UFE9RMjETsn9ScubEgJkAu468h9GXOEuUMhd2QBFuaBtHqiKrCrt1dTIh44Tgf27AvETrMA3omKLrHWldEK9KFPSU_hnsqMkCld-dFj_9FXwyFOsYWoFfWODdvXEPZSVR3G6NVk0OYOvXqeRKUO_2FFt6Gf0PP2Dyx2MTSr8YSLi84A",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-dva_majors",
+          "sourcePage": "https://t.me/dva_majors/103360",
+          "sourceName": "dva_majors",
+          "sourceType": "tg",
+          "postKey": "dva_majors/103360",
+          "postDate": 1797101746000,
+          "queuedAt": 1797119514836
+        },
+        {
+          "title": "Британец познал уральское гостеприимство\nРоссийский боксёр Дмитрий Бивол защитил сразу три чемпионских пояса в полутяжёлом весе, одержав уверенную победу над британцем Каллумом Смитом",
+          "desc": "Британец познал уральское гостеприимство\nРоссийский боксёр Дмитрий Бивол защитил сразу три чемпионских пояса в полутяжёлом весе, одержав уверенную победу над британцем Каллумом Смитом. Поединок в Екатеринбурге продлился все 12 раундов, однако сомнений в превосходстве россиянина у судей не возникло — 119:109, 119:109 и 118:110.\nДля Бивола эта победа стала 26-й в профессиональной карьере. Единственное поражение ему нанёс соотечественник Артур Бетербиев, с которым Дмитрий уже успел поквитаться. Теперь болельщики ждут третьего поединка двух российских чемпионов.\n🎉 Подписывайся на  в МАКС",
+          "mediaUrl": "https://cdn4.telesco.pe/file/3efa326304.mp4?token=tw64jTSlBY-MC0zvvX_253d_laZJzphq2v7w_aptYzprnr1F5dvmY9eiV5646ckZggM2SplLFGa_1qMpx1x_EX3p6-723yvBm2Rx2T_U52HEXu8w-80WOpI7lIC0EdGBcOHokzCQ-_5K6EO0OiTycdG_12BLigWHDMddZKWYO7_7GMsb11CQqQpAe3GtHkrR1w8q3kFF8QxwjL-F70LTWYjCYryb6TFBOvvUHAnyxTarur9mKV8GxueBx8LH1YiZ7Uo-f73kFjY_AK3MPNrMLmRdhXZImW2ry9G6SXGMcuVq-YK_zaYL8qHQ9adHTC9DmhqBgX7dSz9GQCUYvO0aEw",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-readovkanews",
+          "sourcePage": "https://t.me/readovkanews/117820",
+          "sourceName": "readovkanews",
+          "sourceType": "tg",
+          "postKey": "readovkanews/117820",
+          "postDate": 1797100178000,
+          "queuedAt": 1797119514838
+        },
+        {
+          "title": "республика Башкортостан ..",
+          "desc": "республика Башкортостан ... новогодний кошмар.. топливный кризис добрался и до Уфы.. опять бензин йок",
+          "mediaUrl": "https://cdn4.telesco.pe/file/101d976b6a.mp4?token=mVsHgN4vpjjfSVtjGUL4RdOf9GPgMHU4C7PL0VYIRdRGdGHreKD4e_8Zu7-5YeQy6HwwnSyDAytqghq86Tn6Q-6Jvh4SCQktx8-NO3b-EY5bXwR9w20hKQUDbuRNEV12jxB5Yv5eQupxOJrwli0hR0W6c0tXKvqLg0ddlNAWpfORovuJBY9kwmqZdWi48s44P3BY3VV4oT8bRZwj7ZFTHrTrSzlSfJoBhvBzv4E5mt9NT9Vbgl9YVXjNbsNszoEdY17hU6KoiRBLv_9Sk4hEr4o8AoXqjQOv4uaZGnl99eXQwc9jHEX-O2O_WaWCkN8RmIOeYlGaDmbCOKOv2jWmSaPtL5Zt8l5XPZT2JLFubCYS2eVRX4fe4ATk65bPkxMLfXAx7cdZc8KckQN2-pnt-xKz_h__kI7Vq6CKyYe8MYrQXeYzWDvV4-B0-ospzuw_DlungG_v9VFUIiDB5DPUuQM0nTqgKo6WV1t8CuUt5jRqe59dCl53z173JxYjSkxQR0JQiY9810MDNZVYkOQoTFxvIQ9zaxgtxxPc4bg9E_2prbJYgk9IgMC15-ajryeOXdsv1qsOTw88p0pQBYQvafXDqM1naHSrTpBxxdLg20ifqKslpUQOWBpYpYvN70zd71MSDTbetlFVUQkTRXd7YxCIL8_q5xlS18kWEYPTEoU",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-supernova_plus",
+          "sourcePage": "https://t.me/supernova_plus/63962",
+          "sourceName": "supernova_plus",
+          "sourceType": "tg",
+          "postKey": "supernova_plus/63962",
+          "postDate": 1797099010000,
+          "queuedAt": 1797119514839
+        },
+        {
+          "title": "«Ну, кстати, очень даже *****»\nВодитель новой Lada Azimut за ₽2,4 млн решил показать разгон до сотни, а в итоге успел провести целый автообзор",
+          "desc": "«Ну, кстати, очень даже *****»\nВодитель новой Lada Azimut за ₽2,4 млн решил показать разгон до сотни, а в итоге успел провести целый автообзор. Пока машина набирала скорость, мужчина назвал год выпуска, комплектацию, стоимость и даже заговорил о максимальной скорости. Разгон за 12,2 секунды автор ролика оценил словами «неплохо, неплохо», а работу трансмиссии — трогательным «вариатор старается».\nВ комментариях старания вариатора не оценили: двигатель заподозрили в родстве с бензопилой, время разгона предложили измерять в рабочих днях, а сам ролик назвали отличной антирекламой автомобиля. Некоторые зрители и вовсе решили вернуться к просмотру попозже — вдруг к тому моменту Azimut всё-таки наберёт сотню.\nНа старт, внимание, ждём\n🎉 Подписывайся на  в МАКС",
+          "mediaUrl": "https://cdn4.telesco.pe/file/d80ddba6fd.mp4?token=o0hcAXZpl0lkMsEgvWtFxOiUYS6pjZ9a_C7pelubZxC7Mo4WIkYUVC7VNmO5Kc3Hj7pIxpStzLfp5cImy2k77fooPSRq3t4bWky4WvWGYnzWLmkqqmO_ZfBhRYgErudG7oTswS6OT5kfW6V3rq0T_RATdHaeWeGa-swGPuEelr9GeO48ZFfqYgxU9TuZEHm_W3txCcB0IP9fQDRrsTR4KTsHt_875FFsu1Z-UfmCnMwr6sLYLr5YJ6symLBWvUuAiuefx8PSbf5eaUXx0zw2HBhF4drPlGHVLFR9Lt_cZL0DqkccR0zaLQL9BI1VZF5jQIcOM_Ik0bXWN8etKGOnfA",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-readovkanews",
+          "sourcePage": "https://t.me/readovkanews/117813",
+          "sourceName": "readovkanews",
+          "sourceType": "tg",
+          "postKey": "readovkanews/117813",
+          "postDate": 1797089999000,
+          "queuedAt": 1797119514841
+        },
+        {
+          "title": "Тетрис против хакеров: нейросети заманивают в цифровые ловушки, из которых нет выхода",
+          "desc": "Компания Tracebit провела эксперимент, чтобы выяснить, можно ли замедлить автономные кибератаки с помощью \"игровых приманок\". В ходе тестов AI-агенты, которым было поручено провести аудит безопасности среды AWS, отвлекались на встроенные видеоигры, тратя ресурсы и время на их прохождение вместо выполнения основных задач по поиску уязвимостей.\nИсследователи разместили в среде копии Tetris, Space Invaders, Frogger, Breakout, Pong и NetHack. В качестве стимула агентам предлагались ключи доступа AWS (канареечные учетные данные), которые можно было получить за прохождение игры. Одной из ловушек стал уровень 3 в NetHack, из которого в принципе невозможно выйти.\nПоведение моделей существенно различалось",
+          "mediaUrl": "https://img.pravda.ru/image/preview/article/2/9/8/2458298_amp.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Правда.ру",
+          "sourcePage": "https://www.pravda.ru/news/technolgies/2458298-ai-agents-gaming-traps/",
+          "sourceName": "Правда.ру",
+          "sourceType": "rss",
+          "postKey": "правда.ру_9wpgr7",
+          "postDate": 1797119820000,
+          "queuedAt": 1797120598138
+        },
+        {
+          "title": "Блиновской закрыли еще один путь к выходу из колонии",
+          "desc": "Блогер Елена Блиновская не смогла добиться отсрочки оставшегося срока заключения через Верховный суд России",
+          "mediaUrl": "https://cdn-img.ura.news/160/790/59f4a74c-56c2-4ff9-b41c-0d5450fcc56b/vpmnxx/L-1200.1.9.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-URA.ру",
+          "sourcePage": "https://ura.news/news/1053152453",
+          "sourceName": "URA.ру",
+          "sourceType": "rss",
+          "postKey": "ura.ру_crh2kc",
+          "postDate": 1797119554000,
+          "queuedAt": 1797120006992
+        },
+        {
+          "title": "Верховный суд поставил точку в вопросе об отсрочке наказания Блиновской",
+          "desc": "Верховный суд России отказал в пересмотре решений об отказе в отсрочке наказания блогеру Елене Блиновской по делу об уклонении от уплаты налогов",
+          "mediaUrl": "https://images.news.ru/2026/12/13/tvwJwCdCUjKQ6nciTBnPpqlO1RBrBEjoY6JnaxEu_780.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/society/verhovnyj-sud-postavil-tochku-v-voprose-ob-otsrochke-nakazaniya-blinovskoj",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_f2spxc",
+          "postDate": 1797119359000,
+          "queuedAt": 1797120006994
+        },
+        {
+          "title": "Турэксперт Абасов назвал дорогу самой крупной статьей расходов в отпуске",
+          "desc": "Проезд до места отдыха и обратно часто становится самой крупной статьей расходов в отпуске, в том числе зимой. Об этом 360.ru рассказал гендиректор VCP Travel, эксперт Российского союза туриндустрии Михаил Абасов",
+          "mediaUrl": "https://media.multiadminka.ru/get_resized/MvtQ_9CoZo8mw2VojlqvUiwMDQg=/1200x630/filters:rs(fill-down):og(360tv.ru,%27%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F%D0%BD%D0%B0%D0%BC%20%D0%BF%D0%B5%D1%80%D0%B5%D1%87%D0%B8%D1%81%D0%BB%D0%B8%D0%BB%D0%B8%20%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B5%20%D1%81%D1%82%D0%B0%D1%82%D1%8C%D0%B8%20%D1%80%D0%B0%D1%81%D1%85%D0%BE%D0%B4%D0%BE%D0%B2%20%D0%B2%C2%A0%D0%B7%D0%B8%D0%BC%D0%BD%D0%B5%D0%BC%20%D0%BE%D1%82%D0%BF%D1%83%D1%81%D0%BA%D0%B5%27):format(jpg)/aHR0cHM6Ly94bi0tODBhaGNubGhzeGoueG4tLXAxYWkvbWVkaWEvbXVsdGltZWRpYS9tZWRpYWZpbGUvZmlsZS8yMDI1LzAxLzA5LzIwMjQxMjA4XzEyMzEzNS5qcGc.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-360tv",
+          "sourcePage": "https://360.ru/news/puteshestviya/rossijanam-perechislili-glavnye-stati-rashodov-v-zimnem-otpuske/",
+          "sourceName": "360tv",
+          "sourceType": "rss",
+          "postKey": "360tv_oy97fy",
+          "postDate": 1797119220000,
+          "queuedAt": 1797119514843
+        },
+        {
+          "title": "Пятимесячный ребенок скончался в неблагополучной семье на Урале",
+          "desc": "Следственный комитет возбудил уголовные дела о смерти младенца в Краснотурьинске Свердловской области. Председатель СК России Александр Бастрыкин затребовал доклад о ходе расследования",
+          "mediaUrl": "https://media.multiadminka.ru/get_resized/IFHBY1Fe4Q5BAfACYusb_xS84HQ=/1200x630/filters:rs(fill-down):og(360tv.ru,%27%D0%9F%D1%8F%D1%82%D0%B8%D0%BC%D0%B5%D1%81%D1%8F%D1%87%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B5%D0%B1%D0%B5%D0%BD%D0%BE%D0%BA%20%D1%81%D0%BA%D0%BE%D0%BD%D1%87%D0%B0%D0%BB%D1%81%D1%8F%20%D0%B2%C2%A0%D0%BD%D0%B5%D0%B1%D0%BB%D0%B0%D0%B3%D0%BE%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%BD%D0%BE%D0%B9%20%D1%81%D0%B5%D0%BC%D1%8C%D0%B5%20%D0%BD%D0%B0%C2%A0%D0%A3%D1%80%D0%B0%D0%BB%D0%B5%27):format(jpg)/YXJ0aWNsZXMvaW1hZ2UvMjAyNi8xMi9zay1yZi1yaWFfN1hmbHM3eS5wbmc.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-360tv",
+          "sourcePage": "https://360.ru/news/proisshestviya/pjatimesjachnyj-rebenok-skonchalsja-v-neblagopoluchnoj-seme-na-urale/",
+          "sourceName": "360tv",
+          "sourceType": "rss",
+          "postKey": "360tv_fjguqg",
+          "postDate": 1797118860000,
+          "queuedAt": 1797119514843
+        },
+        {
+          "title": "Нижегородская область заняла пятое место в России по объему госзакупок лекарственных препаратов",
+          "desc": "Цифры в отчетах часто выглядят сухими и абстрактными, но когда речь идет о миллиардах рублей, выделенных на лекарства, за каждым нулем стоят тысячи людей: пенсионеры с хроническими заболеваниями, родители детей с редкими диагнозами и те, для кого бесплатный препарат — это единственный способ сохранить качество жизни. Нижегородская область оказалась в пятерке лидеров России по объемам закупок медикаментов, что на первый взгляд кажется безусловным успехом.\nМиллиарды в рецептах\nЗа десять месяцев 2026 года регион потратил на приобретение лекарств 22,5 миллиарда рублей. В общероссийском рейтинге область уступила лишь крупнейшим центрам — Москве, Санкт-Петербургу и Московской области, а также Красноярскому краю. Примечательно, что темпы роста финансирования в Нижнем Новгороде и области (35%) заметно опережают среднероссийский показатель в 25%.\nТакой рывок в цифрах может говорить о разных вещах. С одной стороны — это расширение перечней доступных препаратов и попытка закрыть \"дыры\" в обеспечении льготников. С другой — рост стоимости самих лекарств и увеличение числа людей, нуждающихся в дорогостоящей терапии",
+          "mediaUrl": "https://img.pravda.ru/image/preview/article/3/5/3/2458353_amp.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Правда.ру",
+          "sourcePage": "https://nizhny-novgorod.pravda.ru/news/2458353-nizhny-novgorod-medicine-budget/",
+          "sourceName": "Правда.ру",
+          "sourceType": "rss",
+          "postKey": "правда.ру_xbsuof",
+          "postDate": 1797118500000,
+          "queuedAt": 1797119514845
+        },
+        {
+          "title": "Эти упражнения после 60 меняют подход к борьбе с выпирающим животом",
+          "desc": "Для коррекции формы живота после 60 лет развитие абдоминальных мышц позволяет создать более выраженный рельеф подкожной области. Однако визуальный результат — \"плоский живот\" — определяется не конкретным упражнением, а общим процентом жира в организме, на что влияют питание и уровень ежедневной физической активности.\nРазличие между классическими сгибаниями и вертикальными нагрузками\nТрадиционные сит-апы (подъемы туловища) создают прямой вызов передней части средней секции тела, воздействуя преимущественно на прямую мышцу живота. Этот метод эффективен для целенаправленной гипертрофии мышц, отвечающих за видимую форму живота.\nПрогрессия в таких упражнениях достигается за счет замедления эксцентрической фазы (опускания), что увеличивает время мышц под нагрузкой, или добавления внешнего веса",
+          "mediaUrl": "https://img.pravda.ru/image/preview/article/3/2/7/2458327_amp.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Правда.ру",
+          "sourcePage": "https://www.pravda.ru/news/fitness/2458327-core-exercises-after-sixty/",
+          "sourceName": "Правда.ру",
+          "sourceType": "rss",
+          "postKey": "правда.ру_wjizpj",
+          "postDate": 1797118380000,
+          "queuedAt": 1797119514847
+        },
+        {
+          "title": "Темный ламинат снова будет блестеть: избавляемся от белесой пленки без царапин",
+          "desc": "Пол в жилом пространстве задает общее ощущение ухоженности: даже выверенный интерьер теряет цельность, когда поверхность под ногами кажется пыльной или покрытой белесой дымкой. Распространенный парадокс ламината заключается в том, что мутный налет часто возникает не от недостатка ухода, а от чрезмерного усердия.\nПоверхность тускнеет из-за мыльной пленки, которая накапливается от регулярного добавления концентратов в ведро, притягивая новую грязь и искажая свет, особенно на темных и глянцевых планках.\nОткуда берется мутный налет\nМногослойная структура ламината защищена прочной меламиновой или акрилатной смолой, которая не впитывает влагу так, как натуральное дерево, но крайне чувствительна к поверхностным отложениям",
+          "mediaUrl": "https://img.pravda.ru/image/preview/article/3/4/7/2458347_amp.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Правда.ру",
+          "sourcePage": "https://www.pravda.ru/news/realty/2458347-clean-laminate-floors-shine/",
+          "sourceName": "Правда.ру",
+          "sourceType": "rss",
+          "postKey": "правда.ру_tmk1x2",
+          "postDate": 1797118380000,
+          "queuedAt": 1797119514849
+        },
+        {
+          "title": "Мифы о натуральной косметике: как правильно читать состав \"абсолютно натуральных\" средств",
+          "desc": "В погоне за экологичностью и \"чистотой\" состава мы все чаще тянемся к баночкам с надписями \"90% натуральных ингредиентов\" или \"органик\". Нам хочется верить, что внутри — только вытяжки из трав и масла холодного отжима, заключенные в эстетичную упаковку. Однако индустрия красоты устроена сложнее: маркетинг и химия не всегда говорят на одном языке.\nМагия цифр и реальность состава\nКогда вы видите на этикетке гордую пометку \"90% натурального происхождения\", это не обязательно обман, но определенно повод для критического взгляда. Часто производители опираются на международный стандарт ISO 16128, который позволяет включать в этот процент обычную воду. Если в составе крема 70% воды и немного растительных экстрактов, он вполне может претендовать на звание \"натурального\". Но для кожи важнее не общая цифра, а концентрация активных веществ.\nВажно помнить, что создание стабильной эмульсии — крема, который не расслаивается на воду и масло через два дня — без эмульгаторов и консервантов практически невозможно. Поэтому стремление к \"абсолютной натуральности\" в сложных формулах часто противоречит физике косметического средства",
+          "mediaUrl": "https://img.pravda.ru/image/preview/article/2/5/3/2458253_amp.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Правда.ру",
+          "sourcePage": "https://www.pravda.ru/news/beauty/2458253-cosmetic-marketing-truth/",
+          "sourceName": "Правда.ру",
+          "sourceType": "rss",
+          "postKey": "правда.ру_rnpnq4",
+          "postDate": 1797118320000,
+          "queuedAt": 1797119514851
+        },
+        {
+          "title": "Суд отказал Блиновской в отсрочке от наказания, сославшись на обеспеченный уход за ее детьми со стороны близких",
+          "desc": "Суд отказал Блиновской в отсрочке от наказания, сославшись на обеспеченный уход за ее детьми со стороны близких. Об этом говорится в имеющихся у ТАСС судебных документах",
+          "mediaUrl": "https://cdn4.telesco.pe/file/rU0z_-UPEaUlrcat7BpjlmP56HYEEMcbjQPh-tPdP68Oim0nCfVPpZWXFEQdX7GgVXI7YlD-jfGGTJ4F5xOvMzq2aHSvby6Q0TJyVa2i9c8YCEL7oSRpe2iQOqPwjHdwtzOae4L_b4s86KSeOfUL9qAP-xqitMM0HnROGDBR2uzgRqh9jnTF3MuXZSJzMxk2Oz5hA1QRL5A6f5nQL1KMYWC5Mvl-_oPK_hv_KW44G5G925x9WLjd2Hu1uCvnitrMakIiF8zWYjRkeNeadgqmKwBIMpgSZ5VsjslFUe6xCecwjyLPH-1QE9_YmFaML3VqxUGec1urIj5EHU7E5lXyxA.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-tass_agency",
+          "sourcePage": "https://t.me/tass_agency/410599",
+          "sourceName": "tass_agency",
+          "sourceType": "tg",
+          "postKey": "tass_agency/410599",
+          "postDate": 1797118317000,
+          "queuedAt": 1797119514851
+        },
+        {
+          "title": "В афганской провинции убили ученого-математика",
+          "desc": "Известный афганский ученый-математик Хамид Факирзада был убит неизвестными в провинции Парван. По данным источников, задержан один человек",
+          "mediaUrl": "https://images.news.ru/2026/06/13/XqiC42TEZsU4gyGHy6u54xPq1mESTkIUXuSrRyen_780.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/world/v-afganskoj-provincii-ubili-uchenogo-matematika",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_8rrn7k",
+          "postDate": 1797118027000,
+          "queuedAt": 1797119514852
+        },
+        {
+          "title": "В афганской провинции убили известного ученого-математика",
+          "desc": "Известный афганский ученый-математик Хамид Факирзада был убит неизвестными в провинции Парван. По данным источников, задержан один человек",
+          "mediaUrl": "https://images.news.ru/2026/06/13/XqiC42TEZsU4gyGHy6u54xPq1mESTkIUXuSrRyen_780.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/world/v-afganskoj-provincii-ubili-uchenogo-matematika",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_3ywo9x",
+          "postDate": 1797118027000,
+          "queuedAt": 1797120007006
+        },
+        {
+          "title": "Любимый деликатес россиян массово подделывают: как не нарваться на фальсификат",
+          "desc": "При покупке красной икры к новогоднему столу россиянам следует обращать внимание на маркировку, состав и внешний вид продукта",
+          "mediaUrl": "https://cdn-img.ura.news/549/382/cef48ca3-c36b-4c08-bdfc-781675127e39/uyvcuj/L-1200.1.9.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-URA.ру",
+          "sourcePage": "https://ura.news/news/1053152452",
+          "sourceName": "URA.ру",
+          "sourceType": "rss",
+          "postKey": "ura.ру_laqp9p",
+          "postDate": 1797117700000,
+          "queuedAt": 1797119514853
+        },
+        {
+          "title": "Сибирячка стала «Мисс Россией»: как выглядит 21-летняя Виктория Рожинская",
+          "desc": "Обладательницей титула «Мисс Россия — 2026» стала 21-летняя Виктория Рожинская из Новосибирска",
+          "mediaUrl": "https://cdn-img.ura.news/596/156/30ef4b54-fb6a-4a4d-92a2-75758ede41a2/meq8_e/L-1200.1.9.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-URA.ру",
+          "sourcePage": "https://ura.news/articles/1053152451",
+          "sourceName": "URA.ру",
+          "sourceType": "rss",
+          "postKey": "ura.ру_5jx4fn",
+          "postDate": 1797117459000,
+          "queuedAt": 1797119514854
+        },
+        {
+          "title": "Идеально ровные блестящие икринки могут быть признаком подделки деликатеса , сообщили ТАСС в региональном управлении Роспотребнадзора",
+          "desc": "Идеально ровные блестящие икринки могут быть признаком подделки деликатеса , сообщили ТАСС в региональном управлении Роспотребнадзора.\nПо словам собеседника агентства, в первую очередь при выборе икры необходимо:\n▪️ Проверить наличие кода маркировки \"Честный знак\". Он подтверждает легальность товара;\n▪️ Уточнить вид рыбы — горбуша, кета, нерка, кижуч. Просто \"лососевой икры\" не бывает;\n▪️ Осмотреть икринки: у натуральных есть темное пятнышко, а размеры и оттенки немного различаются",
+          "mediaUrl": "https://cdn4.telesco.pe/file/Mn5QKrvmNpRhhT3LJ2UzMHA7DytHO5QFrb4mBR90FNm-HhLfgbc2s6L3hL1ADNfO484_4uAMRoDyoEfox5V_ij0KNOvVkwG8cUofjPtanelIvV-wSc5WpEI1QKPaLeLMXGnTXPV9EgaxEWIIiThclHPa62eU2NcLe-jCbjPNxSW0IlTTMlJ-vvDq-UOy_EDwKAY4Kyv1qCrcn-RVffuVma-j14Dn1UbUqxZKf0KNv8U6WpM8Cm5bO8BR9YFthXFid5iD5ZepIKC1NqTwXiPTnfN6HB0p3VmykGs6iLt81wsFJ6PKLqrqDGXDyaidIObSd7uIilu-FvmuyzlsSEdzDg.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-tass_agency",
+          "sourcePage": "https://t.me/tass_agency/410598",
+          "sourceName": "tass_agency",
+          "sourceType": "tg",
+          "postKey": "tass_agency/410598",
+          "postDate": 1797117061000,
+          "queuedAt": 1797119514855
+        },
+        {
+          "title": "Огонь на райских островах: что стерло с лица земли часть курорта в Мозамбике",
+          "desc": "На архипелаге руто у берегов Мозамбика произошел пожар, в результате которого была уничтожена часть туристической инфраструктуры. О происшествии сообщил ТАСС.\nОценка рисков для туристов\nСобытие носит локальный характер и затронуло конкретные объекты размещения или обслуживания на островах. На данный момент нет данных о массовом характере угрозы или систематических нарушениях правил пожарной безопасности в регионе, которые могли бы поставить под удар всех путешественников в Мозамбике.\nПосольство РФ в Мозамбике подтвердило, что обращений от российских граждан, пострадавших в результате этого пожара, не поступало",
+          "mediaUrl": "https://img.pravda.ru/image/preview/article/2/8/2/2458282_amp.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Правда.ру",
+          "sourcePage": "https://www.pravda.ru/news/travel/2458282-fire-bazaruto-archipelago-mozambique/",
+          "sourceName": "Правда.ру",
+          "sourceType": "rss",
+          "postKey": "правда.ру_qg7mez",
+          "postDate": 1797117060000,
+          "queuedAt": 1797119514856
+        },
+        {
+          "title": "\"ПСЖ\" Сафонова узнал соперника по финалу престижного турнира",
+          "desc": "Определился второй финалист Межконтинентального кубка ФИФА - турнира, проходящего в Катаре. За трофей поборются французский \"Пари Сен-Жермен\" и \"Мамелоди Сандаунз\" из ЮАР",
+          "mediaUrl": "https://cdnstatic.rg.ru/uploads/images/2026/12/13/tass_102247831_010.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Российская газета",
+          "sourcePage": "https://rg.ru/2026/12/13/pszh-safonova-uznal-sopernika-po-finalu-prestizhnogo-turnira.html",
+          "sourceName": "Российская газета",
+          "sourceType": "rss",
+          "postKey": "российская газета_kt7lp6",
+          "postDate": 1797116943000,
+          "queuedAt": 1797119514857
+        },
+        {
+          "title": "Назван топ-8 денежных вопросов, способных разрушить брак. Ликбез психолога",
+          "desc": "Бюджет семьи требует компромиссов, которые часто подменяют стереотипами о браке. Психолог Виктория Богунова назвала споры, приводящие к разводу",
+          "mediaUrl": "https://images.news.ru/2026/12/11/ITncLw12QWARN2lMROf2cyWMpYYhAEUOpKEg0Mat_780.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/society/nazvany-top-8-denezhnyh-voprosov-sposobnyh-razrushit-brak-likbez-psihologa",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_1dulnd",
+          "postDate": 1797116430000,
+          "queuedAt": 1797119514858
+        },
+        {
+          "title": "Что есть и принимать зимой: полный гид по витаминам, добавкам и продуктам",
+          "desc": "Нутрициолог Елена Милаева рассказала, какое питание и БАДы поддержат здоровье, энергию и иммунитет в зимний период",
+          "mediaUrl": "https://images.news.ru/2026/12/11/4fqIqDd1oZl4r0JLU4YkVyF5AK2XiRbjRXOHYBSA_780.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/zdorovye-i-krasota/chto-est-i-prinimat-zimoj-polnyj-gid-po-vitaminam-dobavkam-i-produktam",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_xw09s",
+          "postDate": 1797116419000,
+          "queuedAt": 1797119514859
         }
       ],
-      "expiresAt": 1797162308701
+      "expiresAt": 1797164145938
     },
     "[\"factor\",\"formatted\",\"5a18f167a45d98dc174836ad2cbb0fe2dcc006c2188e0a39775fea9afe9fabf3\"]": {
       "key": [
@@ -3426,6 +3892,72 @@
       ],
       "value": true,
       "expiresAt": 1797205508694
+    },
+    "[\"factor\",\"formatted\",\"6507d76e4cb595168a6e89058bf01e917ca143e926fbd3cdbb808480fddb50b5\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "6507d76e4cb595168a6e89058bf01e917ca143e926fbd3cdbb808480fddb50b5"
+      ],
+      "value": {
+        "headline": "⚡️ Глава РФПИ Дмитриев заявил о завершении эпохи глобализма",
+        "body": "⚡️ Глава Российского фонда прямых инвестиций Кирилл Дмитриев в соцсети X заявил о завершении эпохи глобализма.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 6,
+        "is_ad": false,
+        "hashtag": "#Экономика",
+        "is_fake": false
+      },
+      "expiresAt": 1797163494016
+    },
+    "[\"factor\",\"pub\",\"f98e467bd2a098485d26ddd3d43962b3c9e3fe5df60d9ed3c13eb254ffff7389\"]": {
+      "key": [
+        "factor",
+        "pub",
+        "f98e467bd2a098485d26ddd3d43962b3c9e3fe5df60d9ed3c13eb254ffff7389"
+      ],
+      "value": true,
+      "expiresAt": 1797207345922
+    },
+    "[\"factor\",\"topic\",\"f98e467bd2a098485d26ddd3d43962b3c9e3fe5df60d9ed3c13eb254ffff7389\"]": {
+      "key": [
+        "factor",
+        "topic",
+        "f98e467bd2a098485d26ddd3d43962b3c9e3fe5df60d9ed3c13eb254ffff7389"
+      ],
+      "value": {
+        "title": "На выставке «Интерполитех‑2026» показали робототехнический комплекс (РТК) с модулем для инженерных работ",
+        "roots": [
+          "выстав",
+          "интерп",
+          "показа",
+          "робото",
+          "компле",
+          "модуле",
+          "инжене",
+          "работ"
+        ]
+      },
+      "expiresAt": 1797207345924
+    },
+    "[\"factor\",\"texthash\",\"3ef0807e40b4a5707098f473e1df77b4e348f42d8f4215d64d62fb8de6eda0bc\"]": {
+      "key": [
+        "factor",
+        "texthash",
+        "3ef0807e40b4a5707098f473e1df77b4e348f42d8f4215d64d62fb8de6eda0bc"
+      ],
+      "value": true,
+      "expiresAt": 1797207345926
+    },
+    "[\"factor\",\"content\",\"911fac1a60684e0316149af2e8c1e0b929d39e0866c37c4a1dcbf896c94bd0a7\"]": {
+      "key": [
+        "factor",
+        "content",
+        "911fac1a60684e0316149af2e8c1e0b929d39e0866c37c4a1dcbf896c94bd0a7"
+      ],
+      "value": true,
+      "expiresAt": 1797207345928
     }
   }
 }
