@@ -6,8 +6,8 @@
         "factor",
         "next_post_allowed_at"
       ],
-      "value": 1797142266941.0105,
-      "expiresAt": 1797313091555
+      "value": 1797142996879.8518,
+      "expiresAt": 1797314268954
     },
     "[\"factor\",\"daily_stats\"]": {
       "key": [
@@ -16,11 +16,11 @@
       ],
       "value": {
         "date": "2026-12-13",
-        "total": 50,
-        "military": 25,
+        "total": 51,
+        "military": 26,
         "urgent": 3
       },
-      "expiresAt": 1797313091550
+      "expiresAt": 1797314268947
     },
     "[\"factor\",\"recent_titles\"]": {
       "key": [
@@ -28,7 +28,6 @@
         "recent_titles"
       ],
       "value": [
-        "Правительство ограничено во внешней политике до выборов",
         "«Барс-Курск» сбивает дроны ВСУ в приграничье ⚡️",
         "⚡️ Вэнс призвал корпорации делиться прибылью с сотрудниками",
         "⚡️ Путин подключится к саммиту G20 в Майами по видео",
@@ -47,9 +46,10 @@
         "⚡️ Трамп: США не рассматривали военные действия против Кубы",
         "⚡️ Полковник Райснер: Украина не готова к зиме",
         "⚡️ Экс-генерал Франции призвал Польшу обстрелять Калининград",
-        "⚡️ Пожар в Ставрополе на 1,5 тыс. кв. м"
+        "⚡️ Пожар в Ставрополе на 1,5 тыс. кв. м",
+        "⚡️ Минобороны сообщило о поражении трех судов под Одессой"
       ],
-      "expiresAt": 1797226691567
+      "expiresAt": 1797227868973
     },
     "[\"factor\",\"recent_descs\"]": {
       "key": [
@@ -57,7 +57,6 @@
         "recent_descs"
       ],
       "value": [
-        "Отставка правительства Бельгии резко осложнит и может заблокировать переговоры о бюджете ЕС и программе помощи Киеву на 2027 год, сообщил ТАСС дипломатический источник в Брюсселе. Правительство до внеочередных выборов не может принимать ключевые внешнеполитические…",
         "Увидел, прицелился, с МОГ 🎯\nМобильные огневые группы добровольческого подразделения «Барс-Курск» в составе группировки «Север» ликвидируют беспилотники противника в Курском приграничье",
         "Вице-президент США Джей Ди Вэнс призвал руководителей крупнейших американских корпораций делиться прибылью с сотрудниками, предупредив, что рост экономического неравенства приведет к приходу социализма в стране, пишет The Guardian",
         "Президент России Владимир Путин примет участие в саммите «Большой двадцатки» (G20) в Майами по видеосвязи",
@@ -76,9 +75,10 @@
         "Администрация США пока не рассматривала возможность проведения военных действий против Кубы, заявил президент Дональд Трамп",
         "Украина не готова к предстоящей зиме ни в военном, ни в энергетическом плане, заявил полковник австрийской армии Макрус Райснер",
         "Экс-генерал Франции предложил Польше артиллерийский обстрел Калининграда: военный эксперт Колесник эксклюзивно для aif.ru объяснил, почему это дешёвая провокация, как сработает военная доктрина России и кого первым настигнет ответный удар",
-        "Площадь пожара в здании Ставропольского краевого дома народного творчества в центре Ставрополя увеличилась до 1,5 тыс. кв. метров, проводится эвакуация жителей соседнего многоквартирного дома, сообщила пресс-служба ГУ МЧС по Ставропольскому краю"
+        "Площадь пожара в здании Ставропольского краевого дома народного творчества в центре Ставрополя увеличилась до 1,5 тыс. кв. метров, проводится эвакуация жителей соседнего многоквартирного дома, сообщила пресс-служба ГУ МЧС по Ставропольскому краю",
+        "В Минобороны России сообщили о поражении за ночь трех судов в порту Одесса и в Черном море"
       ],
-      "expiresAt": 1797226691566
+      "expiresAt": 1797227868970
     },
     "[\"factor\",\"content\",\"4050a9b91a15b7782c3d61da1b5e7f90164030d0c516c19b4330b129d9625743\"]": {
       "key": [
@@ -638,7 +638,7 @@
         "factor",
         "last_post_time"
       ],
-      "value": 1797140291553,
+      "value": 1797141468951,
       "expiresAt": null
     },
     "[\"factor\",\"last_tag\"]": {
@@ -1134,6 +1134,19 @@
           "queuedAt": 1797138996629
         },
         {
+          "title": "ВС России уничтожили дрон ВСУ на логистическом маршруте в Сумской области",
+          "desc": "Минобороны России сообщило, что БПС российской группировки «Север» уничтожили дрон ВСУ, ожидавший цель на логистическом маршруте в Сумской области",
+          "mediaUrl": "https://images.news.ru/2026/12/13/210jHgWtVJmBmxmbEbrs7E57dzuIAwL1zkQ6W9av_780.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/europe/vs-rossii-unichtozhili-dron-vsu-na-logisticheskom-marshrute-v-sumskoj-oblasti",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_7a2db9",
+          "postDate": 1797136844000,
+          "queuedAt": 1797140870774
+        },
+        {
           "title": "Аттестаты растут, а ребенок молча гаснет: погоня за цифрами обернулась потерей опоры для подростка",
           "desc": "Воспитание подростка часто превращается в гонку за измеримыми результатами: аттестаты, спортивные достижения, идеальное резюме для поступления. В этой погоне за \"успешным будущим\" родители легко упускают из виду фундамент, на котором строится качество жизни человека, — эмоциональную зрелость. Клинический психолог Линдси Гибсон утверждает, что именно от этого качества будущих поколений зависит развитие человечества в целом. Но если смотреть масштабнее, речь идет о базовом выживании личности в социуме.\nЧто такое эмоциональная зрелость с точки зрения науки? Это не просто \"хороший характер\", а конкретный набор компетенций: способность принимать и выражать заботу, умение регулировать сильные чувства и принимать взвешенные решения. Исследования показывают, что подростки с низким уровнем эмоциональной зрелости чаще сталкиваются с чувством одиночества и общей неудовлетворенностью жизнью. Проблема в том, что эмоциональный интеллект не развивается автоматически — он формируется через глубокие связи с родителями и значимыми взрослыми.\nГибсон выделяет два ключевых компонента зрелости. Первый — когнитивный: способность предвидеть последствия своих действий и извлекать уроки из прошлого. Второй — интроспективный: умение слышать свой внутренний мир, понимать свои надежды, страхи и ощущение принадлежности к группе. Когда родители слишком фокусируются на достижениях (интеллекте и успехах), возникает опасный перекос. Ребенок начинает считывать сигнал: его результаты важнее, чем его чувства и потребность в безопасности. В итоге получается \"одномерный\" человек: блестящий профессионал в одной области, который абсолютно беспомощен в эмоциональном плане",
           "mediaUrl": "https://img.pravda.ru/image/preview/article/2/0/3/2458203_amp.jpeg",
@@ -1145,9 +1158,850 @@
           "postKey": "правда.ру_d72izj",
           "postDate": 1797133380000,
           "queuedAt": 1797139450974
+        },
+        {
+          "title": "Постпред РФ при ОБСЕ Дмитрий Полянский заявил, что слова главы МИД Украины Андрея Сибиги о правильном написании слова \"Киев\" на английском языке отражают абсурдность киевского режима",
+          "desc": "Постпред РФ при ОБСЕ Дмитрий Полянский заявил, что слова главы МИД Украины Андрея Сибиги о правильном написании слова \"Киев\" на английском языке отражают абсурдность киевского режима.\n\"Украинцы хотят научить других писать \"Киев\" на их же языке! Это лучшая иллюстрация абсурдности нынешнего режима на Украине (извините, на \"the Ukraina\", если следовать логике господина Сибиги\", — написал Полянский в X на английском языке.\nТак российский дипломат ответил на сообщение Сибиги, в котором тот утверждал, что украинцы должны писать название своей столицы по-английски как Kyiv, а не Kiev",
+          "mediaUrl": "https://cdn4.telesco.pe/file/scuvR7sPrRH36jjlv2wL-MwMgzeYYeC9tTaIJXB_i2XKATpZLmms5jLiGPoKU6Awfm-Zr_U9iN5h6l70Y_q84XxoQbwr9BzvWZxc0dF21XNjAJUP740CQri47owyFeVXU1tdbxVfcYJudBP9LStu3TqV6D6du3syZnE_m0ncvL_DtWp53qzl8LRIZrPfZq5XyRGtagM3wUhi0namme7DTqUok9pMzRPxTOFDl3mWeuHCYuPdXSJrhqOb8i5Q6lzH5ttQXz7erPJrGK73j9Sqpg-7pYVIR-mhTI8BFdgn_TJMs5v7HOIBKW_-zv8ClwyhJa4sUJ-Ws-7sIWEs9e-hdQ.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-tass_agency",
+          "sourcePage": "https://t.me/tass_agency/410606",
+          "sourceName": "tass_agency",
+          "sourceType": "tg",
+          "postKey": "tass_agency/410606",
+          "postDate": 1797126012000,
+          "queuedAt": 1797140885280
+        },
+        {
+          "title": "Почти 300 ветеранов СВО получили высокофункциональные средства реабилитации",
+          "desc": "Сейчас в работе Луганского филиала фонда \"Защитники Отечества\" находится еще более 140 заявок от ветеранов спецоперации",
+          "mediaUrl": null,
+          "mediaType": "none",
+          "sourceName": "ТАСС",
+          "sourceType": "rss",
+          "postKey": "тасс_xzo0n3",
+          "postDate": 1797139433000,
+          "queuedAt": 1797140889304
+        },
+        {
+          "title": "Володин предупредил об активизации мошенников перед Новым годом",
+          "desc": "В преддверии новогодних праздников мошенники активизируются, поэтому важно не терять бдительность. К этому призвал председатель Госдумы Вячеслав Володин в своем MAX-канале",
+          "mediaUrl": null,
+          "mediaType": "none",
+          "sourceName": "Российская газета",
+          "sourceType": "rss",
+          "postKey": "российская газета_ixfg2d",
+          "postDate": 1797139326000,
+          "queuedAt": 1797140894301
+        },
+        {
+          "title": "📃 Платформенное безобразие\nВоенный эксперт Борис Джерелиевский — о том, почему Великобритания не может доработать новейшую бронеплатформу «Аякс",
+          "desc": "📃 Платформенное безобразие\nВоенный эксперт Борис Джерелиевский — о том, почему Великобритания не может доработать новейшую бронеплатформу «Аякс",
+          "mediaUrl": "https://cdn4.telesco.pe/file/uUxex22ku3sodKMxhC4FUCLnAeJEbq6pmFitVHIExusg3um6Eci-HszAivB_3gUaZ5QhYp4dKB-1CiTblzgBzLCQXk_MFjRSY5mHN1EI7UJ4uPb_HPcgpYSikBtxL56ah0aMVKKzOEQlOmbJgg76wZOMpdMvuw-6eXCHShGqDE_rd3Ubt3ckQgNID29uJNTUughVU6K3aj2KgmQUcAoQcgThiRrFxxRPHfq4ZxRfZqQbnbGy59irYL1kEXZ4bzyMYA9Ivs8ttOeb9rLWTrRZNod69rh8F6aIQX7xGvkkHogxuwYND5EliAo6CXh560qsGFcEyT_fWOd_oqnj86TWkw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-izvestya",
+          "sourcePage": "https://t.me/izvestya/575412",
+          "sourceName": "izvestya",
+          "sourceType": "tg",
+          "postKey": "izvestya/575412",
+          "postDate": 1797138187000,
+          "queuedAt": 1797140900646
+        },
+        {
+          "title": "🐗 Бегущие бедолаги ВСУ на Краснолиманском направлении\nНа Краснолиманском направлении не прекращается работа расчётов FPV-дронов по отлову и уничтожению боевиков",
+          "desc": "🐗 Бегущие бедолаги ВСУ на Краснолиманском направлении\nНа Краснолиманском направлении не прекращается работа расчётов FPV-дронов по отлову и уничтожению боевиков. Во 2 батальон 120 обр Тер о ВСУ завозят пополнение из 30 могилизованных, судьба которых уже определена. С ними всё получится так же, как на этом видео.\nНаши операторы Бп ЛА настигают горе-штурмовиков в лесопосадках западнее населённого пункта Маяки , где снежный покров ещё больше усложняет передвижение одиночных боевиков и делает их легкими целями для наших птичек.\n♾ Силы 68 мсд продолжают уверенно отбивать вылазки хохлов на дальних подступах к Красному Лиману\nОперативный простор\n👻 Мы в MAX",
+          "mediaUrl": "https://cdn4.telesco.pe/file/89c38e8951.mp4?token=fS1zJ6ts-U8TjFRuLCt9zSdaGTWx4NyQyJbJqJd4HJl-1maLQOmUhf3_rq6RYt6kSp29gQ16kt9z959Z8wwBV_pUrZVzn67R-dheLx6hYYWIJnWDQ-gGfMVreYURrtiJzZU05FlQuC0wxdqjIAX5bmoD06jG8JfUWcB_tiFpKPKr17r4Io1tf5Z1NW_yaiVdI1Dj2S1jXbeOLFZKFF22p-YQ2E2PGMeegT0Wf58d1i1VEC-HNu3-ovN2jelwa-vA1emhHy1mH7Vj1zldTQ2CVgaponEvw45P36DwEei5J9Mc0HMBHn9-dKROECxyJKxf7O0jt1KQsUiL2ClGPBssNjJQ03zJ04qIg6d-Jj6OHg2cWTUIDM8xQins1G5cTH99eX9grOAbT2pMuZL-aLV0eYpRHksftTXwFZVEWFMTGM8l6j_sBE4CMe01TyUdI5q8twCOqs__V7rG4fjzvDEuUpxoqCKDb2GJ2_J2fnq3_zDH4SL9M7OxOovVR54aiMedLjxGJG9P67By7QwDi4Lqimw1z1EklrnMTf7mwrogMxDuHWgync5i-SDqyv0Gkr2VdxgU8Fx1Zuv6iOj3RAfz7vc5WD9nTnswTXBdDRUXfxEPYCzKiBCXBK94K-zap6u5Cyjp-rmNEHKDiKWND6MmpN-EGoxJoKenY_BFUFZXu2s",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236771",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236771",
+          "postDate": 1797129181000,
+          "queuedAt": 1797140900648
+        },
+        {
+          "title": "Взрывной букет от артиллеристов «Востока» 👊\nРасчёты «Гвоздики» группировки «Восток» разнесли опорные пункты ВСУ",
+          "desc": "Взрывной букет от артиллеристов «Востока» 👊\nРасчёты «Гвоздики» группировки «Восток» разнесли опорные пункты ВСУ.\n📍 Запорожская область\nМы на французском 🗣",
+          "mediaUrl": "https://cdn4.telesco.pe/file/8041985660.mp4?token=ElJzeUWHsUm8A-Wwo8kqAv_IXFqkxtLRpI-hsD-YHs3QLb5wz7ILg1szkzCH1TSPAfN9uBkzTlogbJtP_8npPIzrO9WPSPc-bhzRLEnlpC44-TtLlwxk6ajUzBYUxqk34UFy18wIZya7ZKlp0TOMvHPPkO1IR_FFsLc7Vj2d3fV5fVIyEE0jewlsBgUaEnbTsiB1sOBjuJa5YrlAhjin56WTUPoy_coIELoQOlzHQLw6fiIfMAp_uZxhpO-8F2vhqTLyMLR32eQ84wiycJqW12dqQbZMDxfUgpJRne71ozktM-YKBVeQVjJ3FS7HZkGBJKd_1GeFJBDHtEp7wwASng",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-mod_russia",
+          "sourcePage": "https://t.me/mod_russia/69839",
+          "sourceName": "mod_russia",
+          "sourceType": "tg",
+          "postKey": "mod_russia/69839",
+          "postDate": 1797127381000,
+          "queuedAt": 1797140900650
+        },
+        {
+          "title": "Две САУ Ceasar на счету расчета РУК «Ланцет» — оператор-инструктор «Рубикона» о работе на передовой\nОператор-инструктор Центра «Рубикон» рассказал о работе с начинающими операторами БПЛА и об охоте за «жирными» целями — такими как САУ Ceasar ВСУ",
+          "desc": "Две САУ Ceasar на счету расчета РУК «Ланцет» — оператор-инструктор «Рубикона» о работе на передовой\nОператор-инструктор Центра «Рубикон» рассказал о работе с начинающими операторами БПЛА и об охоте за «жирными» целями — такими как САУ Ceasar ВСУ. На счету оператора две дорогостоящие артиллерийские установки противника, уничтоженные с помощью барражирующих боеприпасов «Ланцет». Технику обнаружили с помощью разведывательных БПЛА ZALA Z-16.\nПодробнее — в видеоинтервью Центра «Рубикон» .\n   \n🔹 ZALA в Telegram\n🔹 ZALA в МАХ",
+          "mediaUrl": "https://cdn4.telesco.pe/file/8b8024574c.mp4?token=cSmJtBnzSzpXN83CwIpg8JGYq2Y7kQubeQTYB6zyn7Ju2_XS4AMv7b9DNDEMumP_TEAz079ClEghJO03O8nSBfBpHu6-X1HNcAef2UgEoxLx4OE3iCbhROXjWYbhTKW-NMKvh_mZEZ768yRDH6_ptapEBNa3pSLzyIY7rsTS8DhxccrtxHnbiOq-GhEoOyoRMwcmGscuCpC50xlLsdjc65wAOlJdI9FnM7iTF57m3o6DG7kWoyFZfAJzYOjKtgz6JQf6TQg9H5F2Y7iRncvN6cScNsrLJ4xxfyDVbDudKBalz56WT3zKFDqDnjY8sGMKDIqhezZQFXx1QeBiQyxo5ErA_t5p2IHsEh_2bOPg8SCXTTALXSUqhTHsV-0sZpF7EU2eHN9QhhZTffbPQZfPxnFb-SjeDVD1pp3Uqp8v4SLAsBE-EEWwpF-HQTgVDfEVFP-6UHMBnTuEZIZoGXINcdm2Ll-19YURgBBEutDK5PMWrsfy5T5NdD3WBS0VjTa8rQXshbtYqda7EH0g4eecH68yLjc1YO9dI4059cOls5_u6KAQz6RfGi6y7A8xyF4APkqsu_teABHea0E9ZOYwmKuY_6TDAyf3lggUe2gjgT7tVMq9CSw_JB3vmZTc8gm3vK2Br3DwLpeO-8n6sjV-Eec2go7K91U78worUcOVJZk",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236770",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236770",
+          "postDate": 1797127381000,
+          "queuedAt": 1797140900651
+        },
+        {
+          "title": "Заклевали врага 🦅\nДроноводы «Центра» отработали по живой силе и сбили вражеских «птиц» на Днепропетровском направлении",
+          "desc": "Заклевали врага 🦅\nДроноводы «Центра» отработали по живой силе и сбили вражеских «птиц» на Днепропетровском направлении",
+          "mediaUrl": "https://cdn4.telesco.pe/file/c7d29b4b47.mp4?token=S_yrQH9SsLqkURrBfMl8F0PQn8sEIgc1vtUSYwkvSXf398EkE2HXLtc7N0QTfP2zfL8fdruxCpukoks9iLAepSgyVMuCszz6lpqt69LVY_f5m5qC7b-tQEr8JLcDvEWfU_Wa6NESKt9G-LaEOKv_cF7-CR0EpkbphoARucb6az3WO6mkrR_fm0zbwhw6KAYeVU_Brn-JIzwbdSIk77uKDz7NtfGrGsCmWIUgC3pvlLur9EZnap9mhf5cLNGkfhGVcEtWm9nb8OGWbSPSdsNjkFZ2_JKTzfQVEB5-nCjImc_cDXTHUY2m1z271ahj2vTY-GAwx7v4LgysB5djT8w97Q",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-mod_russia",
+          "sourcePage": "https://t.me/mod_russia/69835",
+          "sourceName": "mod_russia",
+          "sourceType": "tg",
+          "postKey": "mod_russia/69835",
+          "postDate": 1797099066000,
+          "queuedAt": 1797140900652
+        },
+        {
+          "title": "Удары по мостам: ответ за массированную атаку на РФ разбил Украину на части",
+          "desc": "Удары по мостам через Днепр в Запорожье, Киеве и Черкассах разделили Украину на левобережную и правобережную. Эксперт Матвийчук — о ликвидации переправ, ослаблении гарнизона ВСУ и ударах по операторам дронов в Сумской области",
+          "mediaUrl": "https://aif-s3.aif.ru/images/049/019/e54053a9d47b7b584ae7af4f2d56d9d7.webp",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-АиФ",
+          "sourcePage": "https://aif.ru/society/udary-po-mostam-otvet-za-massirovannuyu-ataku-na-rf-razbil-ukrainu-na-chasti",
+          "sourceName": "АиФ",
+          "sourceType": "rss",
+          "postKey": "аиф_dyr84f",
+          "postDate": 1797132423000,
+          "queuedAt": 1797140900654
+        },
+        {
+          "title": "Последние дни «Скалы»: известный отряд ВСУ приступил к самоуничтожению",
+          "desc": "Потери батальона ВСУ «Скала» выросли вдвое из-за дезертирства после данных о пытках. Эксперт Ян Гагин в эксклюзивном комментарии aif.ru — о поборах, избиениях и убийствах в ВСУ",
+          "mediaUrl": "https://aif-s3.aif.ru/images/049/019/684fe45698e5cbbb93a9030dfda86bbd.webp",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-АиФ",
+          "sourcePage": "https://aif.ru/society/poslednie-dni-skaly-izvestnyy-otryad-vsu-pristupil-k-samounichtozheniyu",
+          "sourceName": "АиФ",
+          "sourceType": "rss",
+          "postKey": "аиф_r0mcmr",
+          "postDate": 1797131832000,
+          "queuedAt": 1797140900654
+        },
+        {
+          "title": "Белорусская ЗУ-23-2 с личным антидроновым мангалом",
+          "desc": "Белорусская ЗУ-23-2 с личным антидроновым мангалом",
+          "mediaUrl": "https://cdn4.telesco.pe/file/tcZ0QLokIm8F2vRo6dJpS90piLCqdHn8qrD9PKDEvERb41eLcqB6u7_hXKsy54pRggmu-LafbNM4WFQ7h2OCkWzsaSYiRftL0XQz0s6t3hp3Mb1GLTGma3I7ZdqgJkoGB-bZfG7PnOX84lb1eS8BZ6P-jnbGaZt7QoApjdxGuH14ovCDhqq5nvGQgQFLxCGxo9gj0pt2CIZFtuOcWKb0At2PVeB-yflt7Y4E2qCEzvBJXL0GrOLmCQ3Bq1R1TYaiG92Eqf8k2msK3GsHO_M0YSqWVed_K2iHw_3o0_cvGCf9W053GptEj7zkbymGaeRtqvxvDyKobhretnR8Pv4oxA.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236772",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236772",
+          "postDate": 1797130981000,
+          "queuedAt": 1797140900655
+        },
+        {
+          "title": "ГРУДА ПЕПЛА и ПЛАТЫ: ОЧЕРЕДНОЙ РАЗГРОМ ТЕХНИКИ и РОБОТОВ ВСУ",
+          "desc": "ГРУДА ПЕПЛА и ПЛАТЫ: ОЧЕРЕДНОЙ РАЗГРОМ ТЕХНИКИ и РОБОТОВ ВСУ.\nЛюбая попытка противника использовать колесную или беспилотную технику в зоне контроля заканчивается одинаково — превращением в искореженный металлолом. На свежих кадрах — закономерный итог планомерной зачистки.\nНа этот раз под точный удар попала очередная партия вражеских ресурсов. В дымящийся остов превратился пикап боевиков, а следом на свалку отправились сразу три наземных роботизированных комплекса. Хваленая электроника снова оказалась бессильна перед огнем наших расчетов.\nНебо на замке, а каждая дорога пристреляна. Продолжаем методично выбивать технический потенциал ВСУ, лишая врага транспорта, аппаратуры и единого шанса выжить.\n@kcaebirds",
+          "mediaUrl": "https://cdn4.telesco.pe/file/tet9l58Yk4m_vSZQlvJnGC-CTp9r7XbSlhXb4cINzwkNWpdY5PRyEwZPs7uTuwxFOyNFz8CIp_H4OY9WaAe0GA5xDsXfPX_MUn8LfJgsen5CNgqvw7h1KuGnMhYNJNewZ06ffKbKRNJKbL2FvzfM5r4IvDOcYPqoir8FhF5lFMuWV7faR8n3R7oanwCSwDpnqbGgErvtic9qSkEbT_LIZ1oiWWL-lc5nViLAHTPArWql1Q7vPvqOlVzSw2IUNF8xZcz6JDd0aGz1fg9lZbXUlnzmn_s9HlYpi2e2XLzBETtwUbqvOGUOzB6RFBgGfecfDzeAojm_IoASAHYFmpDRYg.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236763",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236763",
+          "postDate": 1797116521000,
+          "queuedAt": 1797140900657
+        },
+        {
+          "title": "Пожар в иркутском ТЦ: двоих спасли в Иркутске ликвидировали пожар в торговом центре «Новый»",
+          "desc": "Пожар в иркутском ТЦ: двоих спасли в Иркутске ликвидировали пожар в торговом центре «Новый». К тушению возгорания площадью 120 кв. м. были привлечены более 50 пожарных и 12 единиц техники, сообщает МЧС.\nДо приезда пожарных из здания самостоятельно эвакуировались 450 человек . Ещё двоих людей вывели из задымлённых помещений спасатели. По предварительной информации, погибших и пострадавших нет, причины случившегося уточняются.\n🎉 Подписывайся на  в МАКС",
+          "mediaUrl": "https://cdn1.telesco.pe/file/c33712f6c3.mp4?token=atQbpW99XPEiJZZwCyGGkU6-iitPYiVm13h2ak98gvWIsYrDoeD-2C6xakOYGkLSYN70eS5PJOlGlSfwHhCtqWBGbIHABSrWni2BJ8tc359BK9lbxIrUZHyG1pyAKNbFgN9abQjX-h4KBO6981i6DbpOkYNposkzvXhZHSosGBlTzWLgfG8F0M3AZnWSwjefoV8jzdtVqxn37Q2ZjPshRxyvdxP1krHovSuX7nNP4dFgLWoKAtMz9T9gKYhMn1dHdi0ll43UWs2xfvA5UBnwORqGZJG8Dd2lFHz_oY2vuPrTYlrLgiWtkWhq_w13wBQE3D8JvMqpmOka2fXo6_e8YA",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-readovkanews",
+          "sourcePage": "https://t.me/readovkanews/117825",
+          "sourceName": "readovkanews",
+          "sourceType": "tg",
+          "postKey": "readovkanews/117825",
+          "postDate": 1797138017000,
+          "queuedAt": 1797140900658
+        },
+        {
+          "title": "Пожар в ТЦ тушат в Иркутске",
+          "desc": "Пожар в ТЦ тушат в Иркутске.\nДвух человек спасли, сообщили в МЧС. Из здания самостоятельно эвакуировались 450 человек, погибших нет.\nUPD: возгорание ликвидировано на площади 120 квадратных метров",
+          "mediaUrl": "https://cdn4.telesco.pe/file/beb59f3739.mp4?token=HMdeFhiHcK9-n_GRvlPAQEEkpbk-Qi_sW9ueB4xcdsNzjfM5PB-GmdOfTpbLliRJ01Nt1KbtwtEees0HcDxtoJPnbN-BgGrv-TQpeHWfNcZaeNGdFXskTLc3A6z8asOOUgbBzQxRUxp2tZs2vCh6KfH0RcqLvtljQBb2QAG0mPur4G5L4ZmbWbLcD_zbrsR3FU39gsEgKEFO376aAX3BlpbyRAkBzFyyTU1j9mr3gizEmuwocrWoROFq1ZZJjr6S218iZUw-047Qblg7mtl_xuJ6r1DrpDDCq0_aNXhWhxwe5vDt-QSsO_2zYAxu2aQjvBRTVR7DwOmFzyLxGyxDew",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-rian_ru",
+          "sourcePage": "https://t.me/rian_ru/351516",
+          "sourceName": "rian_ru",
+          "sourceType": "tg",
+          "postKey": "rian_ru/351516",
+          "postDate": 1797133395000,
+          "queuedAt": 1797140900659
+        },
+        {
+          "title": "Зимний лес Сумской области и догорающий бронетранспортер М113 противника, использованный для снабжения",
+          "desc": "Зимний лес Сумской области и догорающий бронетранспортер М113 противника, использованный для снабжения",
+          "mediaUrl": "https://cdn4.telesco.pe/file/23de8f3e9e.mp4?token=mNBCCVqOaq5tStccRdscCyHjk29xdKE_XR6AQdVbHr3aVf9fVkQX8HiOQ_B7pkFtrkHQCcUxIe17JjzUtWmCieAAMjDwaGkZzrC8BsrI03iPxIX2xQIB_GwUixXeLqTtCTjXDwV9c4v7fwhoApW4ioIcJjlmcVcBvubQgnZqp-3_5iPEgmRT1D41ENQdfnDEnq93L8VwpI-CNldIDZ54AuJrF_N-jhU-RG84qS2LYbJMotLHmw-0l5vT9BwUNlOyBXWq3Z4Y5gmrAqEVeY1o3c_7M4OVxXZ1Rcy-WUfQi9KlklFYLNWKbV5p-SfeEzvNqJAKdNnm1YIuxj6ze6ZnXA",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236768",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236768",
+          "postDate": 1797123781000,
+          "queuedAt": 1797140900660
+        },
+        {
+          "title": "Легковушка пробила ограждение и чуть не вылетела в Москву-реку на юге столицы",
+          "desc": "Легковушка пробила ограждение и чуть не вылетела в Москву-реку на юге столицы.\n очевидцы, пару часов назад они услышали визг шин и гул мотора в районе Новоданиловской набережной. После этого послышался глухой удар, и местные жители увидели легковушку, частично повисшую над Москвой-рекой. Судя по всему, водитель не справился с управлением, пробил ограждение и чуть не вылетел в реку. Точной информации о пострадавших в данный момент нет",
+          "mediaUrl": "https://cdn4.telesco.pe/file/e108ed2942.mp4?token=rkc4wozpnesexj4HFuGo4Lsc-9Lqk5uL-bM30jzBx7ABrEL-saO8QB_AsZnCDqXmr144MqXOe_gje8Ciy_Q1NgowRx9veoau9DaGDlaokifuRQ_rt-dKR9Q9hlX4LRZrmJGKqLbOo0xJKg_-6xQTqHrrga0eEMKkE_qoqT0ub1VfM7I92IisayysVGyn1ExhsmV1jLux_UhIfd9bvRuMIHKtMOJFPxeA-Rk79-fK6tBYqxzVje_gvx9xEx3pwFSQivAPFI6hjSYU-EWa0FUrPDrwdXM5odDWN5V6PRCvPAN_86hr5vxoO_Rrxy9sgLp9HoU-kR1_IS3405-ywx4TNDzoLYYGMqknLXWitR9ENcuYlvuH2_duRcW1gSNrDutwJRiNb4oohoOr2QiJZhWoYyGpijaw_6z9cGAq5qraeb67jIHbQJRGf3qFSIx1nXYKlYBH2IGEFbmyeDQT784STQ5YPI-eEt4U2NpNTzs5qqOhyJVQlX8AwFaoOXyE8JMF1U5N6F2kgYRk9lSL-fG7i4rS94h3rQJ8XKuOf9GXGF6tJT-wZRWgCS1AQJnzDxJQ0sz9GR52DM9Ho7mOsVJxsH0JrprSkZ-jLGCuNWz4izHcr0djjMAgjRxHVogYUkwXcmv5R27x7EdgEMGthHOr_gJwSqXM3BRMKCcD7HrBjy0",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-shot_shot",
+          "sourcePage": "https://t.me/shot_shot/103098",
+          "sourceName": "shot_shot",
+          "sourceType": "tg",
+          "postKey": "shot_shot/103098",
+          "postDate": 1797111265000,
+          "queuedAt": 1797140900661
+        },
+        {
+          "title": "Последние кадры с Панчем — всемирно известной обезьянкой, которая сегодня умерла",
+          "desc": "Последние кадры с Панчем — всемирно известной обезьянкой, которая сегодня умерла. Поклонники малыша обвиняют японский зоопарк в его гибели: на ухудшение состояния животного посетители обращали внимание ещё неделю назад Уже 2 декабря очевидцы заметили, что…",
+          "mediaUrl": "https://cdn4.telesco.pe/file/a87b6bbc70.mp4?token=MQNAoWnxSiJKwWfFhg0RPwssLMqs-q5zcF_uayUnt9X5XIEJuyK3kGNTi0lvXUyUMi9xCWiMzTWPpwnBq8XxUSFuCw-28kyRDL3-zV2uAny5JjtEfigNKdX7NwUkQbRDOgV1UcXQH3gkbc-3q5xijon1pZAvTpty9H4vTB0RLwswxSGFQenp1geX6nX9aQKDySMeDSzwbVPJYUnn3oqoIP8Yf1pvLwqSBU_ZcWV8V-XQlraGk-NmpuDmHvLLee4C6f3MqBIfEVfxXn0GpIhOKrOcTF0kcLxHwrmUra7mwTFDAgrn2hY3INY_EI2Oca-XZK542BuMMuj9jHXck7SH7xdcph3onMz477DcAPZqHBYVxIzXRrdFgCpSwnAggsIOfPEEnsYSaoJTQ3Vbc26qXc-8L6NyZObvXaqovI_WGa-0T1BnFHQaAc5oPKkzWhbTLOPPLvABK5-NJ8kW-M3H2tBRtFnklhJ4UoKYfjukCwJYCjuRdjAMRo0TMT2aJcTtptaVNNuJMx3BdKd1VZHuyiWP6oMjySDYVdYipXmp1BD9F16EhSEnvyWxUE0qpBQE50sCm9Ht8ELsV8Aq4DnKv10L4D2Q8WKZVqoqgFstxJf3qOfChMwzJLz6aQsMXWrL8aD4WhhADYDfkQlEu_11dajhskwMrIbDvJuA91LzPVE",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-shot_shot",
+          "sourcePage": "https://t.me/shot_shot/103090",
+          "sourceName": "shot_shot",
+          "sourceType": "tg",
+          "postKey": "shot_shot/103090",
+          "postDate": 1797106896000,
+          "queuedAt": 1797140900662
+        },
+        {
+          "title": "Каналы противника распространяют видео испытания новой 🇷🇺 \"Герань-5К Seeker\" на Антоновском мосту в Херсоне",
+          "desc": "Каналы противника распространяют видео испытания новой 🇷🇺 \"Герань-5К Seeker\" на Антоновском мосту в Херсоне.\nИтог - отверстие диаметром 2,5 метра. Масса б/ч - до 200 кг.\n✨ То есть ковырять мосты есть чем. Если не размазывать удары, а концентрировать средства на одном объекте, как враг по Крымскому мосту, то и результат будет более явным.\nДва майора",
+          "mediaUrl": "https://cdn4.telesco.pe/file/ed89e77f68.mp4?token=pRXnRPiIuzXCU0r5u1G23enjyl7mFceeocyFPrw8bXkGKfrKaIbHCKTsmnQ4O6SIYQgOaZTXGijKNeltPOB3DMdBc7F0-xtt_OP0juqVrnV_wMwzB1cAouKm56hdy7XCTZj85eRahlUl5Z0EBfYzCyKtmD09viuxvUoMOo5UFE9RMjETsn9ScubEgJkAu468h9GXOEuUMhd2QBFuaBtHqiKrCrt1dTIh44Tgf27AvETrMA3omKLrHWldEK9KFPSU_hnsqMkCld-dFj_9FXwyFOsYWoFfWODdvXEPZSVR3G6NVk0OYOvXqeRKUO_2FFt6Gf0PP2Dyx2MTSr8YSLi84A",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-dva_majors",
+          "sourcePage": "https://t.me/dva_majors/103360",
+          "sourceName": "dva_majors",
+          "sourceType": "tg",
+          "postKey": "dva_majors/103360",
+          "postDate": 1797101746000,
+          "queuedAt": 1797140900663
+        },
+        {
+          "title": "Британец познал уральское гостеприимство\nРоссийский боксёр Дмитрий Бивол защитил сразу три чемпионских пояса в полутяжёлом весе, одержав уверенную победу над британцем Каллумом Смитом",
+          "desc": "Британец познал уральское гостеприимство\nРоссийский боксёр Дмитрий Бивол защитил сразу три чемпионских пояса в полутяжёлом весе, одержав уверенную победу над британцем Каллумом Смитом. Поединок в Екатеринбурге продлился все 12 раундов, однако сомнений в превосходстве россиянина у судей не возникло — 119:109, 119:109 и 118:110.\nДля Бивола эта победа стала 26-й в профессиональной карьере. Единственное поражение ему нанёс соотечественник Артур Бетербиев, с которым Дмитрий уже успел поквитаться. Теперь болельщики ждут третьего поединка двух российских чемпионов.\n🎉 Подписывайся на  в МАКС",
+          "mediaUrl": "https://cdn4.telesco.pe/file/3efa326304.mp4?token=tw64jTSlBY-MC0zvvX_253d_laZJzphq2v7w_aptYzprnr1F5dvmY9eiV5646ckZggM2SplLFGa_1qMpx1x_EX3p6-723yvBm2Rx2T_U52HEXu8w-80WOpI7lIC0EdGBcOHokzCQ-_5K6EO0OiTycdG_12BLigWHDMddZKWYO7_7GMsb11CQqQpAe3GtHkrR1w8q3kFF8QxwjL-F70LTWYjCYryb6TFBOvvUHAnyxTarur9mKV8GxueBx8LH1YiZ7Uo-f73kFjY_AK3MPNrMLmRdhXZImW2ry9G6SXGMcuVq-YK_zaYL8qHQ9adHTC9DmhqBgX7dSz9GQCUYvO0aEw",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-readovkanews",
+          "sourcePage": "https://t.me/readovkanews/117820",
+          "sourceName": "readovkanews",
+          "sourceType": "tg",
+          "postKey": "readovkanews/117820",
+          "postDate": 1797100178000,
+          "queuedAt": 1797140900665
+        },
+        {
+          "title": "республика Башкортостан ..",
+          "desc": "республика Башкортостан ... новогодний кошмар.. топливный кризис добрался и до Уфы.. опять бензин йок",
+          "mediaUrl": "https://cdn4.telesco.pe/file/101d976b6a.mp4?token=mVsHgN4vpjjfSVtjGUL4RdOf9GPgMHU4C7PL0VYIRdRGdGHreKD4e_8Zu7-5YeQy6HwwnSyDAytqghq86Tn6Q-6Jvh4SCQktx8-NO3b-EY5bXwR9w20hKQUDbuRNEV12jxB5Yv5eQupxOJrwli0hR0W6c0tXKvqLg0ddlNAWpfORovuJBY9kwmqZdWi48s44P3BY3VV4oT8bRZwj7ZFTHrTrSzlSfJoBhvBzv4E5mt9NT9Vbgl9YVXjNbsNszoEdY17hU6KoiRBLv_9Sk4hEr4o8AoXqjQOv4uaZGnl99eXQwc9jHEX-O2O_WaWCkN8RmIOeYlGaDmbCOKOv2jWmSaPtL5Zt8l5XPZT2JLFubCYS2eVRX4fe4ATk65bPkxMLfXAx7cdZc8KckQN2-pnt-xKz_h__kI7Vq6CKyYe8MYrQXeYzWDvV4-B0-ospzuw_DlungG_v9VFUIiDB5DPUuQM0nTqgKo6WV1t8CuUt5jRqe59dCl53z173JxYjSkxQR0JQiY9810MDNZVYkOQoTFxvIQ9zaxgtxxPc4bg9E_2prbJYgk9IgMC15-ajryeOXdsv1qsOTw88p0pQBYQvafXDqM1naHSrTpBxxdLg20ifqKslpUQOWBpYpYvN70zd71MSDTbetlFVUQkTRXd7YxCIL8_q5xlS18kWEYPTEoU",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-supernova_plus",
+          "sourcePage": "https://t.me/supernova_plus/63962",
+          "sourceName": "supernova_plus",
+          "sourceType": "tg",
+          "postKey": "supernova_plus/63962",
+          "postDate": 1797099010000,
+          "queuedAt": 1797140900666
+        },
+        {
+          "title": "📃 Адвокат рассказал о способах взыскания невыплаченной части «серой» зарплаты\nЕсли работодатель перестал выплачивать часть зарплаты, которую сотрудник получал в конверте или переводами в обход официальных начислений, взыскать задолженность можно попытаться через суд",
+          "desc": "📃 Адвокат рассказал о способах взыскания невыплаченной части «серой» зарплаты\nЕсли работодатель перестал выплачивать часть зарплаты, которую сотрудник получал в конверте или переводами в обход официальных начислений, взыскать задолженность можно попытаться через суд. О том, какие доказательства помогут подтвердить реальный размер заработка и как действовать при прекращении выплат, 13 декабря «Известиям» рассказал основатель и управляющий партнер адвокатского бюро «Соколов, Трусов и партнеры», адвокат Федор Трусов",
+          "mediaUrl": "https://cdn4.telesco.pe/file/q5OggCXJutO9QrwrP_B1ESuOYhkfmg35rMnBaxkM7uyqp124rXBm07NIU6A-BZpg5jq_hplF5pmzRAGvJJbLvGjWXTWzuqsTULC2ZyRkP_y4SP7GXTQPQaqaO2lohpSavfoaf9ChZ9n_zi0HPGbt9xLBpQhiL25s5NV5--vopg2abiZxkEoVYETgFJdncBJ8fqpbjOGeCO21zJTIsxtQv0S_vh-kPIx11bXsqXzTjL4WDKqAKEFUrzHU5ZEyZey_SvR46aDXZALNP9BcxKfGCAN3lwjNPOh29U7vyUa5KPNwz3-8DQVvMfGmViXrmHvHGe_fNLu__fye0A17V0ew7w.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-izvestya",
+          "sourcePage": "https://t.me/izvestya/575417",
+          "sourceName": "izvestya",
+          "sourceType": "tg",
+          "postKey": "izvestya/575417",
+          "postDate": 1797139981000,
+          "queuedAt": 1797140900667
+        },
+        {
+          "title": "Володин дал советы, как уберечься от мошенников",
+          "desc": "Председатель Госдумы Вячеслав Володин призвал граждан пользоваться законными механизмами защиты от мошенников",
+          "mediaUrl": "https://cdn-img.ura.news/503/216/67ef893e-99b6-4ef7-a5f1-8abd30e24103/awgvgx/L-1200.1.9.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-URA.ру",
+          "sourcePage": "https://ura.news/news/1053152474",
+          "sourceName": "URA.ру",
+          "sourceType": "rss",
+          "postKey": "ura.ру_tocss9",
+          "postDate": 1797139933000,
+          "queuedAt": 1797140900668
+        },
+        {
+          "title": "Из мусорного ведра — в суперподкормку: как картофельные очистки и луковая шелуха спасают урожай",
+          "desc": "Обычные кухонные отходы — картофельные очистки и луковая шелуха — часто отправляются в мусорное ведро, хотя при разумном подходе они превращаются в бесплатный и эффективный арсенал для сада и огорода. Если не лениться и собирать сырье всю зиму прямо в городской квартире, к началу дачного сезона накопится ценный запас. Весной, когда на участке каждый день на счету и некогда заниматься сложными зелеными настоями, такие заготовки выручат как нельзя кстати.\nГлавная сложность зимнего хранения органики заключается в том, что влажные очистки в обычном полиэтиленовом пакете быстро превращаются в черную и зловонную массу. Чтобы этого не произошло, сырье необходимо правильно высушить и сберечь до весны.\nЧто дают растениям очистки и шелуха\nКожура картофеля — настоящий кладезь ценных веществ. Она богата крахмалом, калием и микроэлементами. Крахмал дает мощный толчок к росту, а калий отвечает за полноценное цветение и плодоношение. Такая подкормка по нраву многим садовым культурам: ее охотно принимают смородина, крыжовник, малина, томаты, огурцы и сам картофель",
+          "mediaUrl": "https://img.pravda.ru/image/preview/article/4/3/5/2458435_amp.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Правда.ру",
+          "sourcePage": "https://www.pravda.ru/news/gardening/2458435-organic-garden-fertilizer/",
+          "sourceName": "Правда.ру",
+          "sourceType": "rss",
+          "postKey": "правда.ру_yytz0",
+          "postDate": 1797139440000,
+          "queuedAt": 1797140900670
+        },
+        {
+          "title": "Синоптик Леус: на Москву надвигается метель",
+          "desc": "Снегопады и метель ожидаются в Москве 13 декабря.  ведущий специалист центра погоды «Фобос» Михаил Леус",
+          "mediaUrl": "https://media.multiadminka.ru/get_resized/SsFPW7FXR1g5CpIpmsZ0cLUchac=/1200x630/filters:rs(fill-down):og(360tv.ru,%27%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B8%D1%87%D0%B5%D0%B9%20%D0%BF%D1%80%D0%B5%D0%B4%D1%83%D0%BF%D1%80%D0%B5%D0%B4%D0%B8%D0%BB%D0%B8%20%D0%BE%C2%A0%D0%BD%D0%B0%D0%B4%D0%B2%D0%B8%D0%B3%D0%B0%D1%8E%D1%89%D0%B5%D0%B9%D1%81%D1%8F%20%D0%BC%D0%B5%D1%82%D0%B5%D0%BB%D0%B8%20%D1%81%C2%A0%D1%81%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%BC%20%D0%B2%D0%B5%D1%82%D1%80%D0%BE%D0%BC%27):format(jpg)/aHR0cHM6Ly94bi0tODBhaGNubGhzeGoueG4tLXAxYWkvbWVkaWEvbXVsdGltZWRpYS9tZWRpYWZpbGUvZmlsZS8yMDE1LzAxLzEzL2RzY183OTU1LmpwZw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-360tv",
+          "sourcePage": "https://360.ru/news/obschestvo/moskvichej-predupredili-o-nadvigajuschejsja-meteli-s-silnym-vetrom/",
+          "sourceName": "360tv",
+          "sourceType": "rss",
+          "postKey": "360tv_uew596",
+          "postDate": 1797139440000,
+          "queuedAt": 1797140900671
+        },
+        {
+          "title": "В Киеве отреагировали на ссору Зеленского и Трампа",
+          "desc": "Нападки Владимира Зеленского на Дональда Трампа могут негативно сказаться на Украине, заявил Олег Соскин. Он считает, что такие действия приводят к провалу",
+          "mediaUrl": "https://images.news.ru/2026/12/10/hiYjiNw3cWtdDSGbofCkCkZeS87PMO3R06FVrHN3_780.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/world/v-kieve-otreagirovali-na-ssoru-zelenskogo-i-trampa",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_rbjivp",
+          "postDate": 1797139349000,
+          "queuedAt": 1797140900672
+        },
+        {
+          "title": "В парламенте Эстонии произошла перепалка из-за закрытия границы с Россией",
+          "desc": "Между премьер-министром Эстонии и депутатами парламента произошла перепалка из-за закрытия границы с Россией",
+          "mediaUrl": "https://aif-s3.aif.ru/images/049/020/5fdfc0c5badafc7b1772c539295b6914.webp",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-АиФ",
+          "sourcePage": "https://aif.ru/politics/world/v-parlamente-estonii-proizoshla-perepalka-iz-za-zakrytiya-granicy-s-rossiey",
+          "sourceName": "АиФ",
+          "sourceType": "rss",
+          "postKey": "аиф_lw01z4",
+          "postDate": 1797139148000,
+          "queuedAt": 1797140900672
+        },
+        {
+          "title": "Американская артистка судится с мужем за право чаще видеть сына",
+          "desc": "Актриса Холли Берри обратилась в суд с просьбой увеличить время ее общения с 13-летним сыном Масео. Она настаивает на более частых встречах",
+          "mediaUrl": "https://images.news.ru/2026/10/02/0n06vRdQJh9AnBgSdfJFhhebDqdjA8kv6m6pnVMK_780.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/usa/amerikanskaya-artistka-suditsya-s-muzhem-za-pravo-chashe-videt-syna",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_7ikdsj",
+          "postDate": 1797138996000,
+          "queuedAt": 1797140900673
+        },
+        {
+          "title": "Захар Прилепин сообщил ТАСС о готовности возглавить театр современной патриотической драматургии, если \"прикажет Родина",
+          "desc": "Захар Прилепин сообщил ТАСС о готовности возглавить театр современной патриотической драматургии, если \"прикажет Родина",
+          "mediaUrl": "https://cdn4.telesco.pe/file/mY7gXK068zO-DiCCffk9XzfOaeqZmjtHNsMWfwnkshGj5ecWWbMlqaBQnvthaxM8woREjC6DcmSBQ-YVN_xaggHFRrT3kklMGfRy44dgXBtkV4FURU9C5PnEy0zEB5P71fkZuIxlZe_ycdOsqnAMBvNsRetAglsfB0IVg32LOMN33-6XXk4NaFgQFYgNXJhYcrw5i2sys6pREq7FKNjpybjyWjYPTF5loRomkC52aJNZnpltLmygl1bqSU2oPa4ulRcr8eBDtRucdAwzupgg00MilodVR3d0rxQGVQMBS57caknMo4rADwgP7XMG4mjPoKUWrzMgBcnJzgUYjq46Bw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-tass_agency",
+          "sourcePage": "https://t.me/tass_agency/410616",
+          "sourceName": "tass_agency",
+          "sourceType": "tg",
+          "postKey": "tass_agency/410616",
+          "postDate": 1797138961000,
+          "queuedAt": 1797140900674
+        },
+        {
+          "title": "Эксперт объяснила, как выбрать ветчину для новогоднего стола",
+          "desc": "Доцент Оксана Гончаренко, на какие детали состава и маркировки стоит обратить внимание при покупке ветчины к новогоднему столу",
+          "mediaUrl": "https://aif-s3.aif.ru/images/049/020/1ca2f15934750e83ebc3c76f5bf4f263.webp",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-АиФ",
+          "sourcePage": "https://aif.ru/society/ekspert-obyasnila-kak-vybrat-vetchinu-dlya-novogodnego-stola",
+          "sourceName": "АиФ",
+          "sourceType": "rss",
+          "postKey": "аиф_om2r2g",
+          "postDate": 1797138727000,
+          "queuedAt": 1797140900675
+        },
+        {
+          "title": "Стилист Лисовец назвал элегантность главным модным трендом следующего года",
+          "desc": "Элегантный стиль станет главным модным трендом в следующем году. В гардероб войдут юбки-карандаши, женственные платья, блузки и обувь на небольшом каблуке",
+          "mediaUrl": "https://media.multiadminka.ru/get_resized/FeAetEw4j5BDS4t4SBBcbcnkzZ4=/1200x630/filters:rs(fill-down):focal(0.42:0.51):og(360tv.ru,%27%D0%A1%D1%82%D0%B8%D0%BB%D0%B8%D1%81%D1%82%20%D0%9B%D0%B8%D1%81%D0%BE%D0%B2%D0%B5%D1%86%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BB%20%D1%8D%D0%BB%D0%B5%D0%B3%D0%B0%D0%BD%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%BC%20%D0%BC%D0%BE%D0%B4%D0%BD%D1%8B%D0%BC%20%D1%82%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%BC%20%D1%81%D0%BB%D0%B5%D0%B4%D1%83%D1%8E%D1%89%D0%B5%D0%B3%D0%BE%20%D0%B3%D0%BE%D0%B4%D0%B0%27):format(jpg)/YXJ0aWNsZXMvaW1hZ2UvMjAyNi8xMi8xOTk5OTI2MzA1LTAtOTMtMzA1NC0xODExLTE5MjB4MC04MC0wLTAtMjBiNDk2MmMxZWViZmExNjFiYjMyYmUyYTc1MjEwYWRfZmE5UjN6WS5qcGc.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-360tv",
+          "sourcePage": "https://360.ru/news/interesnoe/stilist-lisovets-nazval-elegantnost-glavnym-modnym-trendom-sledujuschego-goda/",
+          "sourceName": "360tv",
+          "sourceType": "rss",
+          "postKey": "360tv_rdccus",
+          "postDate": 1797138720000,
+          "queuedAt": 1797140900675
+        },
+        {
+          "title": "Какое наказание грозит за выбивание ковра во дворе",
+          "desc": "Вытряхивать ковры и дверные коврики на придомовой территории разрешено не во всех местах",
+          "mediaUrl": "https://cdn-img.ura.news/422/722/c0bbda6d-180e-4938-855e-82f76191cd14/ztxlbl/L-1200.1.9.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-URA.ру",
+          "sourcePage": "https://ura.news/news/1053152473",
+          "sourceName": "URA.ру",
+          "sourceType": "rss",
+          "postKey": "ura.ру_rutmkd",
+          "postDate": 1797138508000,
+          "queuedAt": 1797140900676
+        },
+        {
+          "title": "Один неверный шаг может многое изменить: 4 теста покажут ваш запас физической прочности",
+          "desc": "Человек редко замечает, как меняется его тело с возрастом, пока не споткнётся на ровной дорожке или не замрёт в нерешительности перед ступеньками крутой лестницы. Мы склонны списывать осторожность на усталость или смену привычек: кажется, что крутые подъёмы просто разонравились, а тяжёлые сумки удобнее делить на две части.\nОднако после шестидесяти пяти лет мышечная масса без регулярного стимула начинает убывать быстрее, и первыми этот спад переживают ноги. Следом уходит мышечная мощность — способность включить усилие резко, за доли секунды, чтобы удержать равновесие или легко подняться со стула.\nОпираться исключительно на субъективное самочувствие в зрелом возрасте ненадёжно: одни излишне тревожатся за крепкие ноги, другие переоценивают устойчивость вплоть до первого падения. Четыре простых двигательных теста дают точную картину физического резерва тела, опираясь на сухие цифры, а не на догадки",
+          "mediaUrl": "https://img.pravda.ru/image/preview/article/3/8/2/2458382_amp.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Правда.ру",
+          "sourcePage": "https://www.pravda.ru/news/fitness/2458382-senior-fitness-functional-tests/",
+          "sourceName": "Правда.ру",
+          "sourceType": "rss",
+          "postKey": "правда.ру_3uf6d5",
+          "postDate": 1797138480000,
+          "queuedAt": 1797140900678
+        },
+        {
+          "title": "Автобус с 34 студентами опрокинулся в Башкирии, трое госпитализированы",
+          "desc": "Пассажирский автобус со студентами опрокинулся в Сибае (Башкирия), три человека госпитализированы, сообщает пресс-служба госавтоинспекции региона",
+          "mediaUrl": "https://www.interfax.ru/aspimg/1135264.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Интерфакс",
+          "sourcePage": "https://www.interfax.ru/russia/1135264",
+          "sourceName": "Интерфакс",
+          "sourceType": "rss",
+          "postKey": "интерфакс_1rh3uv",
+          "postDate": 1797138480000,
+          "queuedAt": 1797140900678
+        },
+        {
+          "title": "\"Колорадо\" устроил трогательное чествование Овечкину",
+          "desc": "\"Вашингтон Кэпиталз\" на выезде обыграл \"Колорадо Эвеланш\" со счетом 2:0 в матче регулярного чемпионата Национальной хоккейной лиги (НХЛ)",
+          "mediaUrl": "https://cdnstatic.rg.ru/uploads/images/2026/12/13/tass_38995662jpg_770_8cc.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Российская газета",
+          "sourcePage": "https://rg.ru/2026/12/13/kolorado-ustroil-trogatelnoe-chestvovanie-ovechkinu.html",
+          "sourceName": "Российская газета",
+          "sourceType": "rss",
+          "postKey": "российская газета_v0lck3",
+          "postDate": 1797138309000,
+          "queuedAt": 1797140900679
+        },
+        {
+          "title": "📃 Игра в следующее слово\nУченый Владимир Алетов — о том, думает ли ИИ или просто играет в угадайку",
+          "desc": "📃 Игра в следующее слово\nУченый Владимир Алетов — о том, думает ли ИИ или просто играет в угадайку",
+          "mediaUrl": "https://cdn4.telesco.pe/file/McHF-IVNDH_A_Jhss7Mm2OXBtAPqdi44FOb985CtlltJmSJJvcZqrghXHgFZCLHyU6QCGAzt_N31QyU2nYR3OoQs2guLGrXFeoCOjiPGkeNGdRtbIPeY3bJdaCQT-mbwiB28eYRsoYK4aTGBQUGc5hhprin8xnGnjX5CtQE3pKPOUHeNYF9AqKqmrZh49LsfHgXgwqdS1oCGV02QFHpni1kWZ2KuqLJ9ghvj2ktIvwQoqe4agx2V-vb-L2qjr7TuP4kLQ7K8x692laxGG6wpSllyzYtc1x-cDrT7GncHxQkZs93gpqPkxNMFKW1p6vcDBrgG3pTby7WziQvfe1jqWg.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-izvestya",
+          "sourcePage": "https://t.me/izvestya/575413",
+          "sourceName": "izvestya",
+          "sourceType": "tg",
+          "postKey": "izvestya/575413",
+          "postDate": 1797138203000,
+          "queuedAt": 1797140900680
+        },
+        {
+          "title": "Председатель Госдумы Вячеслав Володин отметил, что в преддверии новогодних праздников мошенники начинают активизироваться",
+          "desc": "Председатель Госдумы Вячеслав Володин отметил, что в преддверии новогодних праздников мошенники начинают активизироваться.\nОн добавил, что важно не терять бдительность, и рассказал о введенных законами механизмах противодействия злоумышленникам. По словам Вячеслава Володина , с 2021 года Государственной Думой принято 19 таких законов.\n«Все эти меры направлены на защиту людей от мошенников и совершения противоправных действий под их влиянием. Позволяют избежать потери собственных сбережений или вовлечения в преступные схемы по выводу денег в качестве посредника», — написал он.\nПодробнее об этих механизмах читайте в канале Председателя ГД в МАХ | Паблике в ВК | Паблике в ОК\nРасскажите родным и близким, как защититься от мошенников",
+          "mediaUrl": "https://cdn4.telesco.pe/file/CpfE1SWFJMIwmKL28L6g7EtKD03c6nRB9CTo5o1I0rCf9S6-bomw0Zq5AW_zjtsSiYjij40ffX3WrinIcfnzhA8mgiBvEAUaSieD0fmZTVxC2JUCm9q1emHnm3_Ai0WX9krbHKfM0voIKd02x4ddfW5ICn2EehdQDqyf6KCoSjY8zBoSyz35PSSttP-7TZAK3IRS0FQ9iTalAdNC6labtFKk7QDNqgi9k0BXn0DTUUCHHOqESGWrc0irBYmaPaiSx2D4pUeBpG0KeQrD3K944A4XCNanPjStFvB_6Sm3SBEVV5UcpzQzBuTW_M78FhvQ0laAF_0Z1UB3PXJrAAwZgA.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-duma_gov_ru",
+          "sourcePage": "https://t.me/duma_gov_ru/8796",
+          "sourceName": "duma_gov_ru",
+          "sourceType": "tg",
+          "postKey": "duma_gov_ru/8796",
+          "postDate": 1797138089000,
+          "queuedAt": 1797140900682
+        },
+        {
+          "title": "Появилось видео с загадочной голубой спиралью в небе над Гавайями",
+          "desc": "Голубая спираль появилась в небе над Гавайями около пяти утра по местному времени. Необычное свечение наблюдали жители островов Оаху и Мауи",
+          "mediaUrl": "https://aif-s3.aif.ru/images/049/020/3d65d759cfcee4b2cb99dd3c3338ef83.webp",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-АиФ",
+          "sourcePage": "https://aif.ru/society/nad-gavayyami-zametili-neobychnuyu-golubuyu-spiral",
+          "sourceName": "АиФ",
+          "sourceType": "rss",
+          "postKey": "аиф_7ns356",
+          "postDate": 1797137913000,
+          "queuedAt": 1797140900683
+        },
+        {
+          "title": "МВД составило список фраз мошенников в схемах про проблемы у родственников",
+          "desc": "МВД РФ опубликовало список популярных фраз мошенников о попавшем в беду родственнике. Среди них — сообщения о том, что родные попали в аварию или задержаны",
+          "mediaUrl": "https://images.news.ru/2026/08/13/7fO9M9WbG1TlsUf5Jt5Mw85X4wgfMlRv4BM0xCPD_780.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/russia/mvd-sostavilo-spisok-fraz-moshennikov-v-shemah-pro-problemy-u-rodstvennikov",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_sriahh",
+          "postDate": 1797137259000,
+          "queuedAt": 1797140900684
+        },
+        {
+          "title": "Российский тяжеловес уступил экс-чемпиону UFC в двух весовых категориях",
+          "desc": "Российский тяжеловес Сергей Павлович уступил бразильцу Алексу Перейре на турнире UFC 335 в Лас-Вегасе",
+          "mediaUrl": "https://s0.rbk.ru/v6_top_pics/media/img/4/89/777971009528894.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-РБК",
+          "sourcePage": "https://www.rbc.ru/sport/13/12/2026/6b1d97596c62b83f828052e3",
+          "sourceName": "РБК",
+          "sourceType": "rss",
+          "postKey": "рбк_9m5y85",
+          "postDate": 1797137255000,
+          "queuedAt": 1797140900684
+        },
+        {
+          "title": "В США помиловали двух поросят, названных в честь героев GTA 6. Видео",
+          "desc": "Мэр округа Майами-Дейд Даниэлла Левин Кава помиловала двух свиней по кличкам Джейсон и Люсия (клички животным дали в честь главных героев игры Grand Theft Auto VI или GTA VI), избавив их от участи рождественского угощения",
+          "mediaUrl": "https://cdn-img.ura.news/639/589/08a2052b-8e86-4e5c-b201-b8d136e3d845/e2uxk5/L-1200.1.9.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-URA.ру",
+          "sourcePage": "https://ura.news/news/1053152469",
+          "sourceName": "URA.ру",
+          "sourceType": "rss",
+          "postKey": "ura.ру_obhc6d",
+          "postDate": 1797136680000,
+          "queuedAt": 1797140900685
+        },
+        {
+          "title": "Паром в Севастополе приостановил работу из-за непогоды",
+          "desc": "Работа парома приостанавлена в Севастополе из-за ухудшения погоды, сообщает дирекция по развитию дорожно-транспортной инфраструктуры города в воскресенье.\"Паром на линии \"Артиллерийская бухта - Северная\" временно не осуществляет движение из-за неблагоприятных погодных условий\", - говорится в сообщении",
+          "mediaUrl": "https://www.interfax.ru/aspimg/1135262.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Интерфакс",
+          "sourcePage": "https://www.interfax.ru/russia/1135262",
+          "sourceName": "Интерфакс",
+          "sourceType": "rss",
+          "postKey": "интерфакс_vb9cyu",
+          "postDate": 1797136620000,
+          "queuedAt": 1797140900686
+        },
+        {
+          "title": "Тихая дверь ценой испорченной фурнитуры: ошибка, которую совершают многие",
+          "desc": "Внезапный скрип межкомнатной двери нарушает привычную домашнюю тишину и раздражает сильнее многих крупных бытовых поломок. Рука в такой момент тянется за самым доступным решением — бутылкой подсолнечного или оливкового масла с кухонной полки.\nКапля жира на стыке металла действительно дарит мгновенное облегчение: назойливый звук исчезает. Однако этот временный компромисс быстро оборачивается скрытой проблемой для механизма и самого дверного полотна.\nПочему пищевой жир губит металл\nРастительные масла созданы для кулинарии, а не для работы в узлах трения. Под воздействием комнатного воздуха и кислорода они неизбежно окисляются и полимеризуются. Через несколько недель жидкая масляная пленка высыхает, превращаясь в густую, липкую субстанцию, напоминающую засохшую смолу",
+          "mediaUrl": "https://img.pravda.ru/image/preview/article/4/4/0/2458440_amp.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Правда.ру",
+          "sourcePage": "https://www.pravda.ru/news/realty/2458440-door-hinges-oil-damage/",
+          "sourceName": "Правда.ру",
+          "sourceType": "rss",
+          "postKey": "правда.ру_skjpt9",
+          "postDate": 1797136560000,
+          "queuedAt": 1797140900688
+        },
+        {
+          "title": "СК: свидетели подтвердили, что пропавшая семья Усольцевых ушла в лес",
+          "desc": "Свидетели по делу об исчезновении семьи Усольцевых в Красноярском крае рассказали следователям о дне их пропажи. Супруги с пятилетней дочерью уехали с тур на автомобиле и направились к началу туристических троп",
+          "mediaUrl": "https://media.multiadminka.ru/get_resized/DP9lvRMlLNC8SAfJWP3YMlZUbR0=/1200x630/filters:rs(fill-down):og(360tv.ru,%27%D0%A1%D0%B2%D0%B8%D0%B4%D0%B5%D1%82%D0%B5%D0%BB%D0%B8%20%D1%80%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B7%D0%B0%D0%BB%D0%B8,%20%D0%BA%D1%83%D0%B4%D0%B0%20%D1%83%D1%88%D0%BB%D0%B8%20%D0%A3%D1%81%D0%BE%D0%BB%D1%8C%D1%86%D0%B5%D0%B2%D1%8B%20%D0%B2%C2%A0%D0%B4%D0%B5%D0%BD%D1%8C%20%D0%B8%D1%81%D1%87%D0%B5%D0%B7%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D1%8F%27):format(jpg)/YXJ0aWNsZXMvaW1hZ2UvMjAyNi8xMi8yMDQ3MjIwMDk2LTAtMTIwLTEyODAtODQwLTEyODB4MC04MC0wLTAtNTA2NGM1OWIwZTc0ODVhNWMyYTlkYTAyMzUxYzVjMDBfRmNxVFJMVi5qcGc.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-360tv",
+          "sourcePage": "https://360.ru/news/proisshestviya/svideteli-rasskazali-kuda-ushli-usoltsevy-v-den-ischeznovenija/",
+          "sourceName": "360tv",
+          "sourceType": "rss",
+          "postKey": "360tv_nsgoi5",
+          "postDate": 1797136560000,
+          "queuedAt": 1797140900689
+        },
+        {
+          "title": "Отмены и задержки рейсов: что происходит в аэропортах России 13 декабря",
+          "desc": "В воскресенье, 13 декабря, в аэропортах России изменилось расписание десятков рейсов",
+          "mediaUrl": "https://cdn-img.ura.news/378/80/33bc8a3a-edbe-4ac1-b05e-15b9199157b2/wcqdir/L-1200.1.9.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-URA.ру",
+          "sourcePage": "https://ura.news/articles/1053152468",
+          "sourceName": "URA.ру",
+          "sourceType": "rss",
+          "postKey": "ura.ру_555j14",
+          "postDate": 1797136500000,
+          "queuedAt": 1797140900690
+        },
+        {
+          "title": "📃 Дизайнер назвала главные ошибки в уходе за золотом и серебром\nНеправильная чистка, хранение нескольких изделий в одной шкатулке и использование парфюмерии перед тем, как надеть украшения, могут привести к потере блеска, повреждению металла и натуральных камней",
+          "desc": "📃 Дизайнер назвала главные ошибки в уходе за золотом и серебром\nНеправильная чистка, хранение нескольких изделий в одной шкатулке и использование парфюмерии перед тем, как надеть украшения, могут привести к потере блеска, повреждению металла и натуральных камней. При этом многие привычные способы домашнего ухода, которые рекомендуют в интернете, способны не сохранить, а испортить любимые изделия. О том, каких ошибок следует избегать и как продлить срок службы украшений, рассказала 13 декабря «Известиям» дизайнер Ольга Игнатьева",
+          "mediaUrl": "https://cdn4.telesco.pe/file/PTI9DVcr6NdGgJGpXQds9RMuNC0RteeG_IFKKGSKHJEMYeNr7gm21OfY0XOiwkwOdC3NgeY0-_Br9IOQjjA1zOb4zVITKlyTmkKwH24K5ZkbCz6t0tiPvIqWC8c-3_rHg9fx4TPvQkdsG5Vk2NyepkXwHMGo3HytD-mSpFcKPT2jW7PJJVHdSAZC5FT4J5JBQOFfmDKGzAjYj_fr7nqv6dUfQf3RUbL529g1-9pGYCM1VNs0uWuaDOp5DtVLV59GLUXGvkMtPTDbHMEYw09UarDcwQyrcIA2ZA_QXgz-XL291VfBCOwKWeVqq-yXpkP70XrsIg9l3EOZzlQv5GceWg.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-izvestya",
+          "sourcePage": "https://t.me/izvestya/575407",
+          "sourceName": "izvestya",
+          "sourceType": "tg",
+          "postKey": "izvestya/575407",
+          "postDate": 1797136443000,
+          "queuedAt": 1797140900691
+        },
+        {
+          "title": "В Ставрополе загорелось административное здание",
+          "desc": "В Ставрополе площадь пожара в административном здании на улице Карла Маркса выросла до 700 кв. метров, угрожая соседним зданиям, сообщили в ГУМЧС России",
+          "mediaUrl": "https://images.news.ru/2026/08/08/zFqiroJFOSQWaxKEY1qQSJoO0MQxGyMeaZKEZuWe_780.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/regions/v-stavropole-zagorelos-administrativnoe-zdanie",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_p0dduj",
+          "postDate": 1797136389000,
+          "queuedAt": 1797140900692
+        },
+        {
+          "title": "В Иркутске при пожаре в ТЦ эвакуировались 450 человек",
+          "desc": "Торговый центр «Новый» загорелся в Иркутске, из здания самостоятельно эвакуировались 450 человек, сообщили в ГУ МЧС по Иркутской области",
+          "mediaUrl": "https://s0.rbk.ru/v6_top_pics/media/img/5/65/097971382902655.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-РБК",
+          "sourcePage": "https://www.rbc.ru/rbcfreenews/6b1e1da6b0e0987f5d8cd289",
+          "sourceName": "РБК",
+          "sourceType": "rss",
+          "postKey": "рбк_wmcprr",
+          "postDate": 1797136335000,
+          "queuedAt": 1797140900693
+        },
+        {
+          "title": "Грязь, шум и 31 800 рублей: как бюджетный номер в Паттайе превратился в испытание для семьи",
+          "desc": "Представьте ситуацию: вы прилетаете в Паттайю, заходите в номер отеля The Lodge Pattaya и вместо отдыха видите пятна на стенах, грязную мебель и чувствуете удушливый запах. Для обычного туриста это неприятное соседство, но для человека с бронхиальной астмой и его беременной супруги — неприемлемые условия. Именно так началась поездка российской пары, которая забронировала жилье через сервис \"Т-Путешествия\" за 31,8 тысячи рублей на 12 ночей.\nЛовушка \"альтернативного\" варианта\nКогда туристы попросили администрацию заменить номер, им предложили переехать в The Grand Lodge Pattaya. Казалось бы, решение найдено, но возникли новые условия: доплата в 500 бат и критические минусы. Персонал честно предупредил, что в новом месте громкая музыка играет до двух часов ночи, а завтраки, которые уже были оплачены в первом бронировании, здесь не предоставляют.\nОказавшись перед выбором между грязью и шумом, пара решила полностью отказаться от проживания. Фотографии номеров были отправлены в службу поддержки сервиса с требованием вернуть деньги, но процесс затянулся: сроки обещали соблюсти до конца дня, затем перенесли на следующие сутки, но деньги так и не вернулись",
+          "mediaUrl": "https://img.pravda.ru/image/preview/article/3/7/9/2458379_amp.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Правда.ру",
+          "sourcePage": "https://www.pravda.ru/news/travel/2458379-thailand-hotel-booking-scam/",
+          "sourceName": "Правда.ру",
+          "sourceType": "rss",
+          "postKey": "правда.ру_2zezup",
+          "postDate": 1797136260000,
+          "queuedAt": 1797140900695
+        },
+        {
+          "title": "Идеальная котлета внутри: простой приём, который превращает домашний бургер в шедевр",
+          "desc": "Домашний бургер кажется простой конструкцией: две булки, соус, лист салата, сыр и главное — мясная котлета. Но именно в обращении с последней кроется главный секрет того, получится ли сочный домашний обед или сухой, разваливающийся брусок мяса. Опытные кулинары и любители уличной еды часто спорят о том, как правильно жарить фарш на сковороде, однако базовые законы физики и кулинарии остаются неизменными.\nГлавная задача при жарке котлеты для бургера — добиться равномерной прожарки и сохранить сочность внутри, не превратив мясо в подошву. В этом помогает пара простых приемов.\nКак правильно жарить котлету\nКогда вы выкладываете сырую котлету на раскаленную сковороду, от нагревания белки начинают сжиматься, а мясное волокно — сокращаться. Из-за этого заготовка нередко ссужается в диаметре, выгибается куполом или идет буграми. В результате мясо прожаривается неравномерно: где-то образуется аппетитная корочка, а центр остается сыроватым или, наоборот, пересыхает",
+          "mediaUrl": "https://img.pravda.ru/image/preview/article/4/4/4/2458444_amp.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Правда.ру",
+          "sourcePage": "https://www.pravda.ru/news/recipes/2458444-perfect-burger-patty-secrets/",
+          "sourceName": "Правда.ру",
+          "sourceType": "rss",
+          "postKey": "правда.ру_vjexti",
+          "postDate": 1797136260000,
+          "queuedAt": 1797140900697
+        },
+        {
+          "title": "В парламенте Эстонии разгорелся скандал из-за антироссийского шага",
+          "desc": "В парламенте Эстонии разгорелся спор между депутатами и премьер-министром Кристеном Михалом о закрытии границы с Россией",
+          "mediaUrl": "https://images.news.ru/2026/12/13/Gu9seNKz0OHx3Sl2Z47Y4Wk2EsZIbnJ6c4PxaBs4_780.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/europe/v-parlamente-estonii-razgorelsya-skandal-iz-za-antirossijskogo-shaga",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_dgefn4",
+          "postDate": 1797136150000,
+          "queuedAt": 1797140900698
+        },
+        {
+          "title": "В Ставрополе загорелось административное здание",
+          "desc": "В Ставрополе пожар в административном здании тушат более 50 человек, есть угроза распространения огня на соседние строения",
+          "mediaUrl": "https://aif-s3.aif.ru/images/049/020/9b6c42a228eaced17d5b8f677cecb64d.webp",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-АиФ",
+          "sourcePage": "https://aif.ru/incidents/v-stavropole-zagorelos-administrativnoe-zdanie",
+          "sourceName": "АиФ",
+          "sourceType": "rss",
+          "postKey": "аиф_scpjz2",
+          "postDate": 1797135896000,
+          "queuedAt": 1797140900698
+        },
+        {
+          "title": "Открытое горение в торговом центре \"Новый\" в Иркутске ликвидировано",
+          "desc": "Спасатели ликвидировали открытое горение в торговом центре \"Новый\" на улице Советской в Иркутске, сообщила в воскресенье пресс-служба ГУ МЧС России по Иркутской области",
+          "mediaUrl": "https://www.interfax.ru/aspimg/1135261.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Интерфакс",
+          "sourcePage": "https://www.interfax.ru/russia/1135261",
+          "sourceName": "Интерфакс",
+          "sourceType": "rss",
+          "postKey": "интерфакс_u9i5p4",
+          "postDate": 1797135780000,
+          "queuedAt": 1797140900699
+        },
+        {
+          "title": "В МВД заявили о ключевой роли искусственного интеллекта в схемах мошенников",
+          "desc": "Современные мошенники сделали нейросети главным инструментом для проведения дистанционных атак. Технологии позволяют злоумышленникам формировать сценарии обмана и адаптироваться к защитным мерам государства",
+          "mediaUrl": "https://media.multiadminka.ru/get_resized/BtV-PIiarmqnymzWXe1YB7_m4wA=/1200x630/filters:rs(fill-down):og(360tv.ru,%27%D0%92%C2%A0%D0%9C%D0%92%D0%94%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%B8%D0%BB%D0%B8%20%D0%BE%C2%A0%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%B2%D0%BE%D0%B9%20%D1%80%D0%BE%D0%BB%D0%B8%20%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B8%D0%BD%D1%82%D0%B5%D0%BB%D0%BB%D0%B5%D0%BA%D1%82%D0%B0%20%D0%B2%C2%A0%D1%81%D1%85%D0%B5%D0%BC%D0%B0%D1%85%20%D0%BC%D0%BE%D1%88%D0%B5%D0%BD%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%27):format(jpg)/YXJ0aWNsZXMvaW1hZ2UvMjAyNi8xMi8yMDA0MDU2NDc2LTAtMTYwLTMwNzEtMTg4Ny0xOTIweDEwODAtODAtMC0wLWJjMjIzMzEwNDQzZTI3YTk3ZTAyZDlmMjE1M2E2ZWJjLTFfazAyZ21qai5qcGc.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-360tv",
+          "sourcePage": "https://360.ru/news/obschestvo/v-mvd-zajavili-o-kljuchevoj-roli-iskusstvennogo-intellekta-v-shemah-moshennikov/",
+          "sourceName": "360tv",
+          "sourceType": "rss",
+          "postKey": "360tv_ftzw3x",
+          "postDate": 1797135780000,
+          "queuedAt": 1797140900700
+        },
+        {
+          "title": "Крупный пожар в российском ТЦ ликвидирован",
+          "desc": "В Иркутске ликвидирован пожар в ТЦ «Новый» на площади 120 квадратных метров. По данным МЧС, 450 человек самостоятельно эвакуировались из здания",
+          "mediaUrl": "https://images.news.ru/2026/08/15/zjk7t4SI2Vq34jCeS9ANAn2H4ytrelBbVecjRzyN_780.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/regions/krupnyj-pozhar-v-rossijskom-tc-likvidirovan",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_g0g70f",
+          "postDate": 1797135716000,
+          "queuedAt": 1797140900701
+        },
+        {
+          "title": "Маск построит шестиярусную стену вокруг дата-центра из-за жалоб на шум",
+          "desc": "Жители Миссисипи жалуются на постоянный гул от объекта SpaceX и уже обратились в суд",
+          "mediaUrl": "https://aif-s3.aif.ru/images/049/020/4049908ace172a4cab396feee2b2951a.webp",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-АиФ",
+          "sourcePage": "https://aif.ru/society/mask-postroit-shestiyarusnuyu-stenu-vokrug-data-centra-iz-za-zhalob-na-shum",
+          "sourceName": "АиФ",
+          "sourceType": "rss",
+          "postKey": "аиф_hd8irs",
+          "postDate": 1797135675000,
+          "queuedAt": 1797140900702
+        },
+        {
+          "title": "Водитель и пассажиры погибли при столкновении со столбом в ДТП в Тольятти",
+          "desc": "Водитель и пассажиры погибли при столкновении со столбом в ДТП в Тольятти.\nСреди погибших двое взрослых и один подросток, сообщает прокуратура Самарской области",
+          "mediaUrl": "https://cdn4.telesco.pe/file/HZtNhLb3AG01Hwn2QkBE6Gym5F9duPBzDbbXZj7pmBpI28rnl-8Db_v0CV4ODqhnyIEMUhtI5ClfatY5uojiE_McLsxt19jF4JiNDEj2fHjeDhEKlQhUh-WrWv81cm1GJeAv8b9aJ4rluKpyxq9LE1Mre73MZGsz1e6eiSJ7Fh3T-0sX8rw09rcd-XfxH63Sa_9Std80-yiyPGQIIxhrK3fJH8yq5R4T6qcNxjJX3ielZ-DzTw2MCZ6BySg_fQ5_3jPBIcC1eAH32dAhyZwu3f0TzFN1PtQLiApC9hdcgRkcVFuvQY_eXh7EKFtlqPbitNV2Sox9fni9rw2YOEawug.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-rian_ru",
+          "sourcePage": "https://t.me/rian_ru/351517",
+          "sourceName": "rian_ru",
+          "sourceType": "tg",
+          "postKey": "rian_ru/351517",
+          "postDate": 1797135557000,
+          "queuedAt": 1797140900703
+        },
+        {
+          "title": "Как обращение к Путину превратилось в главный скандал года",
+          "desc": "Одним из самых громких скандалов этого года стал конфликт телеведущего Владимира Соловьева и блогера Виктории Бони",
+          "mediaUrl": "https://cdn-img.ura.news/78/803/8d67bc12-93fe-4d19-ab2d-eb456cce32bc/kavqws/L-1200.1.9.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-URA.ру",
+          "sourcePage": "https://ura.news/articles/1053152460",
+          "sourceName": "URA.ру",
+          "sourceType": "rss",
+          "postKey": "ura.ру_ygqya4",
+          "postDate": 1797134783000,
+          "queuedAt": 1797140900704
+        },
+        {
+          "title": "📃 Диетолог рассказала о влиянии медленного приема пищи на переедание\nЧувство насыщения возникает не мгновенно: организму требуется время, чтобы передать мозгу сигналы о достаточном количестве пищи",
+          "desc": "📃 Диетолог рассказала о влиянии медленного приема пищи на переедание\nЧувство насыщения возникает не мгновенно: организму требуется время, чтобы передать мозгу сигналы о достаточном количестве пищи. Поэтому во время еды человек может не замечать, что уже насытился, и продолжать есть, в результате чего сталкивается с тяжестью в желудке. О том, почему важно не торопиться за столом и как научиться распознавать сигналы организма, рассказала 13 декабря «Известиям» врач-диетолог АО «Медицина» (клиника академика Ройтберга) Марьяна Джутова",
+          "mediaUrl": "https://cdn4.telesco.pe/file/jpgYoGDdtRrzC2QrS6hr_j1MfbrsJ2clBjN5ZFxSdW53a_rEDMyzvTUJ9mME5c0s7zQI3oMprtWJrjoGQRILirxyrKOIV9eTEPmv6A5DBdkGg921Qve4-8c5vti3UxQjd7yWgtLkqRperdTgYOkeMDbkulITqhc9Vd8uFS-uIylyfp0DOalC6ukGqCQV-CMMgRf1FQYcsyfUU6uYXz6whPexPnJ-VYTlLUXWuNafG00uCEVhJrIyGB8Ylho1MdgEhtXuhm-6k5MLzzRJZR3nY_WGRBkEOjuP-mLICCI1RyEbdoxlyafyQhzJh1nu2lkhriAFNVVMUWXJoaWMRhB8IA.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-izvestya",
+          "sourcePage": "https://t.me/izvestya/575403",
+          "sourceName": "izvestya",
+          "sourceType": "tg",
+          "postKey": "izvestya/575403",
+          "postDate": 1797134648000,
+          "queuedAt": 1797140900706
+        },
+        {
+          "title": "В Ставрополе загорелось административное здание на площади 700 кв. м",
+          "desc": "в Ставрополе на улице Карла Маркса произошел пожар в административном здании, площадь возгорания достигает 700 кв",
+          "mediaUrl": "https://s0.rbk.ru/v6_top_pics/media/img/2/23/197971388468232.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-РБК",
+          "sourcePage": "https://www.rbc.ru/rbcfreenews/6b1e0b8ea222154c41ba2d44",
+          "sourceName": "РБК",
+          "sourceType": "rss",
+          "postKey": "рбк_wbgw42",
+          "postDate": 1797133987000,
+          "queuedAt": 1797140900707
+        },
+        {
+          "title": "Главное шоссе Тель-Авива закрывали на пять часов из-за протестов",
+          "desc": "В Тель-Авиве спустя пять часов перекрытия открыли главное шоссе Аялон после разгона всех демонстрантов",
+          "mediaUrl": "https://s0.rbk.ru/v6_top_pics/media/img/7/91/307971390140917.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-РБК",
+          "sourcePage": "https://www.rbc.ru/rbcfreenews/6b1e103b412ec62fd6c6dd1a",
+          "sourceName": "РБК",
+          "sourceType": "rss",
+          "postKey": "рбк_s09h2e",
+          "postDate": 1797133586000,
+          "queuedAt": 1797140900707
+        },
+        {
+          "title": "Израиль на перепутье: что ждёт страну и Нетаньяху после прихода Айзенкота",
+          "desc": "Гади Айзенкот сменил Биньямина Нетаньяху на посту премьера Израиля. Политолог Шаповалов — о риске тюрьмы для Нетаньяху, поддержке Трампа и изменении отношения к Ирану и Украине",
+          "mediaUrl": "https://aif-s3.aif.ru/images/049/019/2e0214b37cba627977ade73d2607e3b3.webp",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-АиФ",
+          "sourcePage": "https://aif.ru/politics/izrail-na-perepute-chto-zhdyot-stranu-i-netanyahu-posle-prihoda-ayzenkota",
+          "sourceName": "АиФ",
+          "sourceType": "rss",
+          "postKey": "аиф_vtqqug",
+          "postDate": 1797133198000,
+          "queuedAt": 1797140900708
+        },
+        {
+          "title": "Маск построит стену высокой с шестиэтажный дом вокруг дата-центра в США",
+          "desc": "Американский предприниматель Илон Маск построит вокруг дата-центра в Миссисипи стену высотой 64 фута, или шесть этажей, чтобы заглушить шум, на который жалуются местные жители, пишет The Wall Street Journal (WSJ)",
+          "mediaUrl": "https://s0.rbk.ru/v6_top_pics/media/img/8/42/097971394446428.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-РБК",
+          "sourcePage": "https://www.rbc.ru/rbcfreenews/6b1dfc1d5d567906f5a7124a",
+          "sourceName": "РБК",
+          "sourceType": "rss",
+          "postKey": "рбк_tz756p",
+          "postDate": 1797132846000,
+          "queuedAt": 1797140900709
+        },
+        {
+          "title": "Сколько поселков городского типа исчезло в России. Инфографика",
+          "desc": "В России в советский и постсоветский периоды статус поселка городского типа носили 3,2 тыс",
+          "mediaUrl": "https://s0.rbk.ru/v6_top_pics/media/img/3/58/777971397110583.jpeg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-РБК",
+          "sourcePage": "https://www.rbc.ru/economics/13/12/2026/6b1badabacf87734375da183",
+          "sourceName": "РБК",
+          "sourceType": "rss",
+          "postKey": "рбк_30p6qj",
+          "postDate": 1797131081000,
+          "queuedAt": 1797140900710
+        },
+        {
+          "title": "Минздрав: в Чечне в ноябре пили всего 0,02 литра этанола на человека",
+          "desc": "Меньше всего алкоголя в России пьют в республиках Северного Кавказа. Первое место в ноябре заняла Чечня — всего 0,02 литра этанола на человека, в Ингушетии этот показатель составил 0,61 литра, а в Дагестане — 0,84",
+          "mediaUrl": "https://media.multiadminka.ru/get_resized/bW0r3X3Es1yUWXvEiqWqilGg0Vk=/1200x630/filters:rs(fill-down):og(360tv.ru,%27%D0%9C%D0%B8%D0%BD%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%20%D0%BD%D0%B0%D0%B7%D0%B2%D0%B0%D0%BB%20%D1%81%D0%B0%D0%BC%D1%8B%D0%B5%20%D0%BC%D0%B0%D0%BB%D0%BE%D0%BF%D1%8C%D1%8E%D1%89%D0%B8%D0%B5%20%D1%80%D0%B5%D0%B3%D0%B8%D0%BE%D0%BD%D1%8B%27):format(jpg)/YXJ0aWNsZXMvaW1hZ2UvMjAyNi8xMi9yaWEtcm9zc2lqYS1hbGtvZ29sLW1hZ2F6aW5feHpsemFxby5qcGc.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-360tv",
+          "sourcePage": "https://360.ru/news/zdorove/minzdrav-nazval-samye-malopjuschie-regiony/",
+          "sourceName": "360tv",
+          "sourceType": "rss",
+          "postKey": "360tv_tqvhw5",
+          "postDate": 1797130860000,
+          "queuedAt": 1797140900711
+        },
+        {
+          "title": "Хрупкая Золушка с железным характером: любовь, ревность и слухи в жизни Людмилы Сенчиной",
+          "desc": "13 декабря исполняется 76 лет со дня рождения народной артистки России, певицы Людмилы Сенчиной. Ее называли «Золушкой советской эстрады», ее голос знала вся страна. Но ее карьерный путь вовсе не был прямой дорожкой к успеху. Почему певица оказалась в тени телеэфиров и какие слухи преследовали ее всю жизнь — в материале 360.ru",
+          "mediaUrl": "https://media.multiadminka.ru/get_resized/rb9XVOY9ZgQhCzGKb3InjxPFPQY=/1200x630/filters:rs(fill-down):og(360tv.ru,%27%D0%A5%D1%80%D1%83%D0%BF%D0%BA%D0%B0%D1%8F%20%D0%97%D0%BE%D0%BB%D1%83%D1%88%D0%BA%D0%B0%20%D1%81%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D1%8B%D0%BC%20%D1%85%D0%B0%D1%80%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%BE%D0%BC:%20%D0%BB%D1%8E%D0%B1%D0%BE%D0%B2%D1%8C,%20%D1%80%D0%B5%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D0%BB%D1%83%D1%85%D0%B8%20%D0%B2%20%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8%20%D0%9B%D1%8E%D0%B4%D0%BC%D0%B8%D0%BB%D1%8B%20%D0%A1%D0%B5%D0%BD%D1%87%D0%B8%D0%BD%D0%BE%D0%B9%27):format(jpg)/YXJ0aWNsZXMvaW1hZ2UvMjAyNi8xMi9yaWEtODkzMjY0bXIxMDAwX1Z4aUpMSGcuanBn.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-360tv",
+          "sourcePage": "https://360.ru/tekst/znamenitosti/zhizn-ljudmily-senchinoj/",
+          "sourceName": "360tv",
+          "sourceType": "rss",
+          "postKey": "360tv_50wtsn",
+          "postDate": 1797130800000,
+          "queuedAt": 1797140900712
         }
       ],
-      "expiresAt": 1797183491571
+      "expiresAt": 1797184668979
     },
     "[\"factor\",\"formatted\",\"ec4bf294102bba303a5da4ea043ae251f39fcc7c7d1568aec329b71692952641\"]": {
       "key": [
@@ -3736,6 +4590,267 @@
       ],
       "value": true,
       "expiresAt": 1797226691564
+    },
+    "[\"factor\",\"formatted\",\"c28bd18ca653a7a7ae10dec2955242f74b539587a41b2b63118e1ac395f77218\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "c28bd18ca653a7a7ae10dec2955242f74b539587a41b2b63118e1ac395f77218"
+      ],
+      "value": {
+        "headline": "Для Новозыбкова не назвали дату запуска электрички до Унечи",
+        "body": "📍 Жители Новозыбкова и окрестных сел ждут возвращения пригородного поезда до Унечи: в местные СМИ поступают вопросы о сроках.\n\n⚡️ В пресс-службе Московской железной дороги пояснили, что запуск составов обеспечивает ЦППК, а заказчиком маршрута выступает правительство Брянской области — оно определяет количество вагонов, направления и время.\n\n📊 Конкретная дата восстановления рейса пока не названа.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 4,
+        "is_ad": false,
+        "hashtag": "#Общество",
+        "is_fake": false
+      },
+      "expiresAt": 1797183949011
+    },
+    "[\"factor\",\"rejected\",\"c28bd18ca653a7a7ae10dec2955242f74b539587a41b2b63118e1ac395f77218\"]": {
+      "key": [
+        "factor",
+        "rejected",
+        "c28bd18ca653a7a7ae10dec2955242f74b539587a41b2b63118e1ac395f77218"
+      ],
+      "value": true,
+      "expiresAt": 1797183949013
+    },
+    "[\"factor\",\"formatted\",\"e011e01078cf9215b3938decd0a9cbab207f1060546ed7807c308283158f6964\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "e011e01078cf9215b3938decd0a9cbab207f1060546ed7807c308283158f6964"
+      ],
+      "value": {
+        "headline": "Колористы назвали «горячий шоколад» трендом окрашивания",
+        "body": "📍 В этом сезоне колористы выделяют окрашивание «горячий шоколад»: сложный коричневый тон сочетает кофейные, янтарные и шоколадные нюансы без агрессивного осветления.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 2,
+        "is_ad": false,
+        "hashtag": "#Общество",
+        "is_fake": false
+      },
+      "expiresAt": 1797184047673
+    },
+    "[\"factor\",\"rejected\",\"e011e01078cf9215b3938decd0a9cbab207f1060546ed7807c308283158f6964\"]": {
+      "key": [
+        "factor",
+        "rejected",
+        "e011e01078cf9215b3938decd0a9cbab207f1060546ed7807c308283158f6964"
+      ],
+      "value": true,
+      "expiresAt": 1797184047676
+    },
+    "[\"factor\",\"formatted\",\"444bafee841b9fe0d3d67ca19eba9f101afb3b50f96976299bb4d7876f20f723\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "444bafee841b9fe0d3d67ca19eba9f101afb3b50f96976299bb4d7876f20f723"
+      ],
+      "value": {
+        "headline": "Инженеры объяснили форму стеклянной чаши люка стиральной машины",
+        "body": "📍 Выпуклая толстостенная чаша в люке фронтальной стиральной машины — не дизайн, а часть гидравлической и механической системы. Она помогает герметизировать стык барабана и корпуса и не даёт мокрым вещам застревать в складках резиновой манжеты.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 3,
+        "is_ad": false,
+        "hashtag": "#Технологии",
+        "is_fake": false
+      },
+      "expiresAt": 1797184053168
+    },
+    "[\"factor\",\"rejected\",\"444bafee841b9fe0d3d67ca19eba9f101afb3b50f96976299bb4d7876f20f723\"]": {
+      "key": [
+        "factor",
+        "rejected",
+        "444bafee841b9fe0d3d67ca19eba9f101afb3b50f96976299bb4d7876f20f723"
+      ],
+      "value": true,
+      "expiresAt": 1797184053171
+    },
+    "[\"factor\",\"formatted\",\"db8c65ebbaf7f5dd1df80166a0eee6b9e9a778c9f47b8c6241593a530e4f10fa\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "db8c65ebbaf7f5dd1df80166a0eee6b9e9a778c9f47b8c6241593a530e4f10fa"
+      ],
+      "value": {
+        "headline": "⚡️ «Север» уничтожил дрон ВСУ в Сумской области",
+        "body": "⚡️ БПС группировки «Север» уничтожили дрон ВСУ, ожидавший цель на логистическом маршруте в Сумской области, сообщило Минобороны России.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 6,
+        "is_ad": false,
+        "hashtag": "#Россия",
+        "is_fake": false
+      },
+      "expiresAt": 1797184070772
+    },
+    "[\"factor\",\"formatted\",\"4d57b95ed6e30aaa36dacbf025e561734b72f8239e9f71ec8abc7041c6f8d163\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "4d57b95ed6e30aaa36dacbf025e561734b72f8239e9f71ec8abc7041c6f8d163"
+      ],
+      "value": {
+        "headline": "⚡️ Полянский ответил Сибиге на призыв писать Kyiv",
+        "body": "📍 Российский дипломат Дмитрий Полянский в X ответил на заявление главы МИД Украины Андрея Сибиги о необходимости писать столицу Украины по-английски как Kyiv, а не Kiev. Он назвал это иллюстрацией абсурдности нынешнего режима на Украине.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 5,
+        "is_ad": false,
+        "hashtag": "#Политика",
+        "is_fake": false
+      },
+      "expiresAt": 1797184085278
+    },
+    "[\"factor\",\"formatted\",\"12e9474281b0009637bc4b017ceafae24876696d5d11235a625073f64aa8c903\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "12e9474281b0009637bc4b017ceafae24876696d5d11235a625073f64aa8c903"
+      ],
+      "value": {
+        "headline": "⚡️ В ЛНР на рассмотрении более 140 заявок ветеранов СВО",
+        "body": "📍 В Луганском филиале фонда «Защитники Отечества» находятся в работе более 140 заявок от ветеранов спецоперации.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 5,
+        "is_ad": false,
+        "hashtag": "#Общество",
+        "is_fake": false
+      },
+      "expiresAt": 1797184089302
+    },
+    "[\"factor\",\"formatted\",\"ee04f9c61ea5fca8cf7a050dc06ade8c64be6bbbf500b2a38f6d2f19bf428063\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "ee04f9c61ea5fca8cf7a050dc06ade8c64be6bbbf500b2a38f6d2f19bf428063"
+      ],
+      "value": {
+        "headline": "⚠️ Володин предупредил о мошенниках перед новогодними праздниками",
+        "body": "⚠️ Председатель Госдумы Вячеслав Володин призвал не терять бдительность в преддверии новогодних праздников из-за активизации мошенников. Сообщение он опубликовал в своем MAX-канале.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 5,
+        "is_ad": false,
+        "hashtag": "#Общество",
+        "is_fake": false
+      },
+      "expiresAt": 1797184094298
+    },
+    "[\"factor\",\"formatted\",\"371a2b0bee9d30032e43c113e5df434fd70fe104b2482ffc6c0b13e391b98cc3\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "371a2b0bee9d30032e43c113e5df434fd70fe104b2482ffc6c0b13e391b98cc3"
+      ],
+      "value": {
+        "headline": "⚠️ Снегопад накроет Москву 13 декабря",
+        "body": "📍 В воскресенье, 13 декабря, в столице ожидаются метель, порывистый ветер и снегопады, к вечеру высота снежного покрова достигнет 18–23 см. Об этом сообщил ведущий специалист Центра погоды «Фобос» Михаил Леус в своем канале в мессенджере «Макс».",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 4,
+        "is_ad": false,
+        "hashtag": "#Общество",
+        "is_fake": false
+      },
+      "expiresAt": 1797184096917
+    },
+    "[\"factor\",\"rejected\",\"371a2b0bee9d30032e43c113e5df434fd70fe104b2482ffc6c0b13e391b98cc3\"]": {
+      "key": [
+        "factor",
+        "rejected",
+        "371a2b0bee9d30032e43c113e5df434fd70fe104b2482ffc6c0b13e391b98cc3"
+      ],
+      "value": true,
+      "expiresAt": 1797184096920
+    },
+    "[\"factor\",\"formatted\",\"30c2b110e281154e14af7d86ac9a0e729dadf075b5bbb8a099f65af50f3cad16\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "30c2b110e281154e14af7d86ac9a0e729dadf075b5bbb8a099f65af50f3cad16"
+      ],
+      "value": {
+        "headline": "Великобритания не может доработать бронеплатформу «Аякс»",
+        "body": "⚠️ Великобритания не может завершить доработку новейшей бронеплатформы «Аякс».",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 6,
+        "is_ad": false,
+        "hashtag": "#Мир",
+        "is_fake": false
+      },
+      "expiresAt": 1797184100644
+    },
+    "[\"factor\",\"formatted\",\"c8c29a79011fb6b0bccbbd9e8280f69c18bd5e062e49d926dabef92397bd9856\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "c8c29a79011fb6b0bccbbd9e8280f69c18bd5e062e49d926dabef92397bd9856"
+      ],
+      "value": {
+        "headline": "⚡️ Минобороны сообщило о поражении трех судов под Одессой",
+        "body": "⚡️ Минобороны России сообщило о поражении трех судов за ночь в порту Одесса и в Черном море.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 9,
+        "is_ad": false,
+        "hashtag": "#Происшествия",
+        "is_fake": false
+      },
+      "expiresAt": 1797184663163
+    },
+    "[\"factor\",\"pub\",\"67c8c9122b0a78bf35c2fc2d15008a6dfc59f49f31252e1630b3b9349a183742\"]": {
+      "key": [
+        "factor",
+        "pub",
+        "67c8c9122b0a78bf35c2fc2d15008a6dfc59f49f31252e1630b3b9349a183742"
+      ],
+      "value": true,
+      "expiresAt": 1797227868960
+    },
+    "[\"factor\",\"topic\",\"67c8c9122b0a78bf35c2fc2d15008a6dfc59f49f31252e1630b3b9349a183742\"]": {
+      "key": [
+        "factor",
+        "topic",
+        "67c8c9122b0a78bf35c2fc2d15008a6dfc59f49f31252e1630b3b9349a183742"
+      ],
+      "value": {
+        "title": "ВС РФ поразили электроподстанции 330 и 150 к В в Житомирской и Черниговской областях",
+        "roots": [
+          "порази",
+          "электр",
+          "житоми",
+          "черниг",
+          "област"
+        ]
+      },
+      "expiresAt": 1797227868963
+    },
+    "[\"factor\",\"texthash\",\"9635b60d7e04e2e21fe32a614a34f2755139558771b7eaa0a061923946ae914e\"]": {
+      "key": [
+        "factor",
+        "texthash",
+        "9635b60d7e04e2e21fe32a614a34f2755139558771b7eaa0a061923946ae914e"
+      ],
+      "value": true,
+      "expiresAt": 1797227868965
+    },
+    "[\"factor\",\"content\",\"f244e178dd3a6822899f6e953729f86dbd1902de3b292d1613c9a55998a3395b\"]": {
+      "key": [
+        "factor",
+        "content",
+        "f244e178dd3a6822899f6e953729f86dbd1902de3b292d1613c9a55998a3395b"
+      ],
+      "value": true,
+      "expiresAt": 1797227868968
     }
   }
 }
