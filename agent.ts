@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v7.0 - GOLDEN BASE + NEW FEATURES)
+// MAX NEWS AGENT — «ФАКТОР» (v7.1 - STRICT FILTERS + DEDUP)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -68,7 +68,6 @@ const TG_LIVE_CHANNELS = [
     "readovkanews", "shot_shot", "mash", "bezobrazie", "truexanews",
     "realnuy_kiev", "ukraina_ru", "voenkor_kotenok", "rybar", "dva_majors",
     "boris_rozhin", "wargonzo", "ukrainian_news",
-    // НОВЫЕ «СЫРЫЕ» КАНАЛЫ ДЛЯ ВИДЕО
     "exilenova_plus", "supernova_plus", "RVvoenkor",
     "truexanewsua", "truexakropivnicky", "truexaodesa", "truexakharkiv", "truexadnipro", "truexazaporizhzhia"
 ];
@@ -697,10 +696,10 @@ async function formatNewsPost(title: string, desc: string, lastTag: string): Pro
 ${cleanDesc}
 
 ПРАВИЛА:
-1. is_absurd — true ТОЛЬКО при полном бреде, сборе денег/реквизитах, явной рекламе, ИЛИ если это архивная/старая новость. Не считай новость мусором из-за краткости.
+1. is_absurd — true ТОЛЬКО при полном бреде, сборе денег/реквизитах, явной рекламе, ИЛИ если в исходнике нет конкретного события (кто, что, где, когда). Не выдумывай новость из воздуха. Если исходник — просто упоминание канала или общие слова, верни is_absurd: true.
 2. is_fake — true только при явных признаках опровержения.
 3. headline — точный, деловой заголовок до 9 слов, допускается один эмодзи (⚡️, 📍, 📊, 💰, 🌍, ⚠️, 🚨). Без многоточий.
-4. body — новостная публикация. ЗОЛОТАЯ СЕРЕДИНА: если в исходнике МАЛО фактов (одно событие) — пиши 1-2 предложения. Если ЕСТЬ факты (цифры, сроки, кто, где, когда) — пиши 2-4 предложения, чтобы раскрыть суть. НЕ ПИШИ ОБЩИЕ ФРАЗЫ («подвели итоги», «обсудили планы»). Пиши: кто, что сделал, где, когда, какая цифра.
+4. body — новостная публикация. ЗОЛОТАЯ СЕРЕДИНА: если в исходнике МАЛО фактов (одно событие) — пиши 1-2 предложения. Если ЕСТЬ факты (цифры, сроки, кто, где, когда) — пиши 2-4 предложения, чтобы раскрыть суть. НЕ ПИШИ ОБЩИЕ ФРАЗЫ («подвели итоги», «обсудили планы», «сообщение не содержит факта»). Пиши: кто, что сделал, где, когда, какая цифра.
 5. Каждый абзац начинай с одного уместного маркера: 📍, 📊, 💰, ⚡️, 🛡, 💊 или 🌍. Короткой новости достаточно одного маркера. Один абзац — один новый факт.
 6. importance — от 1 до 10. (9-10 — теракты, войны, ЧП; 7-8 — важная политика/экономика/бизнес; 5-6 — технологии, наука, общество; 3-4 — локальные события).
 7. is_ad — true, если это реклама.
@@ -812,9 +811,16 @@ ${cleanDesc}
             }
             bodyStr = bodyStr.replace(/\n\n+/g, "\n\n").trim();
 
+            // УБИРАЕМ ДУБЛИРОВАНИЕ ЗАГОЛОВКА (УСИЛЕННАЯ ПРОВЕРКА)
             if (bodyStr.toLowerCase().startsWith(headlineStr.toLowerCase())) {
                 bodyStr = bodyStr.slice(headlineStr.length).trim();
                 bodyStr = bodyStr.replace(/^[-—:.\s]+/, '');
+            } else {
+                const firstPart = bodyStr.substring(0, 100).toLowerCase();
+                if (firstPart.includes(headlineStr.toLowerCase())) {
+                    bodyStr = bodyStr.replace(new RegExp(headlineStr, "i"), "").trim();
+                    bodyStr = bodyStr.replace(/^[-—:.\s]+/, '');
+                }
             }
                 
             let disclaimerStr = String(llmResult.disclaimer || "").trim();
@@ -824,10 +830,10 @@ ${cleanDesc}
                 hashtagStr = "#Актуально";
             }
 
-            const metaPhrases = ["новость не подтверждена", "публикация невозможна", "отсутствуют детали", "нет фактов", "без первоисточника", "детали неизвестны", "подробности не раскрываются", "не установлен", "уточняются", "информация подтверждена официальным пресс-сообщением", "подтверждает оперативность"];
+            const metaPhrases = ["новость не подтверждена", "публикация невозможна", "отсутствуют детали", "нет фактов", "без первоисточника", "детали неизвестны", "подробности не раскрываются", "не установлен", "уточняются", "информация подтверждена официальным пресс-сообщением", "подтверждает оперативность", "сообщение не содержит новостного факта", "в исходном тексте указано только упоминание канала"];
             if (metaPhrases.some(p => bodyStr.toLowerCase().includes(p))) {
-                console.log("⚠️ ИИ вернул мета-комментарий вместо новости; заменяем его нейтральным пересказом исходного текста.");
-                bodyStr = "";
+                console.log("⚠️ ИИ вернул мета-комментарий вместо новости. Пропускаем.");
+                return { headline: "", body: "", importance: 0, is_ad: false, hashtag: "", is_fake: false, disclaimer: "" };
             }
 
             const validatedHeadline = validateHeadline(headlineStr, fallbackHeadline);
@@ -965,7 +971,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v7.0: Запуск (Golden Base + New Features) ===");
+    console.log("=== ФАКТОР v7.1: Запуск (Strict Filters + Dedup) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1127,9 +1133,10 @@ async function run(): Promise<boolean> {
             let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
             postHtml += `⚡️ <b>ФАКТОР</b> | ${post.hashtag}`;
             
-            const videoCredit = mediaPacket.find((m: any) => m.mediaType === "video" && CREDIT_REQUIRED_CHANNELS.has(m.sourceName?.toLowerCase()));
-            if (videoCredit) {
-                postHtml += `\n\n🎞️ Видео: <a href="${escapeHtml(videoCredit.sourcePage)}">${escapeHtml(videoCredit.sourceName || "Источник")}</a>`;
+            // ПОДПИСЬ ТОЛЬКО ЕСЛИ ВИДЕО СКАЧАНО И КАНАЛ ИЗ СПИСКА
+            const videoMedia = mediaPacket.find((m: any) => m.mediaType === "video" && CREDIT_REQUIRED_CHANNELS.has(m.sourceName?.toLowerCase()));
+            if (videoMedia && uploaded.some(u => u.type === "video")) {
+                postHtml += `\n\n🎞️ Видео: <a href="${escapeHtml(videoMedia.sourcePage)}">${escapeHtml(videoMedia.sourceName || "Источник")}</a>`;
             }
             
             if (post.disclaimer) {
