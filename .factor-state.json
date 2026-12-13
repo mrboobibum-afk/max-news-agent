@@ -6,8 +6,8 @@
         "factor",
         "next_post_allowed_at"
       ],
-      "value": 1797126317248.6326,
-      "expiresAt": 1797297404751
+      "value": 1797127706434.2476,
+      "expiresAt": 1797298415480
     },
     "[\"factor\",\"daily_stats\"]": {
       "key": [
@@ -16,11 +16,11 @@
       ],
       "value": {
         "date": "2026-12-13",
-        "total": 25,
-        "military": 11,
+        "total": 26,
+        "military": 12,
         "urgent": 2
       },
-      "expiresAt": 1797297404746
+      "expiresAt": 1797298415475
     },
     "[\"factor\",\"recent_titles\"]": {
       "key": [
@@ -28,7 +28,6 @@
         "recent_titles"
       ],
       "value": [
-        "⚡️ В Бельгии объявлены досрочные выборы из-за бюджета",
         "⚠️ Пожар после взрывов: возможная причина — газ",
         "⚡️ Взрыв на заводе взрывчатых веществ в Сербии: 700 пострадавших",
         "⚡️ «Барс-Курск» уничтожает дроны ВСУ в приграничье",
@@ -47,9 +46,10 @@
         "🌍 Канада и Индия заключили соглашение о свободной торговле",
         "WSJ: PepsiCo ищет замену гендиректору Лагуарте",
         "Бундестаг одобрил госпотолок цен на топливо с 2027 года",
-        "Дезертирство в медийном батальоне ВСУ выросло вдвое"
+        "Дезертирство в медийном батальоне ВСУ выросло вдвое",
+        "📊 Вифлеем потерял туристов: отели приняли 12 тыс. гостей"
       ],
-      "expiresAt": 1797211004764
+      "expiresAt": 1797212015495
     },
     "[\"factor\",\"recent_descs\"]": {
       "key": [
@@ -57,7 +57,6 @@
         "recent_descs"
       ],
       "value": [
-        "Правительство Бельгии ушло в отставку\nКабинет министров Барта Де Вевера ушёл в отставку после провала переговоров о бюджете внутри правящей коалиции, сообщил королевский дворец. В стране пройдут досрочные выборы.\nПричиной раскола стали разногласия по поводу наполнения бюджета. Партия премьера настаивала на сокращении государственных расходов на €10 млрд и увеличении бюджетных доходов, тогда как социалисты требовали повысить налоги для состоятельных бельгийцев.\n🎉 Подписывайся на  в МАКС",
         "В жилом доме в Макеевке прогремели взрывы\nВ многоэтажке микрорайона Зелёный загорелась квартира. По словам очевидцев, перед пожаром прогремело несколько взрывов, а один из жильцов выпрыгнул с балкона. Возможной причиной ЧП называют взрыв бытового газа.\nНа месте работают пожарные и медики. Местные СМИ сообщают о погибших и пострадавших — их точное число неизвестно. Официального подтверждения этой информации пока нет.\n🎉 Подписывайся на  в МАКС",
         "🇷🇸 🔥 в Сербии взорвался завод по производству взрывчатки\nВ ночь на 12 декабря 2026 года в Сербии произошла серия мощных взрывов на оборонном заводе «Прва искра – Наменска» (Prva Iskra-Namenska Proizvodnja, 20–25 км от Белграда) в посёлке Барич.\nПервый взрыв случился в цехе/блоке сушки взрывчатых веществ . После этого началась цепная реакция – последовали несколько более слабых детонаций в других корпусах. Сейсмологи зафиксировали толчки магнитудой около 2,5-2,8.\nЗавод практически полностью разрушен.\nПо данным МВД Сербии около 700 человек пострадали.\n✨ Сербское государство активно поставляет взрывчатку и боеприпасы Украине с самого начала войны. Прежний президент Сербии двустулый Вучич , строил из себя «братушку России» , а за спиной торговал с Украиной средствами убийства российских граждан.\nДва майора\nДва майора в МАХ",
         "Увидел, прицелился, с МОГ 🎯\nМобильные огневые группы добровольческого подразделения «Барс-Курск» в составе группировки «Север» ликвидируют беспилотники противника в Курском приграничье",
@@ -76,9 +75,10 @@
         "Власти Канады и Индии заключили соглашение о свободной торговле, предусматривающее снижение или отмену пошлин более чем по 95% товарных позиций, сообщает Associated Press (AP)",
         "Совет директоров PepsiCo, производителя напитков Pepsi и Mountain Dew, а также чипсов Doritos, рассматривает кандидатов на замену генеральному директору Рамону Лагуарте, а также другие стратегические изменения на фоне недовольства финансовыми показателями компании, сообщает газета The Wall Street Journal (WSJ) со ссылкой на источники, знакомые с ситуацией",
         "Нижняя палата немецкого парламента (Бундестаг) сделала шаг к прямому государственному регулированию розничного рынка топлива. Принятый законопроект вводит механизм \"потолка\" цен на бензин и дизель, который должен прийти на смену нынешним правилам игры с 2027 года. Однако за внешне популистским решением скрывается сложная архитектура исключений и неизбежный рост издержек для конечного потребителя.\nПредложенная модель управления ценообразованием радикально меняет логику работы АЗС. Если сейчас в Германии действует \"правило полудня\" (разрешающее повышать цены лишь раз в сутки в фиксированное время), то новая норма предполагает ежедневный расчет государственного лимита. Правительство будет вычислять предельно допустимую стоимость литра, опираясь на биржевые котировки нефти и нефтепродуктов. Таким образом, государство пытается институционализировать связь между оптовым рынком и розничным ценником, минимизируя маржинальность ритейлеров в периоды высокой волатильности.\nГеография исключений и логистические риски\nЗаконодатели предусмотрели, что рыночный ландшафт неоднороден. Для заправок, расположенных на автобанах, сделано исключение: специфика их бизнес-модели и высокие операционные расходы позволяют им торговать дороже лимита, но с жесткой оговоркой — наценка не может превышать 35 центов за литр (по данным ассоциации ADAC)",
-        "Самый медийный батальон ВСУ несет огромные потери: после обнародования информации о пытках в этом подразделении количество дезертиров возросло вдвое. В эксклюзивном комментарии aif.ru участник СВО Ян Гагин отметил, что ситуация типична для ВСУ"
+        "Самый медийный батальон ВСУ несет огромные потери: после обнародования информации о пытках в этом подразделении количество дезертиров возросло вдвое. В эксклюзивном комментарии aif.ru участник СВО Ян Гагин отметил, что ситуация типична для ВСУ",
+        "В Храме Рождества Христова, построенном над пещерой, где, согласно христианской традиции, родился Иисус, больше не выстраиваются бесконечные очереди. Главная улица, ведущая к площади Мэнджер, которая годами была забита паломниками плечом к плечу, теперь пустует. Владельцы сувенирных лавок часами ждут редких прохожих, пытаясь привлечь их внимание.\nЭкономика пустоты\nВифлеем, чей ритм жизни всегда определялся притоком иностранных туристов, столкнулся с затяжным кризисом. Согласно данным Палестинского центрального бюро статистики, за первую половину 2026 года в местных отелях остановились около 12 тысяч гостей. Для сравнения: за тот же период 2023 года, до начала войны между Израилем и ХАМАС, эта цифра превышала 221 тысячу человек.\nОтрасль пыталась восстановиться после пандемии COVID-19 и конфликта в Газе, но надежды на возрождение, возникшие после перемирия в октябре 2025 года, были перечеркнуты новой эскалацией — началом войны между США, Израилем и Ираном в феврале. Международные авиакомпании отменяли рейсы, а правительства разных стран выпустили предупреждения, рекомендующие своим гражданам воздержаться от поездок на Ближний Восток"
       ],
-      "expiresAt": 1797211004762
+      "expiresAt": 1797212015493
     },
     "[\"factor\",\"content\",\"220ad7062585620c390a804d9faa3dcb7cf6dad2e2ab25e2ab44619978aefe44\"]": {
       "key": [
@@ -663,7 +663,7 @@
         "factor",
         "last_post_time"
       ],
-      "value": 1797124604748,
+      "value": 1797125615478,
       "expiresAt": null
     },
     "[\"factor\",\"last_tag\"]": {
@@ -671,7 +671,7 @@
         "factor",
         "last_tag"
       ],
-      "value": "#Политика",
+      "value": "#Экономика",
       "expiresAt": null
     },
     "[\"factor\",\"pub\",\"3c62c0d43719e3c4aa88770e638424c13946fac56d7a6207fe59147834de40d6\"]": {
@@ -817,6 +817,19 @@
           "queuedAt": 1797112953113
         },
         {
+          "title": "Навроцкий признался, что он в ужасе от того, куда ЕС ведет Европу",
+          "desc": "Президент Польши Кароль Навроцкий заявил, что он в ужасе от того, в каком направлении Евросоюз ведет Европу. Об этом польский политик рассказал в интервью газете Times",
+          "mediaUrl": "https://cdnstatic.rg.ru/uploads/images/2026/12/13/tass_101620351_2f1.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-Российская газета",
+          "sourcePage": "https://rg.ru/2026/12/13/navrockij-priznalsia-chto-v-on-v-uzhase-ot-togo-kuda-es-vedet-evropu.html",
+          "sourceName": "Российская газета",
+          "sourceType": "rss",
+          "postKey": "российская газета_vswfpw",
+          "postDate": 1797124203000,
+          "queuedAt": 1797125049642
+        },
+        {
           "title": "Полиция Израиля задержала 30 человек в ходе протестов в Тель-Авиве, сообщает газета Times of Israel",
           "desc": "Полиция Израиля задержала 30 человек в ходе протестов в Тель-Авиве, сообщает газета Times of Israel",
           "mediaUrl": "https://cdn4.telesco.pe/file/dasgpJyj0nvbh4uMGsfasDaEQ_IarLn_9dcGWcqctQzVfxYzRkandKlnBcW3a7MKFX7wiX_BsnJ489q-EIsVjnfjBhzOyF4xdH7a_iNdQ1zRHr4gGdfgj1VBnKCPYnPyLWPExnASXz99YFQQBaalhOPZ3DEZkKpBcFE2Vic_BpBo7ZcRc1X1HRvcEfjkKv0KSOnCiyD9VCcjuXq7z31SccPJ-fDSjoU7mZwzIiMq5iGEtUTN7f0Bwgk7oqeADPjHc-0Yl2fQBnw4RLQHxfIZYZ1UHW7aC9l4TwDHZmSi_KvJm9eERzhU0sLB4VjecqZc3B2Z7yEOIOt8U1H_UQwdpg.jpg",
@@ -841,6 +854,32 @@
           "postKey": "tass_agency/410602",
           "postDate": 1797123481000,
           "queuedAt": 1797123898697
+        },
+        {
+          "title": "«Позвоните Зеленскому»: в Италии потребовали отказать в помощи Украине",
+          "desc": "Бывший премьер Италии Джузеппе Конте призвал прекратить поставки оружия Украине, заявив, что президент Зеленский втягивает Италию в конфликт",
+          "mediaUrl": "https://images.news.ru/2026/12/13/R5UUDgVGk6evSIvrUny1KdPgYJspona3qbjSkAVb_780.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/europe/pozvonite-zelenskomu-v-italii-potrebovali-otkazat-v-pomoshi-ukraine",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_sy5md",
+          "postDate": 1797122628000,
+          "queuedAt": 1797125068279
+        },
+        {
+          "title": "Вучич заявил, что весна 2027 года станет решающим периодом для украинского конфликта",
+          "desc": "Вучич заявил, что весна 2027 года станет решающим периодом для украинского конфликта. Об этом он сказал в интервью телеканалу Fox News.\nЭкс-президент Сербии ожидает дипломатический прорыв по достижению мирного соглашения",
+          "mediaUrl": "https://cdn4.telesco.pe/file/MaPh1lanRUZGf7GkBIK8Ezu-rZYR6AzuBIQ1Qm7E6HazSmypag9MX-FB45-fwMV_Pv9GZDiMqKfdjSa7JXFEjb598IKN-YG7CStXdRXqbmtn_04w4ARu-RqDIAIZNOYHDG9qdUyUmOCVeZ9qsL03eJIeOTxk7v_WpIREOiQzlIpEfUURDbp9jd-kvtnMYv1c2YDXZWOYhdJ6ALfqKKM6btKhDALENnWGHg1_xIoPJaymI7SvifhBU_f5tnGZYmPQXiR0fKASQ7RC6_P0QVmw9cOOYMXhVy1Tpn7GZ8vUEcoPSt6Pn22LlHRWqPJtTYkJyxafQd-0h1WLVcNQjalsWA.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-tass_agency",
+          "sourcePage": "https://t.me/tass_agency/410601",
+          "sourceName": "tass_agency",
+          "sourceType": "tg",
+          "postKey": "tass_agency/410601",
+          "postDate": 1797122466000,
+          "queuedAt": 1797125072098
         },
         {
           "title": "Два кандидата поборются за пост президента Приднестровья",
@@ -997,6 +1036,17 @@
           "postKey": "rbc_news/162616",
           "postDate": 1797097149000,
           "queuedAt": 1797115708403
+        },
+        {
+          "title": "Вучич назвал весну 2027 года решающим периодом конфликта на Украине",
+          "desc": "Экс-президент Сербии ожидает дипломатический прорыв по достижению мирного соглашения",
+          "mediaUrl": null,
+          "mediaType": "none",
+          "sourceName": "ТАСС",
+          "sourceType": "rss",
+          "postKey": "тасс_s2v71l",
+          "postDate": 1797121505000,
+          "queuedAt": 1797125117453
         },
         {
           "title": "Дмитриев: Зеленский устал говорить \"спасибо\" Западу за помощь",
@@ -1182,6 +1232,19 @@
           "queuedAt": 1797119514822
         },
         {
+          "title": "В Таганроге 13 декабря пройдет панихида по погибшим при атаке ВСУ",
+          "desc": "Панихида по погибшим при атаке ВСУ в Таганроге пройдет 13 декабря. Жертвами украинского терроризма стали 16 жителей Ростовской области",
+          "mediaUrl": "https://media.multiadminka.ru/get_resized/xTWxLdQsnsoe4Y4aBNLMgVyQeXA=/1200x630/filters:rs(fill-down):og(360tv.ru,%27%D0%92%C2%A0%D0%A2%D0%B0%D0%B3%D0%B0%D0%BD%D1%80%D0%BE%D0%B3%D0%B5%2013%C2%A0%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B9%D0%B4%D0%B5%D1%82%20%D0%BF%D0%B0%D0%BD%D0%B8%D1%85%D0%B8%D0%B4%D0%B0%20%D0%BF%D0%BE%C2%A0%D0%BF%D0%BE%D0%B3%D0%B8%D0%B1%D1%88%D0%B8%D0%BC%20%D0%BF%D1%80%D0%B8%20%D0%B0%D1%82%D0%B0%D0%BA%D0%B5%20%D0%92%D0%A1%D0%A3%27):format(jpg)/YXJ0aWNsZXMvaW1hZ2UvMjAyNi8xMi9yaWEtODk2MTMxOW1yMTAwMF84VW9IYmdHLmpwZw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-360tv",
+          "sourcePage": "https://360.ru/news/proisshestviya/v-taganroge-13-dekabrja-projdet-panihida-po-pogibshim-pri-atake-vsu/",
+          "sourceName": "360tv",
+          "sourceType": "rss",
+          "postKey": "360tv_rn8x2c",
+          "postDate": 1797124440000,
+          "queuedAt": 1797125165954
+        },
+        {
           "title": "Губернатор Шуваев сообщил о 12 пострадавших после атаки БПЛА на Белгородчину",
           "desc": "В результате массированного удара беспилотников по Валуйскому округу Белгородской области пострадали 12 мирных жителей.  губернатор региона Александр Шуваев",
           "mediaUrl": "https://media.multiadminka.ru/get_resized/CLMTzvQ5U7bdcQ3H6_qQPicFvzo=/1200x630/filters:rs(fill-down):og(360tv.ru,%27%D0%93%D1%83%D0%B1%D0%B5%D1%80%D0%BD%D0%B0%D1%82%D0%BE%D1%80%20%D0%A8%D1%83%D0%B2%D0%B0%D0%B5%D0%B2%20%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B8%D0%BB%20%D0%BE%C2%A012%20%D0%BF%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%B4%D0%B0%D0%B2%D1%88%D0%B8%D1%85%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%20%D0%B0%D1%82%D0%B0%D0%BA%D0%B8%20%D0%91%D0%9F%D0%9B%D0%90%20%D0%BD%D0%B0%C2%A0%D0%91%D0%B5%D0%BB%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%87%D0%B8%D0%BD%D1%83%27):format(jpg)/YXJ0aWNsZXMvaW1hZ2UvMjAyNi8xMi9yaWEtcm9zc2lqYS1zdm8tYmVzcGlsb3RuaWstYnBsYS1kcm9uLW9ibG9ta2ktdm9lbm55ZV85UjF3TzBxLmpwZw.jpg",
@@ -1286,6 +1349,30 @@
           "queuedAt": 1797119514832
         },
         {
+          "title": "В Приморском крае отловили истощенного тигра",
+          "desc": "Специалисты госохотнадзора Приморского края в окрестностях села Дальний Кут Красноармейского округа отловили молодого тигра, сообщает пресс-служба минлесхоза региона",
+          "mediaUrl": null,
+          "mediaType": "none",
+          "sourceName": "Российская газета",
+          "sourceType": "rss",
+          "postKey": "российская газета_gr11sx",
+          "postDate": 1797124685000,
+          "queuedAt": 1797125165963
+        },
+        {
+          "title": "Зимний лес Сумской области и догорающий бронетранспортер М113 противника, использованный для снабжения",
+          "desc": "Зимний лес Сумской области и догорающий бронетранспортер М113 противника, использованный для снабжения",
+          "mediaUrl": "https://cdn4.telesco.pe/file/23de8f3e9e.mp4?token=mNBCCVqOaq5tStccRdscCyHjk29xdKE_XR6AQdVbHr3aVf9fVkQX8HiOQ_B7pkFtrkHQCcUxIe17JjzUtWmCieAAMjDwaGkZzrC8BsrI03iPxIX2xQIB_GwUixXeLqTtCTjXDwV9c4v7fwhoApW4ioIcJjlmcVcBvubQgnZqp-3_5iPEgmRT1D41ENQdfnDEnq93L8VwpI-CNldIDZ54AuJrF_N-jhU-RG84qS2LYbJMotLHmw-0l5vT9BwUNlOyBXWq3Z4Y5gmrAqEVeY1o3c_7M4OVxXZ1Rcy-WUfQi9KlklFYLNWKbV5p-SfeEzvNqJAKdNnm1YIuxj6ze6ZnXA",
+          "mediaType": "video",
+          "mediaOrigin": "publisher-tg-boris_rozhin",
+          "sourcePage": "https://t.me/boris_rozhin/236768",
+          "sourceName": "boris_rozhin",
+          "sourceType": "tg",
+          "postKey": "boris_rozhin/236768",
+          "postDate": 1797123781000,
+          "queuedAt": 1797125165963
+        },
+        {
           "title": "Легковушка пробила ограждение и чуть не вылетела в Москву-реку на юге столицы",
           "desc": "Легковушка пробила ограждение и чуть не вылетела в Москву-реку на юге столицы.\n очевидцы, пару часов назад они услышали визг шин и гул мотора в районе Новоданиловской набережной. После этого послышался глухой удар, и местные жители увидели легковушку, частично повисшую над Москвой-рекой. Судя по всему, водитель не справился с управлением, пробил ограждение и чуть не вылетел в реку. Точной информации о пострадавших в данный момент нет",
           "mediaUrl": "https://cdn4.telesco.pe/file/e108ed2942.mp4?token=rkc4wozpnesexj4HFuGo4Lsc-9Lqk5uL-bM30jzBx7ABrEL-saO8QB_AsZnCDqXmr144MqXOe_gje8Ciy_Q1NgowRx9veoau9DaGDlaokifuRQ_rt-dKR9Q9hlX4LRZrmJGKqLbOo0xJKg_-6xQTqHrrga0eEMKkE_qoqT0ub1VfM7I92IisayysVGyn1ExhsmV1jLux_UhIfd9bvRuMIHKtMOJFPxeA-Rk79-fK6tBYqxzVje_gvx9xEx3pwFSQivAPFI6hjSYU-EWa0FUrPDrwdXM5odDWN5V6PRCvPAN_86hr5vxoO_Rrxy9sgLp9HoU-kR1_IS3405-ywx4TNDzoLYYGMqknLXWitR9ENcuYlvuH2_duRcW1gSNrDutwJRiNb4oohoOr2QiJZhWoYyGpijaw_6z9cGAq5qraeb67jIHbQJRGf3qFSIx1nXYKlYBH2IGEFbmyeDQT784STQ5YPI-eEt4U2NpNTzs5qqOhyJVQlX8AwFaoOXyE8JMF1U5N6F2kgYRk9lSL-fG7i4rS94h3rQJ8XKuOf9GXGF6tJT-wZRWgCS1AQJnzDxJQ0sz9GR52DM9Ho7mOsVJxsH0JrprSkZ-jLGCuNWz4izHcr0djjMAgjRxHVogYUkwXcmv5R27x7EdgEMGthHOr_gJwSqXM3BRMKCcD7HrBjy0",
@@ -1375,6 +1462,71 @@
           "postKey": "readovkanews/117813",
           "postDate": 1797089999000,
           "queuedAt": 1797119514841
+        },
+        {
+          "title": "В МВД РФ раскрыли, как искусственный интеллект помогает мошенникам",
+          "desc": "Начальник отдела УБК МВД России Антон Растащенов сообщил, что искусственный интеллект стал основным инструментом дистанционных мошенников",
+          "mediaUrl": "https://images.news.ru/2026/12/13/ePfXWH42JCdWO5ESFPJL8KxTyVoM8BHXUE92YWGD_780.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-News.ru",
+          "sourcePage": "https://news.ru/society/v-mvd-rf-raskryli-kak-iskusstvennyj-intellekt-pomogaet-moshennikam",
+          "sourceName": "News.ru",
+          "sourceType": "rss",
+          "postKey": "news.ru_bqzevr",
+          "postDate": 1797124791000,
+          "queuedAt": 1797125165972
+        },
+        {
+          "title": "Турецкие врачи пока не разрешают транспортировку юной россиянки",
+          "desc": "Генконсульство России в Анталье держит на контроле ситуацию с госпитализацией несовершеннолетней россиянки. Турецкие врачи по медицинским показаниям пока не разрешают транспортировку девочки на родину",
+          "mediaUrl": "https://media.multiadminka.ru/get_resized/DHKnI84wqTF7CloFlDdSqAv7Ef0=/1200x630/filters:rs(fill-down):og(360tv.ru,%27%D0%A2%D1%83%D1%80%D0%B5%D1%86%D0%BA%D0%B8%D0%B5%20%D0%B2%D1%80%D0%B0%D1%87%D0%B8%20%D0%BF%D0%BE%D0%BA%D0%B0%20%D0%BD%D0%B5%C2%A0%D1%80%D0%B0%D0%B7%D1%80%D0%B5%D1%88%D0%B0%D1%8E%D1%82%20%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D1%83%20%D1%8E%D0%BD%D0%BE%D0%B9%20%D1%80%D0%BE%D1%81%D1%81%D0%B8%D1%8F%D0%BD%D0%BA%D0%B8%27):format(jpg)/YXJ0aWNsZXMvaW1hZ2UvMjAyNi8xMi9rYXBlbG5pdHNhLTEtcmlhX3R5cjI5N3gucG5n.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-360tv",
+          "sourcePage": "https://360.ru/news/mir/turetskie-vrachi-poka-ne-razreshajut-transportirovku-junoj-rossijanki/",
+          "sourceName": "360tv",
+          "sourceType": "rss",
+          "postKey": "360tv_w0sbq8",
+          "postDate": 1797124740000,
+          "queuedAt": 1797125165973
+        },
+        {
+          "title": "Иран победил: новый премьер Израиля Айзенкот может остановить войну",
+          "desc": "При новом премьере Израиль откажется от агрессивной политики по отношению к Ирану. Таким мнением в эксклюзивном комментарии aif.ru поделился политолог Владимир Шаповалов",
+          "mediaUrl": "https://aif-s3.aif.ru/images/049/019/8c8c34b7f321528560a1dc6f4269c08f.webp",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-АиФ",
+          "sourcePage": "https://aif.ru/politics/iran-pobedil-novyy-premer-izrailya-ayzenkot-mozhet-ostanovit-voynu",
+          "sourceName": "АиФ",
+          "sourceType": "rss",
+          "postKey": "аиф_uovht5",
+          "postDate": 1797124415000,
+          "queuedAt": 1797125165973
+        },
+        {
+          "title": "Протестующие перекрыли главное шоссе Тель-Авива",
+          "desc": "Протестующие перекрыли главное шоссе Тель-Авива. Движение по Аялону заблокировано в обе стороны. На место приехали усиленные наряды полиции, в том числе конные подразделения и водометы",
+          "mediaUrl": "https://cdn4.telesco.pe/file/YKSbRF_fGoJJxlsXLFv-x-Eof9GWguV5NhjTt71Ouf3Ku7UT6YzvmwXcUdKHgP1RVUrLBvjHDyaSHsk89AkGYGN6eoj_yFQKlxJNFGlSrHQk1q-KPobe25IMSslb8sSlvld53cgkN8sVayxvKJ8-l0jOyeik9sfNkTxLqZrdXz56JNKKtyrhVve1vrh44cbVLuQkQwhcNjS1n0LEuV4-id9_o41KtP5UAT5c51UuNil9S6Z2wuYcAByNWjtTAx72b1rJSUbfD0kq-V7b6zdK-0PzXVCOctLDmRN_b_lLn9ybfYTg3IYUVBS4gl9pcYKV5bbEJGMRg3PpYEaPHHIaHw.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-rian_ru",
+          "sourcePage": "https://t.me/rian_ru/351513",
+          "sourceName": "rian_ru",
+          "sourceType": "tg",
+          "postKey": "rian_ru/351513",
+          "postDate": 1797124335000,
+          "queuedAt": 1797125165974
+        },
+        {
+          "title": "📃 Россиянам рассказали о способах снизить плату за вывоз мусора\nМногодетные семьи, ветераны, инвалиды, а также граждане, временно отсутствовавшие дома более пяти дней, имеют право на снижение платы за вывоз твердых коммунальных отходов (ТКО)",
+          "desc": "📃 Россиянам рассказали о способах снизить плату за вывоз мусора\nМногодетные семьи, ветераны, инвалиды, а также граждане, временно отсутствовавшие дома более пяти дней, имеют право на снижение платы за вывоз твердых коммунальных отходов (ТКО). Об этом 13 декабря рассказал эксперт по ЖКХ Дмитрий Бондарь",
+          "mediaUrl": "https://cdn4.telesco.pe/file/e2y_U4ptAoLJkcA8Rvc2qNC98tbjNhakz-hI_9FVfuJPwkgPajvheIF1mgEvyAg0tWiqpdKX72mwnMQRPknIgAZ9107VmVSSyW-nUGGIIOFCcCrFe0_a1LCdmKJndk9rzLzi4wzebk3ZsLQNMx-nY4Gchs2XD3sZo0Q_b38Oyv2UKQuR3N5E49n8X4rn5GBYzOTzshPl3d8Z0sjcYCPrf927UEQu4RtVf0rkDcYEJ6AJQQ8gIUtywoyB4ST_Yh4c2jn4ZeNK736O8IX8vP3wEpi8lmh6FJuhCSr7zwzwaEH6yKxDavipg3qenNWpkelPdoP8XPNQF42P7voQr8Sx8w.jpg",
+          "mediaType": "image",
+          "mediaOrigin": "publisher-image-izvestya",
+          "sourcePage": "https://t.me/izvestya/575371",
+          "sourceName": "izvestya",
+          "sourceType": "tg",
+          "postKey": "izvestya/575371",
+          "postDate": 1797123855000,
+          "queuedAt": 1797125165975
         },
         {
           "title": "В Новой Зеландии раскрыли, зачем НАТО говорит об угрозе России",
@@ -1754,7 +1906,7 @@
           "queuedAt": 1797119514859
         }
       ],
-      "expiresAt": 1797167804769
+      "expiresAt": 1797168815499
     },
     "[\"factor\",\"formatted\",\"5a18f167a45d98dc174836ad2cbb0fe2dcc006c2188e0a39775fea9afe9fabf3\"]": {
       "key": [
@@ -4684,6 +4836,171 @@
       ],
       "value": true,
       "expiresAt": 1797211004760
+    },
+    "[\"factor\",\"formatted\",\"fdbc6053560b594d79035b854268f5ea7bf5d12c06c708900326015413dbe418\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "fdbc6053560b594d79035b854268f5ea7bf5d12c06c708900326015413dbe418"
+      ],
+      "value": {
+        "headline": "⚡️ Президент Польши заявил об ужасе от курса ЕС",
+        "body": "⚡️ Президент Польши Кароль Навроцкий заявил, что пришёл в ужас от того, в каком направлении Евросоюз ведёт Европу. Об этом он рассказал в интервью газете Times.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 6,
+        "is_ad": false,
+        "hashtag": "#Политика",
+        "is_fake": false
+      },
+      "expiresAt": 1797168249639
+    },
+    "[\"factor\",\"formatted\",\"e345e3d689a3e81d4eb1616de89fe4a7df4d65004715bc52a7bd8a82b7be4f37\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "e345e3d689a3e81d4eb1616de89fe4a7df4d65004715bc52a7bd8a82b7be4f37"
+      ],
+      "value": {
+        "headline": "Конте призвал прекратить поставки оружия Украине",
+        "body": "📍 Бывший премьер-министр Италии Джузеппе Конте призвал прекратить поставки оружия Украине, заявив, что Владимир Зеленский втягивает Италию в конфликт.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 6,
+        "is_ad": false,
+        "hashtag": "#Политика",
+        "is_fake": false
+      },
+      "expiresAt": 1797168268277
+    },
+    "[\"factor\",\"formatted\",\"61c60075368ef7f0ea21246c3b17b028a35f6e3a1b84d1b2d3eefce30a1fde5a\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "61c60075368ef7f0ea21246c3b17b028a35f6e3a1b84d1b2d3eefce30a1fde5a"
+      ],
+      "value": {
+        "headline": "Экс-президент Сербии ждет дипломатического прорыва по мирному соглашению",
+        "body": "🌍 Экс-президент Сербии заявил, что ожидает дипломатический прорыв по достижению мирного соглашения. Об этом он сказал в интервью телеканалу Fox News.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 5,
+        "is_ad": false,
+        "hashtag": "#Мир",
+        "is_fake": false
+      },
+      "expiresAt": 1797168272095
+    },
+    "[\"factor\",\"formatted\",\"92a484af490af7e374c9c26a57ea62e99e24504bec02a9e1ea1d412c91360c66\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "92a484af490af7e374c9c26a57ea62e99e24504bec02a9e1ea1d412c91360c66"
+      ],
+      "value": {
+        "headline": "📍 Для дня отдыха донору потребуется справка",
+        "body": "📍 Доцент Финансового университета при правительстве РФ отметил, что для получения дня отдыха за донорство крови необходимо предоставить соответствующую справку.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 4,
+        "is_ad": false,
+        "hashtag": "#Общество",
+        "is_fake": false
+      },
+      "expiresAt": 1797168311894
+    },
+    "[\"factor\",\"rejected\",\"92a484af490af7e374c9c26a57ea62e99e24504bec02a9e1ea1d412c91360c66\"]": {
+      "key": [
+        "factor",
+        "rejected",
+        "92a484af490af7e374c9c26a57ea62e99e24504bec02a9e1ea1d412c91360c66"
+      ],
+      "value": true,
+      "expiresAt": 1797168311896
+    },
+    "[\"factor\",\"formatted\",\"bfbbffadfacf8424c3dc75c5e7a3b864f51768d9cd01a9482bc151a8c7842a6d\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "bfbbffadfacf8424c3dc75c5e7a3b864f51768d9cd01a9482bc151a8c7842a6d"
+      ],
+      "value": {
+        "headline": "⚡️ Экс-президент Сербии ждет прорыва по мирному соглашению",
+        "body": "🌍 Экс-президент Сербии ожидает дипломатический прорыв по достижению мирного соглашения.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 5,
+        "is_ad": false,
+        "hashtag": "#Мир",
+        "is_fake": false
+      },
+      "expiresAt": 1797168317451
+    },
+    "[\"factor\",\"formatted\",\"e22503ba394788b5c5f703cf0f37f3e96b7fd11dcfc8314dc392d6aefbe7dd8f\"]": {
+      "key": [
+        "factor",
+        "formatted",
+        "e22503ba394788b5c5f703cf0f37f3e96b7fd11dcfc8314dc392d6aefbe7dd8f"
+      ],
+      "value": {
+        "headline": "📊 Вифлеем потерял туристов: отели приняли 12 тыс. гостей",
+        "body": "📊 За первую половину 2026 года в отелях Вифлеема остановились около 12 тыс. гостей против более 221 тыс. за тот же период 2023 года, по данным Палестинского центрального бюро статистики.\n\n🌍 Надежды на восстановление после перемирия в октябре 2025 года перечеркнула новая эскалация — война между США, Израилем и Ираном с февраля; авиакомпании отменяли рейсы, правительства выпускали предупреждения о поездках.",
+        "insight": "",
+        "disclaimer": "",
+        "importance": 7,
+        "is_ad": false,
+        "hashtag": "#Экономика",
+        "is_fake": false
+      },
+      "expiresAt": 1797168811152
+    },
+    "[\"factor\",\"pub\",\"987bc18f785a30159723239a8aede77c0bc1cd13b0d4bdf4b6d80aab4e1d8100\"]": {
+      "key": [
+        "factor",
+        "pub",
+        "987bc18f785a30159723239a8aede77c0bc1cd13b0d4bdf4b6d80aab4e1d8100"
+      ],
+      "value": true,
+      "expiresAt": 1797212015484
+    },
+    "[\"factor\",\"topic\",\"987bc18f785a30159723239a8aede77c0bc1cd13b0d4bdf4b6d80aab4e1d8100\"]": {
+      "key": [
+        "factor",
+        "topic",
+        "987bc18f785a30159723239a8aede77c0bc1cd13b0d4bdf4b6d80aab4e1d8100"
+      ],
+      "value": {
+        "title": "Тишина в колыбели Христа: почему Вифлеем превратился в город-призрак",
+        "roots": [
+          "тишина",
+          "колыбе",
+          "христа",
+          "почему",
+          "вифлее",
+          "превра",
+          "город",
+          "призра"
+        ]
+      },
+      "expiresAt": 1797212015486
+    },
+    "[\"factor\",\"texthash\",\"dbe239b6956edb5946d674017c280bf80a308b4d2bd3536243cee26e253636bd\"]": {
+      "key": [
+        "factor",
+        "texthash",
+        "dbe239b6956edb5946d674017c280bf80a308b4d2bd3536243cee26e253636bd"
+      ],
+      "value": true,
+      "expiresAt": 1797212015488
+    },
+    "[\"factor\",\"content\",\"b237b3e3385d33149b67b5780c74510735053e1dd8efe13fd17ed34ec3b10b39\"]": {
+      "key": [
+        "factor",
+        "content",
+        "b237b3e3385d33149b67b5780c74510735053e1dd8efe13fd17ed34ec3b10b39"
+      ],
+      "value": true,
+      "expiresAt": 1797212015491
     }
   }
 }
