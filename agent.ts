@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v7.4 - HARD ANTI-DUPLICATE)
+// MAX NEWS AGENT — «ФАКТОР» (v7.5 - FIXED RUN)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -302,7 +302,6 @@ function isSimilar(text1: string, text2: string): boolean {
     return similarity > SIMILARITY_THRESHOLD;
 }
 
-// УСИЛЕННАЯ ПРОВЕРКА НА ДУБЛИ (3+ совпадения или уникальные имена)
 async function isDuplicate(title: string, desc?: string): Promise<boolean> {
     const titleRoots = getRoots(title);
     const allRoots = [...new Set([...titleRoots, ...(desc ? getRoots(desc) : [])])];
@@ -314,13 +313,11 @@ async function isDuplicate(title: string, desc?: string): Promise<boolean> {
         let tm = 0;
         for (const r of titleRoots) if (set.has(r)) tm++;
         
-        // Если 3 и более совпадений в заголовке — это дубль
         if (tm >= 3) return true;
         
         let fm = 0;
         for (const r of allRoots) if (set.has(r)) fm++;
         
-        // Если 4 и более совпадений в тексте — это дубль
         if (fm >= 4 && titleRoots.length > 0) return true; 
     }
     return false;
@@ -978,7 +975,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v7.4: Запуск (Hard Anti-Duplicate) ===");
+    console.log("=== ФАКТОР v7.5: Запуск (Fixed Run) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
