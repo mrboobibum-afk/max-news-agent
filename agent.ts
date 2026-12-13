@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v7.3 - FIXED BANNED ORGS)
+// MAX NEWS AGENT — «ФАКТОР» (v7.4 - HARD ANTI-DUPLICATE)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -48,8 +48,6 @@ const CREDIT_REQUIRED_CHANNELS = new Set(["mash", "shot_shot", "bazabazon", "tas
 
 const I_AGENTS_REGEX = /(?:медуза|meduza|deutsche welle|радио\s*свобода|svoboda|можем объяснить|the bell|thebell|insider|инсайдер|новая газета|yurydud|\bsota\b)/i;
 const I_AGENT_DISCLAIMER = "⚠️ Упомянутое лицо или организация включены Минюстом России в реестр иностранных агентов.";
-
-// СТРОГИЙ СПИСОК ЗАПРЕЩЕННЫХ ОРГАНИЗАЦИЙ (без общих слов)
 const BANNED_ORGS_REGEX = /(?:исламское государство|игил|аль-каида|аль каида|джебхат ан-нусра|хайят тахрир аш-шам|правый сектор|батальон азов|уна-унсо|свобода россии|легион свобода россии|\bрдк\b|русский добровольческий корпус)/i;
 const BANNED_ORG_DISCLAIMER = "⚠️ Упомянутая организация признана экстремистской или террористической; её деятельность запрещена на территории РФ.";
 const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная новость является непроверенным вбросом или фейком!</b>";
@@ -304,19 +302,26 @@ function isSimilar(text1: string, text2: string): boolean {
     return similarity > SIMILARITY_THRESHOLD;
 }
 
+// УСИЛЕННАЯ ПРОВЕРКА НА ДУБЛИ (3+ совпадения или уникальные имена)
 async function isDuplicate(title: string, desc?: string): Promise<boolean> {
     const titleRoots = getRoots(title);
     const allRoots = [...new Set([...titleRoots, ...(desc ? getRoots(desc) : [])])];
     if (!allRoots.length) return false;
     const past = await kv.getAllTopics();
+    
     for (const item of past) {
         const set = new Set(item.roots || []);
         let tm = 0;
         for (const r of titleRoots) if (set.has(r)) tm++;
-        if (tm >= 2) return true;
+        
+        // Если 3 и более совпадений в заголовке — это дубль
+        if (tm >= 3) return true;
+        
         let fm = 0;
         for (const r of allRoots) if (set.has(r)) fm++;
-        if (fm >= 3 && titleRoots.length > 0) return true; 
+        
+        // Если 4 и более совпадений в тексте — это дубль
+        if (fm >= 4 && titleRoots.length > 0) return true; 
     }
     return false;
 }
@@ -973,7 +978,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v7.3: Запуск (Fixed Banned Orgs) ===");
+    console.log("=== ФАКТОР v7.4: Запуск (Hard Anti-Duplicate) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
