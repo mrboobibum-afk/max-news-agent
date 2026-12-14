@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v8.1 - STRICT CONTEXT)
+// MAX NEWS AGENT — «ФАКТОР» (v8.2 - SMART DEDUP + IMAGE CREDITS)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -302,11 +302,20 @@ function isSimilar(text1: string, text2: string): boolean {
     return similarity > SIMILARITY_THRESHOLD;
 }
 
-// УМНАЯ ПРОВЕРКА НА ДУБЛИ (по сути, а не только по словам)
+// УМНАЯ ПРОВЕРКА НА ДУБЛИ (по сути, цифрам и уникальным словам)
 async function isDuplicate(title: string, desc?: string): Promise<boolean> {
     const titleRoots = getRoots(title);
     const allRoots = [...new Set([...titleRoots, ...(desc ? getRoots(desc) : [])])];
     if (!allRoots.length) return false;
+    
+    // Извлекаем уникальные цифры (например, 14, 2026, миллион)
+    const extractNumbers = (text: string) => {
+        const nums = text.match(/\b\d{2,}\b/g) || [];
+        return new Set(nums.map(n => n.slice(0, 3))); // Берем первые 3 цифры для сравнения
+    };
+    
+    const newNums = extractNumbers(title + " " + (desc || ""));
+    
     const past = await kv.getAllTopics();
     
     for (const item of past) {
@@ -314,12 +323,23 @@ async function isDuplicate(title: string, desc?: string): Promise<boolean> {
         let tm = 0;
         for (const r of titleRoots) if (set.has(r)) tm++;
         
+        // Если 3 и более совпадений в заголовке — это дубль
         if (tm >= 3) return true;
         
         let fm = 0;
         for (const r of allRoots) if (set.has(r)) fm++;
         
+        // Если 4 и более совпадений в тексте — это дубль
         if (fm >= 4 && titleRoots.length > 0) return true; 
+        
+        // Проверка по уникальным цифрам
+        if (newNums.size > 0) {
+            const pastNums = extractNumbers(item.title || "");
+            let numMatches = 0;
+            for (const n of newNums) if (pastNums.has(n)) numMatches++;
+            // Если 2 и более уникальных чисел совпадают — это дубль
+            if (numMatches >= 2) return true;
+        }
     }
     return false;
 }
@@ -710,6 +730,7 @@ ${cleanDesc}
 7. is_ad — true, если это реклама.
 8. hashtag — один тег: #Политика, #Экономика, #Мир, #Происшествия, #Технологии, #Наука, #Общество, #Россия.
 9. disclaimer — оставь пустым. Юридическую маркировку добавит код.
+10. Не пиши «По данным канала [Название]». Используй нейтральные формулировки: «Стало известно», «Сообщается».
 
 Верни ТОЛЬКО корректный JSON без Markdown и пояснений:
 {"is_absurd":false,"is_fake":false,"headline":"...","body":"📍 ...","importance":6,"is_ad":false,"hashtag":"#Мир","disclaimer":""}`;
@@ -976,7 +997,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v8.1: Запуск (Strict Context) ===");
+    console.log("=== ФАКТОР v8.2: Запуск (Smart Dedup) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1138,10 +1159,21 @@ async function run(): Promise<boolean> {
             let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
             postHtml += `⚡️ <b>ФАКТОР</b> | ${post.hashtag}`;
             
-            // ПОДПИСЬ ТОЛЬКО ЕСЛИ ВИДЕО СКАЧАНО И КАНАЛ ИЗ СПИСКА
-            const videoMedia = mediaPacket.find((m: any) => m.mediaType === "video" && CREDIT_REQUIRED_CHANNELS.has(m.sourceName?.toLowerCase()));
-            if (videoMedia && uploaded.some(u => u.type === "video")) {
-                postHtml += `\n\n🎞️ Видео: <a href="${escapeHtml(videoMedia.sourcePage)}">${escapeHtml(videoMedia.sourceName || "Источник")}</a>`;
+            // ПОДПИСЬ ДЛЯ КАРТИНОК И ВИДЕО ИЗ БОЛЬШИХ КАНАЛОВ
+            const mediaCredits = new Map<string, string>();
+            for (const media of mediaPacket) {
+                if (CREDIT_REQUIRED_CHANNELS.has(media.sourceName?.toLowerCase()) && uploaded.some(u => u.type === media.mediaType)) {
+                    const creditText = media.mediaType === "video" ? "🎞️ Видео" : "📷 Фото";
+                    mediaCredits.set(media.sourceName, `${creditText}: ${media.sourceName}`);
+                }
+            }
+            if (mediaCredits.size > 0) {
+                postHtml += "\n\n";
+                for (const [sourceName, text] of mediaCredits) {
+                    const mediaPage = mediaPacket.find(m => m.sourceName === sourceName)?.sourcePage;
+                    if (mediaPage) postHtml += `<a href="${escapeHtml(mediaPage)}">${escapeHtml(text)}</a>\n`;
+                    else postHtml += `${escapeHtml(text)}\n`;
+                }
             }
             
             if (post.disclaimer) {
