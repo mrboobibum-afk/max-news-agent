@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v8.7 - STRICT LOCATION)
+// MAX NEWS AGENT — «ФАКТОР» (v8.8 - FINAL LOCATION FIX)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -151,7 +151,6 @@ function isPeacefulUkraine(title: string, desc: string): boolean {
     return true;
 }
 
-// ЗАПРЕТ НА РАЗМЫТЫЕ ФРАЗЫ БЕЗ МЕСТА
 function hasVagueLocation(title: string, desc: string): boolean {
     const text = `${title || ""} ${desc || ""}`.toLowerCase();
     return /(?:в одном из|в одном из подъездов|в одном из городов|в одном из регионов|в одном из домов|в одном из зданий|в одном из населенных пунктов|в одном из районов)/i.test(text);
@@ -1009,7 +1008,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v8.7: Запуск (Strict Location) ===");
+    console.log("=== ФАКТОР v8.8: Запуск (Final Location Fix) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
