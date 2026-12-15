@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v8.8 - FINAL LOCATION FIX)
+// MAX NEWS AGENT — «ФАКТОР» (v8.9 - NO OKKUPANTS + NO CHP WITHOUT CITY)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -154,6 +154,21 @@ function isPeacefulUkraine(title: string, desc: string): boolean {
 function hasVagueLocation(title: string, desc: string): boolean {
     const text = `${title || ""} ${desc || ""}`.toLowerCase();
     return /(?:в одном из|в одном из подъездов|в одном из городов|в одном из регионов|в одном из домов|в одном из зданий|в одном из населенных пунктов|в одном из районов)/i.test(text);
+}
+
+// ЗАПРЕТ НА ЧП БЕЗ КОНКРЕТНОГО МЕСТА (если есть "в России" / "в мире" и нет города)
+function isChpWithoutCity(title: string, desc: string): boolean {
+    const text = `${title || ""} ${desc || ""}`.toLowerCase();
+    const hasChp = /(?:пожар|огонь|горит|взрыв|обрушен|авар|чп|теракт|катастроф|крушен|дтп|столкновен|погиб|пострада)/i.test(text);
+    if (!hasChp) return false;
+    
+    const hasCity = /(?:москв|петербург|новосибирск|екатеринбург|казань|нижн|самар|омск|ростов|уфа|красноярск|воронеж|перм|волгоград|краснодар|сарат|тюмен|тольятти|ижевск|барнаул|ульяновск|иркутск|хабаровск|ярославл|владивосток|махачкал|томск|оренбург|кемеров|новокузнецк|рязан|астрахан|пенз|липецк|киров|чебоксар|калининград|курск|сочи|ставропол|твер|магнитогорск|иванов|брянск|белгород|сургут|владимир|нижний тагил|архангельск|чита|калуга|смоленск|волжск|череповец|вологда|саранск|тамбов|степанакерт|донецк|луганск|мариуполь|херсон|запорож|крым|севастополь)/i;
+    if (hasCity) return false;
+    
+    const hasVague = /(?:в россии|в мире|в стране|в регионе|в одном из|на территории россии)/i.test(text);
+    if (hasVague) return true;
+    
+    return false;
 }
 
 function isOldNews(title: string, desc: string): boolean {
@@ -742,6 +757,8 @@ ${cleanDesc}
 10. Не пиши «По данным канала [Название]». Используй нейтральные формулировки: «Стало известно», «Сообщается».
 11. Если исходный текст — это анонс, реклама канала или ссылка без сути, верни пустой headline и пустой body.
 12. ЗАПРЕЩЕНЫ фразы «в одном из», «в одном из подъездов», «в одном из городов». Если не знаешь город — пиши «В России» или «В мире».
+13. ЗАПРЕЩЕНО слово «оккупанты». Используй «российские военные», «силы РФ», «военнослужащие».
+14. Если это пожар/ЧП/взрыв — ОБЯЗАТЕЛЬНО укажи город (например: «В Москве...», «В Екатеринбурге...»). Если города нет — верни пустой headline и пустой body.
 
 Верни ТОЛЬКО корректный JSON без Markdown и пояснений:
 {"is_absurd":false,"is_fake":false,"headline":"...","body":"📍 ...","importance":6,"is_ad":false,"hashtag":"#Мир","disclaimer":""}`;
@@ -867,9 +884,9 @@ ${cleanDesc}
                 hashtagStr = "#Актуально";
             }
 
-            const metaPhrases = ["новость не подтверждена", "публикация невозможна", "отсутствуют детали", "нет фактов", "без первоисточника", "детали неизвестны", "подробности не раскрываются", "не установлен", "уточняются", "информация подтверждена официальным пресс-сообщением", "подтверждает оперативность", "сообщение не содержит новостного факта", "в исходном тексте указано только упоминание канала", "сообщение без конкретного события", "исходный текст", "анонс канала"];
+            const metaPhrases = ["новость не подтверждена", "публикация невозможна", "отсутствуют детали", "нет фактов", "без первоисточника", "детали неизвестны", "подробности не раскрываются", "не установлен", "уточняются", "информация подтверждена официальным пресс-сообщением", "подтверждает оперативность", "сообщение не содержит новостного факта", "в исходном тексте указано только упоминание канала", "сообщение без конкретного события", "исходный текст", "анонс канала", "оккупанты"];
             if (metaPhrases.some(p => bodyStr.toLowerCase().includes(p))) {
-                console.log("⚠️ ИИ вернул мета-комментарий вместо новости. Пропускаем.");
+                console.log("⚠️ ИИ вернул мета-комментарий или запрещенное слово. Пропускаем.");
                 return { headline: "", body: "", importance: 0, is_ad: false, hashtag: "", is_fake: false, disclaimer: "" };
             }
 
@@ -1008,7 +1025,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v8.8: Запуск (Final Location Fix) ===");
+    console.log("=== ФАКТОР v8.9: Запуск (No Okkupants + No CHP without City) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1073,6 +1090,7 @@ async function run(): Promise<boolean> {
             if (isGibberish(item.title) || isGibberish(item.desc)) { skippedDup++; continue; }
             if (isPeacefulUkraine(item.title, item.desc)) { console.log("⏭️ Пропуск: мирная Украина."); skippedDup++; continue; }
             if (hasVagueLocation(item.title, item.desc)) { console.log("⏭️ Пропуск: размытое место."); skippedDup++; continue; }
+            if (isChpWithoutCity(item.title, item.desc)) { console.log("⏭️ Пропуск: ЧП без города."); skippedDup++; continue; }
             if (isOldNews(item.title, item.desc)) { console.log("⏭️ Пропуск: обнаружена старая дата в тексте."); skippedDup++; continue; }
             const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(item.title)))).map(b => b.toString(16).padStart(2, "0")).join("");
             if ((await kv.get(["factor", "pub", hash])).value) { skippedDup++; continue; }
