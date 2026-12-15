@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v8.9 - NO OKKUPANTS + NO CHP WITHOUT CITY)
+// MAX NEWS AGENT — «ФАКТОР» (v9.0 - FULL UKRAINE CLEANUP)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -54,6 +54,7 @@ const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная ново�
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
+// ПОЛНОСТЬЮ УБРАНЫ УКРАИНСКИЕ КАНАЛЫ
 const TG_LIVE_CHANNELS = [
     "government_rus", "news_kremlin", "kremlinpress",
     "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press",
@@ -139,10 +140,16 @@ const BORING_TOPICS = [
     /(?:запуск\s+(?:бота|канала|сервиса|приложения)|представляем\s+вашему\s+вниманию|пресс-релиз)/i
 ];
 
+// ФИЛЬТР: ВРАЖЕСКАЯ РИТОРИКА (украинская сторона)
+function isEnemyRhetoric(title: string, desc: string): boolean {
+    const text = `${title || ""} ${desc || ""}`.toLowerCase();
+    return /(?:враг|враги|противник|оккупант|оккупанты|кацап|кацапы|рашист|рашисты|москал|москали|орки|орк)/i.test(text);
+}
+
 function isPeacefulUkraine(title: string, desc: string): boolean {
     const text = `${title || ""} ${desc || ""}`.toLowerCase();
     
-    const ukraineCities = /(?:киев|харьков|одесс|львов|днепр|запорож|николаев|кропивницк|винниц|полтав|чернигов|сум|ровно|луцк|тернопол|ужгород|херсон|мариупол|донецк|луганск)/i;
+    const ukraineCities = /(?:киев|харьков|одесс|львов|днепр|запорож|николаев|кропивницк|винниц|полтав|чернигов|сум|ровно|луцк|тернопол|ужгород|херсон|мариуполь|донецк|луганск)/i;
     if (!ukraineCities.test(text)) return false;
     
     const militaryWords = /(?:обстрел|удар|ракет|дрон|беспилот|сво|всу|пво|взрыв|война|фронт|сводка|боеприпас|атака|наступлен|погиб|жертв|разрушен|минобороны|военн|армия|снаряд|мина|теракт)/i;
@@ -156,7 +163,6 @@ function hasVagueLocation(title: string, desc: string): boolean {
     return /(?:в одном из|в одном из подъездов|в одном из городов|в одном из регионов|в одном из домов|в одном из зданий|в одном из населенных пунктов|в одном из районов)/i.test(text);
 }
 
-// ЗАПРЕТ НА ЧП БЕЗ КОНКРЕТНОГО МЕСТА (если есть "в России" / "в мире" и нет города)
 function isChpWithoutCity(title: string, desc: string): boolean {
     const text = `${title || ""} ${desc || ""}`.toLowerCase();
     const hasChp = /(?:пожар|огонь|горит|взрыв|обрушен|авар|чп|теракт|катастроф|крушен|дтп|столкновен|погиб|пострада)/i.test(text);
@@ -1025,7 +1031,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v8.9: Запуск (No Okkupants + No CHP without City) ===");
+    console.log("=== ФАКТОР v9.0: Запуск (Full Ukraine Cleanup) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1088,6 +1094,7 @@ async function run(): Promise<boolean> {
             processedInThisCycle.add(item.postKey);
 
             if (isGibberish(item.title) || isGibberish(item.desc)) { skippedDup++; continue; }
+            if (isEnemyRhetoric(item.title, item.desc)) { console.log("⏭️ Пропуск: вражеская риторика."); skippedDup++; continue; }
             if (isPeacefulUkraine(item.title, item.desc)) { console.log("⏭️ Пропуск: мирная Украина."); skippedDup++; continue; }
             if (hasVagueLocation(item.title, item.desc)) { console.log("⏭️ Пропуск: размытое место."); skippedDup++; continue; }
             if (isChpWithoutCity(item.title, item.desc)) { console.log("⏭️ Пропуск: ЧП без города."); skippedDup++; continue; }
