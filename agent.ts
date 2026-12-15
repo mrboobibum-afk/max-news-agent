@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v8.6 - UKRAINE FILTER)
+// MAX NEWS AGENT — «ФАКТОР» (v8.7 - STRICT LOCATION)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -54,7 +54,6 @@ const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная ново�
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
-// УБРАНЫ УКРАИНСКИЕ ПАБЛИКИ
 const TG_LIVE_CHANNELS = [
     "government_rus", "news_kremlin", "kremlinpress",
     "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press",
@@ -140,7 +139,6 @@ const BORING_TOPICS = [
     /(?:запуск\s+(?:бота|канала|сервиса|приложения)|представляем\s+вашему\s+вниманию|пресс-релиз)/i
 ];
 
-// ФИЛЬТР "МИРНАЯ УКРАИНА" (бытовуха — выкидываем, военка — оставляем)
 function isPeacefulUkraine(title: string, desc: string): boolean {
     const text = `${title || ""} ${desc || ""}`.toLowerCase();
     
@@ -148,9 +146,15 @@ function isPeacefulUkraine(title: string, desc: string): boolean {
     if (!ukraineCities.test(text)) return false;
     
     const militaryWords = /(?:обстрел|удар|ракет|дрон|беспилот|сво|всу|пво|взрыв|война|фронт|сводка|боеприпас|атака|наступлен|погиб|жертв|разрушен|минобороны|военн|армия|снаряд|мина|теракт)/i;
-    if (militaryWords.test(text)) return false; // есть военка — оставляем
+    if (militaryWords.test(text)) return false;
     
-    return true; // мирная Украина — выкидываем
+    return true;
+}
+
+// ЗАПРЕТ НА РАЗМЫТЫЕ ФРАЗЫ БЕЗ МЕСТА
+function hasVagueLocation(title: string, desc: string): boolean {
+    const text = `${title || ""} ${desc || ""}`.toLowerCase();
+    return /(?:в одном из|в одном из подъездов|в одном из городов|в одном из регионов|в одном из домов|в одном из зданий|в одном из населенных пунктов|в одном из районов)/i.test(text);
 }
 
 function isOldNews(title: string, desc: string): boolean {
@@ -738,6 +742,7 @@ ${cleanDesc}
 9. disclaimer — оставь пустым. Юридическую маркировку добавит код.
 10. Не пиши «По данным канала [Название]». Используй нейтральные формулировки: «Стало известно», «Сообщается».
 11. Если исходный текст — это анонс, реклама канала или ссылка без сути, верни пустой headline и пустой body.
+12. ЗАПРЕЩЕНЫ фразы «в одном из», «в одном из подъездов», «в одном из городов». Если не знаешь город — пиши «В России» или «В мире».
 
 Верни ТОЛЬКО корректный JSON без Markdown и пояснений:
 {"is_absurd":false,"is_fake":false,"headline":"...","body":"📍 ...","importance":6,"is_ad":false,"hashtag":"#Мир","disclaimer":""}`;
@@ -1004,7 +1009,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v8.6: Запуск (Ukraine Filter) ===");
+    console.log("=== ФАКТОР v8.7: Запуск (Strict Location) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1068,6 +1073,7 @@ async function run(): Promise<boolean> {
 
             if (isGibberish(item.title) || isGibberish(item.desc)) { skippedDup++; continue; }
             if (isPeacefulUkraine(item.title, item.desc)) { console.log("⏭️ Пропуск: мирная Украина."); skippedDup++; continue; }
+            if (hasVagueLocation(item.title, item.desc)) { console.log("⏭️ Пропуск: размытое место."); skippedDup++; continue; }
             if (isOldNews(item.title, item.desc)) { console.log("⏭️ Пропуск: обнаружена старая дата в тексте."); skippedDup++; continue; }
             const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(item.title)))).map(b => b.toString(16).padStart(2, "0")).join("");
             if ((await kv.get(["factor", "pub", hash])).value) { skippedDup++; continue; }
