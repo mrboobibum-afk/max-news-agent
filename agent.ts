@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v9.2 - MEME FILTER + CLEAN CHANNELS)
+// MAX NEWS AGENT — «ФАКТОР» (v9.3 - DEDUP FIX + COOLDOWN FIX)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -54,7 +54,6 @@ const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная ново�
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
-// УБРАНЫ КАНАЛЫ-ПОМОЙКИ
 const TG_LIVE_CHANNELS = [
     "government_rus", "news_kremlin", "kremlinpress",
     "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press",
@@ -176,7 +175,6 @@ function isChpWithoutCity(title: string, desc: string): boolean {
     return false;
 }
 
-// ФИЛЬТР НА «ЗАМЕТИЛИ ТЕХНИКУ» БЕЗ ПВО
 function isVagueSighting(title: string, desc: string): boolean {
     const text = `${title || ""} ${desc || ""}`.toLowerCase();
     const hasSighting = /(?:заметили|сняли|попалось|попался|увидели|засняли)/i.test(text);
@@ -202,10 +200,10 @@ function getSemanticEntities(text: string): Set<string> {
     
     const words = lower.replace(/[^a-zа-я0-9\s]/gi, " ").split(/\s+/)
         .filter(w => w.length >= 4 && !stopWords.has(w))
-        .map(w => w.slice(0, 8));
+        .map(w => w.slice(0, 6));
     
     const properNames = text.match(/\b[А-ЯЁ][а-яё]{3,}\b/g) || [];
-    const names = properNames.map(n => n.toLowerCase()).filter(n => !stopWords.has(n));
+    const names = properNames.map(n => n.toLowerCase().slice(0, 6)).filter(n => !stopWords.has(n));
     
     const numbers = text.match(/\b\d{2,}\b/g) || [];
     
@@ -214,6 +212,12 @@ function getSemanticEntities(text: string): Set<string> {
     names.forEach(n => set.add(n));
     numbers.forEach(n => set.add(n));
     return set;
+}
+
+function getProperNames(text: string): Set<string> {
+    const stop = new Set(["россия", "москва", "сегодня", "вчера", "после", "видео", "новости", "словам", "данный", "момент", "стало", "известно", "заявил", "сообщил", "рассказал", "который", "которая", "которое", "которые", "этот", "эта", "эти", "было", "будет", "может", "также", "только", "всего", "более", "менее", "около", "человек", "люди", "страна", "страны", "город", "города", "один", "одна", "одно", "очень", "уже", "еще", "ещё", "при", "для", "что", "как", "где", "кто", "чем", "теперь", "сейчас", "год", "года", "году", "годы", "декабря", "января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября"]);
+    const names = text.match(/\b[А-ЯЁ][а-яё]{3,}\b/g) || [];
+    return new Set(names.map(n => n.toLowerCase().slice(0, 6)).filter(n => !stop.has(n)));
 }
 
 function isOldNews(title: string, desc: string): boolean {
@@ -377,9 +381,14 @@ function isSimilar(text1: string, text2: string): boolean {
     return similarity > SIMILARITY_THRESHOLD;
 }
 
+// v9.3: УСИЛЕННАЯ СЕМАНТИЧЕСКАЯ ПРОВЕРКА + ЯКОРНЫЕ ИМЕНА/ЧИСЛА
 async function isSemanticDuplicate(title: string, desc?: string): Promise<boolean> {
-    const newEntities = getSemanticEntities(title + " " + (desc || ""));
+    const fullText = title + " " + (desc || "");
+    const newEntities = getSemanticEntities(fullText);
     if (newEntities.size === 0) return false;
+    
+    const newNames = getProperNames(fullText);
+    const newNums = new Set((fullText.match(/\b\d{2,}\b/g) || []).map(n => n.slice(0, 4)));
     
     const past = await kv.getAllTopics();
     
@@ -392,8 +401,10 @@ async function isSemanticDuplicate(title: string, desc?: string): Promise<boolea
             if (pastEntities.has(e)) matches++;
         }
         
+        // v9.3: порог 3 остался, но добавлен префиксный матч
         if (matches >= 3) return true;
         
+        // v9.3: порог 2 при наличии имени собственного или числа
         if (matches >= 2) {
             let uniqueMatches = 0;
             for (const e of newEntities) {
@@ -401,6 +412,21 @@ async function isSemanticDuplicate(title: string, desc?: string): Promise<boolea
             }
             if (uniqueMatches >= 2) return true;
         }
+        
+        // v9.3: ЯКОРНАЯ ПРОВЕРКА — имя собственное + число
+        const pastNames = getProperNames(item.title + " " + (item.desc || ""));
+        let nameMatches = 0;
+        for (const n of newNames) {
+            if (pastNames.has(n)) nameMatches++;
+        }
+        const pastNums = new Set(((item.title || "") + " " + (item.desc || "")).match(/\b\d{2,}\b/g) || []);
+        let numMatches = 0;
+        for (const n of newNums) {
+            for (const pn of pastNums) {
+                if (pn.startsWith(n) || n.startsWith(pn)) { numMatches++; break; }
+            }
+        }
+        if (nameMatches >= 1 && numMatches >= 1) return true;
     }
     return false;
 }
@@ -458,7 +484,6 @@ function isTrashUrl(url: string): boolean {
     const low = url.toLowerCase();
     if (low.includes("telegram-cdn.org") || low.includes("telesco.pe")) return false;
 
-    // ФИЛЬТР МЕМОВ ПО URL
     if (/(?:meme|funny|joke|humor|прикол|смешн|anekdot|анекдот)/i.test(low)) return true;
 
     if (
@@ -1099,8 +1124,16 @@ async function commitStateToGit() {
     } catch (e) { console.error("Ошибка коммита:", e); }
 }
 
+// v9.3: КЛЮЧ ДЛЯ processedInThisCycle — заголовок + первое имя собственное
+function getCycleKey(item: any): string {
+    const text = (item.title || "") + " " + (item.desc || "");
+    const names = [...getProperNames(text)].sort();
+    const first = names[0] || "";
+    return first + "|" + (item.title || "").toLowerCase().slice(0, 40);
+}
+
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v9.2: Запуск (Meme Filter + Clean Channels) ===");
+    console.log("=== ФАКТОР v9.3: Запуск (Dedup Fix + Cooldown Fix) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1159,8 +1192,9 @@ async function run(): Promise<boolean> {
 
     for (const item of topCandidates) {
         try {
-            if (processedInThisCycle.has(item.postKey)) { skippedDup++; continue; }
-            processedInThisCycle.add(item.postKey);
+            const cycleKey = getCycleKey(item);
+            if (processedInThisCycle.has(cycleKey)) { skippedDup++; continue; }
+            processedInThisCycle.add(cycleKey);
 
             if (isGibberish(item.title) || isGibberish(item.desc)) { skippedDup++; continue; }
             if (isEnemyRhetoric(item.title, item.desc)) { console.log("⏭️ Пропуск: вражеская риторика."); skippedDup++; continue; }
@@ -1180,7 +1214,8 @@ async function run(): Promise<boolean> {
             for (const pastDesc of recentDescs) { if (isSimilar(item.desc, pastDesc)) { isSimilarFound = true; break; } }
             if (isSimilarFound) { skippedDup++; continue; }
 
-            const isBreaking = /(?:бунт|восстание|переворот|концлагерь|массов.*беспорядк|бомбят|бомбежка|прилет|пво|сбили.*над москвой|атака.*на москву|теракт|подстанц|удар|обстрел|поражен|погиб|разрушен|всу|вс\s+рф|минобороны|фронт|сожгли|пожар|чп|убийство|убит|суд|уголовное|путин|кремль|взорвался|взорвалась|погибли|выросло)/i.test(item.desc);
+            // v9.3: УРЕЗАН isBreaking — убраны беспорядк, суд, уголовное, выросло
+            const isBreaking = /(?:теракт|подстанц|сбили.*над москвой|атака.*на москву|бомбят|бомбежка|прилет|пво|обстрел|поражен|всу|вс\s+рф|минобороны|фронт|сожгли|пожар|чп|убийство|убит|путин|кремль|взорвался|взорвалась|погибли|концлагерь|массов.*беспорядк|восстание|переворот)/i.test(item.desc);
             
             if (!isBreaking && isCooldownActive) {
                 console.log(`❌ Пропуск (кулдаун): ${item.title.slice(0, 50)}...`);
@@ -1301,7 +1336,7 @@ async function run(): Promise<boolean> {
                 await kv.set(["factor", "last_tag"], post.hashtag);
                 
                 await kv.set(["factor", "pub", hash], true, { expireIn: HISTORY_TTL_MS });
-                await kv.set(["factor", "topic", hash], { title: item.title, roots: getRoots(item.title), entities: [...getSemanticEntities(item.title + " " + item.desc)] }, { expireIn: HISTORY_TTL_MS });
+                await kv.set(["factor", "topic", hash], { title: item.title, desc: item.desc, roots: getRoots(item.title), entities: [...getSemanticEntities(item.title + " " + item.desc)] }, { expireIn: HISTORY_TTL_MS });
                 await kv.set(["factor", "texthash", textHash], true, { expireIn: HISTORY_TTL_MS });
                 if (contentHash) await kv.set(["factor", "content", contentHash], true, { expireIn: HISTORY_TTL_MS });
 
