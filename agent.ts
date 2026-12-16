@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v9.1 - SEMANTIC DEDUP)
+// MAX NEWS AGENT — «ФАКТОР» (v9.2 - MEME FILTER + CLEAN CHANNELS)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -54,6 +54,7 @@ const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная ново�
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
+// УБРАНЫ КАНАЛЫ-ПОМОЙКИ
 const TG_LIVE_CHANNELS = [
     "government_rus", "news_kremlin", "kremlinpress",
     "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press",
@@ -67,7 +68,7 @@ const TG_LIVE_CHANNELS = [
     "1tv_news", "ntvru", "izvestya", "rgru_news",
     "readovkanews", "shot_shot", "mash", "bezobrazie", "truexanews",
     "voenkor_kotenok", "rybar", "dva_majors", "boris_rozhin", "wargonzo",
-    "exilenova_plus", "supernova_plus", "RVvoenkor"
+    "RVvoenkor"
 ];
 
 const NEWS_FEEDS = [
@@ -175,28 +176,37 @@ function isChpWithoutCity(title: string, desc: string): boolean {
     return false;
 }
 
-// СМЫСЛОВОЙ ХЭШ: извлекаем уникальные сущности (слова, цифры, имена) и сравниваем
+// ФИЛЬТР НА «ЗАМЕТИЛИ ТЕХНИКУ» БЕЗ ПВО
+function isVagueSighting(title: string, desc: string): boolean {
+    const text = `${title || ""} ${desc || ""}`.toLowerCase();
+    const hasSighting = /(?:заметили|сняли|попалось|попался|увидели|засняли)/i.test(text);
+    if (!hasSighting) return false;
+    
+    const hasPvo = /(?:пво|комплекс|установка|радар|зенитн|панцир|с-300|с-400|минобороны)/i.test(text);
+    if (hasPvo) return false;
+    
+    return true;
+}
+
 function getSemanticEntities(text: string): Set<string> {
     const lower = text.toLowerCase();
     const stopWords = new Set([
         "россия", "москва", "сегодня", "вчера", "сообщили", "после", "видео", "новости",
         "словам", "данный", "момент", "стало", "известно", "заявил", "сообщил", "рассказал",
         "который", "которая", "которое", "которые", "этот", "эта", "это", "эти", "было",
-        "будет", "может", "может", "также", "только", "всего", "более", "менее", "около",
+        "будет", "может", "также", "только", "всего", "более", "менее", "около",
         "человек", "люди", "страна", "страны", "город", "города", "один", "одна", "одно",
         "очень", "уже", "еще", "ещё", "при", "для", "что", "как", "где", "кто", "чем",
-        "теперь", "сейчас", "сегодня", "вчера", "завтра", "год", "года", "году", "годы"
+        "теперь", "сейчас", "год", "года", "году", "годы"
     ]);
     
     const words = lower.replace(/[^a-zа-я0-9\s]/gi, " ").split(/\s+/)
         .filter(w => w.length >= 4 && !stopWords.has(w))
-        .map(w => w.slice(0, 8)); // берем первые 8 символов как «корень»
+        .map(w => w.slice(0, 8));
     
-    // Уникальные имена собственные (с большой буквы в оригинале)
     const properNames = text.match(/\b[А-ЯЁ][а-яё]{3,}\b/g) || [];
     const names = properNames.map(n => n.toLowerCase()).filter(n => !stopWords.has(n));
     
-    // Цифры (значимые)
     const numbers = text.match(/\b\d{2,}\b/g) || [];
     
     const set = new Set<string>();
@@ -367,7 +377,6 @@ function isSimilar(text1: string, text2: string): boolean {
     return similarity > SIMILARITY_THRESHOLD;
 }
 
-// СМЫСЛОВОЙ ДУБЛЬ: проверяем пересечение уникальных сущностей
 async function isSemanticDuplicate(title: string, desc?: string): Promise<boolean> {
     const newEntities = getSemanticEntities(title + " " + (desc || ""));
     if (newEntities.size === 0) return false;
@@ -383,10 +392,8 @@ async function isSemanticDuplicate(title: string, desc?: string): Promise<boolea
             if (pastEntities.has(e)) matches++;
         }
         
-        // Если 3+ совпадения по сущностям — это дубль
         if (matches >= 3) return true;
         
-        // Если совпадает 2 сущности и это уникальные имена/цифры — тоже дубль
         if (matches >= 2) {
             let uniqueMatches = 0;
             for (const e of newEntities) {
@@ -450,6 +457,9 @@ async function getTextHash(text: string): Promise<string> {
 function isTrashUrl(url: string): boolean {
     const low = url.toLowerCase();
     if (low.includes("telegram-cdn.org") || low.includes("telesco.pe")) return false;
+
+    // ФИЛЬТР МЕМОВ ПО URL
+    if (/(?:meme|funny|joke|humor|прикол|смешн|anekdot|анекдот)/i.test(low)) return true;
 
     if (
         low.includes("gerb") || low.includes("coat_of_arms") || low.includes("coat-of-arms") ||
@@ -931,7 +941,6 @@ ${cleanDesc}
             }
             bodyStr = bodyStr.replace(/\n\n+/g, "\n\n").trim();
 
-            // УБИРАЕМ ДУБЛИРОВАНИЕ ЗАГОЛОВКА (УСИЛЕННАЯ ПРОВЕРКА)
             if (bodyStr.toLowerCase().startsWith(headlineStr.toLowerCase())) {
                 bodyStr = bodyStr.slice(headlineStr.length).trim();
                 bodyStr = bodyStr.replace(/^[-—:.\s]+/, '');
@@ -1091,7 +1100,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v9.1: Запуск (Semantic Dedup) ===");
+    console.log("=== ФАКТОР v9.2: Запуск (Meme Filter + Clean Channels) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1158,6 +1167,7 @@ async function run(): Promise<boolean> {
             if (isPeacefulUkraine(item.title, item.desc)) { console.log("⏭️ Пропуск: мирная Украина."); skippedDup++; continue; }
             if (hasVagueLocation(item.title, item.desc)) { console.log("⏭️ Пропуск: размытое место."); skippedDup++; continue; }
             if (isChpWithoutCity(item.title, item.desc)) { console.log("⏭️ Пропуск: ЧП без города."); skippedDup++; continue; }
+            if (isVagueSighting(item.title, item.desc)) { console.log("⏭️ Пропуск: расплывчатое 'заметили'."); skippedDup++; continue; }
             if (isOldNews(item.title, item.desc)) { console.log("⏭️ Пропуск: обнаружена старая дата в тексте."); skippedDup++; continue; }
             const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(item.title)))).map(b => b.toString(16).padStart(2, "0")).join("");
             if ((await kv.get(["factor", "pub", hash])).value) { skippedDup++; continue; }
