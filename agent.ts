@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v9.0 - FULL UKRAINE CLEANUP)
+// MAX NEWS AGENT — «ФАКТОР» (v9.1 - SEMANTIC DEDUP)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -54,7 +54,6 @@ const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная ново�
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
-// ПОЛНОСТЬЮ УБРАНЫ УКРАИНСКИЕ КАНАЛЫ
 const TG_LIVE_CHANNELS = [
     "government_rus", "news_kremlin", "kremlinpress",
     "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press",
@@ -140,7 +139,6 @@ const BORING_TOPICS = [
     /(?:запуск\s+(?:бота|канала|сервиса|приложения)|представляем\s+вашему\s+вниманию|пресс-релиз)/i
 ];
 
-// ФИЛЬТР: ВРАЖЕСКАЯ РИТОРИКА (украинская сторона)
 function isEnemyRhetoric(title: string, desc: string): boolean {
     const text = `${title || ""} ${desc || ""}`.toLowerCase();
     return /(?:враг|враги|противник|оккупант|оккупанты|кацап|кацапы|рашист|рашисты|москал|москали|орки|орк)/i.test(text);
@@ -175,6 +173,37 @@ function isChpWithoutCity(title: string, desc: string): boolean {
     if (hasVague) return true;
     
     return false;
+}
+
+// СМЫСЛОВОЙ ХЭШ: извлекаем уникальные сущности (слова, цифры, имена) и сравниваем
+function getSemanticEntities(text: string): Set<string> {
+    const lower = text.toLowerCase();
+    const stopWords = new Set([
+        "россия", "москва", "сегодня", "вчера", "сообщили", "после", "видео", "новости",
+        "словам", "данный", "момент", "стало", "известно", "заявил", "сообщил", "рассказал",
+        "который", "которая", "которое", "которые", "этот", "эта", "это", "эти", "было",
+        "будет", "может", "может", "также", "только", "всего", "более", "менее", "около",
+        "человек", "люди", "страна", "страны", "город", "города", "один", "одна", "одно",
+        "очень", "уже", "еще", "ещё", "при", "для", "что", "как", "где", "кто", "чем",
+        "теперь", "сейчас", "сегодня", "вчера", "завтра", "год", "года", "году", "годы"
+    ]);
+    
+    const words = lower.replace(/[^a-zа-я0-9\s]/gi, " ").split(/\s+/)
+        .filter(w => w.length >= 4 && !stopWords.has(w))
+        .map(w => w.slice(0, 8)); // берем первые 8 символов как «корень»
+    
+    // Уникальные имена собственные (с большой буквы в оригинале)
+    const properNames = text.match(/\b[А-ЯЁ][а-яё]{3,}\b/g) || [];
+    const names = properNames.map(n => n.toLowerCase()).filter(n => !stopWords.has(n));
+    
+    // Цифры (значимые)
+    const numbers = text.match(/\b\d{2,}\b/g) || [];
+    
+    const set = new Set<string>();
+    words.forEach(w => set.add(w));
+    names.forEach(n => set.add(n));
+    numbers.forEach(n => set.add(n));
+    return set;
 }
 
 function isOldNews(title: string, desc: string): boolean {
@@ -336,6 +365,37 @@ function isSimilar(text1: string, text2: string): boolean {
     }
     const similarity = intersectionSize / Math.min(set1.size, set2.size);
     return similarity > SIMILARITY_THRESHOLD;
+}
+
+// СМЫСЛОВОЙ ДУБЛЬ: проверяем пересечение уникальных сущностей
+async function isSemanticDuplicate(title: string, desc?: string): Promise<boolean> {
+    const newEntities = getSemanticEntities(title + " " + (desc || ""));
+    if (newEntities.size === 0) return false;
+    
+    const past = await kv.getAllTopics();
+    
+    for (const item of past) {
+        const pastEntities = new Set<string>(item.entities || []);
+        if (pastEntities.size === 0) continue;
+        
+        let matches = 0;
+        for (const e of newEntities) {
+            if (pastEntities.has(e)) matches++;
+        }
+        
+        // Если 3+ совпадения по сущностям — это дубль
+        if (matches >= 3) return true;
+        
+        // Если совпадает 2 сущности и это уникальные имена/цифры — тоже дубль
+        if (matches >= 2) {
+            let uniqueMatches = 0;
+            for (const e of newEntities) {
+                if (pastEntities.has(e) && (/[А-ЯЁ]/.test(e) || /\d/.test(e))) uniqueMatches++;
+            }
+            if (uniqueMatches >= 2) return true;
+        }
+    }
+    return false;
 }
 
 async function isDuplicate(title: string, desc?: string): Promise<boolean> {
@@ -1031,7 +1091,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v9.0: Запуск (Full Ukraine Cleanup) ===");
+    console.log("=== ФАКТОР v9.1: Запуск (Semantic Dedup) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1101,6 +1161,7 @@ async function run(): Promise<boolean> {
             if (isOldNews(item.title, item.desc)) { console.log("⏭️ Пропуск: обнаружена старая дата в тексте."); skippedDup++; continue; }
             const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(item.title)))).map(b => b.toString(16).padStart(2, "0")).join("");
             if ((await kv.get(["factor", "pub", hash])).value) { skippedDup++; continue; }
+            if (await isSemanticDuplicate(item.title, item.desc)) { console.log("⏭️ Пропуск: смысловой дубль."); skippedDup++; continue; }
             if (await isDuplicate(item.title, item.desc)) { skippedDup++; continue; }
             const contentHash = await getContentHash(item.desc);
             if (contentHash && (await kv.get(["factor", "content", contentHash])).value) { skippedDup++; continue; }
@@ -1197,7 +1258,6 @@ async function run(): Promise<boolean> {
             let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
             postHtml += `⚡️ <b>ФАКТОР</b> | ${post.hashtag}`;
             
-            // ПОДПИСЬ ДЛЯ КАРТИНОК И ВИДЕО ИЗ БОЛЬШИХ КАНАЛОВ
             const mediaCredits = new Map<string, string>();
             for (const media of mediaPacket) {
                 if (CREDIT_REQUIRED_CHANNELS.has(media.sourceName?.toLowerCase()) && uploaded.some(u => u.type === media.mediaType)) {
@@ -1231,7 +1291,7 @@ async function run(): Promise<boolean> {
                 await kv.set(["factor", "last_tag"], post.hashtag);
                 
                 await kv.set(["factor", "pub", hash], true, { expireIn: HISTORY_TTL_MS });
-                await kv.set(["factor", "topic", hash], { title: item.title, roots: getRoots(item.title) }, { expireIn: HISTORY_TTL_MS });
+                await kv.set(["factor", "topic", hash], { title: item.title, roots: getRoots(item.title), entities: [...getSemanticEntities(item.title + " " + item.desc)] }, { expireIn: HISTORY_TTL_MS });
                 await kv.set(["factor", "texthash", textHash], true, { expireIn: HISTORY_TTL_MS });
                 if (contentHash) await kv.set(["factor", "content", contentHash], true, { expireIn: HISTORY_TTL_MS });
 
