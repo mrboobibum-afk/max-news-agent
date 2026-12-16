@@ -216,61 +216,6 @@
       "value": true,
       "expiresAt": 1797426595527
     },
-    "[\"factor\",\"content\",\"f8fd996e43f8be7243cfa03ad4d0037c36a26fdfe8e58e83e0bccebed8def357\"]": {
-      "key": [
-        "factor",
-        "content",
-        "f8fd996e43f8be7243cfa03ad4d0037c36a26fdfe8e58e83e0bccebed8def357"
-      ],
-      "value": true,
-      "expiresAt": 1797425236904
-    },
-    "[\"factor\",\"texthash\",\"1ec16d34b70d9c90ab981d9b4f44b5a386be58bcd7a7fd34b838f82f6f22373d\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "1ec16d34b70d9c90ab981d9b4f44b5a386be58bcd7a7fd34b838f82f6f22373d"
-      ],
-      "value": true,
-      "expiresAt": 1797425236903
-    },
-    "[\"factor\",\"topic\",\"17fb7b0ceadbb60e4828a4acf833f66311b1ef4fc2d531061defcc054db4023a\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "17fb7b0ceadbb60e4828a4acf833f66311b1ef4fc2d531061defcc054db4023a"
-      ],
-      "value": {
-        "title": "Ростех\nОбъединенная авиастроительная корпорация (входит в Ростех) в рамках гособоронзаказа изготовила и передала Минобороны России партию истребителей-бомбардировщиков Су-34",
-        "roots": [
-          "ростех",
-          "объеди",
-          "авиаст",
-          "корпор",
-          "входит",
-          "ростех",
-          "рамках",
-          "гособо",
-          "изгото",
-          "переда",
-          "минобо",
-          "россии",
-          "партию",
-          "истреб",
-          "бомбар"
-        ]
-      },
-      "expiresAt": 1797425236902
-    },
-    "[\"factor\",\"pub\",\"17fb7b0ceadbb60e4828a4acf833f66311b1ef4fc2d531061defcc054db4023a\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "17fb7b0ceadbb60e4828a4acf833f66311b1ef4fc2d531061defcc054db4023a"
-      ],
-      "value": true,
-      "expiresAt": 1797425236900
-    },
     "[\"factor\",\"last_post_time\"]": {
       "key": [
         "factor",
