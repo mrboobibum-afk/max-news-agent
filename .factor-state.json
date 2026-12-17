@@ -75,69 +75,6 @@
       "value": "#Россия",
       "expiresAt": null
     },
-    "[\"factor\",\"pub\",\"af778d1707ae1d743dd49a34c9ff8191e08cc0eaa4a47de4d49c9285c72d3c4e\"]": {
-      "key": [
-        "factor",
-        "pub",
-        "af778d1707ae1d743dd49a34c9ff8191e08cc0eaa4a47de4d49c9285c72d3c4e"
-      ],
-      "value": true,
-      "expiresAt": 1797510733862
-    },
-    "[\"factor\",\"topic\",\"af778d1707ae1d743dd49a34c9ff8191e08cc0eaa4a47de4d49c9285c72d3c4e\"]": {
-      "key": [
-        "factor",
-        "topic",
-        "af778d1707ae1d743dd49a34c9ff8191e08cc0eaa4a47de4d49c9285c72d3c4e"
-      ],
-      "value": {
-        "title": "Роснефть.. Белгород.. ситуация ... очереди.. лимит 30 литров.. отпуск топлива производится по рации",
-        "roots": [
-          "роснеф",
-          "белгор",
-          "ситуац",
-          "очеред",
-          "лимит",
-          "литров",
-          "отпуск",
-          "топлив",
-          "произв",
-          "рации"
-        ],
-        "entities": [
-          "роснефть",
-          "белгород",
-          "ситуация",
-          "очереди",
-          "лимит",
-          "литров",
-          "отпуск",
-          "топлива",
-          "производ",
-          "рации",
-          "30"
-        ]
-      },
-      "expiresAt": 1797510733863
-    },
-    "[\"factor\",\"texthash\",\"1503bbbc6553ff9ba8f3e72aa52b76f3b87ba4f2716081a193312806b49cc9ac\"]": {
-      "key": [
-        "factor",
-        "texthash",
-        "1503bbbc6553ff9ba8f3e72aa52b76f3b87ba4f2716081a193312806b49cc9ac"
-      ],
-      "value": true,
-      "expiresAt": 1797510733864
-    },
-    "[\"factor\",\"content\",\"a1052569097b7a82d599dd87c880e38ef42726690a451d2dc373120a5c428559\"]": {
-      "key": [
-        "factor",
-        "content",
-        "a1052569097b7a82d599dd87c880e38ef42726690a451d2dc373120a5c428559"
-      ],
-      "value": true,
-      "expiresAt": 1797510733865
-    },
     "[\"factor\",\"pub\",\"d8e9680ab99ec62af0ed912abc89fc2adf81dd2f316c65632d8f596c7082e024\"]": {
       "key": [
         "factor",
