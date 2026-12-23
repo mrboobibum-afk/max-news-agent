@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v12.2 - FULL MSKINT MODE)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v12.3 - MSKINT FULL STYLE)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -583,11 +583,12 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     return packet;
 }
 
-async function formatCityPost(title: string, desc: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
+// v12.3: ПРОМПТ @MSKINT — ТЕМЫ, ЭМОДЗИ, РАЗНАЯ ДЛИНА, ЗАГОЛОВОК ВНУТРИ
+async function formatCityPost(title: string, desc: string): Promise<{ text: string, importance: number, hashtag: string }> {
     try {
-        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как @mskint: коротко, по факту, с лёгкой эмоцией, но без канцелярита. ВАЖНО: пиши ТОЛЬКО о Москве. Если новость не про Москву — верни пустой headline и пустой body.
+        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как @mskint: коротко, по факту, с лёгкой эмоцией, без канцелярита. ВАЖНО: пиши ТОЛЬКО о Москве. Если новость не про Москву — верни пустой text.
 
-ТЕМАТИКА (как у @mskint): городская инфраструктура, транспорт (МЦД, метро, ВСМ), ЖКХ, погода (мороз, снегопад, гололёд), ЧП и происшествия, культура, лайфстайл, курьёзы, исследования, федеральные законы, если касаются москвичей, геополитика — только с московской привязкой.
+ТЕМЫ (как у @mskint): городская инфраструктура, транспорт (МЦД, метро, ВСМ), ЖКХ, погода (мороз, снегопад, гололёд), ЧП и происшествия, культура, лайфстайл, курьёзы, здоровье, социалка, недвижимость, исследования, федеральные законы (если касаются москвичей), геополитика — только с московской привязкой.
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}.
 
@@ -596,16 +597,15 @@ ${title}
 ${desc}
 
 ПРАВИЛА:
-1. headline — до 7 слов. Можно один эмодзи в начале (❗️, 😢, 🥄, 🤯, 🚂, ⚡️, 📍, 🏙️, 🚇, 🌳, 🌉, 🏛️, 🎭, 📸).
-2. body — МАКСИМУМ 2 коротких абзаца, всего до 30 слов. Первый абзац начинай с одного уместного эмодзи из того же набора.
+1. Один пост = один факт. Длина РАЗНАЯ: от 1 строки (10 слов) до 4 строк (50 слов). Выбирай сам по сути.
+2. НАЧНИ с эмодзи из набора: ❗️, 😷, 😳, ☕️, 🛑, 🎄, 🤗, ❄️, ⚡️, 💸, 📍, 🏙️, 🚇, 🌳, 🌉, 🏛️, 🎭, 📸. Потом — короткий заголовок (до 7 слов), потом — суть.
 3. НИКАКИХ фраз: «не про Москву», «пропускаем», «не по теме», «свидетельствует о», «важны для истории», «стоит отметить», «таким образом».
-4. Один факт — одна мысль. Если деталей мало — просто опиши суть.
-5. importance — от 1 до 10. Городские новости — 4-6. Крупные — 7-8. ЧП — 8-9.
+4. НЕ добавляй вопросов и призывов в конце — только факт.
+5. importance — от 1 до 10. Городские — 4-6. Крупные — 7-8. ЧП — 8-9.
 6. hashtag — один тег: #Москва, #Транспорт, #Город, #Культура, #Происшествия, #Общество.
-7. В КОНЦЕ НЕ ДОБАВЛЯЙ ВОПРОСОВ И ПРИЗЫВОВ — только факт.
 
 Верни ТОЛЬКО JSON:
-{"headline":"...","body":"📍 ...","importance":5,"hashtag":"#Москва"}`;
+{"text":"❗️ Заголовок. Суть поста.","importance":5,"hashtag":"#Москва"}`;
 
         const aiProviders = [
             { name: "CheapDev (DeepSeek V4.1 Flash)", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
@@ -630,9 +630,9 @@ ${desc}
                     const r = await fetch(provider.url, { method: "POST", headers, body: JSON.stringify(bodyPayload), signal: AbortSignal.timeout(LLM_TIMEOUT_MS) });
                     if (r.ok) {
                         const j = await r.json();
-                        let text = provider.type === "google" ? j?.candidates?.[0]?.content?.parts?.[0]?.text ?? "" : j?.choices?.[0]?.message?.content ?? "";
-                        text = text.replace(/```json/gi, "").replace(/```/g, "").trim();
-                        const match = text.match(/\{[\s\S]*\}/);
+                        let rawText = provider.type === "google" ? j?.candidates?.[0]?.content?.parts?.[0]?.text ?? "" : j?.choices?.[0]?.message?.content ?? "";
+                        rawText = rawText.replace(/```json/gi, "").replace(/```/g, "").trim();
+                        const match = rawText.match(/\{[\s\S]*\}/);
                         if (match) { llmResult = JSON.parse(match[0]); console.log(`✅ Ответ от: ${provider.name}`); break; }
                     }
                 } catch (e) { }
@@ -641,21 +641,18 @@ ${desc}
         }
 
         if (llmResult) {
-            let bodyStr = String(llmResult.body || "");
-            bodyStr = truncateBySentence(bodyStr, 30);
-            let headlineStr = truncateByWord(String(llmResult.headline || title.slice(0, 60)), 120);
-            headlineStr = fixTruncated(headlineStr, title);
-            bodyStr = fixTruncated(bodyStr, desc);
+            let textStr = String(llmResult.text || "");
+            textStr = truncateBySentence(textStr, 50);
+            textStr = fixTruncated(textStr, desc);
             return {
-                headline: headlineStr,
-                body: bodyStr || `📍 ${desc}`,
+                text: textStr || `📍 ${title}. ${desc}`,
                 importance: Math.max(2, Math.min(10, Number(llmResult.importance) || 5)),
                 hashtag: String(llmResult.hashtag || "#Москва")
             };
         }
-        return { headline: fixTruncated(truncateByWord(title, 120), title), body: `📍 ${desc}`, importance: 5, hashtag: "#Москва" };
+        return { text: `📍 ${title}. ${desc}`, importance: 5, hashtag: "#Москва" };
     } catch (e) {
-        return { headline: fixTruncated(truncateByWord(title, 120), title), body: `📍 ${desc}`, importance: 5, hashtag: "#Москва" };
+        return { text: `📍 ${title}. ${desc}`, importance: 5, hashtag: "#Москва" };
     }
 }
 
@@ -730,7 +727,7 @@ async function run(): Promise<boolean> {
         return false;
     }
 
-    console.log(`=== ГОРОД В КАДРЕ v12.2: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
+    console.log(`=== ГОРОД В КАДРЕ v12.3: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
 
     const cooldownMs = getCooldownMs();
     const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
@@ -816,9 +813,9 @@ async function run(): Promise<boolean> {
             const mediaPacket = getMediaPacket(item, mixedCandidates);
             const post = await formatCityPost(item.title, item.desc);
 
-            if (!post.headline || !post.body || post.body.length < 20) { console.log("❌ Пустой или короткий пост."); skippedNoMedia++; continue; }
+            if (!post.text || post.text.length < 10) { console.log("❌ Пустой или короткий пост."); skippedNoMedia++; continue; }
 
-            if (/не\s+про\s+москву|пропускаем|не\s+по\s+теме/i.test(post.body) || /не\s+про\s+москву|пропускаем/i.test(post.headline)) {
+            if (/не\s+про\s+москву|пропускаем|не\s+по\s+теме/i.test(post.text)) {
                 console.log("❌ ИИ вставил мета-комментарий — пропускаем.");
                 skippedNoMedia++; continue;
             }
@@ -826,13 +823,13 @@ async function run(): Promise<boolean> {
             if (post.importance < MIN_IMPORTANCE) { console.log(`❌ Важность ${post.importance} < ${MIN_IMPORTANCE}.`); skippedImportance++; continue; }
 
             let isTitleSimilar = false;
-            for (const pastTitle of recentTitles) { if (isSimilar(post.headline, pastTitle)) { isTitleSimilar = true; break; } }
+            for (const pastTitle of recentTitles) { if (isSimilar(post.text.slice(0, 100), pastTitle)) { isTitleSimilar = true; break; } }
             if (isTitleSimilar) { skippedDup++; continue; }
 
-            const textHash = await getTextHash(post.body);
+            const textHash = await getTextHash(post.text);
             if ((await kv.get(["cityframe", "texthash", textHash])).value) { skippedDup++; continue; }
 
-            const combinedText = (post.headline + " " + post.body).toLowerCase();
+            const combinedText = post.text.toLowerCase();
             let finalDisclaimer = "";
 
             if (BANNED_ORGS_REGEX.test(combinedText)) {
@@ -859,13 +856,14 @@ async function run(): Promise<boolean> {
                 if (post.importance < 7) { console.log(`❌ Медиа не скачалось, важность < 7.`); skippedNoMedia++; continue; }
             }
 
-            let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
-            postHtml += `🏙 <b>ГОРОД В КАДРЕ</b> | ${post.hashtag}`;
+            // v12.3: ЗАГОЛОВОК ВНУТРИ ПОСТА, БЕЗ ОТДЕЛЬНОГО <b>
+            let postHtml = post.text;
+            postHtml += `\n\n🏙 <b>ГОРОД В КАДРЕ</b> | ${post.hashtag}`;
             if (finalDisclaimer) postHtml += `\n\n${escapeHtml(finalDisclaimer)}`;
 
             const sent = await sendPostToMax(postHtml, uploaded);
             if (sent) {
-                console.log("🔥 ОПУБЛИКОВАНО: " + post.headline);
+                console.log("🔥 ОПУБЛИКОВАНО: " + post.text.slice(0, 80));
                 published++;
                 await kv.set(["cityframe", "last_post_time"], Date.now());
                 await kv.set(["cityframe", "pub", hash], true, { expireIn: HISTORY_TTL_MS });
@@ -874,7 +872,7 @@ async function run(): Promise<boolean> {
                 if (contentHash) await kv.set(["cityframe", "content", contentHash], true, { expireIn: HISTORY_TTL_MS });
                 recentDescs.push(item.desc); if (recentDescs.length > RECENT_HISTORY_LIMIT) recentDescs.shift();
                 await kv.set(["cityframe", "recent_descs"], recentDescs, { expireIn: HISTORY_TTL_MS });
-                recentTitles.push(post.headline); if (recentTitles.length > RECENT_HISTORY_LIMIT) recentTitles.shift();
+                recentTitles.push(post.text.slice(0, 100)); if (recentTitles.length > RECENT_HISTORY_LIMIT) recentTitles.shift();
                 await kv.set(["cityframe", "recent_titles"], recentTitles, { expireIn: HISTORY_TTL_MS });
                 await commitStateToGit();
                 return true;
