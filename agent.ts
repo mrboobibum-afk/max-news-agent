@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v10.3 - SHORT + LIVELY)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v10.4 - HYBRID: NEWS + HISTORY)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -20,7 +20,7 @@ const POST_COOLDOWN_MS = 7 * 60 * 1000;
 
 const MAX_POST_AGE_MS = 24 * 60 * 60 * 1000;
 const MEDIA_PACKET_MAX = 10;
-const MIN_IMPORTANCE = 3;
+const MIN_IMPORTANCE = 4;
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
 
 const STATE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
@@ -44,6 +44,27 @@ const CURRENT_YEAR = NOW.getFullYear();
 
 const USER_AGENT = "CityFrameBot/1.0 (https://github.com/mrboobium-afk/max-news-agent; admin@example.com)";
 
+// v10.4: НОВОСТНЫЕ RSS (чистые, без медиа)
+const NEWS_FEEDS = [
+    { name: "Российская газета", url: "https://rg.ru/xml/index.xml" },
+    { name: "Коммерсантъ", url: "https://www.kommersant.ru/RSS/main.xml" },
+    { name: "Ведомости", url: "https://www.vedomosti.ru/rss/news" },
+    { name: "Газета.Ru", url: "https://www.gazeta.ru/export/rss/lenta.xml" },
+    { name: "Взгляд", url: "https://vz.ru/rss.xml" },
+    { name: "N+1", url: "https://nplus1.ru/rss" },
+    { name: "TechInsider", url: "https://techinsider.ru/rss/" },
+    { name: "Лайфхакер", url: "https://lifehacker.ru/feed/" },
+    { name: "Мотор", url: "https://motor.ru/rss/news" },
+    { name: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml" },
+    { name: "BBC Business", url: "https://feeds.bbci.co.uk/news/business/rss.xml" },
+    { name: "BBC Tech", url: "https://feeds.bbci.co.uk/news/technology/rss.xml" },
+    { name: "Deutsche Welle", url: "https://rss.dw.com/rdf/rss-en-all" },
+    { name: "Euronews", url: "https://www.euronews.com/rss" },
+    { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml" },
+    { name: "France 24", url: "https://www.france24.com/en/rss" }
+];
+
+// v10.4: ВИКИСКЛАД ДЛЯ ИСТОРИЧЕСКИХ ВКЛАДОК
 const COMMONS_API = "https://commons.wikimedia.org/w/api.php";
 const COMMONS_CATEGORIES = [
     "Parks in Moscow",
@@ -101,6 +122,18 @@ class FileKV {
         };
         try { await Deno.writeTextFile(this.file, JSON.stringify(d, null, 2) + "\n"); }
         catch (e) { console.error("Ошибка записи state:", e); }
+    }
+
+    async getAllTopics() {
+        const d = await this.load();
+        const now = Date.now();
+        const res: any[] = [];
+        for (const [k, v] of Object.entries<any>(d.entries)) {
+            if (k.startsWith('["cityframe","topic",') && v?.value) {
+                if (!v.expiresAt || v.expiresAt > now) res.push(v.value);
+            }
+        }
+        return res;
     }
 
     async cleanup(): Promise<{ kept: number }> {
@@ -186,6 +219,49 @@ async function getTextHash(text: string): Promise<string> {
     return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
+// v10.4: НОВОСТИ ИЗ RSS (БЕЗ МЕДИА)
+async function fetchRssNews(): Promise<any[]> {
+    const items: any[] = [];
+    const now = Date.now();
+
+    await Promise.all(NEWS_FEEDS.map(async (feed) => {
+        try {
+            const res = await fetch(feed.url, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(10000) });
+            if (!res.ok) return;
+            const xml = await res.text();
+
+            for (const raw of (xml.match(/<item[\s\S]*?<\/item>/gi) ?? []).slice(0, 10)) {
+                const pubDateMatch = raw.match(/<pubDate>([\s\S]*?)<\/pubDate>/i);
+                if (!pubDateMatch) continue;
+                const pubDate = Date.parse(pubDateMatch[1]);
+                if (isNaN(pubDate) || (now - pubDate) > MAX_POST_AGE_MS) continue;
+
+                const title = cleanText(raw.match(/<title[\s\S]*?>([\s\S]*?)<\/title>/i)?.[1] ?? "");
+                const descHtml = raw.match(/<description[\s\S]*?>([\s\S]*?)<\/description>/i)?.[1] ?? "";
+                const desc = cleanText(descHtml);
+                const link = cleanText(raw.match(/<link>([\s\S]*?)<\/link>/i)?.[1] ?? "");
+
+                if (isGibberish(title) || isGibberish(desc)) continue;
+                if (BORING_TOPICS.some(r => r.test(`${title} ${desc}`))) continue;
+                if (!title || desc.length < 30) continue;
+
+                const postKey = `news_${feed.name}_${simpleHash(title + link)}`;
+                items.push({
+                    title: title.slice(0, 100),
+                    desc,
+                    sourceName: feed.name,
+                    sourceType: "rss",
+                    postKey,
+                    postDate: pubDate
+                });
+            }
+        } catch (e) { }
+    }));
+
+    return items;
+}
+
+// v10.4: ИСТОРИЧЕСКИЕ ВКЛАДКИ ИЗ ВИКИСКЛАДА
 async function fetchWikipediaSummary(query: string): Promise<string> {
     if (!query || query.length < 3) return "";
     try {
@@ -214,12 +290,11 @@ async function fetchWikimediaItems(): Promise<any[]> {
 
     for (const category of COMMONS_CATEGORIES) {
         try {
-            const listUrl = `${COMMONS_API}?action=query&list=categorymembers&cmtitle=Category:${encodeURIComponent(category)}&cmtype=file&cmlimit=10&format=json&origin=*`;
+            const listUrl = `${COMMONS_API}?action=query&list=categorymembers&cmtitle=Category:${encodeURIComponent(category)}&cmtype=file&cmlimit=5&format=json&origin=*`;
             const listRes = await fetch(listUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(15000) });
             if (!listRes.ok) continue;
             const listData = await listRes.json();
             const members = listData?.query?.categorymembers || [];
-
             if (members.length === 0) continue;
 
             const titles = members.map((m: any) => m.title).join("|");
@@ -233,8 +308,7 @@ async function fetchWikimediaItems(): Promise<any[]> {
                 const imageinfo = page?.imageinfo?.[0];
                 if (!imageinfo?.url) continue;
 
-                const imageUrl = imageinfo.url;
-                const thumbUrl = imageinfo.thumburl || imageUrl;
+                const thumbUrl = imageinfo.thumburl || imageinfo.url;
                 const extmeta = imageinfo.extmetadata || {};
 
                 const rawTitle = cleanText(page.title?.replace(/^File:/, "").replace(/\.[a-z]+$/i, "") || category);
@@ -242,17 +316,15 @@ async function fetchWikimediaItems(): Promise<any[]> {
                 const artist = cleanText(extmeta.Artist?.value || "Wikimedia Commons");
                 const license = cleanText(extmeta.LicenseShortName?.value || "CC");
 
-                if (isGibberish(rawTitle) || !imageUrl) continue;
+                if (isGibberish(rawTitle) || !imageinfo.url) continue;
 
-                const postKey = `commons_${category}_${simpleHash(imageUrl)}`;
+                const postKey = `commons_${category}_${simpleHash(imageinfo.url)}`;
                 if (seen.has(postKey)) continue;
                 seen.add(postKey);
 
                 let wikiSummary = "";
                 const cleanQuery = rawTitle.replace(/[_-]/g, " ").replace(/\s+\d+$/, "").slice(0, 60);
-                if (cleanQuery.length > 4) {
-                    wikiSummary = await fetchWikipediaSummary(cleanQuery);
-                }
+                if (cleanQuery.length > 4) wikiSummary = await fetchWikipediaSummary(cleanQuery);
 
                 items.push({
                     title: rawTitle.slice(0, 80),
@@ -276,7 +348,6 @@ async function fetchWikimediaItems(): Promise<any[]> {
 
 async function downloadBuffer(url: string): Promise<Uint8Array | null> {
     if (!url) return null;
-
     let referer = "https://commons.wikimedia.org/";
     try { referer = new URL(url).origin; } catch(e) {}
 
@@ -286,7 +357,6 @@ async function downloadBuffer(url: string): Promise<Uint8Array | null> {
         try {
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), DOWNLOAD_TIMEOUT_MS);
-
             const response = await fetch(candidateUrl, {
                 method: "GET",
                 headers: {
@@ -296,24 +366,17 @@ async function downloadBuffer(url: string): Promise<Uint8Array | null> {
                 },
                 signal: controller.signal,
             });
-
             clearTimeout(timeoutId);
-
             if (!response.ok) continue;
-
             const contentType = (response.headers.get("content-type") || "").toLowerCase();
             if (contentType.includes("text/html") || contentType.includes("application/json")) continue;
-
             const buf = new Uint8Array(await response.arrayBuffer());
-
             const head = new Uint8Array(buf.subarray(0, 4));
             const isJpeg = head[0] === 0xFF && head[1] === 0xD8 && head[2] === 0xFF;
             const isPng = head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4E && head[3] === 0x47;
             const isWebp = head[0] === 0x52 && head[1] === 0x49 && head[2] === 0x46 && head[3] === 0x46;
-
             if (!isJpeg && !isPng && !isWebp) continue;
             if (buf.byteLength < MIN_IMAGE_BYTES || buf.byteLength > MAX_IMAGE_BYTES) continue;
-
             console.log(`      ✅ Скачано: ${Math.round(buf.byteLength / 1024)} КБ`);
             return buf;
         } catch (e: any) { continue; }
@@ -338,8 +401,81 @@ async function resizeImageIfNeeded(bytes: Uint8Array): Promise<Uint8Array> {
     }
 }
 
-// v10.3: КОРОТКИЙ ЖИВОЙ ПОСТ + РАЗНООБРАЗНЫЕ ЭМОДЗИ
-async function formatCityPost(title: string, desc: string, wikiSummary: string, category: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
+// v10.4: ФОРМАТ НОВОСТНОГО ПОСТА (КОРОТКО, БЕЗ МЕДИА)
+async function formatNewsPost(title: string, desc: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
+    try {
+        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы и городов. Пиши как друг, который рассказывает новость: коротко, живо, без канцелярита.
+
+СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}.
+
+ИСХОДНАЯ НОВОСТЬ:
+${title}
+${desc}
+
+ПРАВИЛА:
+1. headline — до 7 слов. Можно один эмодзи в начале. Без канцелярита.
+2. body — МАКСИМУМ 2 коротких абзаца, всего до 55 слов. Первый абзац начинай с одного уместного эмодзи (📍, 🏙️, 🚇, 🏛️, ⚡️, 🚨, 🌍). Второй — короткий факт или деталь.
+3. НИКАКИХ фраз: «свидетельствует о», «важны для истории», «стоит отметить», «таким образом», «в современном мире».
+4. Один факт — одна мысль. Если деталей мало — просто опиши суть.
+5. importance — от 1 до 10. Городские новости — 4-6. Крупные — 7-8.
+6. hashtag — один тег: #Москва, #Транспорт, #Город, #Культура, #Общество, #Происшествия, #Мир, #Технологии.
+
+Верни ТОЛЬКО JSON:
+{"headline":"...","body":"📍 ...","importance":5,"hashtag":"#Москва"}`;
+
+        const aiProviders = [
+            { name: "CheapDev (DeepSeek V4.1 Flash)", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
+            { name: "CheapDev (DeepSeek V4 Pro)", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4-pro", type: "openai" },
+            { name: "AnyModel (Nemotron)", url: `https://anymodel.org/v1/chat/completions`, key: ANYMODEL_API_KEY, model: "am/nemotron-3.5-lightning-30b-a3b", type: "openai" },
+            { name: "Официальный Gemini", url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`, type: "google" }
+        ];
+
+        let llmResult: any = null;
+
+        for (const provider of aiProviders) {
+            if (!provider.key || provider.key === "") continue;
+            for (let attempt = 1; attempt <= 2; attempt++) {
+                try {
+                    let bodyPayload: any;
+                    let headers: any = { "Content-Type": "application/json" };
+                    if (provider.type === "google") {
+                        bodyPayload = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", maxOutputTokens: 1500 } };
+                    } else {
+                        headers["Authorization"] = `Bearer ${provider.key}`;
+                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.3, max_tokens: 1500, stream: false };
+                    }
+                    const r = await fetch(provider.url, { method: "POST", headers, body: JSON.stringify(bodyPayload), signal: AbortSignal.timeout(LLM_TIMEOUT_MS) });
+                    if (r.ok) {
+                        const j = await r.json();
+                        let text = provider.type === "google" ? j?.candidates?.[0]?.content?.parts?.[0]?.text ?? "" : j?.choices?.[0]?.message?.content ?? "";
+                        text = text.replace(/```json/gi, "").replace(/```/g, "").trim();
+                        const match = text.match(/\{[\s\S]*\}/);
+                        if (match) { llmResult = JSON.parse(match[0]); console.log(`✅ Ответ от: ${provider.name}`); break; }
+                    }
+                } catch (e) { }
+            }
+            if (llmResult) break;
+        }
+
+        if (llmResult) {
+            let bodyStr = String(llmResult.body || "");
+            const words = bodyStr.split(/\s+/);
+            if (words.length > 60) bodyStr = words.slice(0, 60).join(" ") + "…";
+            return {
+                headline: String(llmResult.headline || title.slice(0, 60)),
+                body: bodyStr || `📍 ${desc}`,
+                importance: Math.max(2, Math.min(10, Number(llmResult.importance) || 5)),
+                hashtag: String(llmResult.hashtag || "#Москва")
+            };
+        }
+        return { headline: title.slice(0, 60), body: `📍 ${desc}`, importance: 5, hashtag: "#Москва" };
+    } catch (e) {
+        return { headline: title.slice(0, 60), body: `📍 ${desc}`, importance: 5, hashtag: "#Москва" };
+    }
+}
+
+// v10.4: ФОРМАТ ИСТОРИЧЕСКОГО ПОСТА (КОРОТКО, С ФОТО)
+async function formatHistoryPost(title: string, desc: string, wikiSummary: string, category: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
     try {
         const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как друг, который рассказывает о месте: коротко, живо, без канцелярита и без общих рассуждений.
 
@@ -353,7 +489,7 @@ async function formatCityPost(title: string, desc: string, wikiSummary: string, 
 
 ПРАВИЛА:
 1. headline — до 7 слов. Можно один эмодзи в начале. Без канцелярита.
-2. body — МАКСИМУМ 2 коротких абзаца, всего до 65 слов. Первый абзац начинай с одного уместного эмодзи (выбери из: 📍, 🏙️, 🌳, 🌉, 🚇, 🏛️, 🚉, 🎭, 📸, ⚡️). Второй абзац — короткий факт или совет.
+2. body — МАКСИМУМ 2 коротких абзаца, всего до 65 слов. Первый абзац начинай с одного уместного эмодзи (📍, 🏙️, 🌳, 🌉, 🚇, 🏛️, 🚉, 🎭, 📸, ⚡️). Второй абзац — короткий факт или совет.
 3. НИКАКИХ фраз: «свидетельствует о», «важны для истории», «складывается из», «стоит отметить», «таким образом», «подобные материалы», «городская инфраструктура прошлого».
 4. Один факт — одна мысль. Если фактов мало — просто опиши, что на фото, и добавь «стоит увидеть».
 5. importance — от 1 до 10. Обычные места — 4-5. Известные — 6-7.
@@ -373,40 +509,23 @@ async function formatCityPost(title: string, desc: string, wikiSummary: string, 
 
         for (const provider of aiProviders) {
             if (!provider.key || provider.key === "") continue;
-
             for (let attempt = 1; attempt <= 2; attempt++) {
                 try {
                     let bodyPayload: any;
                     let headers: any = { "Content-Type": "application/json" };
-
                     if (provider.type === "google") {
-                        bodyPayload = {
-                            contents: [{ parts: [{ text: prompt }] }],
-                            generationConfig: { responseMimeType: "application/json", maxOutputTokens: 1500 }
-                        };
+                        bodyPayload = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", maxOutputTokens: 1500 } };
                     } else {
                         headers["Authorization"] = `Bearer ${provider.key}`;
-                        bodyPayload = {
-                            model: provider.model,
-                            messages: [{ role: "user", content: prompt }],
-                            temperature: 0.3,
-                            max_tokens: 1500,
-                            stream: false
-                        };
+                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.3, max_tokens: 1500, stream: false };
                     }
-
                     const r = await fetch(provider.url, { method: "POST", headers, body: JSON.stringify(bodyPayload), signal: AbortSignal.timeout(LLM_TIMEOUT_MS) });
-
                     if (r.ok) {
                         const j = await r.json();
                         let text = provider.type === "google" ? j?.candidates?.[0]?.content?.parts?.[0]?.text ?? "" : j?.choices?.[0]?.message?.content ?? "";
                         text = text.replace(/```json/gi, "").replace(/```/g, "").trim();
                         const match = text.match(/\{[\s\S]*\}/);
-                        if (match) {
-                            llmResult = JSON.parse(match[0]);
-                            console.log(`✅ Ответ от: ${provider.name}`);
-                            break;
-                        }
+                        if (match) { llmResult = JSON.parse(match[0]); console.log(`✅ Ответ от: ${provider.name}`); break; }
                     }
                 } catch (e) { }
             }
@@ -414,12 +533,9 @@ async function formatCityPost(title: string, desc: string, wikiSummary: string, 
         }
 
         if (llmResult) {
-            // v10.3: жёсткий лимит длины — обрезаем до 70 слов
             let bodyStr = String(llmResult.body || "");
             const words = bodyStr.split(/\s+/);
-            if (words.length > 70) {
-                bodyStr = words.slice(0, 70).join(" ") + "…";
-            }
+            if (words.length > 70) bodyStr = words.slice(0, 70).join(" ") + "…";
             return {
                 headline: String(llmResult.headline || title.slice(0, 60)),
                 body: bodyStr || `📍 ${desc}`,
@@ -427,15 +543,9 @@ async function formatCityPost(title: string, desc: string, wikiSummary: string, 
                 hashtag: String(llmResult.hashtag || "#Москва")
             };
         }
-
-        return {
-            headline: title.slice(0, 60),
-            body: `📍 ${desc || title}`,
-            importance: 5,
-            hashtag: "#Москва"
-        };
+        return { headline: title.slice(0, 60), body: `📍 ${desc}`, importance: 5, hashtag: "#Москва" };
     } catch (e) {
-        return { headline: title.slice(0, 60), body: `📍 ${desc || title}`, importance: 5, hashtag: "#Москва" };
+        return { headline: title.slice(0, 60), body: `📍 ${desc}`, importance: 5, hashtag: "#Москва" };
     }
 }
 
@@ -443,10 +553,8 @@ async function uploadToMax(bytes: Uint8Array, type: "image" | "video"): Promise<
     const upInit = await fetch(`${MAX_API}/uploads?type=${type}`, { method: "POST", headers: { "Authorization": MAX_BOT_TOKEN, "Accept": "application/json" } });
     const initData = await upInit.json();
     if (!initData.url) throw new Error("Upload URL error");
-
     const form = new FormData();
     form.append("data", new Blob([bytes], { type: type === "video" ? "video/mp4" : "image/jpeg" }), `file.${type === "video" ? "mp4" : "jpg"}`);
-
     const res = await fetch(initData.url, { method: "POST", body: form, signal: AbortSignal.timeout(120000) });
     const text = await res.text();
     let json: any = {};
@@ -458,31 +566,25 @@ async function sendPostToMax(text: string, media: Array<{ token: string, type: "
     const body: any = { text, format: "html", notify: true, disable_link_preview: true, attachments: media.map(item => ({ type: item.type, payload: { token: item.token } })) };
     const hasVideo = media.some(item => item.type === "video");
     const retryDelays = [2000, 4000, 8000, 12000, 16000];
-
     if (hasVideo) await new Promise(resolve => setTimeout(resolve, 2000));
 
     for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
         try {
             const res = await fetch(MAX_API + "/messages?chat_id=" + encodeURIComponent(TARGET_CHAT_ID), { method: "POST", headers: { "Authorization": MAX_BOT_TOKEN, "Content-Type": "application/json" }, body: JSON.stringify(body) });
             if (res.ok) return true;
-
             const errText = await res.text();
             let errorCode = "";
             try {
                 const errorBody = JSON.parse(errText);
                 errorCode = String(errorBody?.code ?? "");
-                if (!errorCode && String(errorBody?.message ?? "").includes("errors.process.attachment.file.not.processed")) {
-                    errorCode = "attachment.not.ready";
-                }
+                if (!errorCode && String(errorBody?.message ?? "").includes("errors.process.attachment.file.not.processed")) errorCode = "attachment.not.ready";
             } catch {}
-
             if (errorCode === "attachment.not.ready" && attempt < retryDelays.length) {
                 const delay = retryDelays[attempt];
                 console.warn(`⏳ MAX обрабатывает видео. Повтор ${attempt + 1}/${retryDelays.length} через ${delay / 1000} сек.`);
                 await new Promise(resolve => setTimeout(resolve, delay));
                 continue;
             }
-
             console.error(`🚨 ОШИБКА ОТПРАВКИ В MAX: ${errText.slice(0, 200)}`);
             return false;
         } catch (e: any) {
@@ -499,14 +601,11 @@ async function commitStateToGit() {
         await runGit(["add", ".cityframe-state.json"]);
         const diff = await runGit(["diff", "--cached", "--quiet"]);
         if (diff.success) return;
-
         await runGit(["config", "user.name", "github-actions[bot]"]);
         await runGit(["config", "user.email", "github-actions[bot]@users.noreply.github.com"]);
         await runGit(["commit", "-m", "Update state [skip ci]", "--no-verify"]);
-
         const pull = await runGit(["pull", "--rebase", "origin", "main"]);
         if (!pull.success) console.error("Git pull failed:", new TextDecoder().decode(pull.stderr));
-
         const push = await runGit(["push", "origin", "main"]);
         if (!push.success) console.error("Git push failed:", new TextDecoder().decode(push.stderr));
         else console.log("💾 Прогресс сохранен в GitHub");
@@ -514,39 +613,65 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ГОРОД В КАДРЕ v10.3: Запуск (Short + Lively) ===");
+    console.log("=== ГОРОД В КАДРЕ v10.4: Запуск (Hybrid: News + History) ===");
 
     const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
-    const isCooldownActive = (Date.now() - lastPostTime) < POST_COOLDOWN_MS;
+    const timeSinceLastPost = Date.now() - lastPostTime;
+    const isCooldownActive = timeSinceLastPost < POST_COOLDOWN_MS;
+
+    if (isCooldownActive) {
+        const waitMin = Math.round((POST_COOLDOWN_MS - timeSinceLastPost) / 60000);
+        console.log(`⏳ Замок активен. Ждем ${waitMin} мин.`);
+    }
 
     try { const stat = await kv.cleanup(); console.log(`Очистка state: оставлено ${stat.kept}`); } catch (e) { }
 
-    const items = await fetchWikimediaItems();
-    console.log(`Кандидатов из Wikimedia Commons: ${items.length}`);
+    // v10.4: ОПРЕДЕЛЯЕМ, ЧТО ПУБЛИКОВАТЬ — НОВОСТЬ ИЛИ ИСТОРИЮ
+    const postCounter: number = (await kv.get(["cityframe", "post_counter"])).value || 0;
+    const nextIsHistory = postCounter > 0 && postCounter % 3 === 0; // каждая 3-я — история
 
-    if (items.length === 0) {
-        console.log("💤 Wikimedia Commons не отдал материалы. Ожидание.");
+    let candidates: any[] = [];
+    let isHistoryPost = false;
+
+    if (nextIsHistory) {
+        console.log("📸 Режим: ИСТОРИЧЕСКАЯ ВКЛАДКА (Викисклад)");
+        candidates = await fetchWikimediaItems();
+        isHistoryPost = true;
+    } else {
+        console.log("📰 Режим: НОВОСТЬ (RSS)");
+        candidates = await fetchRssNews();
+        isHistoryPost = false;
+    }
+
+    console.log(`Кандидатов: ${candidates.length}`);
+
+    if (candidates.length === 0) {
+        console.log("💤 Кандидатов нет. Ожидание.");
         return false;
     }
 
-    items.sort((a, b) => b.postDate - a.postDate);
+    candidates.sort((a, b) => b.postDate - a.postDate);
 
     let published = 0;
 
-    for (const item of items.slice(0, 15)) {
+    for (const item of candidates.slice(0, 15)) {
         try {
-            const hash = await getTextHash(item.title + item.mediaUrl);
-            if ((await kv.get(["cityframe", "pub", hash])).value) { continue; }
+            const hash = await getTextHash(item.title + (item.mediaUrl || ""));
+            if ((await kv.get(["cityframe", "pub", hash])).value) continue;
 
             const contentHash = await getContentHash(item.desc);
-            if (contentHash && (await kv.get(["cityframe", "content", contentHash])).value) { continue; }
+            if (contentHash && (await kv.get(["cityframe", "content", contentHash])).value) continue;
 
-            const mediaHash = await getTextHash(item.mediaUrl);
-            if ((await kv.get(["cityframe", "media", mediaHash])).value) { continue; }
+            if (item.mediaUrl) {
+                const mediaHash = await getTextHash(item.mediaUrl);
+                if ((await kv.get(["cityframe", "media", mediaHash])).value) continue;
+            }
 
             console.log(`\nОбработка: ${item.title.slice(0, 60)}...`);
 
-            const post = await formatCityPost(item.title, item.desc, item.wikiSummary, item.category);
+            const post = isHistoryPost
+                ? await formatHistoryPost(item.title, item.desc, item.wikiSummary, item.category)
+                : await formatNewsPost(item.title, item.desc);
 
             if (!post.headline || !post.body || post.body.length < 20) {
                 console.log("❌ Слишком короткий пост.");
@@ -563,33 +688,36 @@ async function run(): Promise<boolean> {
                 continue;
             }
 
-            console.log(`  📥 Скачиваем изображение...`);
-            let mediaBytes = await downloadBuffer(item.mediaUrl);
-            if (!mediaBytes) {
-                console.log("❌ Медиа не скачалось.");
-                continue;
-            }
+            let uploaded: Array<{ token: string, type: "image" | "video" }> = [];
 
-            mediaBytes = await resizeImageIfNeeded(mediaBytes);
-
-            const token = await uploadToMax(mediaBytes, "image");
-            if (!token) {
-                console.log("❌ Не удалось загрузить в MAX.");
-                continue;
+            if (isHistoryPost && item.mediaUrl) {
+                console.log(`  📥 Скачиваем изображение...`);
+                let mediaBytes = await downloadBuffer(item.mediaUrl);
+                if (!mediaBytes) { console.log("❌ Медиа не скачалось."); continue; }
+                mediaBytes = await resizeImageIfNeeded(mediaBytes);
+                const token = await uploadToMax(mediaBytes, "image");
+                if (!token) { console.log("❌ Не удалось загрузить в MAX."); continue; }
+                uploaded = [{ token, type: "image" }];
             }
 
             let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
-            postHtml += `⚡️ <b>ГОРОД В КАДРЕ</b> | ${post.hashtag}\n`;
-            postHtml += `📷 ${escapeHtml(item.credit)}`;
+            postHtml += `⚡️ <b>ГОРОД В КАДРЕ</b> | ${post.hashtag}`;
+            if (isHistoryPost && item.credit) {
+                postHtml += `\n📷 ${escapeHtml(item.credit)}`;
+            }
 
-            const sent = await sendPostToMax(postHtml, [{ token, type: "image" }]);
+            const sent = await sendPostToMax(postHtml, uploaded);
             if (sent) {
                 console.log("🔥 ОПУБЛИКОВАНО: " + post.headline);
                 published++;
 
                 await kv.set(["cityframe", "last_post_time"], Date.now());
+                await kv.set(["cityframe", "post_counter"], postCounter + 1);
                 await kv.set(["cityframe", "pub", hash], true, { expireIn: HISTORY_TTL_MS });
-                await kv.set(["cityframe", "media", mediaHash], true, { expireIn: HISTORY_TTL_MS });
+                if (item.mediaUrl) {
+                    const mediaHash = await getTextHash(item.mediaUrl);
+                    await kv.set(["cityframe", "media", mediaHash], true, { expireIn: HISTORY_TTL_MS });
+                }
                 if (contentHash) await kv.set(["cityframe", "content", contentHash], true, { expireIn: HISTORY_TTL_MS });
 
                 await commitStateToGit();
