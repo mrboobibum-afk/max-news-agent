@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "entries": {
+    "[\"cityframe\",\"last_post_time\"]": {
+      "key": [
+        "cityframe",
+        "last_post_time"
+      ],
+      "value": 1798031426814,
+      "expiresAt": null
+    },
+    "[\"cityframe\",\"pub\",\"7ff5cf2959805c7d0d96de76ef75904828e9e79761c58c61f41071b5281bc584\"]": {
+      "key": [
+        "cityframe",
+        "pub",
+        "7ff5cf2959805c7d0d96de76ef75904828e9e79761c58c61f41071b5281bc584"
+      ],
+      "value": true,
+      "expiresAt": 1798117826814
+    },
+    "[\"cityframe\",\"media\",\"7048bbecc499abbc4b6f7381c6c043dafec13ab08f656c932a5c33cfebd1ed78\"]": {
+      "key": [
+        "cityframe",
+        "media",
+        "7048bbecc499abbc4b6f7381c6c043dafec13ab08f656c932a5c33cfebd1ed78"
+      ],
+      "value": true,
+      "expiresAt": 1798117826815
+    },
+    "[\"cityframe\",\"content\",\"fbcb1bb21f5f9526cb2e256b340776c423e290cfced47d5e3f2df4d7dd3cc9c0\"]": {
+      "key": [
+        "cityframe",
+        "content",
+        "fbcb1bb21f5f9526cb2e256b340776c423e290cfced47d5e3f2df4d7dd3cc9c0"
+      ],
+      "value": true,
+      "expiresAt": 1798117826815
+    }
+  }
+}
