@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v11.0 - CLEAN TRUNCATE + HISTORY MARK)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v11.1 - NO EMPTY HISTORY + CLEAN TRUNCATE)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -211,6 +211,17 @@ function isMoscowNews(title: string, desc: string): boolean {
     return false;
 }
 
+// v11.1: ФИЛЬТР ТЕХНИЧЕСКИХ ИМЁН ФАЙЛОВ (architecture. geometry, IMG_, DSC_, panoramio, L178..., цифры в конце)
+function isTechnicalFilename(name: string): boolean {
+    const low = name.toLowerCase();
+    if (/(?:^|[\s._-])(?:img|dsc|pano|panoramio|photo|pic|image|file|unnamed|архив)(?:[\s._-]|$)/i.test(low)) return true;
+    if (/(?:architecture|geometry|building|house|street|bridge|park|metro|station)[\s._-]+/i.test(low)) return true;
+    if (/\b[Ll]\d{5,}\b/.test(name)) return true;
+    if (/\d{6,}/.test(name)) return true;
+    if (/^\d+\s/.test(name)) return true;
+    return false;
+}
+
 function extractImgFromHtml(html: string): string[] {
     const urls: string[] = [];
     const matches = html.matchAll(/<img[^>]+src=["']([^"']+)["']/gi);
@@ -385,6 +396,13 @@ async function fetchWikimediaItems(): Promise<any[]> {
                 const extmeta = imageinfo.extmetadata || {};
 
                 const rawTitle = cleanText(page.title?.replace(/^File:/, "").replace(/\.[a-z]+$/i, "") || category);
+
+                // v11.1: ПРОПУСКАЕМ ТЕХНИЧЕСКИЕ ИМЕНА
+                if (isTechnicalFilename(rawTitle)) {
+                    console.log(`  ⏭️ Техническое имя файла, пропуск: ${rawTitle.slice(0, 50)}`);
+                    continue;
+                }
+
                 const description = cleanText(extmeta.ImageDescription?.value || "");
                 const artist = cleanText(extmeta.Artist?.value || "Wikimedia Commons");
                 const license = cleanText(extmeta.LicenseShortName?.value || "CC");
@@ -528,7 +546,6 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     return packet;
 }
 
-// v11.0: ОБРЕЗКА ПО ГРАНИЦЕ ПРЕДЛОЖЕНИЯ
 function truncateBySentence(text: string, maxWords: number): string {
     const words = text.split(/\s+/);
     if (words.length <= maxWords) return text;
@@ -608,7 +625,6 @@ ${desc}
     }
 }
 
-// v11.0: ИСТОРИЧЕСКИЙ ПОСТ — С МЕТКОЙ 📜
 async function formatHistoryPost(title: string, desc: string, wikiSummary: string, category: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
     try {
         const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как друг, который рассказывает о месте: коротко, живо, без канцелярита и без общих рассуждений. ЭТО ИСТОРИЧЕСКАЯ СПРАВКА, А НЕ СВЕЖАЯ НОВОСТЬ — начни с метки 📜 и укажи, что это история места.
@@ -746,7 +762,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ГОРОД В КАДРЕ v11.0: Запуск (Clean Truncate + History Mark) ===");
+    console.log("=== ГОРОД В КАДРЕ v11.1: Запуск (No Empty History + Clean Truncate) ===");
 
     let lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
     let timeSinceLastPost = Date.now() - lastPostTime;
@@ -821,6 +837,12 @@ async function run(): Promise<boolean> {
                 continue;
             }
 
+            // v11.1: ДЛЯ ИСТОРИИ — НЕ ДОПУСКАЕМ ТЕХНИЧЕСКИЙ ЗАГОЛОВОК
+            if (isHistoryPost && (isTechnicalFilename(post.headline) || post.headline === item.title.slice(0, 60))) {
+                console.log("❌ История с техническим/пустым заголовком — пропускаем.");
+                continue;
+            }
+
             if (post.importance < MIN_IMPORTANCE) {
                 console.log(`❌ Важность ${post.importance} < ${MIN_IMPORTANCE}.`);
                 continue;
@@ -835,7 +857,6 @@ async function run(): Promise<boolean> {
             const uploaded: Array<{ token: string, type: "image" | "video" }> = [];
 
             if (isHistoryPost) {
-                // v11.0: ИСТОРИЯ БЕЗ ФОТО НЕ ПУБЛИКУЕТСЯ
                 if (!item.mediaUrl) {
                     console.log("❌ История без фото — пропускаем.");
                     continue;
