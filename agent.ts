@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v11.1 - NO EMPTY HISTORY + CLEAN TRUNCATE)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v11.4 - SOFT MOSCOW PRIORITY)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -42,13 +42,18 @@ const NOW = new Date();
 const TODAY_STR = NOW.toLocaleDateString('ru-RU', { year: 'numeric', month: 'long', day: 'numeric' });
 const CURRENT_YEAR = NOW.getFullYear();
 
-const USER_AGENT = "CityFrameBot/1.0 (https://github.com/mrboobium-afk/max-news-agent; admin@example.com)";
+const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
-const MOSCOW_REGEX = /(?:москв|подмосковь|зеленоград|тинао|новая москва|московск(?:ий|ая|ое|ие)|столиц(?:а|ы|е)|мкад|садовое\s+кольцо|ттк|арбат|замоскворечь|хамовник|пресн|таганк|сокольник|измайлов|кунцев|строгин|митин|люблин|перов|бабушкин|медведков|ясенев|черемушк|бирюлев|новогиреев|солнцев|крылатск|раменк|марьин|капотн|печатник|текстильщик|южнопортов|нижегородск|лефортов|басман|красносельск|мещанск|тверск|дорогомилов|филевск|хорошев|войковск|головинск|дегунин|останкин|ростовкин|бутырск|алтуфьев|лианозов|бибирев|северное\s+измайлово|северное\s+тушино|северное\s+медведково|южное\s+тушино|южное\s+бутово|южное\s+медведково|южное\s+чертаново|центральный\s+округ|зао|юзао|сзао|свао|ювао|вао|сао|собянин|реноваци|мцд|мцк|мосметро|мосводоканал|мосгаз|мосэнерго|мосгортранс|московский\s+транспорт|московские\s+школы|московские\s+больницы|московские\s+поликлиники|московские\s+парки|московские\s+улицы|московские\s+дворы|московские\s+тарифы|московские\s+дороги|московские\s+пробки|московская\s+погода|московский\s+регион|московская\s+область)/i;
-
-const CITY_TOPIC_REGEX = /(?:метро|метрополитен|мцд|мцк|транспорт|автобус|трамвай|троллейбус|электричк|дорог|пробк|парковк|благоустройств|ремонт|строительств|жкх|коммунальн|отоплен|водоснабж|тариф|парк|сквер|набережн|мост|вокзал|аэропорт|архитектур|памятник|музей|выставк|театр|фестиваль|концерт|праздник|ярмарк|школ|больниц|поликлиник|детск|роддом|вуз|университет|колледж|реноваци|расселен|переселен|новостройк|жк|квартал|район|округ|двор|подъезд|лифт|крыш|фасад|тротуар|велодорожк|парковк|платн|штраф|эвакуац)/i;
-
-const CHP_REGEX = /(?:пожар|возгорани|огонь|горит|взрыв|взорвал|обрушен|авар|чп|теракт|катастроф|крушен|дтп|столкновен|наезд|сбил|погиб|пострадал|жертв|травм|упал|рухнул|затоп|подтоплен|потоп|прорвало|труб|снегопад|метель|гололед|гололёд|ураган|шторм|гроза|мороз|жара|смог|дым|эвакуац|спасател|мчс|полици|скорая|розыск|пропал|утонул|отравил|укус|напад|стрельб|нож|драк|грабеж|краж|мошеннич|взлом|поджог|поджигател|нарушен|ограничен|перекрыт|закрыт|эвакуирован)/i;
+const TG_LIVE_CHANNELS = [
+    "government_rus", "news_kremlin", "kremlinpress",
+    "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press",
+    "genprocru", "rosgvardofficial",
+    "duma_gov_ru", "sovfedofficial", "centralbank_russia", "minfin", "minec_russia",
+    "mintsifry", "minenergo_official", "minpromtorg_ru", "mcx_ru", "mintrudrf",
+    "minstroyrf", "minzdrav_ru", "minobrnaukiofficial", "minsport_russia",
+    "mincultrussia", "mintransrussia", "prirodovedenie_rus", "minvostok",
+    "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo"
+];
 
 const NEWS_FEEDS = [
     { name: "mos.ru", url: "https://www.mos.ru/rss" },
@@ -61,18 +66,9 @@ const NEWS_FEEDS = [
     { name: "Ведомости", url: "https://www.vedomosti.ru/rss/news" }
 ];
 
-const COMMONS_API = "https://commons.wikimedia.org/w/api.php";
-const COMMONS_CATEGORIES = [
-    "Parks in Moscow",
-    "Bridges in Moscow",
-    "Moscow Metro stations",
-    "Architecture of Moscow",
-    "Streets in Moscow",
-    "Embankments in Moscow",
-    "Railway stations in Moscow",
-    "Monuments and memorials in Moscow",
-    "Cultural heritage monuments in Moscow"
-];
+const NO_MEDIA_CHANNELS = new Set<string>([]);
+
+const MOSCOW_REGEX = /(?:москв|подмосковь|зеленоград|тинао|новая москва|московск(?:ий|ая|ое|ие)|столиц(?:а|ы|е)|мкад|садовое\s+кольцо|ттк|арбат|замоскворечь|хамовник|пресн|таганк|сокольник|измайлов|кунцев|строгин|митин|люблин|перов|бабушкин|медведков|ясенев|черемушк|бирюлев|новогиреев|солнцев|крылатск|раменк|марьин|капотн|печатник|текстильщик|южнопортов|нижегородск|лефортов|басман|красносельск|мещанск|тверск|дорогомилов|филевск|хорошев|войковск|головинск|дегунин|останкин|ростовкин|бутырск|алтуфьев|лианозов|бибирев|северное\s+измайлово|северное\s+тушино|северное\s+медведково|южное\s+тушино|южное\s+бутово|южное\s+медведково|южное\s+чертаново|центральный\s+округ|зао|юзао|сзао|свао|ювао|вао|сао|собянин|реноваци|мцд|мцк|мосметро|мосводоканал|мосгаз|мосэнерго|мосгортранс|московский\s+транспорт|московские\s+школы|московские\s+больницы|московские\s+поликлиники|московские\s+парки|московские\s+улицы|московские\s+дворы|московские\s+тарифы|московские\s+дороги|московские\s+пробки|московская\s+погода|московский\s+регион|московская\s+область)/i;
 
 const I_AGENTS_REGEX = /(?:медуза|meduza|deutsche welle|радио\s*свобода|svoboda|можем объяснить|the bell|thebell|insider|инсайдер|новая газета|yurydud|\bsota\b)/i;
 const I_AGENT_DISCLAIMER = "⚠️ Упомянутое лицо или организация включены Минюстом России в реестр иностранных агентов.";
@@ -177,6 +173,8 @@ function cleanText(val: any): string {
     t = t.replace(/\n\s+/g, "\n");
     t = t.replace(/\s+\n/g, "\n");
     t = t.replace(/\n{3,}/g, "\n\n");
+    t = t.replace(/([а-яё])([А-ЯЁ])/g, "$1 $2");
+    t = t.replace(/\s+([ВвКкСсУуОоАаИи])\s+(?=[А-ЯЁ])/g, (match, p1) => " " + p1.toLowerCase() + " ");
     return t.trim();
 }
 
@@ -184,10 +182,105 @@ function escapeHtml(val: any): string {
     return String(val ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-function simpleHash(str: string): string {
-    let h = 0;
-    for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0;
-    return Math.abs(h).toString(36);
+function getRoots(str: string): string[] {
+    const stops = new Set(["россия", "москва", "сегодня", "вчера", "сообщили", "после", "видео", "новости", "словам", "данный", "момент", "стало", "известно", "заявил", "сообщил", "рассказал"]);
+    return cleanText(str).toLowerCase().replace(/[^a-zа-я0-9]+/gi, " ").split(" ")
+        .filter(w => w.length >= 5 && !stops.has(w))
+        .map(w => w.slice(0, 6));
+}
+
+function getWordSet(text: string): Set<string> {
+    const words = text.toLowerCase().replace(/[^a-zа-я0-9]/gi, " ").split(" ").filter(w => w.length >= 4);
+    return new Set(words);
+}
+
+function isSimilar(text1: string, text2: string): boolean {
+    const set1 = getWordSet(text1);
+    const set2 = getWordSet(text2);
+    if (set1.size === 0 || set2.size === 0) return false;
+    let intersectionSize = 0;
+    for (const w of set1) {
+        if (set2.has(w)) intersectionSize++;
+    }
+    const similarity = intersectionSize / Math.min(set1.size, set2.size);
+    return similarity > SIMILARITY_THRESHOLD;
+}
+
+function getProperNames(text: string): Set<string> {
+    const stop = new Set(["россия", "москва", "сегодня", "вчера", "после", "видео", "новости", "словам", "данный", "момент", "стало", "известно", "заявил", "сообщил", "рассказал", "который", "которая", "которое", "которые", "этот", "эта", "эти", "было", "будет", "может", "также", "только", "всего", "более", "менее", "около", "человек", "люди", "страна", "страны", "город", "города", "один", "одна", "одно", "очень", "уже", "еще", "ещё", "при", "для", "что", "как", "где", "кто", "чем", "теперь", "сейчас", "год", "года", "году", "годы", "декабря", "января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября"]);
+    const names = text.match(/\b[А-ЯЁ][а-яё]{3,}\b/g) || [];
+    return new Set(names.map(n => n.toLowerCase().slice(0, 6)).filter(n => !stop.has(n)));
+}
+
+function getSemanticEntities(text: string): Set<string> {
+    const lower = text.toLowerCase();
+    const stopWords = new Set(["россия", "москва", "сегодня", "вчера", "сообщили", "после", "видео", "новости", "словам", "данный", "момент", "стало", "известно", "заявил", "сообщил", "рассказал", "который", "которая", "которое", "которые", "этот", "эта", "это", "эти", "было", "будет", "может", "также", "только", "всего", "более", "менее", "около", "человек", "люди", "страна", "страны", "город", "города", "один", "одна", "одно", "очень", "уже", "еще", "ещё", "при", "для", "что", "как", "где", "кто", "чем", "теперь", "сейчас", "год", "года", "году", "годы"]);
+    const words = lower.replace(/[^a-zа-я0-9\s]/gi, " ").split(/\s+/).filter(w => w.length >= 4 && !stopWords.has(w)).map(w => w.slice(0, 6));
+    const properNames = text.match(/\b[А-ЯЁ][а-яё]{3,}\b/g) || [];
+    const names = properNames.map(n => n.toLowerCase().slice(0, 6)).filter(n => !stopWords.has(n));
+    const numbers = text.match(/\b\d{2,}\b/g) || [];
+    const set = new Set<string>();
+    words.forEach(w => set.add(w));
+    names.forEach(n => set.add(n));
+    numbers.forEach(n => set.add(n));
+    return set;
+}
+
+async function isSemanticDuplicate(title: string, desc?: string): Promise<boolean> {
+    const fullText = title + " " + (desc || "");
+    const newEntities = getSemanticEntities(fullText);
+    if (newEntities.size === 0) return false;
+    const newNames = getProperNames(fullText);
+    const newNums = new Set((fullText.match(/\b\d{2,}\b/g) || []).map(n => n.slice(0, 4)));
+    const past = await kv.getAllTopics();
+    for (const item of past) {
+        const pastEntities = new Set<string>(item.entities || []);
+        if (pastEntities.size === 0) continue;
+        let matches = 0;
+        for (const e of newEntities) if (pastEntities.has(e)) matches++;
+        if (matches >= 3) return true;
+        if (matches >= 2) {
+            let uniqueMatches = 0;
+            for (const e of newEntities) if (pastEntities.has(e) && (/[А-ЯЁ]/.test(e) || /\d/.test(e))) uniqueMatches++;
+            if (uniqueMatches >= 2) return true;
+        }
+        const pastNames = getProperNames((item.title || "") + " " + (item.desc || ""));
+        let nameMatches = 0;
+        for (const n of newNames) if (pastNames.has(n)) nameMatches++;
+        const pastNums = new Set(((item.title || "") + " " + (item.desc || "")).match(/\b\d{2,}\b/g) || []);
+        let numMatches = 0;
+        for (const n of newNums) for (const pn of pastNums) if (pn.startsWith(n) || n.startsWith(pn)) { numMatches++; break; }
+        if (nameMatches >= 1 && numMatches >= 1) return true;
+    }
+    return false;
+}
+
+async function isDuplicate(title: string, desc?: string): Promise<boolean> {
+    const titleRoots = getRoots(title);
+    const allRoots = [...new Set([...titleRoots, ...(desc ? getRoots(desc) : [])])];
+    if (!allRoots.length) return false;
+    const extractNumbers = (text: string) => {
+        const nums = text.match(/\b\d{2,}\b/g) || [];
+        return new Set(nums.map(n => n.slice(0, 3)));
+    };
+    const newNums = extractNumbers(title + " " + (desc || ""));
+    const past = await kv.getAllTopics();
+    for (const item of past) {
+        const set = new Set(item.roots || []);
+        let tm = 0;
+        for (const r of titleRoots) if (set.has(r)) tm++;
+        if (tm >= 3) return true;
+        let fm = 0;
+        for (const r of allRoots) if (set.has(r)) fm++;
+        if (fm >= 4 && titleRoots.length > 0) return true;
+        if (newNums.size > 0) {
+            const pastNums = extractNumbers(item.title || "");
+            let numMatches = 0;
+            for (const n of newNums) if (pastNums.has(n)) numMatches++;
+            if (numMatches >= 2) return true;
+        }
+    }
+    return false;
 }
 
 async function getContentHash(text: string): Promise<string> {
@@ -203,238 +296,10 @@ async function getTextHash(text: string): Promise<string> {
     return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-function isMoscowNews(title: string, desc: string): boolean {
-    const text = `${title || ""} ${desc || ""}`;
-    if (MOSCOW_REGEX.test(text)) return true;
-    if (CITY_TOPIC_REGEX.test(text)) return true;
-    if (CHP_REGEX.test(text)) return true;
-    return false;
-}
-
-// v11.1: ФИЛЬТР ТЕХНИЧЕСКИХ ИМЁН ФАЙЛОВ (architecture. geometry, IMG_, DSC_, panoramio, L178..., цифры в конце)
-function isTechnicalFilename(name: string): boolean {
-    const low = name.toLowerCase();
-    if (/(?:^|[\s._-])(?:img|dsc|pano|panoramio|photo|pic|image|file|unnamed|архив)(?:[\s._-]|$)/i.test(low)) return true;
-    if (/(?:architecture|geometry|building|house|street|bridge|park|metro|station)[\s._-]+/i.test(low)) return true;
-    if (/\b[Ll]\d{5,}\b/.test(name)) return true;
-    if (/\d{6,}/.test(name)) return true;
-    if (/^\d+\s/.test(name)) return true;
-    return false;
-}
-
-function extractImgFromHtml(html: string): string[] {
-    const urls: string[] = [];
-    const matches = html.matchAll(/<img[^>]+src=["']([^"']+)["']/gi);
-    for (const m of matches) {
-        if (m[1] && !isTrashUrl(m[1])) urls.push(m[1]);
-    }
-    return [...new Set(urls)];
-}
-
-async function fetchOgImage(pageUrl: string): Promise<string[]> {
-    if (!pageUrl) return [];
-    try {
-        const res = await fetch(pageUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(10000) });
-        if (!res.ok) return [];
-        const html = await res.text();
-        const imgs: string[] = [];
-        const ogMatches = html.matchAll(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/gi);
-        for (const m of ogMatches) {
-            if (m[1] && !isTrashUrl(m[1])) imgs.push(m[1]);
-        }
-        const twMatches = html.matchAll(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/gi);
-        for (const m of twMatches) {
-            if (m[1] && !isTrashUrl(m[1])) imgs.push(m[1]);
-        }
-        return [...new Set(imgs)].slice(0, 3);
-    } catch (e) {
-        return [];
-    }
-}
-
-async function fetchRssNews(): Promise<any[]> {
-    const items: any[] = [];
-    const now = Date.now();
-
-    await Promise.all(NEWS_FEEDS.map(async (feed) => {
-        try {
-            const res = await fetch(feed.url, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(10000) });
-            if (!res.ok) return;
-            const xml = await res.text();
-
-            for (const raw of (xml.match(/<item[\s\S]*?<\/item>/gi) ?? []).slice(0, 15)) {
-                const pubDateMatch = raw.match(/<pubDate>([\s\S]*?)<\/pubDate>/i);
-                if (!pubDateMatch) continue;
-                const pubDate = Date.parse(pubDateMatch[1]);
-                if (isNaN(pubDate) || (now - pubDate) > MAX_POST_AGE_MS) continue;
-
-                const title = cleanText(raw.match(/<title[\s\S]*?>([\s\S]*?)<\/title>/i)?.[1] ?? "");
-                const descHtml = raw.match(/<description[\s\S]*?>([\s\S]*?)<\/description>/i)?.[1] ?? "";
-                const desc = cleanText(descHtml);
-                const link = cleanText(raw.match(/<link>([\s\S]*?)<\/link>/i)?.[1] ?? "");
-
-                if (isGibberish(title) || isGibberish(desc)) continue;
-                if (BORING_TOPICS.some(r => r.test(`${title} ${desc}`))) continue;
-                if (!title || desc.length < 30) continue;
-
-                if (!isMoscowNews(title, desc)) continue;
-
-                const postKey = `news_${feed.name}_${simpleHash(title + link)}`;
-
-                const enclosureAttrs = raw.match(/<enclosure\b([^>]*)\/?\s*>/i)?.[1] || "";
-                const enclosureUrl = enclosureAttrs.match(/url=["']([^"']+)["']/i)?.[1] || "";
-                const enclosureType = enclosureAttrs.match(/type=["']([^"']+)["']/i)?.[1] || "";
-                const mediaContents = [...raw.matchAll(/<media:content\b([^>]*)\/?\s*>/gi)];
-                const parsedMediaContents = mediaContents.map(m => ({
-                    url: m[1].match(/url=["']([^"']+)["']/i)?.[1] || "",
-                    type: m[1].match(/type=["']([^"']+)["']/i)?.[1] || ""
-                })).filter(x => x.url && !isTrashUrl(x.url));
-
-                const mediaImages = parsedMediaContents
-                    .filter(x => x.type.startsWith("image/") || /\.(jpe?g|png|webp|gif)(?:[?#]|$)/i.test(x.url)).map(x => x.url);
-                const mediaVideos = parsedMediaContents
-                    .filter(x => x.type.startsWith("video/") || /\.(mp4|m3u8|mov)(?:[?#]|$)/i.test(x.url)).map(x => x.url);
-
-                const enclosureImg = enclosureType.startsWith("image/") ? enclosureUrl : null;
-                const enclosureVideo = enclosureType.startsWith("video/") ? enclosureUrl : null;
-                const mediaThumbnail = raw.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i)?.[1];
-
-                const htmlImgs = extractImgFromHtml(descHtml);
-
-                let uniqueImages = [...new Set([enclosureImg, ...mediaImages, mediaThumbnail, ...htmlImgs].filter(Boolean).filter(u => !isTrashUrl(u)))];
-                let uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos].filter(Boolean).filter(u => !isTrashUrl(u)))];
-
-                if (uniqueImages.length === 0 && uniqueVideos.length === 0 && link) {
-                    const ogImgs = await fetchOgImage(link);
-                    uniqueImages = [...new Set([...uniqueImages, ...ogImgs].filter(Boolean).filter(u => !isTrashUrl(u)))];
-                }
-
-                const mediaUrls: any[] = [];
-                uniqueVideos.forEach(v => mediaUrls.push({ mediaUrl: v, mediaType: "video", sourceName: feed.name, sourceType: "rss", postKey }));
-                uniqueImages.forEach(i => mediaUrls.push({ mediaUrl: i, mediaType: "image", sourceName: feed.name, sourceType: "rss", postKey }));
-
-                if (mediaUrls.length > 0) {
-                    mediaUrls.forEach(media => {
-                        items.push({
-                            title: title.slice(0, 100),
-                            desc,
-                            mediaUrl: media.mediaUrl,
-                            mediaType: media.mediaType,
-                            sourceName: feed.name,
-                            sourceType: "rss",
-                            postKey,
-                            postDate: pubDate
-                        });
-                    });
-                } else {
-                    console.log(`  ⚠️ Нет медиа для: ${title.slice(0, 50)}... (источник: ${feed.name})`);
-                    items.push({
-                        title: title.slice(0, 100),
-                        desc,
-                        mediaUrl: null,
-                        mediaType: "none",
-                        sourceName: feed.name,
-                        sourceType: "rss",
-                        postKey,
-                        postDate: pubDate
-                    });
-                }
-            }
-        } catch (e) { }
-    }));
-
-    return items;
-}
-
-async function fetchWikipediaSummary(query: string): Promise<string> {
-    if (!query || query.length < 3) return "";
-    try {
-        const url = `https://ru.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=1&format=json&origin=*`;
-        const res = await fetch(url, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(10000) });
-        if (!res.ok) return "";
-        const data = await res.json();
-        const first = data?.query?.search?.[0];
-        if (!first?.title) return "";
-
-        const summaryUrl = `https://ru.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&titles=${encodeURIComponent(first.title)}&format=json&origin=*`;
-        const sRes = await fetch(summaryUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(10000) });
-        if (!sRes.ok) return "";
-        const sData = await sRes.json();
-        const pages = sData?.query?.pages || {};
-        const page = Object.values<any>(pages)[0];
-        return cleanText(page?.extract || "").slice(0, 500);
-    } catch (e) {
-        return "";
-    }
-}
-
-async function fetchWikimediaItems(): Promise<any[]> {
-    const items: any[] = [];
-    const seen = new Set<string>();
-
-    for (const category of COMMONS_CATEGORIES) {
-        try {
-            const listUrl = `${COMMONS_API}?action=query&list=categorymembers&cmtitle=Category:${encodeURIComponent(category)}&cmtype=file&cmlimit=5&format=json&origin=*`;
-            const listRes = await fetch(listUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(15000) });
-            if (!listRes.ok) continue;
-            const listData = await listRes.json();
-            const members = listData?.query?.categorymembers || [];
-            if (members.length === 0) continue;
-
-            const titles = members.map((m: any) => m.title).join("|");
-            const infoUrl = `${COMMONS_API}?action=query&titles=${encodeURIComponent(titles)}&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1200&format=json&origin=*`;
-            const infoRes = await fetch(infoUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(15000) });
-            if (!infoRes.ok) continue;
-            const infoData = await infoRes.json();
-            const pages = infoData?.query?.pages || {};
-
-            for (const page of Object.values<any>(pages)) {
-                const imageinfo = page?.imageinfo?.[0];
-                if (!imageinfo?.url) continue;
-
-                const thumbUrl = imageinfo.thumburl || imageinfo.url;
-                const extmeta = imageinfo.extmetadata || {};
-
-                const rawTitle = cleanText(page.title?.replace(/^File:/, "").replace(/\.[a-z]+$/i, "") || category);
-
-                // v11.1: ПРОПУСКАЕМ ТЕХНИЧЕСКИЕ ИМЕНА
-                if (isTechnicalFilename(rawTitle)) {
-                    console.log(`  ⏭️ Техническое имя файла, пропуск: ${rawTitle.slice(0, 50)}`);
-                    continue;
-                }
-
-                const description = cleanText(extmeta.ImageDescription?.value || "");
-                const artist = cleanText(extmeta.Artist?.value || "Wikimedia Commons");
-                const license = cleanText(extmeta.LicenseShortName?.value || "CC");
-
-                if (isGibberish(rawTitle) || !imageinfo.url) continue;
-
-                const postKey = `commons_${category}_${simpleHash(imageinfo.url)}`;
-                if (seen.has(postKey)) continue;
-                seen.add(postKey);
-
-                let wikiSummary = "";
-                const cleanQuery = rawTitle.replace(/[_-]/g, " ").replace(/\s+\d+$/, "").slice(0, 60);
-                if (cleanQuery.length > 4) wikiSummary = await fetchWikipediaSummary(cleanQuery);
-
-                items.push({
-                    title: rawTitle.slice(0, 80),
-                    desc: description || rawTitle,
-                    wikiSummary,
-                    mediaUrl: thumbUrl,
-                    mediaType: "image",
-                    sourceName: "Wikimedia Commons",
-                    sourceType: "commons",
-                    category,
-                    postKey,
-                    postDate: Date.now() - items.length * 3600000,
-                    credit: `Фото: Wikimedia Commons / ${artist} (${license})`
-                });
-            }
-        } catch (e) { }
-    }
-
-    return items;
+function simpleHash(str: string): string {
+    let h = 0;
+    for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0;
+    return Math.abs(h).toString(36);
 }
 
 function isTrashUrl(url: string): boolean {
@@ -446,9 +311,7 @@ function isTrashUrl(url: string): boolean {
         low.includes("default") || low.includes("og_image") || low.includes("og-image") ||
         low.includes("share_image") || low.includes("share-image") || low.includes("placeholder") ||
         low.includes("watermark") || low.includes("водян")
-    ) {
-        return true;
-    }
+    ) return true;
     if (
         low.includes("yandex") || low.includes("yadro") || low.includes("google-analytics") ||
         low.includes("mc.yandex") || low.includes("counter") || low.includes("pixel") ||
@@ -456,26 +319,18 @@ function isTrashUrl(url: string): boolean {
         low.includes("avatar") || low.includes("userpic") || low.includes("stub") || low.includes("1x1") || low.endsWith(".svg") ||
         low.includes("google.com") || low.includes("data:image") || low.includes("base64,") ||
         low.includes("mockup")
-    ) {
-        return true;
-    }
+    ) return true;
     return false;
 }
 
 async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array | null> {
-    if (!url || isTrashUrl(url)) {
-        if (url && isTrashUrl(url)) console.log(`      ⛔ URL отрезан фильтром: ${url.slice(0, 80)}`);
-        return null;
-    }
+    if (!url || isTrashUrl(url)) return null;
     let referer = "https://www.mos.ru/";
     try { referer = new URL(url).origin; } catch(e) {}
-
     const urlsToTry = isVideo
         ? [url, `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`]
         : [url, `https://wsrv.nl/?url=${encodeURIComponent(url)}`, `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`];
-
     const timeout = isVideo ? 300000 : DOWNLOAD_TIMEOUT_MS;
-
     for (const candidateUrl of urlsToTry) {
         try {
             const controller = new AbortController();
@@ -509,21 +364,132 @@ async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array 
     return null;
 }
 
-async function resizeImageIfNeeded(bytes: Uint8Array): Promise<Uint8Array> {
-    try {
-        const img = await Image.decode(bytes);
-        const maxW = 1200;
-        if (img.width <= maxW) return bytes;
-        const scale = maxW / img.width;
-        const newH = Math.round(img.height * scale);
-        img.resize(maxW, newH);
-        const out = await img.encode();
-        console.log(`      📐 Ресайз: ${img.width}x${img.height} → ${maxW}x${newH}`);
-        return out;
-    } catch (e) {
-        console.log("⚠️ Ресайз не удался, отправляем как есть.");
-        return bytes;
+function truncateByWord(text: string, maxLength: number): string {
+    if (text.length <= maxLength) return text;
+    const sliced = text.slice(0, maxLength);
+    const lastSpace = sliced.lastIndexOf(" ");
+    if (lastSpace > 10) return sliced.slice(0, lastSpace).trim();
+    return sliced.trim();
+}
+
+function truncateBySentence(text: string, maxWords: number): string {
+    const words = text.split(/\s+/);
+    if (words.length <= maxWords) return text;
+    const sliced = words.slice(0, maxWords).join(" ");
+    const lastPunct = Math.max(sliced.lastIndexOf("."), sliced.lastIndexOf("!"), sliced.lastIndexOf("?"));
+    if (lastPunct > 20) return sliced.slice(0, lastPunct + 1).trim();
+    return sliced.trim();
+}
+
+// v11.4: БЕЗ ЖЁСТКОГО ФИЛЬТРА — ВСЕ КАНДИДАТЫ
+async function fetchTelegramLiveFeed(): Promise<any[]> {
+    const liveItems: any[] = [];
+    const now = Date.now();
+    for (const ch of TG_LIVE_CHANNELS) {
+        try {
+            const res = await fetch(`https://t.me/s/${ch}`, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(10000) });
+            if (!res.ok) continue;
+            const html = await res.text();
+            const posts = html.match(/<div class="tgme_widget_message_wrap[\s\S]*?(?=<div class="tgme_widget_message_wrap|$)/gi) ?? [];
+            for (const post of posts.slice(-15).reverse()) {
+                const postDateMatch = post.match(/<time[^>]+datetime=["']([^"']+)["']/i);
+                if (!postDateMatch) continue;
+                const postDate = Date.parse(postDateMatch[1]);
+                if (isNaN(postDate) || (now - postDate) > MAX_POST_AGE_MS) continue;
+                const textRaw = cleanText(post.match(/<div class="tgme_widget_message_text[^>]*>([\s\S]*?)<\/div>/i)?.[1]);
+                if (!textRaw || textRaw.length < 50 || textRaw.length > 2000) continue;
+                if (isGibberish(textRaw)) continue;
+                if (BORING_TOPICS.some(r => r.test(textRaw))) continue;
+                // v11.4: ЖЁСТКИЙ ФИЛЬТР УБРАН — ПУСКАЕМ ВСЕХ
+                const sanitized = cleanText(textRaw);
+                const firstSentence = sanitized.split(/[.!?]\s/)[0] || sanitized;
+                let truncatedTitle = firstSentence;
+                if (truncatedTitle.trim().length < 15) truncatedTitle = sanitized;
+                const postIdMatch = post.match(/data-post=["']([^"']+)["']/i);
+                const postKey = postIdMatch ? postIdMatch[1] : "tg_" + simpleHash(sanitized);
+                const sourcePage = `https://t.me/${postKey}`;
+                let images: string[] = [];
+                let videos: string[] = [];
+                if (!NO_MEDIA_CHANNELS.has(ch)) {
+                    images = [
+                        ...post.matchAll(/<a[^>]+class="tgme_widget_message_photo_wrap[^"]*"[^>]+style="[^"]*background-image:url\('([^']+)'\)/gi),
+                        ...post.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)
+                    ].map(m => m[1]).filter(u => !isTrashUrl(u) && !u.includes("avatar") && !u.includes("userpic"));
+                    const postDirectVideos = [...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"']+\.mp4[^\s"']*/gi)].map(m => m[0]);
+                    videos.push(...postDirectVideos);
+                }
+                videos = [...new Set(videos)];
+                const mediaUrls: any[] = [];
+                const uniqueImages = [...new Set(images)];
+                videos.forEach(url => mediaUrls.push({ mediaUrl: url, mediaType: "video", sourceName: ch, sourceType: "tg", postKey, postDate: postDate || 0 }));
+                uniqueImages.forEach(url => mediaUrls.push({ mediaUrl: url, mediaType: "image", sourceName: ch, sourceType: "tg", postKey, postDate: postDate || 0 }));
+                if (mediaUrls.length > 0) {
+                    mediaUrls.forEach(media => {
+                        liveItems.push({ title: truncatedTitle, desc: sanitized, mediaUrl: media.mediaUrl, mediaType: media.mediaType, sourceName: ch, sourceType: "tg", postKey, postDate: postDate || 0, sourcePage });
+                    });
+                } else {
+                    liveItems.push({ title: truncatedTitle, desc: sanitized, mediaUrl: null, mediaType: "none", sourceName: ch, sourceType: "tg", postKey, postDate: postDate || 0, sourcePage });
+                }
+            }
+        } catch (e) { }
     }
+    return liveItems;
+}
+
+// v11.4: БЕЗ ЖЁСТКОГО ФИЛЬТРА — ВСЕ КАНДИДАТЫ
+async function fetchRssFeeds(): Promise<any[]> {
+    const items: any[] = [];
+    const now = Date.now();
+    await Promise.all(NEWS_FEEDS.map(async (feed) => {
+        try {
+            const res = await fetch(feed.url, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(10000) });
+            if (!res.ok) return;
+            const xml = await res.text();
+            for (const raw of (xml.match(/<item[\s\S]*?<\/item>/gi) ?? []).slice(0, 15)) {
+                const pubDateMatch = raw.match(/<pubDate>([\s\S]*?)<\/pubDate>/i);
+                if (!pubDateMatch) continue;
+                const pubDate = Date.parse(pubDateMatch[1]);
+                if (isNaN(pubDate) || (now - pubDate) > MAX_POST_AGE_MS) continue;
+                const title = cleanText(raw.match(/<title[\s\S]*?>([\s\S]*?)<\/title>/i)?.[1] ?? "");
+                const descHtml = raw.match(/<description[\s\S]*?>([\s\S]*?)<\/description>/i)?.[1] ?? "";
+                const desc = cleanText(descHtml);
+                const link = cleanText(raw.match(/<link>([\s\S]*?)<\/link>/i)?.[1] ?? "");
+                if (isGibberish(title) || isGibberish(desc)) continue;
+                if (BORING_TOPICS.some(r => r.test(`${title} ${desc}`))) continue;
+                if (!title || desc.length < 30) continue;
+                // v11.4: ЖЁСТКИЙ ФИЛЬТР УБРАН — ПУСКАЕМ ВСЕХ
+                const postKey = `${feed.name.toLowerCase()}_${simpleHash(title + link)}`;
+                const enclosureAttrs = raw.match(/<enclosure\b([^>]*)\/?\s*>/i)?.[1] || "";
+                const enclosureUrl = enclosureAttrs.match(/url=["']([^"']+)["']/i)?.[1] || "";
+                const enclosureType = enclosureAttrs.match(/type=["']([^"']+)["']/i)?.[1] || "";
+                const mediaContents = [...raw.matchAll(/<media:content\b([^>]*)\/?\s*>/gi)];
+                const parsedMediaContents = mediaContents.map(m => ({
+                    url: m[1].match(/url=["']([^"']+)["']/i)?.[1] || "",
+                    type: m[1].match(/type=["']([^"']+)["']/i)?.[1] || ""
+                })).filter(x => x.url && !isTrashUrl(x.url));
+                const mediaImages = parsedMediaContents
+                    .filter(x => x.type.startsWith("image/") || /\.(jpe?g|png|webp|gif)(?:[?#]|$)/i.test(x.url)).map(x => x.url);
+                const mediaVideos = parsedMediaContents
+                    .filter(x => x.type.startsWith("video/") || /\.(mp4|m3u8|mov)(?:[?#]|$)/i.test(x.url)).map(x => x.url);
+                const enclosureImg = enclosureType.startsWith("image/") ? enclosureUrl : null;
+                const enclosureVideo = enclosureType.startsWith("video/") ? enclosureUrl : null;
+                const mediaThumbnail = raw.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i)?.[1];
+                let uniqueImages = [...new Set([enclosureImg, ...mediaImages, mediaThumbnail].filter(Boolean).filter(u => !isTrashUrl(u)))];
+                let uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos].filter(Boolean).filter(u => !isTrashUrl(u)))];
+                const mediaUrls: any[] = [];
+                uniqueVideos.forEach(v => mediaUrls.push({ mediaUrl: v, mediaType: "video", sourceName: feed.name, sourceType: "rss", postKey, postDate: pubDate }));
+                uniqueImages.forEach(i => mediaUrls.push({ mediaUrl: i, mediaType: "image", sourceName: feed.name, sourceType: "rss", postKey, postDate: pubDate }));
+                if (mediaUrls.length > 0) {
+                    mediaUrls.forEach(media => {
+                        items.push({ title: title.slice(0, 100), desc, mediaUrl: media.mediaUrl, mediaType: media.mediaType, sourceName: feed.name, sourceType: "rss", postKey, postDate: pubDate });
+                    });
+                } else {
+                    items.push({ title: title.slice(0, 100), desc, mediaUrl: null, mediaType: "none", sourceName: feed.name, sourceType: "rss", postKey, postDate: pubDate });
+                }
+            }
+        } catch (e) { }
+    }));
+    return items;
 }
 
 function getMediaPacket(item: any, candidates: any[]): any[] {
@@ -531,11 +497,9 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     const seen = new Set<string>();
     if (!item.postKey) return [];
     const samePost = candidates.filter(c => c.postKey === item.postKey);
-
     const videos = samePost.filter(c => c.mediaType === "video");
     const imgs = samePost.filter(c => c.mediaType === "image");
     const ordered = [...videos, ...imgs];
-
     for (const c of ordered) {
         if (!c.mediaUrl || isTrashUrl(c.mediaUrl)) continue;
         if (seen.has(c.mediaUrl)) continue;
@@ -546,18 +510,9 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     return packet;
 }
 
-function truncateBySentence(text: string, maxWords: number): string {
-    const words = text.split(/\s+/);
-    if (words.length <= maxWords) return text;
-    const sliced = words.slice(0, maxWords).join(" ");
-    const lastPunct = Math.max(sliced.lastIndexOf("."), sliced.lastIndexOf("!"), sliced.lastIndexOf("?"));
-    if (lastPunct > 20) return sliced.slice(0, lastPunct + 1).trim();
-    return sliced.trim() + "…";
-}
-
-async function formatNewsPost(title: string, desc: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
+async function formatCityPost(title: string, desc: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
     try {
-        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как друг, который рассказывает новость: коротко, живо, без канцелярита. ВАЖНО: пиши ТОЛЬКО о Москве и городской жизни. Если новость не про Москву — не пиши.
+        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как друг, который рассказывает новость: коротко, живо, без канцелярита. ВАЖНО: пиши ТОЛЬКО о Москве. Если новость не про Москву — верни пустой headline и пустой body.
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}.
 
@@ -566,10 +521,10 @@ ${title}
 ${desc}
 
 ПРАВИЛА:
-1. headline — до 7 слов. Можно один эмодзи в начале. Без канцелярита.
-2. body — МАКСИМУМ 2 коротких абзаца, всего до 55 слов. Первый абзац начинай с одного уместного эмодзи (📍, 🏙️, 🚇, 🏛️, ⚡️, 🚨). Второй — короткий факт или деталь.
-3. НИКАКИХ фраз: «свидетельствует о», «важны для истории», «стоит отметить», «таким образом», «в современном мире».
-4. Один факт — одна мысль. Если деталей мало — просто опиши суть.
+1. headline — до 7 слов. Можно один эмодзи в начале. Без канцелярита. Обрезка по слову.
+2. body — МАКСИМУМ 2 коротких абзаца, всего до 40 слов. Первый абзац начинай с одного уместного эмодзи (📍, 🏙️, 🚇, 🏛️, ⚡️, 🚨). Второй — короткий факт или деталь.
+3. НИКАКИХ фраз: «не про Москву», «пропускаем», «не по теме», «свидетельствует о», «важны для истории», «стоит отметить», «таким образом».
+4. Один факт — одна мысль.
 5. importance — от 1 до 10. Городские новости — 4-6. Крупные — 7-8. ЧП — 8-9.
 6. hashtag — один тег: #Москва, #Транспорт, #Город, #Культура, #Происшествия, #Общество.
 
@@ -611,90 +566,17 @@ ${desc}
 
         if (llmResult) {
             let bodyStr = String(llmResult.body || "");
-            bodyStr = truncateBySentence(bodyStr, 60);
+            bodyStr = truncateBySentence(bodyStr, 40);
             return {
-                headline: String(llmResult.headline || title.slice(0, 60)),
+                headline: truncateByWord(String(llmResult.headline || title.slice(0, 60)), 80),
                 body: bodyStr || `📍 ${desc}`,
                 importance: Math.max(2, Math.min(10, Number(llmResult.importance) || 5)),
                 hashtag: String(llmResult.hashtag || "#Москва")
             };
         }
-        return { headline: title.slice(0, 60), body: `📍 ${desc}`, importance: 5, hashtag: "#Москва" };
+        return { headline: truncateByWord(title, 80), body: `📍 ${desc}`, importance: 5, hashtag: "#Москва" };
     } catch (e) {
-        return { headline: title.slice(0, 60), body: `📍 ${desc}`, importance: 5, hashtag: "#Москва" };
-    }
-}
-
-async function formatHistoryPost(title: string, desc: string, wikiSummary: string, category: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
-    try {
-        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как друг, который рассказывает о месте: коротко, живо, без канцелярита и без общих рассуждений. ЭТО ИСТОРИЧЕСКАЯ СПРАВКА, А НЕ СВЕЖАЯ НОВОСТЬ — начни с метки 📜 и укажи, что это история места.
-
-СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}.
-
-ИНФОРМАЦИЯ О МЕСТЕ:
-Название файла: ${title}
-Описание: ${desc}
-Из Википедии: ${wikiSummary || "нет данных"}
-Категория: ${category}
-
-ПРАВИЛА:
-1. headline — до 7 слов. Можно один эмодзи в начале. Без канцелярита.
-2. body — МАКСИМУМ 2 коротких абзаца, всего до 65 слов. Первый абзац начинай с 📜 и пиши в стиле «История места: ...». Второй абзац — короткий факт или совет.
-3. НИКАКИХ фраз: «свидетельствует о», «важны для истории», «складывается из», «стоит отметить», «таким образом», «подобные материалы», «городская инфраструктура прошлого».
-4. Один факт — одна мысль. Если фактов мало — просто опиши, что на фото, и добавь «стоит увидеть».
-5. importance — от 1 до 10. Обычные места — 4-5. Известные — 6-7.
-6. hashtag — один тег: #Парки, #Мосты, #Метро, #Архитектура, #Улицы, #Набережные, #Вокзалы, #Памятники, #Москва.
-
-Верни ТОЛЬКО JSON:
-{"headline":"...","body":"📜 ...","importance":5,"hashtag":"#Москва"}`;
-
-        const aiProviders = [
-            { name: "CheapDev (DeepSeek V4.1 Flash)", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
-            { name: "CheapDev (DeepSeek V4 Pro)", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4-pro", type: "openai" },
-            { name: "AnyModel (Nemotron)", url: `https://anymodel.org/v1/chat/completions`, key: ANYMODEL_API_KEY, model: "am/nemotron-3.5-lightning-30b-a3b", type: "openai" },
-            { name: "Официальный Gemini", url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`, type: "google" }
-        ];
-
-        let llmResult: any = null;
-        for (const provider of aiProviders) {
-            if (!provider.key || provider.key === "") continue;
-            for (let attempt = 1; attempt <= 2; attempt++) {
-                try {
-                    let bodyPayload: any;
-                    let headers: any = { "Content-Type": "application/json" };
-                    if (provider.type === "google") {
-                        bodyPayload = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", maxOutputTokens: 1500 } };
-                    } else {
-                        headers["Authorization"] = `Bearer ${provider.key}`;
-                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.3, max_tokens: 1500, stream: false };
-                    }
-                    const r = await fetch(provider.url, { method: "POST", headers, body: JSON.stringify(bodyPayload), signal: AbortSignal.timeout(LLM_TIMEOUT_MS) });
-                    if (r.ok) {
-                        const j = await r.json();
-                        let text = provider.type === "google" ? j?.candidates?.[0]?.content?.parts?.[0]?.text ?? "" : j?.choices?.[0]?.message?.content ?? "";
-                        text = text.replace(/```json/gi, "").replace(/```/g, "").trim();
-                        const match = text.match(/\{[\s\S]*\}/);
-                        if (match) { llmResult = JSON.parse(match[0]); console.log(`✅ Ответ от: ${provider.name}`); break; }
-                    }
-                } catch (e) { }
-            }
-            if (llmResult) break;
-        }
-
-        if (llmResult) {
-            let bodyStr = String(llmResult.body || "");
-            bodyStr = truncateBySentence(bodyStr, 70);
-            if (!bodyStr.startsWith("📜")) bodyStr = "📜 " + bodyStr;
-            return {
-                headline: String(llmResult.headline || title.slice(0, 60)),
-                body: bodyStr || `📜 ${desc}`,
-                importance: Math.max(2, Math.min(10, Number(llmResult.importance) || 5)),
-                hashtag: String(llmResult.hashtag || "#Москва")
-            };
-        }
-        return { headline: title.slice(0, 60), body: `📜 ${desc}`, importance: 5, hashtag: "#Москва" };
-    } catch (e) {
-        return { headline: title.slice(0, 60), body: `📜 ${desc}`, importance: 5, hashtag: "#Москва" };
+        return { headline: truncateByWord(title, 80), body: `📍 ${desc}`, importance: 5, hashtag: "#Москва" };
     }
 }
 
@@ -716,7 +598,6 @@ async function sendPostToMax(text: string, media: Array<{ token: string, type: "
     const hasVideo = media.some(item => item.type === "video");
     const retryDelays = [2000, 4000, 8000, 12000, 16000];
     if (hasVideo) await new Promise(resolve => setTimeout(resolve, 2000));
-
     for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
         try {
             const res = await fetch(MAX_API + "/messages?chat_id=" + encodeURIComponent(TARGET_CHAT_ID), { method: "POST", headers: { "Authorization": MAX_BOT_TOKEN, "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -762,154 +643,145 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ГОРОД В КАДРЕ v11.1: Запуск (No Empty History + Clean Truncate) ===");
+    console.log("=== ГОРОД В КАДРЕ v11.4: Запуск (Soft Moscow Priority) ===");
 
-    let lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
-    let timeSinceLastPost = Date.now() - lastPostTime;
-    let isCooldownActive = timeSinceLastPost < POST_COOLDOWN_MS;
-
+    const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
+    const timeSinceLastPost = Date.now() - lastPostTime;
+    const isCooldownActive = timeSinceLastPost < POST_COOLDOWN_MS;
     if (isCooldownActive) {
-        const waitMs = POST_COOLDOWN_MS - timeSinceLastPost;
-        if (waitMs < 120000) {
-            console.log(`⏳ Кулдаун почти прошёл. Ждем ${Math.round(waitMs / 1000)} сек...`);
-            await new Promise(r => setTimeout(r, waitMs));
-            isCooldownActive = false;
-        } else {
-            const waitMin = Math.round(waitMs / 60000);
-            console.log(`⏳ Замок активен. Ждем ${waitMin} мин.`);
-        }
+        const waitMin = Math.round((POST_COOLDOWN_MS - timeSinceLastPost) / 60000);
+        console.log(`⏳ Замок активен. Ждем ${waitMin} мин.`);
     }
 
     try { const stat = await kv.cleanup(); console.log(`Очистка state: оставлено ${stat.kept}`); } catch (e) { }
 
-    const postCounter: number = (await kv.get(["cityframe", "post_counter"])).value || 0;
-    const nextIsHistory = postCounter > 0 && postCounter % 3 === 0;
+    const tgCandidates = await fetchTelegramLiveFeed();
+    const rssCandidates = await fetchRssFeeds();
+    console.log(`Кандидатов: TG ${tgCandidates.length}, RSS ${rssCandidates.length}`);
 
-    let candidates: any[] = [];
-    let isHistoryPost = false;
+    tgCandidates.sort((a, b) => b.postDate - a.postDate);
+    rssCandidates.sort((a, b) => b.postDate - a.postDate);
 
-    if (nextIsHistory) {
-        console.log("📸 Режим: ИСТОРИЧЕСКАЯ ВКЛАДКА (Викисклад)");
-        candidates = await fetchWikimediaItems();
-        isHistoryPost = true;
-    } else {
-        console.log("📰 Режим: НОВОСТЬ (Москва + ЧП, с медиа)");
-        candidates = await fetchRssNews();
-        isHistoryPost = false;
+    const mixedCandidates: any[] = [];
+    const maxLen = Math.max(tgCandidates.length, rssCandidates.length);
+    for (let i = 0; i < maxLen; i++) {
+        if (i < tgCandidates.length) mixedCandidates.push(tgCandidates[i]);
+        if (i < rssCandidates.length) mixedCandidates.push(rssCandidates[i]);
     }
 
-    console.log(`Кандидатов: ${candidates.length}`);
-
-    if (candidates.length === 0) {
-        console.log("💤 Кандидатов нет. Ожидание.");
-        return false;
+    const seenPostKeys = new Set<string>();
+    const uniqueCandidates: any[] = [];
+    for (const c of mixedCandidates) {
+        const key = c.postKey || c.title;
+        if (seenPostKeys.has(key)) continue;
+        seenPostKeys.add(key);
+        uniqueCandidates.push(c);
     }
 
-    candidates.sort((a, b) => b.postDate - a.postDate);
+    // v11.4: МЯГКИЙ ПРИОРИТЕТ МОСКВЕ (+3), НО БЕЗ ОТСЕВА
+    uniqueCandidates.sort((a, b) => {
+        const aMediaScore = a.mediaType === "video" ? 2 : (a.mediaType === "image" ? 1 : 0);
+        const bMediaScore = b.mediaType === "video" ? 2 : (b.mediaType === "image" ? 1 : 0);
+        const aMoscowBonus = MOSCOW_REGEX.test(`${a.title} ${a.desc}`) ? 3 : 0;
+        const bMoscowBonus = MOSCOW_REGEX.test(`${b.title} ${b.desc}`) ? 3 : 0;
+        const aScore = aMediaScore + (a.sourceType === "tg" ? 1 : 0) + aMoscowBonus;
+        const bScore = bMediaScore + (b.sourceType === "tg" ? 1 : 0) + bMoscowBonus;
+        if (aScore !== bScore) return bScore - aScore;
+        return b.postDate - a.postDate;
+    });
 
-    let published = 0;
-    const processedKeys = new Set<string>();
+    const topCandidates = uniqueCandidates.slice(0, 25);
+    let skippedDup = 0, skippedImportance = 0, skippedNoMedia = 0, published = 0;
+    const recentDescs: string[] = (await kv.get(["cityframe", "recent_descs"])).value || [];
+    const recentTitles: string[] = (await kv.get(["cityframe", "recent_titles"])).value || [];
+    const processedInThisCycle = new Set<string>();
 
-    for (const item of candidates.slice(0, 15)) {
+    for (const item of topCandidates) {
         try {
-            if (processedKeys.has(item.postKey)) continue;
-            processedKeys.add(item.postKey);
+            const cycleKey = item.postKey || item.title;
+            if (processedInThisCycle.has(cycleKey)) { skippedDup++; continue; }
+            processedInThisCycle.add(cycleKey);
 
-            const hash = await getTextHash(item.title + (item.mediaUrl || ""));
-            if ((await kv.get(["cityframe", "pub", hash])).value) continue;
+            if (isGibberish(item.title) || isGibberish(item.desc)) { skippedDup++; continue; }
+            if (BORING_TOPICS.some(r => r.test(`${item.title} ${item.desc}`))) { skippedDup++; continue; }
 
+            const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(item.title)))).map(b => b.toString(16).padStart(2, "0")).join("");
+            if ((await kv.get(["cityframe", "pub", hash])).value) { skippedDup++; continue; }
+            if (await isSemanticDuplicate(item.title, item.desc)) { console.log("⏭️ Пропуск: смысловой дубль."); skippedDup++; continue; }
+            if (await isDuplicate(item.title, item.desc)) { skippedDup++; continue; }
             const contentHash = await getContentHash(item.desc);
-            if (contentHash && (await kv.get(["cityframe", "content", contentHash])).value) continue;
+            if (contentHash && (await kv.get(["cityframe", "content", contentHash])).value) { skippedDup++; continue; }
 
-            if (item.mediaUrl) {
-                const mediaHash = await getTextHash(item.mediaUrl);
-                if ((await kv.get(["cityframe", "media", mediaHash])).value) continue;
+            let isSimilarFound = false;
+            for (const pastDesc of recentDescs) { if (isSimilar(item.desc, pastDesc)) { isSimilarFound = true; break; } }
+            if (isSimilarFound) { skippedDup++; continue; }
+
+            if (isCooldownActive) { console.log(`❌ Пропуск (кулдаун): ${item.title.slice(0, 50)}...`); skippedImportance++; continue; }
+
+            console.log("\nОбработка: " + item.title.slice(0, 80));
+            const mediaPacket = getMediaPacket(item, mixedCandidates);
+            const post = await formatCityPost(item.title, item.desc);
+
+            if (!post.headline || !post.body || post.body.length < 20) { console.log("❌ Пустой или короткий пост."); skippedNoMedia++; continue; }
+
+            if (/не\s+про\s+москву|пропускаем|не\s+по\s+теме/i.test(post.body) || /не\s+про\s+москву|пропускаем/i.test(post.headline)) {
+                console.log("❌ ИИ вставил мета-комментарий — пропускаем.");
+                skippedNoMedia++; continue;
             }
 
-            console.log(`\nОбработка: ${item.title.slice(0, 60)}...`);
+            if (post.importance < MIN_IMPORTANCE) { console.log(`❌ Важность ${post.importance} < ${MIN_IMPORTANCE}.`); skippedImportance++; continue; }
 
-            const post = isHistoryPost
-                ? await formatHistoryPost(item.title, item.desc, item.wikiSummary, item.category)
-                : await formatNewsPost(item.title, item.desc);
+            let isTitleSimilar = false;
+            for (const pastTitle of recentTitles) { if (isSimilar(post.headline, pastTitle)) { isTitleSimilar = true; break; } }
+            if (isTitleSimilar) { skippedDup++; continue; }
 
-            if (!post.headline || !post.body || post.body.length < 20) {
-                console.log("❌ Слишком короткий пост.");
-                continue;
+            const textHash = await getTextHash(post.body);
+            if ((await kv.get(["cityframe", "texthash", textHash])).value) { skippedDup++; continue; }
+
+            const combinedText = (post.headline + " " + post.body).toLowerCase();
+            let finalDisclaimer = "";
+
+            if (BANNED_ORGS_REGEX.test(combinedText)) {
+                finalDisclaimer = BANNED_ORG_DISCLAIMER;
+            }
+            if (I_AGENTS_REGEX.test(combinedText) && !finalDisclaimer.includes("иностранным агентом")) {
+                finalDisclaimer = finalDisclaimer ? `${finalDisclaimer}\n${I_AGENT_DISCLAIMER}` : I_AGENT_DISCLAIMER;
             }
 
-            // v11.1: ДЛЯ ИСТОРИИ — НЕ ДОПУСКАЕМ ТЕХНИЧЕСКИЙ ЗАГОЛОВОК
-            if (isHistoryPost && (isTechnicalFilename(post.headline) || post.headline === item.title.slice(0, 60))) {
-                console.log("❌ История с техническим/пустым заголовком — пропускаем.");
-                continue;
+            const uploaded: Array<{ token: string; type: "image" | "video" }> = [];
+            for (const media of mediaPacket) {
+                console.log(`  📥 Скачиваем ${media.mediaType}...`);
+                let mediaBytes = await downloadBuffer(media.mediaUrl, media.mediaType === "video");
+                if (!mediaBytes) continue;
+                try {
+                    const token = await uploadToMax(mediaBytes, media.mediaType);
+                    if (token) uploaded.push({ token, type: media.mediaType });
+                } catch (e) { }
+                if (uploaded.length >= MEDIA_PACKET_MAX) break;
             }
 
-            if (post.importance < MIN_IMPORTANCE) {
-                console.log(`❌ Важность ${post.importance} < ${MIN_IMPORTANCE}.`);
-                continue;
-            }
-
-            if (isCooldownActive) {
-                console.log("⏳ Кулдаун активен.");
-                continue;
-            }
-
-            const mediaPacket = isHistoryPost ? [] : getMediaPacket(item, candidates);
-            const uploaded: Array<{ token: string, type: "image" | "video" }> = [];
-
-            if (isHistoryPost) {
-                if (!item.mediaUrl) {
-                    console.log("❌ История без фото — пропускаем.");
-                    continue;
-                }
-                console.log(`  📥 Скачиваем изображение...`);
-                let mediaBytes = await downloadBuffer(item.mediaUrl);
-                if (!mediaBytes) {
-                    console.log("❌ Фото не скачалось — пропускаем историю.");
-                    continue;
-                }
-                mediaBytes = await resizeImageIfNeeded(mediaBytes);
-                const token = await uploadToMax(mediaBytes, "image");
-                if (!token) {
-                    console.log("❌ Не удалось загрузить в MAX — пропускаем.");
-                    continue;
-                }
-                uploaded.push({ token, type: "image" });
-            } else if (mediaPacket.length > 0) {
-                for (const media of mediaPacket) {
-                    console.log(`  📥 Скачиваем ${media.mediaType}...`);
-                    let mediaBytes = await downloadBuffer(media.mediaUrl, media.mediaType === "video");
-                    if (!mediaBytes) continue;
-                    if (media.mediaType === "image") mediaBytes = await resizeImageIfNeeded(mediaBytes);
-                    try {
-                        const token = await uploadToMax(mediaBytes, media.mediaType);
-                        if (token) uploaded.push({ token, type: media.mediaType });
-                    } catch (e) { }
-                    if (uploaded.length >= MEDIA_PACKET_MAX) break;
-                }
-            } else {
-                console.log("  ⚠️ Медиа-пакет пуст, пост уйдёт без медиа.");
+            if (uploaded.length === 0 && mediaPacket.length > 0) {
+                console.log(`⚠️ Медиа не скачалось.`);
+                if (post.importance < 7) { console.log(`❌ Медиа не скачалось, важность < 7.`); skippedNoMedia++; continue; }
             }
 
             let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
             postHtml += `⚡️ <b>ГОРОД В КАДРЕ</b> | ${post.hashtag}`;
-            if (isHistoryPost && item.credit) {
-                postHtml += `\n📷 ${escapeHtml(item.credit)}`;
-            }
+            if (finalDisclaimer) postHtml += `\n\n${escapeHtml(finalDisclaimer)}`;
 
             const sent = await sendPostToMax(postHtml, uploaded);
             if (sent) {
                 console.log("🔥 ОПУБЛИКОВАНО: " + post.headline);
                 published++;
-
                 await kv.set(["cityframe", "last_post_time"], Date.now());
-                await kv.set(["cityframe", "post_counter"], postCounter + 1);
                 await kv.set(["cityframe", "pub", hash], true, { expireIn: HISTORY_TTL_MS });
-                if (item.mediaUrl) {
-                    const mediaHash = await getTextHash(item.mediaUrl);
-                    await kv.set(["cityframe", "media", mediaHash], true, { expireIn: HISTORY_TTL_MS });
-                }
+                await kv.set(["cityframe", "topic", hash], { title: item.title, desc: item.desc, roots: getRoots(item.title), entities: [...getSemanticEntities(item.title + " " + item.desc)] }, { expireIn: HISTORY_TTL_MS });
+                await kv.set(["cityframe", "texthash", textHash], true, { expireIn: HISTORY_TTL_MS });
                 if (contentHash) await kv.set(["cityframe", "content", contentHash], true, { expireIn: HISTORY_TTL_MS });
-
+                recentDescs.push(item.desc); if (recentDescs.length > RECENT_HISTORY_LIMIT) recentDescs.shift();
+                await kv.set(["cityframe", "recent_descs"], recentDescs, { expireIn: HISTORY_TTL_MS });
+                recentTitles.push(post.headline); if (recentTitles.length > RECENT_HISTORY_LIMIT) recentTitles.shift();
+                await kv.set(["cityframe", "recent_titles"], recentTitles, { expireIn: HISTORY_TTL_MS });
                 await commitStateToGit();
                 return true;
             } else {
@@ -918,7 +790,7 @@ async function run(): Promise<boolean> {
         } catch (e) { console.error("Ошибка:", e); }
     }
 
-    console.log(`\nИтого: опубликовано ${published}`);
+    console.log(`\nИтого: дублей ${skippedDup}, неважных ${skippedImportance}, без медиа ${skippedNoMedia}, опубликовано ${published}`);
     return false;
 }
 
