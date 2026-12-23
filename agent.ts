@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v10.2 - CITY LIFESTYLE)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v10.3 - SHORT + LIVELY)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -44,7 +44,6 @@ const CURRENT_YEAR = NOW.getFullYear();
 
 const USER_AGENT = "CityFrameBot/1.0 (https://github.com/mrboobium-afk/max-news-agent; admin@example.com)";
 
-// v10.2: КАТЕГОРИИ ПОД ГОРОДСКОЙ ЛАЙФСТАЙЛ
 const COMMONS_API = "https://commons.wikimedia.org/w/api.php";
 const COMMONS_CATEGORIES = [
     "Parks in Moscow",
@@ -187,7 +186,6 @@ async function getTextHash(text: string): Promise<string> {
     return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-// v10.2: ЗАПРОС К ВИКИПЕДИИ ДЛЯ ОПИСАНИЯ МЕСТА
 async function fetchWikipediaSummary(query: string): Promise<string> {
     if (!query || query.length < 3) return "";
     try {
@@ -204,13 +202,12 @@ async function fetchWikipediaSummary(query: string): Promise<string> {
         const sData = await sRes.json();
         const pages = sData?.query?.pages || {};
         const page = Object.values<any>(pages)[0];
-        return cleanText(page?.extract || "").slice(0, 600);
+        return cleanText(page?.extract || "").slice(0, 500);
     } catch (e) {
         return "";
     }
 }
 
-// v10.2: ЗАГРУЗКА ИЗ WIKIMEDIA COMMONS + ВИКИПЕДИЯ
 async function fetchWikimediaItems(): Promise<any[]> {
     const items: any[] = [];
     const seen = new Set<string>();
@@ -251,7 +248,6 @@ async function fetchWikimediaItems(): Promise<any[]> {
                 if (seen.has(postKey)) continue;
                 seen.add(postKey);
 
-                // v10.2: подтягиваем описание из Википедии по названию
                 let wikiSummary = "";
                 const cleanQuery = rawTitle.replace(/[_-]/g, " ").replace(/\s+\d+$/, "").slice(0, 60);
                 if (cleanQuery.length > 4) {
@@ -266,6 +262,7 @@ async function fetchWikimediaItems(): Promise<any[]> {
                     mediaType: "image",
                     sourceName: "Wikimedia Commons",
                     sourceType: "commons",
+                    category,
                     postKey,
                     postDate: Date.now() - items.length * 3600000,
                     credit: `Фото: Wikimedia Commons / ${artist} (${license})`
@@ -277,7 +274,6 @@ async function fetchWikimediaItems(): Promise<any[]> {
     return items;
 }
 
-// v10.2: СКАЧИВАНИЕ И РЕСАЙЗ
 async function downloadBuffer(url: string): Promise<Uint8Array | null> {
     if (!url) return null;
 
@@ -325,7 +321,6 @@ async function downloadBuffer(url: string): Promise<Uint8Array | null> {
     return null;
 }
 
-// v10.2: РЕСАЙЗ ДО 1200px
 async function resizeImageIfNeeded(bytes: Uint8Array): Promise<Uint8Array> {
     try {
         const img = await Image.decode(bytes);
@@ -343,10 +338,10 @@ async function resizeImageIfNeeded(bytes: Uint8Array): Promise<Uint8Array> {
     }
 }
 
-// v10.2: ГЕНЕРАЦИЯ ТЕКСТА ПОД ЛАЙФСТАЙЛ
+// v10.3: КОРОТКИЙ ЖИВОЙ ПОСТ + РАЗНООБРАЗНЫЕ ЭМОДЗИ
 async function formatCityPost(title: string, desc: string, wikiSummary: string, category: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
     try {
-        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Стиль — спокойный, дружелюбный, как у городского журнала. Мы рассказываем о местах: парки, мосты, станции метро, архитектура, улицы, набережные, вокзалы, памятники.
+        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как друг, который рассказывает о месте: коротко, живо, без канцелярита и без общих рассуждений.
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}.
 
@@ -356,19 +351,16 @@ async function formatCityPost(title: string, desc: string, wikiSummary: string, 
 Из Википедии: ${wikiSummary || "нет данных"}
 Категория: ${category}
 
-ЗАДАЧА:
-1. headline — короткий заголовок до 8 слов. Без эмодзи. Без многоточий. Например: «Парк Горького: главная зона отдыха Москвы» или «Мост через Москву-реку: история и виды».
-2. body — 2-3 абзаца. Первый абзац начинай с 📍. Расскажи:
-   - что это за место;
-   - чем оно интересно (1-2 факта из описания/Википедии);
-   - практический совет: как добраться, когда лучше посетить, что рядом (если данных нет — общая рекомендация «стоит увидеть»).
-3. importance — от 1 до 10. Обычные места — 4-5. Известные — 6-7.
-4. hashtag — один тег: #Парки, #Мосты, #Метро, #Архитектура, #Улицы, #Набережные, #Вокзалы, #Памятники, #Москва.
-
-Если информации о месте мало — пиши общие формулировки, но не выдумывай конкретные факты.
+ПРАВИЛА:
+1. headline — до 7 слов. Можно один эмодзи в начале. Без канцелярита.
+2. body — МАКСИМУМ 2 коротких абзаца, всего до 65 слов. Первый абзац начинай с одного уместного эмодзи (выбери из: 📍, 🏙️, 🌳, 🌉, 🚇, 🏛️, 🚉, 🎭, 📸, ⚡️). Второй абзац — короткий факт или совет.
+3. НИКАКИХ фраз: «свидетельствует о», «важны для истории», «складывается из», «стоит отметить», «таким образом», «подобные материалы», «городская инфраструктура прошлого».
+4. Один факт — одна мысль. Если фактов мало — просто опиши, что на фото, и добавь «стоит увидеть».
+5. importance — от 1 до 10. Обычные места — 4-5. Известные — 6-7.
+6. hashtag — один тег: #Парки, #Мосты, #Метро, #Архитектура, #Улицы, #Набережные, #Вокзалы, #Памятники, #Москва.
 
 Верни ТОЛЬКО JSON:
-{"headline":"...","body":"📍 ...","importance":5,"hashtag":"#Москва"}`;
+{"headline":"...","body":"🌳 ...","importance":5,"hashtag":"#Москва"}`;
 
         const aiProviders = [
             { name: "CheapDev (DeepSeek V4.1 Flash)", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
@@ -390,15 +382,15 @@ async function formatCityPost(title: string, desc: string, wikiSummary: string, 
                     if (provider.type === "google") {
                         bodyPayload = {
                             contents: [{ parts: [{ text: prompt }] }],
-                            generationConfig: { responseMimeType: "application/json", maxOutputTokens: 2000 }
+                            generationConfig: { responseMimeType: "application/json", maxOutputTokens: 1500 }
                         };
                     } else {
                         headers["Authorization"] = `Bearer ${provider.key}`;
                         bodyPayload = {
                             model: provider.model,
                             messages: [{ role: "user", content: prompt }],
-                            temperature: 0.2,
-                            max_tokens: 2000,
+                            temperature: 0.3,
+                            max_tokens: 1500,
                             stream: false
                         };
                     }
@@ -422,9 +414,15 @@ async function formatCityPost(title: string, desc: string, wikiSummary: string, 
         }
 
         if (llmResult) {
+            // v10.3: жёсткий лимит длины — обрезаем до 70 слов
+            let bodyStr = String(llmResult.body || "");
+            const words = bodyStr.split(/\s+/);
+            if (words.length > 70) {
+                bodyStr = words.slice(0, 70).join(" ") + "…";
+            }
             return {
                 headline: String(llmResult.headline || title.slice(0, 60)),
-                body: String(llmResult.body || `📍 ${desc}`),
+                body: bodyStr || `📍 ${desc}`,
                 importance: Math.max(2, Math.min(10, Number(llmResult.importance) || 5)),
                 hashtag: String(llmResult.hashtag || "#Москва")
             };
@@ -516,7 +514,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ГОРОД В КАДРЕ v10.2: Запуск (City Lifestyle) ===");
+    console.log("=== ГОРОД В КАДРЕ v10.3: Запуск (Short + Lively) ===");
 
     const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
     const isCooldownActive = (Date.now() - lastPostTime) < POST_COOLDOWN_MS;
@@ -548,7 +546,7 @@ async function run(): Promise<boolean> {
 
             console.log(`\nОбработка: ${item.title.slice(0, 60)}...`);
 
-            const post = await formatCityPost(item.title, item.desc, item.wikiSummary, item.sourceName);
+            const post = await formatCityPost(item.title, item.desc, item.wikiSummary, item.category);
 
             if (!post.headline || !post.body || post.body.length < 20) {
                 console.log("❌ Слишком короткий пост.");
@@ -572,7 +570,6 @@ async function run(): Promise<boolean> {
                 continue;
             }
 
-            // v10.2: ресайз, чтобы не были огромными
             mediaBytes = await resizeImageIfNeeded(mediaBytes);
 
             const token = await uploadToMax(mediaBytes, "image");
