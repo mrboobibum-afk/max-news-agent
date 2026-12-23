@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v10.6 - MOSCOW + CHP FILTER)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v10.7 - MOSCOW RSS + MEDIA PACKET)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -44,25 +44,25 @@ const CURRENT_YEAR = NOW.getFullYear();
 
 const USER_AGENT = "CityFrameBot/1.0 (https://github.com/mrboobium-afk/max-news-agent; admin@example.com)";
 
-// v10.6: РАСШИРЕННЫЙ ФИЛЬТР «МОСКВА»
-const MOSCOW_REGEX = /(?:москв|подмосковь|зеленоград|тинао|новая москва|московск(?:ий|ая|ое|ие)|столиц(?:а|ы|е)|мкад|садовое\s+кольцо|ттк|арбат|замоскворечь|хамовник|пресн|таганк|сокольник|измайлов|кунцев|строгин|митин|люблин|перов|бабушкин|медведков|ясенев|черемушк|бирюлев|новогиреев|солнцев|крылатск|раменк|марьин|капотн|печатник|текстильщик|южнопортов|нижегородск|лефортов|басман|красносельск|мещанск|тверск|дорогомилов|филевск|хорошев|войковск|головинск|дегунин|останкин|ростовкин|бутырск|алтуфьев|лианозов|бибирев|северное\s+измайлово|северное\s+тушино|северное\s+медведково|южное\s+тушино|южное\s+бутово|южное\s+медведково|южное\s+чертаново|центральный\s+округ|зао|юзао|сзао|свао|ювао|вао|сао|собянин|реноваци|мцд|мцк|мосметро|мосводоканал|мосгаз|мосэнерго|мосгортранс|мосгортранс|московский\s+транспорт|московские\s+школы|московские\s+больницы|московские\s+поликлиники|московские\s+парки|московские\s+улицы|московские\s+дворы|московские\s+тарифы|московские\s+дороги|московские\s+пробки|московская\s+погода|московский\s+регион|московская\s+область)/i;
+// v10.7: РАСШИРЕННЫЙ ФИЛЬТР «МОСКВА»
+const MOSCOW_REGEX = /(?:москв|подмосковь|зеленоград|тинао|новая москва|московск(?:ий|ая|ое|ие)|столиц(?:а|ы|е)|мкад|садовое\s+кольцо|ттк|арбат|замоскворечь|хамовник|пресн|таганк|сокольник|измайлов|кунцев|строгин|митин|люблин|перов|бабушкин|медведков|ясенев|черемушк|бирюлев|новогиреев|солнцев|крылатск|раменк|марьин|капотн|печатник|текстильщик|южнопортов|нижегородск|лефортов|басман|красносельск|мещанск|тверск|дорогомилов|филевск|хорошев|войковск|головинск|дегунин|останкин|ростовкин|бутырск|алтуфьев|лианозов|бибирев|северное\s+измайлово|северное\s+тушино|северное\s+медведково|южное\s+тушино|южное\s+бутово|южное\s+медведково|южное\s+чертаново|центральный\s+округ|зао|юзао|сзао|свао|ювао|вао|сао|собянин|реноваци|мцд|мцк|мосметро|мосводоканал|мосгаз|мосэнерго|мосгортранс|московский\s+транспорт|московские\s+школы|московские\s+больницы|московские\s+поликлиники|московские\s+парки|московские\s+улицы|московские\s+дворы|московские\s+тарифы|московские\s+дороги|московские\s+пробки|московская\s+погода|московский\s+регион|московская\s+область)/i;
 
-// v10.6: ГОРОДСКИЕ ТЕМЫ
+// v10.7: ГОРОДСКИЕ ТЕМЫ
 const CITY_TOPIC_REGEX = /(?:метро|метрополитен|мцд|мцк|транспорт|автобус|трамвай|троллейбус|электричк|дорог|пробк|парковк|благоустройств|ремонт|строительств|жкх|коммунальн|отоплен|водоснабж|тариф|парк|сквер|набережн|мост|вокзал|аэропорт|архитектур|памятник|музей|выставк|театр|фестиваль|концерт|праздник|ярмарк|школ|больниц|поликлиник|детск|роддом|вуз|университет|колледж|реноваци|расселен|переселен|новостройк|жк|квартал|район|округ|двор|подъезд|лифт|крыш|фасад|тротуар|велодорожк|парковк|платн|штраф|эвакуац)/i;
 
-// v10.6: ЧП И ПРОИСШЕСТВИЯ
+// v10.7: ЧП И ПРОИСШЕСТВИЯ
 const CHP_REGEX = /(?:пожар|возгорани|огонь|горит|взрыв|взорвал|обрушен|авар|чп|теракт|катастроф|крушен|дтп|столкновен|наезд|сбил|погиб|пострадал|жертв|травм|упал|рухнул|затоп|подтоплен|потоп|прорвало|труб|снегопад|метель|гололед|гололёд|ураган|шторм|гроза|мороз|жара|смог|дым|эвакуац|спасател|мчс|полици|скорая|розыск|пропал|утонул|отравил|укус|напад|стрельб|нож|драк|грабеж|краж|мошеннич|взлом|поджог|поджигател|нарушен|ограничен|перекрыт|закрыт|эвакуирован)/i;
 
+// v10.7: МОСКОВСКИЕ RSS (БЕЗ ВОДЯНЫХ ЗНАКОВ)
 const NEWS_FEEDS = [
+    { name: "mos.ru", url: "https://www.mos.ru/rss" },
+    { name: "Вечерняя Москва", url: "https://vm.ru/rss/mailru/all.xml" },
+    { name: "m24", url: "https://www.m24.ru/yandex.xml" },
+    { name: "mskagency", url: "https://www.mskagency.ru/rss/yandex.xml" },
+    { name: "360.ru", url: "https://360.ru/rss/" },
     { name: "Российская газета", url: "https://rg.ru/xml/index.xml" },
     { name: "Коммерсантъ", url: "https://www.kommersant.ru/RSS/main.xml" },
-    { name: "Ведомости", url: "https://www.vedomosti.ru/rss/news" },
-    { name: "Газета.Ru", url: "https://www.gazeta.ru/export/rss/lenta.xml" },
-    { name: "Взгляд", url: "https://vz.ru/rss.xml" },
-    { name: "N+1", url: "https://nplus1.ru/rss" },
-    { name: "TechInsider", url: "https://techinsider.ru/rss/" },
-    { name: "Лайфхакер", url: "https://lifehacker.ru/feed/" },
-    { name: "Мотор", url: "https://motor.ru/rss/news" }
+    { name: "Ведомости", url: "https://www.vedomosti.ru/rss/news" }
 ];
 
 const COMMONS_API = "https://commons.wikimedia.org/w/api.php";
@@ -207,7 +207,6 @@ async function getTextHash(text: string): Promise<string> {
     return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-// v10.6: РАСШИРЕННЫЙ ФИЛЬТР НОВОСТЕЙ
 function isMoscowNews(title: string, desc: string): boolean {
     const text = `${title || ""} ${desc || ""}`;
     const hasMoscow = MOSCOW_REGEX.test(text);
@@ -219,6 +218,7 @@ function isMoscowNews(title: string, desc: string): boolean {
     return false;
 }
 
+// v10.7: RSS С ПАКЕТОМ МЕДИА (КАК В ФАКТОРЕ)
 async function fetchRssNews(): Promise<any[]> {
     const items: any[] = [];
     const now = Date.now();
@@ -229,7 +229,7 @@ async function fetchRssNews(): Promise<any[]> {
             if (!res.ok) return;
             const xml = await res.text();
 
-            for (const raw of (xml.match(/<item[\s\S]*?<\/item>/gi) ?? []).slice(0, 10)) {
+            for (const raw of (xml.match(/<item[\s\S]*?<\/item>/gi) ?? []).slice(0, 15)) {
                 const pubDateMatch = raw.match(/<pubDate>([\s\S]*?)<\/pubDate>/i);
                 if (!pubDateMatch) continue;
                 const pubDate = Date.parse(pubDateMatch[1]);
@@ -247,14 +247,58 @@ async function fetchRssNews(): Promise<any[]> {
                 if (!isMoscowNews(title, desc)) continue;
 
                 const postKey = `news_${feed.name}_${simpleHash(title + link)}`;
-                items.push({
-                    title: title.slice(0, 100),
-                    desc,
-                    sourceName: feed.name,
-                    sourceType: "rss",
-                    postKey,
-                    postDate: pubDate
-                });
+
+                // v10.7: СОБИРАЕМ ПАКЕТ МЕДИА (enclosure + media:content)
+                const enclosureAttrs = raw.match(/<enclosure\b([^>]*)\/?\s*>/i)?.[1] || "";
+                const enclosureUrl = enclosureAttrs.match(/url=["']([^"']+)["']/i)?.[1] || "";
+                const enclosureType = enclosureAttrs.match(/type=["']([^"']+)["']/i)?.[1] || "";
+                const mediaContents = [...raw.matchAll(/<media:content\b([^>]*)\/?\s*>/gi)];
+                const parsedMediaContents = mediaContents.map(m => ({
+                    url: m[1].match(/url=["']([^"']+)["']/i)?.[1] || "",
+                    type: m[1].match(/type=["']([^"']+)["']/i)?.[1] || ""
+                })).filter(x => x.url && !isTrashUrl(x.url));
+
+                const mediaImages = parsedMediaContents
+                    .filter(x => x.type.startsWith("image/") || /\.(jpe?g|png|webp|gif)(?:[?#]|$)/i.test(x.url)).map(x => x.url);
+                const mediaVideos = parsedMediaContents
+                    .filter(x => x.type.startsWith("video/") || /\.(mp4|m3u8|mov)(?:[?#]|$)/i.test(x.url)).map(x => x.url);
+
+                const enclosureImg = enclosureType.startsWith("image/") ? enclosureUrl : null;
+                const enclosureVideo = enclosureType.startsWith("video/") ? enclosureUrl : null;
+                const mediaThumbnail = raw.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i)?.[1];
+
+                const uniqueImages = [...new Set([enclosureImg, ...mediaImages, mediaThumbnail].filter(Boolean).filter(u => !isTrashUrl(u)))];
+                const uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos].filter(Boolean).filter(u => !isTrashUrl(u)))];
+
+                const mediaUrls: any[] = [];
+                uniqueVideos.forEach(v => mediaUrls.push({ mediaUrl: v, mediaType: "video", sourceName: feed.name, sourceType: "rss", postKey }));
+                uniqueImages.forEach(i => mediaUrls.push({ mediaUrl: i, mediaType: "image", sourceName: feed.name, sourceType: "rss", postKey }));
+
+                if (mediaUrls.length > 0) {
+                    mediaUrls.forEach(media => {
+                        items.push({
+                            title: title.slice(0, 100),
+                            desc,
+                            mediaUrl: media.mediaUrl,
+                            mediaType: media.mediaType,
+                            sourceName: feed.name,
+                            sourceType: "rss",
+                            postKey,
+                            postDate: pubDate
+                        });
+                    });
+                } else {
+                    items.push({
+                        title: title.slice(0, 100),
+                        desc,
+                        mediaUrl: null,
+                        mediaType: "none",
+                        sourceName: feed.name,
+                        sourceType: "rss",
+                        postKey,
+                        postDate: pubDate
+                    });
+                }
             }
         } catch (e) { }
     }));
@@ -346,16 +390,56 @@ async function fetchWikimediaItems(): Promise<any[]> {
     return items;
 }
 
-async function downloadBuffer(url: string): Promise<Uint8Array | null> {
-    if (!url) return null;
-    let referer = "https://commons.wikimedia.org/";
+function isTrashUrl(url: string): boolean {
+    const low = url.toLowerCase();
+    if (/(?:meme|funny|joke|humor|прикол|смешн|anekdot|анекдот)/i.test(low)) return true;
+    if (
+        low.includes("gerb") || low.includes("coat_of_arms") || low.includes("coat-of-arms") ||
+        low.includes("vks") || low.includes("minoborony") || low.includes("emblem") ||
+        low.includes("default") || low.includes("og_image") || low.includes("og-image") ||
+        low.includes("share_image") || low.includes("share-image") || low.includes("placeholder") ||
+        low.includes("watermark") || low.includes("водян")
+    ) {
+        return true;
+    }
+    if (
+        low.includes("yandex") || low.includes("yadro") || low.includes("google-analytics") ||
+        low.includes("mc.yandex") || low.includes("counter") || low.includes("pixel") ||
+        low.includes("banner") || low.includes("/card") || low.includes("textcard") ||
+        low.includes("share") || low.includes("logo") || low.includes("avatar") ||
+        low.includes("userpic") || low.includes("stub") || low.includes("1x1") || low.endsWith(".svg") ||
+        low.includes("google.com") || low.includes("data:image") || low.includes("base64,") ||
+        low.includes("brand") || low.includes("icon") || low.includes("mockup")
+    ) {
+        return true;
+    }
+    return false;
+}
+
+async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array | null> {
+    if (!url || isTrashUrl(url)) return null;
+    let referer = "https://www.mos.ru/";
     try { referer = new URL(url).origin; } catch(e) {}
-    const urlsToTry = [url, `https://wsrv.nl/?url=${encodeURIComponent(url)}`, `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`];
+
+    const urlsToTry = isVideo
+        ? [url, `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`]
+        : [url, `https://wsrv.nl/?url=${encodeURIComponent(url)}`, `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`];
+
+    const timeout = isVideo ? 300000 : DOWNLOAD_TIMEOUT_MS;
+
     for (const candidateUrl of urlsToTry) {
         try {
             const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), DOWNLOAD_TIMEOUT_MS);
-            const response = await fetch(candidateUrl, { method: "GET", headers: { "User-Agent": USER_AGENT, "Referer": referer, "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8" }, signal: controller.signal });
+            const timeoutId = setTimeout(() => controller.abort(), timeout);
+            const response = await fetch(candidateUrl, {
+                method: "GET",
+                headers: {
+                    "User-Agent": USER_AGENT,
+                    "Referer": referer,
+                    "Accept": isVideo ? "video/mp4,video/*;q=0.9,*/*;q=0.8" : "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+                },
+                signal: controller.signal,
+            });
             clearTimeout(timeoutId);
             if (!response.ok) continue;
             const contentType = (response.headers.get("content-type") || "").toLowerCase();
@@ -365,8 +449,10 @@ async function downloadBuffer(url: string): Promise<Uint8Array | null> {
             const isJpeg = head[0] === 0xFF && head[1] === 0xD8 && head[2] === 0xFF;
             const isPng = head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4E && head[3] === 0x47;
             const isWebp = head[0] === 0x52 && head[1] === 0x49 && head[2] === 0x46 && head[3] === 0x46;
-            if (!isJpeg && !isPng && !isWebp) continue;
-            if (buf.byteLength < MIN_IMAGE_BYTES || buf.byteLength > MAX_IMAGE_BYTES) continue;
+            if (!isVideo && !isJpeg && !isPng && !isWebp) continue;
+            const min = isVideo ? MIN_VIDEO_BYTES : MIN_IMAGE_BYTES;
+            const max = isVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
+            if (buf.byteLength < min || buf.byteLength > max) continue;
             console.log(`      ✅ Скачано: ${Math.round(buf.byteLength / 1024)} КБ`);
             return buf;
         } catch (e: any) { continue; }
@@ -389,6 +475,26 @@ async function resizeImageIfNeeded(bytes: Uint8Array): Promise<Uint8Array> {
         console.log("⚠️ Ресайз не удался, отправляем как есть.");
         return bytes;
     }
+}
+
+function getMediaPacket(item: any, candidates: any[]): any[] {
+    const packet: any[] = [];
+    const seen = new Set<string>();
+    if (!item.postKey) return [];
+    const samePost = candidates.filter(c => c.postKey === item.postKey);
+
+    const videos = samePost.filter(c => c.mediaType === "video");
+    const imgs = samePost.filter(c => c.mediaType === "image");
+    const ordered = [...videos, ...imgs];
+
+    for (const c of ordered) {
+        if (!c.mediaUrl || isTrashUrl(c.mediaUrl)) continue;
+        if (seen.has(c.mediaUrl)) continue;
+        seen.add(c.mediaUrl);
+        packet.push(c);
+        if (packet.length >= MEDIA_PACKET_MAX) break;
+    }
+    return packet;
 }
 
 async function formatNewsPost(title: string, desc: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
@@ -599,7 +705,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ГОРОД В КАДРЕ v10.6: Запуск (Moscow + CHP Filter) ===");
+    console.log("=== ГОРОД В КАДРЕ v10.7: Запуск (Moscow RSS + Media Packet) ===");
 
     const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -623,7 +729,7 @@ async function run(): Promise<boolean> {
         candidates = await fetchWikimediaItems();
         isHistoryPost = true;
     } else {
-        console.log("📰 Режим: НОВОСТЬ (RSS, только Москва + ЧП)");
+        console.log("📰 Режим: НОВОСТЬ (Москва + ЧП, с медиа)");
         candidates = await fetchRssNews();
         isHistoryPost = false;
     }
@@ -639,8 +745,13 @@ async function run(): Promise<boolean> {
 
     let published = 0;
 
+    const processedKeys = new Set<string>();
+
     for (const item of candidates.slice(0, 15)) {
         try {
+            if (processedKeys.has(item.postKey)) continue;
+            processedKeys.add(item.postKey);
+
             const hash = await getTextHash(item.title + (item.mediaUrl || ""));
             if ((await kv.get(["cityframe", "pub", hash])).value) continue;
 
@@ -673,16 +784,29 @@ async function run(): Promise<boolean> {
                 continue;
             }
 
-            let uploaded: Array<{ token: string, type: "image" | "video" }> = [];
+            const mediaPacket = isHistoryPost ? [] : getMediaPacket(item, candidates);
+            const uploaded: Array<{ token: string, type: "image" | "video" }> = [];
 
             if (isHistoryPost && item.mediaUrl) {
                 console.log(`  📥 Скачиваем изображение...`);
                 let mediaBytes = await downloadBuffer(item.mediaUrl);
-                if (!mediaBytes) { console.log("❌ Медиа не скачалось."); continue; }
-                mediaBytes = await resizeImageIfNeeded(mediaBytes);
-                const token = await uploadToMax(mediaBytes, "image");
-                if (!token) { console.log("❌ Не удалось загрузить в MAX."); continue; }
-                uploaded = [{ token, type: "image" }];
+                if (mediaBytes) {
+                    mediaBytes = await resizeImageIfNeeded(mediaBytes);
+                    const token = await uploadToMax(mediaBytes, "image");
+                    if (token) uploaded.push({ token, type: "image" });
+                }
+            } else if (mediaPacket.length > 0) {
+                for (const media of mediaPacket) {
+                    console.log(`  📥 Скачиваем ${media.mediaType}...`);
+                    let mediaBytes = await downloadBuffer(media.mediaUrl, media.mediaType === "video");
+                    if (!mediaBytes) continue;
+                    if (media.mediaType === "image") mediaBytes = await resizeImageIfNeeded(mediaBytes);
+                    try {
+                        const token = await uploadToMax(mediaBytes, media.mediaType);
+                        if (token) uploaded.push({ token, type: media.mediaType });
+                    } catch (e) { }
+                    if (uploaded.length >= MEDIA_PACKET_MAX) break;
+                }
             }
 
             let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
