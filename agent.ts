@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v11.5 - FIX getalltopics)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v11.6 - NO MEDIA FOR AGGREGATORS)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -44,6 +44,11 @@ const CURRENT_YEAR = NOW.getFullYear();
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
+// v11.6: МЕДИА НЕ ТЯНЕМ ИЗ АГРЕГАТОРОВ, ТОЛЬКО ТЕКСТ
+const NO_MEDIA_CHANNELS = new Set<string>([
+    "360.ru", "m24", "mskagency", "vm.ru", "Вечерняя Москва"
+]);
+
 const TG_LIVE_CHANNELS = [
     "government_rus", "news_kremlin", "kremlinpress",
     "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press",
@@ -65,8 +70,6 @@ const NEWS_FEEDS = [
     { name: "Коммерсантъ", url: "https://www.kommersant.ru/RSS/main.xml" },
     { name: "Ведомости", url: "https://www.vedomosti.ru/rss/news" }
 ];
-
-const NO_MEDIA_CHANNELS = new Set<string>([]);
 
 const MOSCOW_REGEX = /(?:москв|подмосковь|зеленоград|тинао|новая москва|московск(?:ий|ая|ое|ие)|столиц(?:а|ы|е)|мкад|садовое\s+кольцо|ттк|арбат|замоскворечь|хамовник|пресн|таганк|сокольник|измайлов|кунцев|строгин|митин|люблин|перов|бабушкин|медведков|ясенев|черемушк|бирюлев|новогиреев|солнцев|крылатск|раменк|марьин|капотн|печатник|текстильщик|южнопортов|нижегородск|лефортов|басман|красносельск|мещанск|тверск|дорогомилов|филевск|хорошев|войковск|головинск|дегунин|останкин|ростовкин|бутырск|алтуфьев|лианозов|бибирев|северное\s+измайлово|северное\s+тушино|северное\s+медведково|южное\s+тушино|южное\s+бутово|южное\s+медведково|южное\s+чертаново|центральный\s+округ|зао|юзао|сзао|свао|ювао|вао|сао|собянин|реноваци|мцд|мцк|мосметро|мосводоканал|мосгаз|мосэнерго|мосгортранс|московский\s+транспорт|московские\s+школы|московские\s+больницы|московские\s+поликлиники|московские\s+парки|московские\s+улицы|московские\s+дворы|московские\s+тарифы|московские\s+дороги|московские\s+пробки|московская\s+погода|московский\s+регион|московская\s+область)/i;
 
@@ -467,6 +470,13 @@ async function fetchRssFeeds(): Promise<any[]> {
                 if (BORING_TOPICS.some(r => r.test(`${title} ${desc}`))) continue;
                 if (!title || desc.length < 30) continue;
                 const postKey = `${feed.name.toLowerCase()}_${simpleHash(title + link)}`;
+
+                // v11.6: ДЛЯ АГРЕГАТОРОВ МЕДИА НЕ ТЯНЕМ
+                if (NO_MEDIA_CHANNELS.has(feed.name)) {
+                    items.push({ title: title.slice(0, 100), desc, mediaUrl: null, mediaType: "none", sourceName: feed.name, sourceType: "rss", postKey, postDate: pubDate });
+                    continue;
+                }
+
                 const enclosureAttrs = raw.match(/<enclosure\b([^>]*)\/?\s*>/i)?.[1] || "";
                 const enclosureUrl = enclosureAttrs.match(/url=["']([^"']+)["']/i)?.[1] || "";
                 const enclosureType = enclosureAttrs.match(/type=["']([^"']+)["']/i)?.[1] || "";
@@ -518,9 +528,10 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     return packet;
 }
 
+// v11.6: ПРОМПТ ПОД СТИЛЬ «МОСКВА — ЭТО ИНТЕРЕСНО»
 async function formatCityPost(title: string, desc: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
     try {
-        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как друг, который рассказывает новость: коротко, живо, без канцелярита. ВАЖНО: пиши ТОЛЬКО о Москве. Если новость не про Москву — верни пустой headline и пустой body.
+        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как друг, который рассказывает новость: коротко, живо, с эмоцией, без канцелярита. ВАЖНО: пиши ТОЛЬКО о Москве. Если новость не про Москву — верни пустой headline и пустой body.
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}.
 
@@ -532,7 +543,7 @@ ${desc}
 1. headline — до 7 слов. Можно один эмодзи в начале. Без канцелярита. Обрезка по слову.
 2. body — МАКСИМУМ 2 коротких абзаца, всего до 40 слов. Первый абзац начинай с одного уместного эмодзи (📍, 🏙️, 🚇, 🏛️, ⚡️, 🚨). Второй — короткий факт или деталь.
 3. НИКАКИХ фраз: «не про Москву», «пропускаем», «не по теме», «свидетельствует о», «важны для истории», «стоит отметить», «таким образом».
-4. Один факт — одна мысль.
+4. Один факт — одна мысль. Если деталей мало — просто опиши суть.
 5. importance — от 1 до 10. Городские новости — 4-6. Крупные — 7-8. ЧП — 8-9.
 6. hashtag — один тег: #Москва, #Транспорт, #Город, #Культура, #Происшествия, #Общество.
 
@@ -651,7 +662,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ГОРОД В КАДРЕ v11.5: Запуск (Fixed getAllTopics) ===");
+    console.log("=== ГОРОД В КАДРЕ v11.6: Запуск (No Media for Aggregators) ===");
 
     const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
