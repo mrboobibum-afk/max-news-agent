@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v9.5 - SOFT FILTERS)
+// MAX NEWS AGENT — «ФАКТОР» (v9.7 - NEW TG + SOFT ENGLISH)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -18,7 +18,8 @@ const LOOP_SLEEP_MIN_MS = 3 * 60 * 1000;
 const LOOP_SLEEP_MAX_MS = 5 * 60 * 1000; 
 const POST_COOLDOWN_MS = 7 * 60 * 1000; 
 
-const MAX_POST_AGE_MS = 12 * 60 * 60 * 1000; 
+// v9.7: поднято до 18 часов для зарубежных RSS
+const MAX_POST_AGE_MS = 18 * 60 * 60 * 1000; 
 const MEDIA_PACKET_MAX = 10; 
 const MIN_IMPORTANCE = 4; 
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
@@ -52,6 +53,7 @@ const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная ново�
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
+// v9.7: ДОБАВЛЕНЫ ostorozhno_novosti и rozetked
 const TG_LIVE_CHANNELS = [
     "government_rus", "news_kremlin", "kremlinpress",
     "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press",
@@ -60,7 +62,8 @@ const TG_LIVE_CHANNELS = [
     "mintsifry", "minenergo_official", "minpromtorg_ru", "mcx_ru", "mintrudrf",
     "minstroyrf", "minzdrav_ru", "minobrnaukiofficial", "minsport_russia",
     "mincultrussia", "mintransrussia", "prirodovedenie_rus", "minvostok",
-    "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo"
+    "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo",
+    "ostorozhno_novosti", "rozetked"
 ];
 
 const NEWS_FEEDS = [
@@ -552,7 +555,6 @@ async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array 
     return null;
 }
 
-// v9.5: СМЯГЧЕНА ВАЛИДАЦИЯ ЗАГОЛОВКА
 function validateHeadline(llmHead: string, fallbackHead: string): string {
     let h = (llmHead || "").trim();
     h = h.replace(/\.+$/, "").replace(/…$/, "");
@@ -838,6 +840,7 @@ ${cleanDesc}
 12. ЗАПРЕЩЕНЫ фразы «в одном из», «в одном из подъездов», «в одном из городов». Если не знаешь город — пиши «В России» или «В мире».
 13. ЗАПРЕЩЕНО слово «оккупанты». Используй «российские военные», «силы РФ», «военнослужащие».
 14. Если это пожар/ЧП/взрыв — ОБЯЗАТЕЛЬНО укажи город (например: «В Москве...», «В Екатеринбурге...»). Если города нет — верни пустой headline и пустой body.
+15. Если исходный текст на английском — переведи на русский, сохраняя факты, имена и цифры.
 
 Верни ТОЛЬКО корректный JSON без Markdown и пояснений:
 {"is_absurd":false,"is_fake":false,"headline":"...","body":"📍 ...","importance":6,"is_ad":false,"hashtag":"#Мир","disclaimer":""}`;
@@ -974,7 +977,11 @@ ${cleanDesc}
                 return { headline: "", body: "", importance: 0, is_ad: false, hashtag: "", is_fake: false, disclaimer: "" };
             }
 
-            const isEnglish = (bodyStr.match(/[a-zA-Z]/g) || []).length > (bodyStr.match(/[а-яА-Я]/g) || []).length;
+            // v9.7: СМЯГЧЕНА ПРОВЕРКА АНГЛИЙСКОГО — режем только если >60% латиницы И НЕТ кириллицы
+            const latinCount = (bodyStr.match(/[a-zA-Z]/g) || []).length;
+            const cyrillicCount = (bodyStr.match(/[а-яА-Я]/g) || []).length;
+            const totalLetters = latinCount + cyrillicCount;
+            const isEnglish = totalLetters > 0 && latinCount / totalLetters > 0.6 && cyrillicCount === 0;
             if (isEnglish) bodyStr = "";
 
             if (!bodyStr || bodyStr.trim().length < 12) {
@@ -1110,7 +1117,7 @@ function getCycleKey(item: any): string {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v9.5: Запуск (Soft Filters) ===");
+    console.log("=== ФАКТОР v9.7: Запуск (New TG + Soft English) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1217,7 +1224,6 @@ async function run(): Promise<boolean> {
                 console.log("🔥 ЭПИЧЕСКАЯ НОВОСТЬ (Важность 10). Игнорируем задержки!");
             }
 
-            // v9.5: РАЗРЕШЕНЫ ПОСТЫ БЕЗ МЕДИА ПРИ ВАЖНОСТИ >= 4
             if (mediaPacket.length === 0 && finalImportance < 4) {
                 console.log(`❌ Пропуск: нет медиа, важность ${finalImportance} < 4.`);
                 skippedNoMedia++;
