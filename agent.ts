@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v9.4 - CLEAN SOURCES + NO CREDITS)
+// MAX NEWS AGENT — «ФАКТОР» (v9.5 - SOFT FILTERS)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -52,7 +52,6 @@ const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная ново�
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
-// v9.4: ТОЛЬКО ОФИЦИАЛЬНЫЕ ГОССТРУКТУРЫ
 const TG_LIVE_CHANNELS = [
     "government_rus", "news_kremlin", "kremlinpress",
     "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press",
@@ -64,7 +63,6 @@ const TG_LIVE_CHANNELS = [
     "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo"
 ];
 
-// v9.4: ЧИСТЫЕ RSS (без ТАСС/РИА/РБК/Интерфакс/Известия/RT/Вести/НТВ/Первый/Life/КП/РЕН/БФМ/URA/Правда/360tv/News.ru)
 const NEWS_FEEDS = [
     { name: "Российская газета", url: "https://rg.ru/xml/index.xml" },
     { name: "АиФ", url: "https://aif.ru/rss/news.php" },
@@ -554,6 +552,7 @@ async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array 
     return null;
 }
 
+// v9.5: СМЯГЧЕНА ВАЛИДАЦИЯ ЗАГОЛОВКА
 function validateHeadline(llmHead: string, fallbackHead: string): string {
     let h = (llmHead || "").trim();
     h = h.replace(/\.+$/, "").replace(/…$/, "");
@@ -561,8 +560,8 @@ function validateHeadline(llmHead: string, fallbackHead: string): string {
         return "";
     }
     const words = h.split(/\s+/).filter(w => w.length > 2);
-    if (words.length < 3 || words.length > 12) return "";
-    const vaguePhrases = ["работа сделана", "дело тонкое", "к ответу", "на частоте", "всем известно", "без комментариев", "шокирующая", "свершилось", "новые данные", "по ситуации"];
+    if (words.length < 2 || words.length > 14) return "";
+    const vaguePhrases = ["работа сделана", "дело тонкое", "к ответу", "на частоте", "всем известно", "без комментариев", "шокирующая", "свершилось"];
     if (vaguePhrases.some(p => h.toLowerCase().includes(p))) return "";
     if (!/[a-zA-Zа-яА-Я0-9]/.test(h)) return "";
     return h.charAt(0).toUpperCase() + h.slice(1);
@@ -831,7 +830,7 @@ ${cleanDesc}
 4. body — новостная публикация. ОБЯЗАТЕЛЬНО отвечай на вопросы: Кто? Что? Где? Когда? (например: «В Москве на Ленинградском шоссе...», «В ночь на 14 декабря жители Земли смогут увидеть...»). Если в исходнике нет места или времени, используй общие формулировки («в мире», «на планете»). Если событие неясно из текста, но есть на видео (огонь, дым), напиши «Появилось видео с места событий в [Страна/Город]». Не пиши просто «120 метеоров», пиши «Жители Земли смогут увидеть до 120 метеоров в час в ночь на 14 декабря».
 5. Каждый абзац начинай с одного уместного маркера: 📍, 📊, 💰, ⚡️, 🛡, 💊 или 🌍. Короткой новости достаточно одного маркера. Один абзац — один новый факт.
 6. importance — от 1 до 10. (9-10 — теракты, войны, ЧП; 7-8 — важная политика/экономика/бизнес; 5-6 — технологии, наука, общество; 3-4 — локальные события).
-7. is_ad — true, если это реклама.
+7. is_ad — true ТОЛЬКО при явной рекламе товаров/услуг или призыве покупать/переходить. Упоминание ссылки или гуманитарной операции рекламой НЕ считается.
 8. hashtag — один тег: #Политика, #Экономика, #Мир, #Происшествия, #Технологии, #Наука, #Общество, #Россия.
 9. disclaimer — оставь пустым. Юридическую маркировку добавит код.
 10. Не пиши «По данным канала [Название]». Используй нейтральные формулировки: «Стало известно», «Сообщается».
@@ -1111,7 +1110,7 @@ function getCycleKey(item: any): string {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v9.4: Запуск (Clean Sources + No Credits) ===");
+    console.log("=== ФАКТОР v9.5: Запуск (Soft Filters) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1218,8 +1217,9 @@ async function run(): Promise<boolean> {
                 console.log("🔥 ЭПИЧЕСКАЯ НОВОСТЬ (Важность 10). Игнорируем задержки!");
             }
 
-            if (mediaPacket.length === 0 && finalImportance < 6) {
-                console.log(`❌ Пропуск: нет медиа, важность ${finalImportance} < 6.`);
+            // v9.5: РАЗРЕШЕНЫ ПОСТЫ БЕЗ МЕДИА ПРИ ВАЖНОСТИ >= 4
+            if (mediaPacket.length === 0 && finalImportance < 4) {
+                console.log(`❌ Пропуск: нет медиа, важность ${finalImportance} < 4.`);
                 skippedNoMedia++;
                 continue;
             }
@@ -1279,8 +1279,6 @@ async function run(): Promise<boolean> {
 
             let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
             postHtml += `⚡️ <b>ФАКТОР</b> | ${post.hashtag}`;
-            
-            // v9.4: БЛОК MEDIA CREDITS УДАЛЕН ПОЛНОСТЬЮ
             
             if (post.disclaimer) {
                 if (post.is_fake) {
