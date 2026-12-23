@@ -6,7 +6,7 @@
         "cityframe",
         "last_post_time"
       ],
-      "value": 1798038287643,
+      "value": 1798038831926,
       "expiresAt": null
     },
     "[\"cityframe\",\"pub\",\"7ff5cf2959805c7d0d96de76ef75904828e9e79761c58c61f41071b5281bc584\"]": {
@@ -203,7 +203,7 @@
         "cityframe",
         "post_counter"
       ],
-      "value": 5,
+      "value": 6,
       "expiresAt": null
     },
     "[\"cityframe\",\"pub\",\"9dedc104e9772403e8b01781b90681f5549381757db82edc21f2ee9566b5a117\"]": {
@@ -304,6 +304,24 @@
       ],
       "value": true,
       "expiresAt": 1798124687645
+    },
+    "[\"cityframe\",\"pub\",\"0d63e9877013c507635be61ed07f4d3afdad032ebbea43ae476cace68b24ed46\"]": {
+      "key": [
+        "cityframe",
+        "pub",
+        "0d63e9877013c507635be61ed07f4d3afdad032ebbea43ae476cace68b24ed46"
+      ],
+      "value": true,
+      "expiresAt": 1798125231928
+    },
+    "[\"cityframe\",\"content\",\"d320992f9656ef1da629f30314dceb737edb6eb816c6180fe4af59ebba7a6404\"]": {
+      "key": [
+        "cityframe",
+        "content",
+        "d320992f9656ef1da629f30314dceb737edb6eb816c6180fe4af59ebba7a6404"
+      ],
+      "value": true,
+      "expiresAt": 1798125231928
     }
   }
 }
