@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v10.4 - HYBRID: NEWS + HISTORY)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v10.5 - MOSCOW ONLY)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -44,7 +44,12 @@ const CURRENT_YEAR = NOW.getFullYear();
 
 const USER_AGENT = "CityFrameBot/1.0 (https://github.com/mrboobium-afk/max-news-agent; admin@example.com)";
 
-// v10.4: НОВОСТНЫЕ RSS (чистые, без медиа)
+// v10.5: ФИЛЬТР «ТОЛЬКО МОСКВА»
+const MOSCOW_REGEX = /(?:москв|подмосковь|зеленоград|тинао|новая москва|московск(?:ий|ая|ое|ие)|столиц(?:а|ы|е)|мкад|садовое\s+кольцо|ттк|арбат|замоскворечь|хамовник|пресн|таганк|сокольник|измайлов|кунцев|строгин|митин|люблин|перов|бабушкин|медведков|ясенев|черемушк|бирюлев|новогиреев|солнцев|крылатск|раменк|марьин|капотн|печатник|текстильщик|южнопортов|нижегородск|лефортов|басман|красносельск|мещанск|тversk|тверск|дорогомилов|филевск|хорошев|войковск|головинск|дегунин|останкин|ростовкин|бутырск|алтуфьев|лианозов|бибирев|северн(?:ое|ый)\s+(?:медведков|измайлов|тушино|бутово|чертаново)|южн(?:ое|ый)\s+(?:тушино|бутово|медведков|чертаново)|центральн(?:ый|ого)\s+округ|зао|зао|юзао|сзао|свао|ювао|вао|сао|сao)/i;
+
+// v10.5: ГОРОДСКИЕ ТЕМЫ (для мягкого фильтра)
+const CITY_TOPIC_REGEX = /(?:метро|метрополитен|мцд|мцк|транспорт|автобус|трамвай|троллейбус|электричк|дорог|пробк|парковк|благоустройств|ремонт|строительств|жкх|коммунальн|отоплен|водоснабж|парк|сквер|набережн|мост|вокзал|аэропорт|архитектур|памятник|музей|выставк|театр|фестиваль|концерт|праздник|ярмарк|погод|снег|гололед|мороз|жара|ливен|ураган|гроза|пожар|чп|происшеств)/i;
+
 const NEWS_FEEDS = [
     { name: "Российская газета", url: "https://rg.ru/xml/index.xml" },
     { name: "Коммерсантъ", url: "https://www.kommersant.ru/RSS/main.xml" },
@@ -54,17 +59,9 @@ const NEWS_FEEDS = [
     { name: "N+1", url: "https://nplus1.ru/rss" },
     { name: "TechInsider", url: "https://techinsider.ru/rss/" },
     { name: "Лайфхакер", url: "https://lifehacker.ru/feed/" },
-    { name: "Мотор", url: "https://motor.ru/rss/news" },
-    { name: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml" },
-    { name: "BBC Business", url: "https://feeds.bbci.co.uk/news/business/rss.xml" },
-    { name: "BBC Tech", url: "https://feeds.bbci.co.uk/news/technology/rss.xml" },
-    { name: "Deutsche Welle", url: "https://rss.dw.com/rdf/rss-en-all" },
-    { name: "Euronews", url: "https://www.euronews.com/rss" },
-    { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml" },
-    { name: "France 24", url: "https://www.france24.com/en/rss" }
+    { name: "Мотор", url: "https://motor.ru/rss/news" }
 ];
 
-// v10.4: ВИКИСКЛАД ДЛЯ ИСТОРИЧЕСКИХ ВКЛАДОК
 const COMMONS_API = "https://commons.wikimedia.org/w/api.php";
 const COMMONS_CATEGORIES = [
     "Parks in Moscow",
@@ -122,18 +119,6 @@ class FileKV {
         };
         try { await Deno.writeTextFile(this.file, JSON.stringify(d, null, 2) + "\n"); }
         catch (e) { console.error("Ошибка записи state:", e); }
-    }
-
-    async getAllTopics() {
-        const d = await this.load();
-        const now = Date.now();
-        const res: any[] = [];
-        for (const [k, v] of Object.entries<any>(d.entries)) {
-            if (k.startsWith('["cityframe","topic",') && v?.value) {
-                if (!v.expiresAt || v.expiresAt > now) res.push(v.value);
-            }
-        }
-        return res;
     }
 
     async cleanup(): Promise<{ kept: number }> {
@@ -219,7 +204,17 @@ async function getTextHash(text: string): Promise<string> {
     return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-// v10.4: НОВОСТИ ИЗ RSS (БЕЗ МЕДИА)
+// v10.5: ФИЛЬТР НОВОСТЕЙ — ТОЛЬКО МОСКВА
+function isMoscowNews(title: string, desc: string): boolean {
+    const text = `${title || ""} ${desc || ""}`;
+    if (MOSCOW_REGEX.test(text)) return true;
+    if (MOSCOW_REGEX.test(text) === false && CITY_TOPIC_REGEX.test(text) === true) {
+        // если тема городская, но Москва не упомянута — не берём (строго только Москва)
+        return false;
+    }
+    return false;
+}
+
 async function fetchRssNews(): Promise<any[]> {
     const items: any[] = [];
     const now = Date.now();
@@ -245,6 +240,9 @@ async function fetchRssNews(): Promise<any[]> {
                 if (BORING_TOPICS.some(r => r.test(`${title} ${desc}`))) continue;
                 if (!title || desc.length < 30) continue;
 
+                // v10.5: ТОЛЬКО МОСКВА
+                if (!isMoscowNews(title, desc)) continue;
+
                 const postKey = `news_${feed.name}_${simpleHash(title + link)}`;
                 items.push({
                     title: title.slice(0, 100),
@@ -261,7 +259,6 @@ async function fetchRssNews(): Promise<any[]> {
     return items;
 }
 
-// v10.4: ИСТОРИЧЕСКИЕ ВКЛАДКИ ИЗ ВИКИСКЛАДА
 async function fetchWikipediaSummary(query: string): Promise<string> {
     if (!query || query.length < 3) return "";
     try {
@@ -350,22 +347,12 @@ async function downloadBuffer(url: string): Promise<Uint8Array | null> {
     if (!url) return null;
     let referer = "https://commons.wikimedia.org/";
     try { referer = new URL(url).origin; } catch(e) {}
-
     const urlsToTry = [url, `https://wsrv.nl/?url=${encodeURIComponent(url)}`, `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`];
-
     for (const candidateUrl of urlsToTry) {
         try {
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), DOWNLOAD_TIMEOUT_MS);
-            const response = await fetch(candidateUrl, {
-                method: "GET",
-                headers: {
-                    "User-Agent": USER_AGENT,
-                    "Referer": referer,
-                    "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
-                },
-                signal: controller.signal,
-            });
+            const response = await fetch(candidateUrl, { method: "GET", headers: { "User-Agent": USER_AGENT, "Referer": referer, "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8" }, signal: controller.signal });
             clearTimeout(timeoutId);
             if (!response.ok) continue;
             const contentType = (response.headers.get("content-type") || "").toLowerCase();
@@ -401,10 +388,9 @@ async function resizeImageIfNeeded(bytes: Uint8Array): Promise<Uint8Array> {
     }
 }
 
-// v10.4: ФОРМАТ НОВОСТНОГО ПОСТА (КОРОТКО, БЕЗ МЕДИА)
 async function formatNewsPost(title: string, desc: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
     try {
-        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы и городов. Пиши как друг, который рассказывает новость: коротко, живо, без канцелярита.
+        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как друг, который рассказывает новость: коротко, живо, без канцелярита. ВАЖНО: пиши ТОЛЬКО о Москве и городской жизни. Если новость не про Москву — не пиши.
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}.
 
@@ -414,11 +400,11 @@ ${desc}
 
 ПРАВИЛА:
 1. headline — до 7 слов. Можно один эмодзи в начале. Без канцелярита.
-2. body — МАКСИМУМ 2 коротких абзаца, всего до 55 слов. Первый абзац начинай с одного уместного эмодзи (📍, 🏙️, 🚇, 🏛️, ⚡️, 🚨, 🌍). Второй — короткий факт или деталь.
+2. body — МАКСИМУМ 2 коротких абзаца, всего до 55 слов. Первый абзац начинай с одного уместного эмодзи (📍, 🏙️, 🚇, 🏛️, ⚡️, 🚨). Второй — короткий факт или деталь.
 3. НИКАКИХ фраз: «свидетельствует о», «важны для истории», «стоит отметить», «таким образом», «в современном мире».
 4. Один факт — одна мысль. Если деталей мало — просто опиши суть.
 5. importance — от 1 до 10. Городские новости — 4-6. Крупные — 7-8.
-6. hashtag — один тег: #Москва, #Транспорт, #Город, #Культура, #Общество, #Происшествия, #Мир, #Технологии.
+6. hashtag — один тег: #Москва, #Транспорт, #Город, #Культура, #Происшествия, #Общество.
 
 Верни ТОЛЬКО JSON:
 {"headline":"...","body":"📍 ...","importance":5,"hashtag":"#Москва"}`;
@@ -431,7 +417,6 @@ ${desc}
         ];
 
         let llmResult: any = null;
-
         for (const provider of aiProviders) {
             if (!provider.key || provider.key === "") continue;
             for (let attempt = 1; attempt <= 2; attempt++) {
@@ -474,7 +459,6 @@ ${desc}
     }
 }
 
-// v10.4: ФОРМАТ ИСТОРИЧЕСКОГО ПОСТА (КОРОТКО, С ФОТО)
 async function formatHistoryPost(title: string, desc: string, wikiSummary: string, category: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
     try {
         const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как друг, который рассказывает о месте: коротко, живо, без канцелярита и без общих рассуждений.
@@ -506,7 +490,6 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
         ];
 
         let llmResult: any = null;
-
         for (const provider of aiProviders) {
             if (!provider.key || provider.key === "") continue;
             for (let attempt = 1; attempt <= 2; attempt++) {
@@ -613,7 +596,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ГОРОД В КАДРЕ v10.4: Запуск (Hybrid: News + History) ===");
+    console.log("=== ГОРОД В КАДРЕ v10.5: Запуск (Moscow Only) ===");
 
     const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -626,9 +609,8 @@ async function run(): Promise<boolean> {
 
     try { const stat = await kv.cleanup(); console.log(`Очистка state: оставлено ${stat.kept}`); } catch (e) { }
 
-    // v10.4: ОПРЕДЕЛЯЕМ, ЧТО ПУБЛИКОВАТЬ — НОВОСТЬ ИЛИ ИСТОРИЮ
     const postCounter: number = (await kv.get(["cityframe", "post_counter"])).value || 0;
-    const nextIsHistory = postCounter > 0 && postCounter % 3 === 0; // каждая 3-я — история
+    const nextIsHistory = postCounter > 0 && postCounter % 3 === 0;
 
     let candidates: any[] = [];
     let isHistoryPost = false;
@@ -638,7 +620,7 @@ async function run(): Promise<boolean> {
         candidates = await fetchWikimediaItems();
         isHistoryPost = true;
     } else {
-        console.log("📰 Режим: НОВОСТЬ (RSS)");
+        console.log("📰 Режим: НОВОСТЬ (RSS, только Москва)");
         candidates = await fetchRssNews();
         isHistoryPost = false;
     }
