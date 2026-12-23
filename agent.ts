@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v11.9 - GEOPOLITICS FILTER + MSKINT STYLE)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v12.2 - FULL MSKINT MODE)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -16,11 +16,10 @@ const CHEAPDEV_API_URL = "https://cheapdev.ru/v1/chat/completions";
 const MAX_RUNTIME_MS = 3.75 * 60 * 60 * 1000;
 const LOOP_SLEEP_MIN_MS = 3 * 60 * 1000;
 const LOOP_SLEEP_MAX_MS = 5 * 60 * 1000;
-const POST_COOLDOWN_MS = 15 * 60 * 1000;
 
 const MAX_POST_AGE_MS = 24 * 60 * 60 * 1000;
 const MEDIA_PACKET_MAX = 10;
-const MIN_IMPORTANCE = 3;
+const MIN_IMPORTANCE = 2;
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
 
 const STATE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
@@ -44,7 +43,7 @@ const CURRENT_YEAR = NOW.getFullYear();
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
-const NO_MEDIA_CHANNELS = new Set<string>([
+const NO_VIDEO_CHANNELS = new Set<string>([
     "360.ru", "m24", "mskagency", "vm.ru", "Вечерняя Москва"
 ]);
 
@@ -72,7 +71,7 @@ const NEWS_FEEDS = [
 
 const MOSCOW_REGEX = /(?:москв|подмосковь|зеленоград|тинао|новая москва|московск(?:ий|ая|ое|ие)|столиц(?:а|ы|е)|мкад|садовое\s+кольцо|ттк|арбат|замоскворечь|хамовник|пресн|таганк|сокольник|измайлов|кунцев|строгин|митин|люблин|перов|бабушкин|медведков|ясенев|черемушк|бирюлев|новогиреев|солнцев|крылатск|раменк|марьин|капотн|печатник|текстильщик|южнопортов|нижегородск|лефортов|басман|красносельск|мещанск|тверск|дорогомилов|филевск|хорошев|войковск|головинск|дегунин|останкин|ростовкин|бутырск|алтуфьев|лианозов|бибирев|северное\s+измайлово|северное\s+тушино|северное\s+медведково|южное\s+тушино|южное\s+бутово|южное\s+медведково|южное\s+чертаново|центральный\s+округ|зао|юзао|сзао|свао|ювао|вао|сао|собянин|реноваци|мцд|мцк|мосметро|мосводоканал|мосгаз|мосэнерго|мосгортранс|московский\s+транспорт|московские\s+школы|московские\s+больницы|московские\s+поликлиники|московские\s+парки|московские\s+улицы|московские\s+дворы|московские\s+тарифы|московские\s+дороги|московские\s+пробки|московская\s+погода|московский\s+регион|московская\s+область)/i;
 
-const MOSCOW_ANCHOR_REGEX = /(?:в\s+москв|москв|кремл|собянин|мкад|метро|москвич|красная\s+площадь|москва-река|лефортов|внуково|шереметьево|домодедово|останкин|лужник|зарядь|горького\s+парк|сокольник|измайлов|вднх|туапсе|центр\s+москвы)/i;
+const MOSCOW_ANCHOR_REGEX = /(?:в\s+москв|москв|кремл|собянин|мкад|метро|москвич|красная\s+площадь|москва-река|лефортов|внуково|шереметьево|домодедово|останкин|лужник|зарядь|горького\s+парк|сокольник|измайлов|вднх|центр\s+москвы)/i;
 
 const GEOPOLITICS_REGEX = /(?:нато|нato|рютте|украин|киев|путин|сво\b|спецоперац|запад\b|евросоюз|европейск|сша|вашингтон|белый\s+дом|трамп|байден|зеленск|переговор|санкци|геополитик|госдеп|минобороны\s+сша|британ|лондон|берлин|париж|макрон|шольц|таск|форбс|уиткофф|кушнер|дмитриев|лова\s+трап|лова\s+путин|кредит\s+киев)/i;
 
@@ -98,14 +97,28 @@ const BORING_TOPICS = [
     /(?:связь\s+и\s+отчеты|телеграм[- ]?канале|канале\s+в\s+макс|переходите\s+в|подписывайтесь\s+на\s+канал|t\.me)/i
 ];
 
-const ENGAGEMENT_QUESTIONS = [
-    "А вы это видели?",
-    "Как вам?",
-    "Что думаете?",
-    "Бывали там?",
-    "Знаете это место?",
-    "Стоит внимания?"
-];
+function getMskHour(): number {
+    const now = new Date();
+    return (now.getUTCHours() + 3) % 24;
+}
+
+function getMskDay(): number {
+    const now = new Date();
+    return new Date(now.getTime() + 3 * 60 * 60 * 1000).getUTCDay();
+}
+
+function getCooldownMs(): number {
+    const h = getMskHour();
+    const d = getMskDay();
+    const isWeekend = d === 0 || d === 6;
+    if (h >= 0 && h < 7) return Infinity;
+    let base = 5 * 60 * 1000;
+    if (h >= 7 && h < 10) base = 10 * 60 * 1000;
+    else if (h >= 10 && h < 19) base = 5 * 60 * 1000;
+    else if (h >= 19 && h < 23) base = 2 * 60 * 1000;
+    else base = 15 * 60 * 1000;
+    return isWeekend ? base * 2 : base;
+}
 
 class FileKV {
     private file = ".cityframe-state.json";
@@ -453,13 +466,19 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                 const sourcePage = `https://t.me/${postKey}`;
                 let images: string[] = [];
                 let videos: string[] = [];
-                if (!NO_MEDIA_CHANNELS.has(ch)) {
+                if (!NO_VIDEO_CHANNELS.has(ch)) {
                     images = [
                         ...post.matchAll(/<a[^>]+class="tgme_widget_message_photo_wrap[^"]*"[^>]+style="[^"]*background-image:url\('([^']+)'\)/gi),
                         ...post.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)
                     ].map(m => m[1]).filter(u => !isTrashUrl(u) && !u.includes("avatar") && !u.includes("userpic"));
                     const postDirectVideos = [...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"']+\.mp4[^\s"']*/gi)].map(m => m[0]);
                     videos.push(...postDirectVideos);
+                } else {
+                    images = [
+                        ...post.matchAll(/<a[^>]+class="tgme_widget_message_photo_wrap[^"]*"[^>]+style="[^"]*background-image:url\('([^']+)'\)/gi),
+                        ...post.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)
+                    ].map(m => m[1]).filter(u => !isTrashUrl(u) && !u.includes("avatar") && !u.includes("userpic"));
+                    videos = [];
                 }
                 videos = [...new Set(videos)];
                 const mediaUrls: any[] = [];
@@ -503,7 +522,6 @@ async function fetchRssFeeds(): Promise<any[]> {
                 const isMoscowFeed = ["mos.ru", "m24", "mskagency", "Вечерняя Москва", "360.ru"].includes(feed.name);
                 const fullText = `${title} ${desc}`;
 
-                // v11.9: ГЕОПОЛИТИКА ТОЛЬКО С МОСКВОЙ
                 const hasGeo = GEOPOLITICS_REGEX.test(fullText);
                 const hasMoscowAnchor = MOSCOW_ANCHOR_REGEX.test(fullText);
                 if (hasGeo && !hasMoscowAnchor) continue;
@@ -512,10 +530,7 @@ async function fetchRssFeeds(): Promise<any[]> {
 
                 const postKey = `${feed.name.toLowerCase()}_${simpleHash(title + link)}`;
 
-                if (NO_MEDIA_CHANNELS.has(feed.name)) {
-                    items.push({ title: title.slice(0, 100), desc, mediaUrl: null, mediaType: "none", sourceName: feed.name, sourceType: "rss", postKey, postDate: pubDate });
-                    continue;
-                }
+                const skipVideo = NO_VIDEO_CHANNELS.has(feed.name);
 
                 const enclosureAttrs = raw.match(/<enclosure\b([^>]*)\/?\s*>/i)?.[1] || "";
                 const enclosureUrl = enclosureAttrs.match(/url=["']([^"']+)["']/i)?.[1] || "";
@@ -527,10 +542,10 @@ async function fetchRssFeeds(): Promise<any[]> {
                 })).filter(x => x.url && !isTrashUrl(x.url));
                 const mediaImages = parsedMediaContents
                     .filter(x => x.type.startsWith("image/") || /\.(jpe?g|png|webp|gif)(?:[?#]|$)/i.test(x.url)).map(x => x.url);
-                const mediaVideos = parsedMediaContents
+                const mediaVideos = skipVideo ? [] : parsedMediaContents
                     .filter(x => x.type.startsWith("video/") || /\.(mp4|m3u8|mov)(?:[?#]|$)/i.test(x.url)).map(x => x.url);
                 const enclosureImg = enclosureType.startsWith("image/") ? enclosureUrl : null;
-                const enclosureVideo = enclosureType.startsWith("video/") ? enclosureUrl : null;
+                const enclosureVideo = (!skipVideo && enclosureType.startsWith("video/")) ? enclosureUrl : null;
                 const mediaThumbnail = raw.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i)?.[1];
                 let uniqueImages = [...new Set([enclosureImg, ...mediaImages, mediaThumbnail].filter(Boolean).filter(u => !isTrashUrl(u)))];
                 let uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos].filter(Boolean).filter(u => !isTrashUrl(u)))];
@@ -570,7 +585,9 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
 
 async function formatCityPost(title: string, desc: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
     try {
-        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как друг, который рассказывает новость: коротко, живо, с эмоцией, без канцелярита. ВАЖНО: пиши ТОЛЬКО о Москве. Если новость не про Москву — верни пустой headline и пустой body.
+        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как @mskint: коротко, по факту, с лёгкой эмоцией, но без канцелярита. ВАЖНО: пиши ТОЛЬКО о Москве. Если новость не про Москву — верни пустой headline и пустой body.
+
+ТЕМАТИКА (как у @mskint): городская инфраструктура, транспорт (МЦД, метро, ВСМ), ЖКХ, погода (мороз, снегопад, гололёд), ЧП и происшествия, культура, лайфстайл, курьёзы, исследования, федеральные законы, если касаются москвичей, геополитика — только с московской привязкой.
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}.
 
@@ -579,12 +596,13 @@ ${title}
 ${desc}
 
 ПРАВИЛА:
-1. headline — до 7 слов. Можно один эмодзи в начале (❗️, 😢, 🥄, 🤯, 🚂, ⚡️, 📍). Без канцелярита.
-2. body — МАКСИМУМ 2 коротких абзаца, всего до 35 слов. Первый абзац начинай с одного уместного эмодзи. Второй — короткий факт или деталь.
+1. headline — до 7 слов. Можно один эмодзи в начале (❗️, 😢, 🥄, 🤯, 🚂, ⚡️, 📍, 🏙️, 🚇, 🌳, 🌉, 🏛️, 🎭, 📸).
+2. body — МАКСИМУМ 2 коротких абзаца, всего до 30 слов. Первый абзац начинай с одного уместного эмодзи из того же набора.
 3. НИКАКИХ фраз: «не про Москву», «пропускаем», «не по теме», «свидетельствует о», «важны для истории», «стоит отметить», «таким образом».
 4. Один факт — одна мысль. Если деталей мало — просто опиши суть.
 5. importance — от 1 до 10. Городские новости — 4-6. Крупные — 7-8. ЧП — 8-9.
 6. hashtag — один тег: #Москва, #Транспорт, #Город, #Культура, #Происшествия, #Общество.
+7. В КОНЦЕ НЕ ДОБАВЛЯЙ ВОПРОСОВ И ПРИЗЫВОВ — только факт.
 
 Верни ТОЛЬКО JSON:
 {"headline":"...","body":"📍 ...","importance":5,"hashtag":"#Москва"}`;
@@ -624,7 +642,7 @@ ${desc}
 
         if (llmResult) {
             let bodyStr = String(llmResult.body || "");
-            bodyStr = truncateBySentence(bodyStr, 35);
+            bodyStr = truncateBySentence(bodyStr, 30);
             let headlineStr = truncateByWord(String(llmResult.headline || title.slice(0, 60)), 120);
             headlineStr = fixTruncated(headlineStr, title);
             bodyStr = fixTruncated(bodyStr, desc);
@@ -704,13 +722,22 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ГОРОД В КАДРЕ v11.9: Запуск (Geopolitics Filter + Mskint Style) ===");
+    const mskHour = getMskHour();
+    const mskDay = getMskDay();
 
+    if (mskHour >= 0 && mskHour < 7) {
+        console.log(`🌙 Ночь (МСК ${mskHour}:00) — посты не выходят.`);
+        return false;
+    }
+
+    console.log(`=== ГОРОД В КАДРЕ v12.2: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
+
+    const cooldownMs = getCooldownMs();
     const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
-    const isCooldownActive = timeSinceLastPost < POST_COOLDOWN_MS;
+    const isCooldownActive = timeSinceLastPost < cooldownMs;
     if (isCooldownActive) {
-        const waitMin = Math.round((POST_COOLDOWN_MS - timeSinceLastPost) / 60000);
+        const waitMin = Math.round((cooldownMs - timeSinceLastPost) / 60000);
         console.log(`⏳ Замок активен. Ждем ${waitMin} мин.`);
     }
 
@@ -755,7 +782,6 @@ async function run(): Promise<boolean> {
     const recentDescs: string[] = (await kv.get(["cityframe", "recent_descs"])).value || [];
     const recentTitles: string[] = (await kv.get(["cityframe", "recent_titles"])).value || [];
     const processedInThisCycle = new Set<string>();
-    const lastQuestionIdx: number = (await kv.get(["cityframe", "last_question_idx"])).value || 0;
 
     for (const item of topCandidates) {
         try {
@@ -766,7 +792,6 @@ async function run(): Promise<boolean> {
             if (isGibberish(item.title) || isGibberish(item.desc)) { skippedDup++; continue; }
             if (BORING_TOPICS.some(r => r.test(`${item.title} ${item.desc}`))) { skippedDup++; continue; }
 
-            // v11.9: ГЕОПОЛИТИКА БЕЗ МОСКВЫ — ПРОПУСК
             const fullText = `${item.title} ${item.desc}`;
             if (GEOPOLITICS_REGEX.test(fullText) && !MOSCOW_ANCHOR_REGEX.test(fullText)) {
                 console.log(`⏭️ Пропуск: геополитика без Москвы.`);
@@ -807,14 +832,7 @@ async function run(): Promise<boolean> {
             const textHash = await getTextHash(post.body);
             if ((await kv.get(["cityframe", "texthash", textHash])).value) { skippedDup++; continue; }
 
-            let bodyFinal = post.body;
-            if (!isChp && post.importance <= 6 && Math.random() < 0.2) {
-                const q = ENGAGEMENT_QUESTIONS[(lastQuestionIdx + 1) % ENGAGEMENT_QUESTIONS.length];
-                bodyFinal += `\n\n${q}`;
-                await kv.set(["cityframe", "last_question_idx"], lastQuestionIdx + 1);
-            }
-
-            const combinedText = (post.headline + " " + bodyFinal).toLowerCase();
+            const combinedText = (post.headline + " " + post.body).toLowerCase();
             let finalDisclaimer = "";
 
             if (BANNED_ORGS_REGEX.test(combinedText)) {
@@ -841,7 +859,7 @@ async function run(): Promise<boolean> {
                 if (post.importance < 7) { console.log(`❌ Медиа не скачалось, важность < 7.`); skippedNoMedia++; continue; }
             }
 
-            let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${bodyFinal}\n\n`;
+            let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
             postHtml += `🏙 <b>ГОРОД В КАДРЕ</b> | ${post.hashtag}`;
             if (finalDisclaimer) postHtml += `\n\n${escapeHtml(finalDisclaimer)}`;
 
@@ -875,7 +893,7 @@ while (Date.now() - startTime < MAX_RUNTIME_MS) {
     let posted = false;
     try { posted = await run(); } catch (globalError) { console.error("🚨 ГЛОБАЛЬНАЯ ОШИБКА:", globalError); }
     if (posted) {
-        console.log(`\n😴 Ждем 15 минут...`);
+        console.log(`\n😴 Ждем 2 минуты...`);
         await new Promise(r => setTimeout(r, LOOP_SLEEP_MIN_MS));
     } else {
         const sleepMs = LOOP_SLEEP_MIN_MS + Math.random() * (LOOP_SLEEP_MAX_MS - LOOP_SLEEP_MIN_MS);
