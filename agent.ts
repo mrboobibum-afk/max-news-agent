@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v10.9 - SOFT FILTER + WAIT COOLDOWN)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v11.0 - CLEAN TRUNCATE + HISTORY MARK)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -16,12 +16,10 @@ const CHEAPDEV_API_URL = "https://cheapdev.ru/v1/chat/completions";
 const MAX_RUNTIME_MS = 3.75 * 60 * 60 * 1000;
 const LOOP_SLEEP_MIN_MS = 3 * 60 * 1000;
 const LOOP_SLEEP_MAX_MS = 5 * 60 * 1000;
-// v10.9: кулдаун снижен до 3 минут
 const POST_COOLDOWN_MS = 3 * 60 * 1000;
 
 const MAX_POST_AGE_MS = 24 * 60 * 60 * 1000;
 const MEDIA_PACKET_MAX = 10;
-// v10.9: важность снижена до 3
 const MIN_IMPORTANCE = 3;
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
 
@@ -205,7 +203,6 @@ async function getTextHash(text: string): Promise<string> {
     return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-// v10.9: ОСЛАБЛЕННЫЙ ФИЛЬТР — ПУСКАЕМ ГОРОДСКИЕ ТЕМЫ И ЧП ДАЖЕ БЕЗ «МОСКВА»
 function isMoscowNews(title: string, desc: string): boolean {
     const text = `${title || ""} ${desc || ""}`;
     if (MOSCOW_REGEX.test(text)) return true;
@@ -531,6 +528,16 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     return packet;
 }
 
+// v11.0: ОБРЕЗКА ПО ГРАНИЦЕ ПРЕДЛОЖЕНИЯ
+function truncateBySentence(text: string, maxWords: number): string {
+    const words = text.split(/\s+/);
+    if (words.length <= maxWords) return text;
+    const sliced = words.slice(0, maxWords).join(" ");
+    const lastPunct = Math.max(sliced.lastIndexOf("."), sliced.lastIndexOf("!"), sliced.lastIndexOf("?"));
+    if (lastPunct > 20) return sliced.slice(0, lastPunct + 1).trim();
+    return sliced.trim() + "…";
+}
+
 async function formatNewsPost(title: string, desc: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
     try {
         const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как друг, который рассказывает новость: коротко, живо, без канцелярита. ВАЖНО: пиши ТОЛЬКО о Москве и городской жизни. Если новость не про Москву — не пиши.
@@ -587,8 +594,7 @@ ${desc}
 
         if (llmResult) {
             let bodyStr = String(llmResult.body || "");
-            const words = bodyStr.split(/\s+/);
-            if (words.length > 60) bodyStr = words.slice(0, 60).join(" ") + "…";
+            bodyStr = truncateBySentence(bodyStr, 60);
             return {
                 headline: String(llmResult.headline || title.slice(0, 60)),
                 body: bodyStr || `📍 ${desc}`,
@@ -602,9 +608,10 @@ ${desc}
     }
 }
 
+// v11.0: ИСТОРИЧЕСКИЙ ПОСТ — С МЕТКОЙ 📜
 async function formatHistoryPost(title: string, desc: string, wikiSummary: string, category: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
     try {
-        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как друг, который рассказывает о месте: коротко, живо, без канцелярита и без общих рассуждений.
+        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как друг, который рассказывает о месте: коротко, живо, без канцелярита и без общих рассуждений. ЭТО ИСТОРИЧЕСКАЯ СПРАВКА, А НЕ СВЕЖАЯ НОВОСТЬ — начни с метки 📜 и укажи, что это история места.
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}.
 
@@ -616,14 +623,14 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
 
 ПРАВИЛА:
 1. headline — до 7 слов. Можно один эмодзи в начале. Без канцелярита.
-2. body — МАКСИМУМ 2 коротких абзаца, всего до 65 слов. Первый абзац начинай с одного уместного эмодзи (📍, 🏙️, 🌳, 🌉, 🚇, 🏛️, 🚉, 🎭, 📸, ⚡️). Второй абзац — короткий факт или совет.
+2. body — МАКСИМУМ 2 коротких абзаца, всего до 65 слов. Первый абзац начинай с 📜 и пиши в стиле «История места: ...». Второй абзац — короткий факт или совет.
 3. НИКАКИХ фраз: «свидетельствует о», «важны для истории», «складывается из», «стоит отметить», «таким образом», «подобные материалы», «городская инфраструктура прошлого».
 4. Один факт — одна мысль. Если фактов мало — просто опиши, что на фото, и добавь «стоит увидеть».
 5. importance — от 1 до 10. Обычные места — 4-5. Известные — 6-7.
 6. hashtag — один тег: #Парки, #Мосты, #Метро, #Архитектура, #Улицы, #Набережные, #Вокзалы, #Памятники, #Москва.
 
 Верни ТОЛЬКО JSON:
-{"headline":"...","body":"🌳 ...","importance":5,"hashtag":"#Москва"}`;
+{"headline":"...","body":"📜 ...","importance":5,"hashtag":"#Москва"}`;
 
         const aiProviders = [
             { name: "CheapDev (DeepSeek V4.1 Flash)", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
@@ -660,18 +667,18 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
 
         if (llmResult) {
             let bodyStr = String(llmResult.body || "");
-            const words = bodyStr.split(/\s+/);
-            if (words.length > 70) bodyStr = words.slice(0, 70).join(" ") + "…";
+            bodyStr = truncateBySentence(bodyStr, 70);
+            if (!bodyStr.startsWith("📜")) bodyStr = "📜 " + bodyStr;
             return {
                 headline: String(llmResult.headline || title.slice(0, 60)),
-                body: bodyStr || `📍 ${desc}`,
+                body: bodyStr || `📜 ${desc}`,
                 importance: Math.max(2, Math.min(10, Number(llmResult.importance) || 5)),
                 hashtag: String(llmResult.hashtag || "#Москва")
             };
         }
-        return { headline: title.slice(0, 60), body: `📍 ${desc}`, importance: 5, hashtag: "#Москва" };
+        return { headline: title.slice(0, 60), body: `📜 ${desc}`, importance: 5, hashtag: "#Москва" };
     } catch (e) {
-        return { headline: title.slice(0, 60), body: `📍 ${desc}`, importance: 5, hashtag: "#Москва" };
+        return { headline: title.slice(0, 60), body: `📜 ${desc}`, importance: 5, hashtag: "#Москва" };
     }
 }
 
@@ -739,7 +746,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ГОРОД В КАДРЕ v10.9: Запуск (Soft Filter + Wait Cooldown) ===");
+    console.log("=== ГОРОД В КАДРЕ v11.0: Запуск (Clean Truncate + History Mark) ===");
 
     let lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
     let timeSinceLastPost = Date.now() - lastPostTime;
@@ -827,14 +834,25 @@ async function run(): Promise<boolean> {
             const mediaPacket = isHistoryPost ? [] : getMediaPacket(item, candidates);
             const uploaded: Array<{ token: string, type: "image" | "video" }> = [];
 
-            if (isHistoryPost && item.mediaUrl) {
+            if (isHistoryPost) {
+                // v11.0: ИСТОРИЯ БЕЗ ФОТО НЕ ПУБЛИКУЕТСЯ
+                if (!item.mediaUrl) {
+                    console.log("❌ История без фото — пропускаем.");
+                    continue;
+                }
                 console.log(`  📥 Скачиваем изображение...`);
                 let mediaBytes = await downloadBuffer(item.mediaUrl);
-                if (mediaBytes) {
-                    mediaBytes = await resizeImageIfNeeded(mediaBytes);
-                    const token = await uploadToMax(mediaBytes, "image");
-                    if (token) uploaded.push({ token, type: "image" });
+                if (!mediaBytes) {
+                    console.log("❌ Фото не скачалось — пропускаем историю.");
+                    continue;
                 }
+                mediaBytes = await resizeImageIfNeeded(mediaBytes);
+                const token = await uploadToMax(mediaBytes, "image");
+                if (!token) {
+                    console.log("❌ Не удалось загрузить в MAX — пропускаем.");
+                    continue;
+                }
+                uploaded.push({ token, type: "image" });
             } else if (mediaPacket.length > 0) {
                 for (const media of mediaPacket) {
                     console.log(`  📥 Скачиваем ${media.mediaType}...`);
