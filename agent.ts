@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v11.4 - SOFT MOSCOW PRIORITY)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v11.5 - FIX getalltopics)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -114,6 +114,18 @@ class FileKV {
         };
         try { await Deno.writeTextFile(this.file, JSON.stringify(d, null, 2) + "\n"); }
         catch (e) { console.error("Ошибка записи state:", e); }
+    }
+
+    async getAllTopics() {
+        const d = await this.load();
+        const now = Date.now();
+        const res: any[] = [];
+        for (const [k, v] of Object.entries<any>(d.entries)) {
+            if (k.startsWith('["cityframe","topic",') && v?.value) {
+                if (!v.expiresAt || v.expiresAt > now) res.push(v.value);
+            }
+        }
+        return res;
     }
 
     async cleanup(): Promise<{ kept: number }> {
@@ -381,7 +393,6 @@ function truncateBySentence(text: string, maxWords: number): string {
     return sliced.trim();
 }
 
-// v11.4: БЕЗ ЖЁСТКОГО ФИЛЬТРА — ВСЕ КАНДИДАТЫ
 async function fetchTelegramLiveFeed(): Promise<any[]> {
     const liveItems: any[] = [];
     const now = Date.now();
@@ -400,7 +411,6 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                 if (!textRaw || textRaw.length < 50 || textRaw.length > 2000) continue;
                 if (isGibberish(textRaw)) continue;
                 if (BORING_TOPICS.some(r => r.test(textRaw))) continue;
-                // v11.4: ЖЁСТКИЙ ФИЛЬТР УБРАН — ПУСКАЕМ ВСЕХ
                 const sanitized = cleanText(textRaw);
                 const firstSentence = sanitized.split(/[.!?]\s/)[0] || sanitized;
                 let truncatedTitle = firstSentence;
@@ -436,7 +446,6 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
     return liveItems;
 }
 
-// v11.4: БЕЗ ЖЁСТКОГО ФИЛЬТРА — ВСЕ КАНДИДАТЫ
 async function fetchRssFeeds(): Promise<any[]> {
     const items: any[] = [];
     const now = Date.now();
@@ -457,7 +466,6 @@ async function fetchRssFeeds(): Promise<any[]> {
                 if (isGibberish(title) || isGibberish(desc)) continue;
                 if (BORING_TOPICS.some(r => r.test(`${title} ${desc}`))) continue;
                 if (!title || desc.length < 30) continue;
-                // v11.4: ЖЁСТКИЙ ФИЛЬТР УБРАН — ПУСКАЕМ ВСЕХ
                 const postKey = `${feed.name.toLowerCase()}_${simpleHash(title + link)}`;
                 const enclosureAttrs = raw.match(/<enclosure\b([^>]*)\/?\s*>/i)?.[1] || "";
                 const enclosureUrl = enclosureAttrs.match(/url=["']([^"']+)["']/i)?.[1] || "";
@@ -643,7 +651,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ГОРОД В КАДРЕ v11.4: Запуск (Soft Moscow Priority) ===");
+    console.log("=== ГОРОД В КАДРЕ v11.5: Запуск (Fixed getAllTopics) ===");
 
     const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -678,7 +686,6 @@ async function run(): Promise<boolean> {
         uniqueCandidates.push(c);
     }
 
-    // v11.4: МЯГКИЙ ПРИОРИТЕТ МОСКВЕ (+3), НО БЕЗ ОТСЕВА
     uniqueCandidates.sort((a, b) => {
         const aMediaScore = a.mediaType === "video" ? 2 : (a.mediaType === "image" ? 1 : 0);
         const bMediaScore = b.mediaType === "video" ? 2 : (b.mediaType === "image" ? 1 : 0);
