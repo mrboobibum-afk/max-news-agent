@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v11.6 - NO MEDIA FOR AGGREGATORS)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v11.8 - FIX TRUNCATE + STYLE)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -16,7 +16,7 @@ const CHEAPDEV_API_URL = "https://cheapdev.ru/v1/chat/completions";
 const MAX_RUNTIME_MS = 3.75 * 60 * 60 * 1000;
 const LOOP_SLEEP_MIN_MS = 3 * 60 * 1000;
 const LOOP_SLEEP_MAX_MS = 5 * 60 * 1000;
-const POST_COOLDOWN_MS = 3 * 60 * 1000;
+const POST_COOLDOWN_MS = 20 * 60 * 1000;
 
 const MAX_POST_AGE_MS = 24 * 60 * 60 * 1000;
 const MEDIA_PACKET_MAX = 10;
@@ -44,7 +44,6 @@ const CURRENT_YEAR = NOW.getFullYear();
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
-// v11.6: МЕДИА НЕ ТЯНЕМ ИЗ АГРЕГАТОРОВ, ТОЛЬКО ТЕКСТ
 const NO_MEDIA_CHANNELS = new Set<string>([
     "360.ru", "m24", "mskagency", "vm.ru", "Вечерняя Москва"
 ]);
@@ -73,6 +72,8 @@ const NEWS_FEEDS = [
 
 const MOSCOW_REGEX = /(?:москв|подмосковь|зеленоград|тинао|новая москва|московск(?:ий|ая|ое|ие)|столиц(?:а|ы|е)|мкад|садовое\s+кольцо|ттк|арбат|замоскворечь|хамовник|пресн|таганк|сокольник|измайлов|кунцев|строгин|митин|люблин|перов|бабушкин|медведков|ясенев|черемушк|бирюлев|новогиреев|солнцев|крылатск|раменк|марьин|капотн|печатник|текстильщик|южнопортов|нижегородск|лефортов|басман|красносельск|мещанск|тверск|дорогомилов|филевск|хорошев|войковск|головинск|дегунин|останкин|ростовкин|бутырск|алтуфьев|лианозов|бибирев|северное\s+измайлово|северное\s+тушино|северное\s+медведково|южное\s+тушино|южное\s+бутово|южное\s+медведково|южное\s+чертаново|центральный\s+округ|зао|юзао|сзао|свао|ювао|вао|сао|собянин|реноваци|мцд|мцк|мосметро|мосводоканал|мосгаз|мосэнерго|мосгортранс|московский\s+транспорт|московские\s+школы|московские\s+больницы|московские\s+поликлиники|московские\s+парки|московские\s+улицы|московские\s+дворы|московские\s+тарифы|московские\s+дороги|московские\s+пробки|московская\s+погода|московский\s+регион|московская\s+область)/i;
 
+const CHP_REGEX = /(?:пожар|возгорани|огонь|горит|взрыв|взорвал|обрушен|авар|чп|теракт|катастроф|крушен|дтп|столкновен|наезд|сбил|погиб|пострадал|жертв|травм|упал|рухнул|затоп|подтоплен|потоп|прорвало|труб|снегопад|метель|гололед|гололёд|ураган|шторм|гроза|мороз|жара|смог|дым|эвакуац|спасател|мчс|полици|скорая|розыск|пропал|утонул|отравил|укус|напад|стрельб|нож|драк|грабеж|краж|мошеннич|взлом|поджог|поджигател|нарушен|ограничен|перекрыт|закрыт|эвакуирован)/i;
+
 const I_AGENTS_REGEX = /(?:медуза|meduza|deutsche welle|радио\s*свобода|svoboda|можем объяснить|the bell|thebell|insider|инсайдер|новая газета|yurydud|\bsota\b)/i;
 const I_AGENT_DISCLAIMER = "⚠️ Упомянутое лицо или организация включены Минюстом России в реестр иностранных агентов.";
 const BANNED_ORGS_REGEX = /(?:исламское государство|игил|аль-каида|аль каида|джебхат ан-нусра|хайят тахрир аш-шам|правый сектор|батальон азов|уна-унсо|свобода россии|легион свобода россии|\bрдк\b|русский добровольческий корпус)/i;
@@ -91,6 +92,15 @@ const BORING_TOPICS = [
     /(?:реквизиты|сбор\s+(?:средств|на)|номер\s+карты|перевод\s+на\s+карту|по\s+сбп|сбербанк|\bсбер\b|альфа-?банк|\bвтб\b|тинькофф)/i,
     /(?:\b\d{16}\b|\b\d{4}\s\d{4}\s\d{4}\s\d{4}\b)/i,
     /(?:связь\s+и\s+отчеты|телеграм[- ]?канале|канале\s+в\s+макс|переходите\s+в|подписывайтесь\s+на\s+канал|t\.me)/i
+];
+
+const ENGAGEMENT_QUESTIONS = [
+    "А вы это видели?",
+    "Как вам?",
+    "Что думаете?",
+    "Бывали там?",
+    "Знаете это место?",
+    "Стоит внимания?"
 ];
 
 class FileKV {
@@ -379,6 +389,23 @@ async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array 
     return null;
 }
 
+// v11.8: ПОЧИНКА ОБРЕЗКОВ
+function fixTruncated(text: string, sourceText: string): string {
+    const trimmed = text.trim();
+    if (!trimmed) return trimmed;
+    const lastWord = trimmed.split(/\s+/).pop()?.toLowerCase() || "";
+    const badEndings = ["по", "на", "в", "с", "и", "а", "но", "за", "из", "от", "до", "для", "при", "под", "над", "о", "об", "к", "у", "во", "со", "ко"];
+    if (badEndings.includes(lastWord)) {
+        const sourceWords = sourceText.split(/\s+/);
+        const idx = sourceWords.findIndex(w => w.toLowerCase() === lastWord);
+        if (idx >= 0 && idx + 1 < sourceWords.length) {
+            const nextWord = sourceWords[idx + 1].replace(/[^а-яёa-z0-9.,!?]/gi, "");
+            if (nextWord) return trimmed + " " + nextWord;
+        }
+    }
+    return trimmed;
+}
+
 function truncateByWord(text: string, maxLength: number): string {
     if (text.length <= maxLength) return text;
     const sliced = text.slice(0, maxLength);
@@ -469,9 +496,13 @@ async function fetchRssFeeds(): Promise<any[]> {
                 if (isGibberish(title) || isGibberish(desc)) continue;
                 if (BORING_TOPICS.some(r => r.test(`${title} ${desc}`))) continue;
                 if (!title || desc.length < 30) continue;
+
+                // v11.8: ФИЛЬТР — МОСКВА ИЛИ МОСКОВСКИЙ RSS
+                const isMoscowFeed = ["mos.ru", "m24", "mskagency", "Вечерняя Москва", "360.ru"].includes(feed.name);
+                if (!isMoscowFeed && !MOSCOW_REGEX.test(`${title} ${desc}`)) continue;
+
                 const postKey = `${feed.name.toLowerCase()}_${simpleHash(title + link)}`;
 
-                // v11.6: ДЛЯ АГРЕГАТОРОВ МЕДИА НЕ ТЯНЕМ
                 if (NO_MEDIA_CHANNELS.has(feed.name)) {
                     items.push({ title: title.slice(0, 100), desc, mediaUrl: null, mediaType: "none", sourceName: feed.name, sourceType: "rss", postKey, postDate: pubDate });
                     continue;
@@ -528,7 +559,6 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     return packet;
 }
 
-// v11.6: ПРОМПТ ПОД СТИЛЬ «МОСКВА — ЭТО ИНТЕРЕСНО»
 async function formatCityPost(title: string, desc: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
     try {
         const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как друг, который рассказывает новость: коротко, живо, с эмоцией, без канцелярита. ВАЖНО: пиши ТОЛЬКО о Москве. Если новость не про Москву — верни пустой headline и пустой body.
@@ -540,7 +570,7 @@ ${title}
 ${desc}
 
 ПРАВИЛА:
-1. headline — до 7 слов. Можно один эмодзи в начале. Без канцелярита. Обрезка по слову.
+1. headline — до 7 слов. Можно один эмодзи в начале. Без канцелярита.
 2. body — МАКСИМУМ 2 коротких абзаца, всего до 40 слов. Первый абзац начинай с одного уместного эмодзи (📍, 🏙️, 🚇, 🏛️, ⚡️, 🚨). Второй — короткий факт или деталь.
 3. НИКАКИХ фраз: «не про Москву», «пропускаем», «не по теме», «свидетельствует о», «важны для истории», «стоит отметить», «таким образом».
 4. Один факт — одна мысль. Если деталей мало — просто опиши суть.
@@ -586,16 +616,19 @@ ${desc}
         if (llmResult) {
             let bodyStr = String(llmResult.body || "");
             bodyStr = truncateBySentence(bodyStr, 40);
+            let headlineStr = truncateByWord(String(llmResult.headline || title.slice(0, 60)), 120);
+            headlineStr = fixTruncated(headlineStr, title);
+            bodyStr = fixTruncated(bodyStr, desc);
             return {
-                headline: truncateByWord(String(llmResult.headline || title.slice(0, 60)), 80),
+                headline: headlineStr,
                 body: bodyStr || `📍 ${desc}`,
                 importance: Math.max(2, Math.min(10, Number(llmResult.importance) || 5)),
                 hashtag: String(llmResult.hashtag || "#Москва")
             };
         }
-        return { headline: truncateByWord(title, 80), body: `📍 ${desc}`, importance: 5, hashtag: "#Москва" };
+        return { headline: fixTruncated(truncateByWord(title, 120), title), body: `📍 ${desc}`, importance: 5, hashtag: "#Москва" };
     } catch (e) {
-        return { headline: truncateByWord(title, 80), body: `📍 ${desc}`, importance: 5, hashtag: "#Москва" };
+        return { headline: fixTruncated(truncateByWord(title, 120), title), body: `📍 ${desc}`, importance: 5, hashtag: "#Москва" };
     }
 }
 
@@ -662,7 +695,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ГОРОД В КАДРЕ v11.6: Запуск (No Media for Aggregators) ===");
+    console.log("=== ГОРОД В КАДРЕ v11.8: Запуск (Fix Truncate + Style) ===");
 
     const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -713,6 +746,7 @@ async function run(): Promise<boolean> {
     const recentDescs: string[] = (await kv.get(["cityframe", "recent_descs"])).value || [];
     const recentTitles: string[] = (await kv.get(["cityframe", "recent_titles"])).value || [];
     const processedInThisCycle = new Set<string>();
+    const lastQuestionIdx: number = (await kv.get(["cityframe", "last_question_idx"])).value || 0;
 
     for (const item of topCandidates) {
         try {
@@ -734,7 +768,8 @@ async function run(): Promise<boolean> {
             for (const pastDesc of recentDescs) { if (isSimilar(item.desc, pastDesc)) { isSimilarFound = true; break; } }
             if (isSimilarFound) { skippedDup++; continue; }
 
-            if (isCooldownActive) { console.log(`❌ Пропуск (кулдаун): ${item.title.slice(0, 50)}...`); skippedImportance++; continue; }
+            const isChp = CHP_REGEX.test(`${item.title} ${item.desc}`);
+            if (isCooldownActive && !isChp) { console.log(`❌ Пропуск (кулдаун): ${item.title.slice(0, 50)}...`); skippedImportance++; continue; }
 
             console.log("\nОбработка: " + item.title.slice(0, 80));
             const mediaPacket = getMediaPacket(item, mixedCandidates);
@@ -756,7 +791,15 @@ async function run(): Promise<boolean> {
             const textHash = await getTextHash(post.body);
             if ((await kv.get(["cityframe", "texthash", textHash])).value) { skippedDup++; continue; }
 
-            const combinedText = (post.headline + " " + post.body).toLowerCase();
+            // v11.8: ВОПРОС ТОЛЬКО ЕСЛИ НЕ ЧП И ИЗРЕДКА
+            let bodyFinal = post.body;
+            if (!isChp && post.importance <= 6 && Math.random() < 0.2) {
+                const q = ENGAGEMENT_QUESTIONS[(lastQuestionIdx + 1) % ENGAGEMENT_QUESTIONS.length];
+                bodyFinal += `\n\n${q}`;
+                await kv.set(["cityframe", "last_question_idx"], lastQuestionIdx + 1);
+            }
+
+            const combinedText = (post.headline + " " + bodyFinal).toLowerCase();
             let finalDisclaimer = "";
 
             if (BANNED_ORGS_REGEX.test(combinedText)) {
@@ -783,8 +826,8 @@ async function run(): Promise<boolean> {
                 if (post.importance < 7) { console.log(`❌ Медиа не скачалось, важность < 7.`); skippedNoMedia++; continue; }
             }
 
-            let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
-            postHtml += `⚡️ <b>ГОРОД В КАДРЕ</b> | ${post.hashtag}`;
+            let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${bodyFinal}\n\n`;
+            postHtml += `🏙 <b>ГОРОД В КАДРЕ</b> | ${post.hashtag}`;
             if (finalDisclaimer) postHtml += `\n\n${escapeHtml(finalDisclaimer)}`;
 
             const sent = await sendPostToMax(postHtml, uploaded);
@@ -817,7 +860,7 @@ while (Date.now() - startTime < MAX_RUNTIME_MS) {
     let posted = false;
     try { posted = await run(); } catch (globalError) { console.error("🚨 ГЛОБАЛЬНАЯ ОШИБКА:", globalError); }
     if (posted) {
-        console.log(`\n😴 Ждем 3 минуты...`);
+        console.log(`\n😴 Ждем 20 минут...`);
         await new Promise(r => setTimeout(r, LOOP_SLEEP_MIN_MS));
     } else {
         const sleepMs = LOOP_SLEEP_MIN_MS + Math.random() * (LOOP_SLEEP_MAX_MS - LOOP_SLEEP_MIN_MS);
