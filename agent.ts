@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v10.0 - MOSPHOTO ONLY)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v10.1 - WIKIMEDIA COMMONS)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -42,13 +42,11 @@ const NOW = new Date();
 const TODAY_STR = NOW.toLocaleDateString('ru-RU', { year: 'numeric', month: 'long', day: 'numeric' });
 const CURRENT_YEAR = NOW.getFullYear();
 
-const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
+const USER_AGENT = "CityFrameBot/1.0 (https://github.com/mrboobium-afk/max-news-agent; admin@example.com)";
 
-// v10.0: ИСТОЧНИК — ТОЛЬКО МОСФОТО
-const MOSPHOTO_BASE = "https://foto.mos.ru";
-const MOSPHOTO_RUBRICS = [
-    "transport", "culture", "sport", "education", "health", "parks", "festivals", "city"
-];
+// v10.1: WIKIMEDIA COMMONS API
+const COMMONS_API = "https://commons.wikimedia.org/w/api.php";
+const COMMONS_CATEGORIES = ["Moscow", "Saint Petersburg", "Russia", "City", "Architecture"];
 
 const I_AGENTS_REGEX = /(?:медуза|meduza|deutsche welle|радио\s*свобода|svoboda|можем объяснить|the bell|thebell|insider|инсайдер|новая газета|yurydud|\bsota\b)/i;
 const I_AGENT_DISCLAIMER = "⚠️ Упомянутое лицо или организация включены Минюстом России в реестр иностранных агентов.";
@@ -118,10 +116,8 @@ class FileKV {
                 if (v?.expiresAt && v.expiresAt < now) continue;
                 survivors.push({ key: k, entry: v });
             }
-            let removedOverflow = 0;
             if (survivors.length > STATE_MAX_ENTRIES) {
                 survivors.sort((a, b) => (b.entry?.expiresAt ?? 0) - (a.entry?.expiresAt ?? 0));
-                removedOverflow = survivors.slice(STATE_KEEP_ENTRIES).length;
                 const keep = survivors.slice(0, STATE_KEEP_ENTRIES);
                 d.entries = {};
                 for (const { key, entry } of keep) d.entries[key] = entry;
@@ -193,61 +189,75 @@ async function getTextHash(text: string): Promise<string> {
     return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-// v10.0: ПАРСИМ МОСФОТО
-async function fetchMosphotoItems(): Promise<any[]> {
+// v10.1: ЗАГРУЗКА ИЗ WIKIMEDIA COMMONS
+async function fetchWikimediaItems(): Promise<any[]> {
     const items: any[] = [];
     const seen = new Set<string>();
 
-    for (const rubric of MOSPHOTO_RUBRICS) {
+    for (const category of COMMONS_CATEGORIES) {
         try {
-            const url = `${MOSPHOTO_BASE}/rubric/${rubric}`;
-            const res = await fetch(url, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(15000) });
-            if (!res.ok) continue;
-            const html = await res.text();
+            // 1. Получаем список файлов в категории
+            const listUrl = `${COMMONS_API}?action=query&list=categorymembers&cmtitle=Category:${encodeURIComponent(category)}&cmtype=file&cmlimit=10&format=json&origin=*`;
+            const listRes = await fetch(listUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(15000) });
+            if (!listRes.ok) continue;
+            const listData = await listRes.json();
+            const members = listData?.query?.categorymembers || [];
 
-            // Ищем ссылки на медиа (фото/видео) в HTML
-            const mediaMatches = [...html.matchAll(/https?:\/\/[^"'\s]+\.(?:jpe?g|png|webp|mp4)(?:\?[^"'\s]*)?/gi)].map(m => m[0]);
-            const uniqueMedia = [...new Set(mediaMatches)].filter(u => !u.includes("logo") && !u.includes("icon") && !u.includes("avatar"));
+            if (members.length === 0) continue;
 
-            // Ищем заголовки/описания
-            const titleMatches = [...html.matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/gi)].map(m => cleanText(m[1]));
-            const descMatches = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map(m => cleanText(m[1])).filter(t => t.length > 20);
+            // 2. Получаем imageinfo для найденных файлов (url + метаданные)
+            const titles = members.map((m: any) => m.title).join("|");
+            const infoUrl = `${COMMONS_API}?action=query&titles=${encodeURIComponent(titles)}&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1200&format=json&origin=*`;
+            const infoRes = await fetch(infoUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(15000) });
+            if (!infoRes.ok) continue;
+            const infoData = await infoRes.json();
+            const pages = infoData?.query?.pages || {};
 
-            for (let i = 0; i < Math.min(uniqueMedia.length, 10); i++) {
-                const mediaUrl = uniqueMedia[i];
-                const title = titleMatches[i] || descMatches[i]?.slice(0, 80) || `Москва в кадре: ${rubric}`;
-                const desc = descMatches[i] || title;
-                const postKey = `mosphoto_${rubric}_${simpleHash(mediaUrl)}`;
+            for (const page of Object.values<any>(pages)) {
+                const imageinfo = page?.imageinfo?.[0];
+                if (!imageinfo?.url) continue;
 
+                const imageUrl = imageinfo.url;
+                const thumbUrl = imageinfo.thumburl || imageUrl;
+                const extmeta = imageinfo.extmetadata || {};
+
+                const title = cleanText(page.title?.replace(/^File:/, "") || category);
+                const description = cleanText(extmeta.ImageDescription?.value || "");
+                const artist = cleanText(extmeta.Artist?.value || "Wikimedia Commons");
+                const license = cleanText(extmeta.LicenseShortName?.value || "CC");
+
+                if (isGibberish(title) || !imageUrl) continue;
+
+                const postKey = `commons_${category}_${simpleHash(imageUrl)}`;
                 if (seen.has(postKey)) continue;
                 seen.add(postKey);
 
                 items.push({
-                    title,
-                    desc,
-                    mediaUrl,
-                    mediaType: mediaUrl.includes(".mp4") ? "video" : "image",
-                    sourceName: "foto.mos.ru",
-                    sourceType: "mosphoto",
+                    title: title.slice(0, 80),
+                    desc: description || title,
+                    mediaUrl: thumbUrl,
+                    mediaType: "image",
+                    sourceName: "Wikimedia Commons",
+                    sourceType: "commons",
                     postKey,
-                    postDate: Date.now() - i * 3600000
+                    postDate: Date.now() - items.length * 3600000,
+                    credit: `Фото: Wikimedia Commons / ${artist} (${license})`
                 });
             }
         } catch (e) { }
     }
+
     return items;
 }
 
-// v10.0: СКАЧИВАНИЕ МЕДИА
+// v10.1: СКАЧИВАНИЕ МЕДИА
 async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array | null> {
     if (!url) return null;
 
-    let referer = "https://foto.mos.ru/";
+    let referer = "https://commons.wikimedia.org/";
     try { referer = new URL(url).origin; } catch(e) {}
 
-    const urlsToTry = isVideo
-        ? [url, `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`]
-        : [url, `https://wsrv.nl/?url=${encodeURIComponent(url)}`, `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`];
+    const urlsToTry = [url, `https://wsrv.nl/?url=${encodeURIComponent(url)}`, `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`];
 
     const timeout = isVideo ? 300000 : DOWNLOAD_TIMEOUT_MS;
 
@@ -261,7 +271,7 @@ async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array 
                 headers: {
                     "User-Agent": USER_AGENT,
                     "Referer": referer,
-                    "Accept": isVideo ? "video/mp4,video/*;q=0.9,*/*;q=0.8" : "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+                    "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
                 },
                 signal: controller.signal,
             });
@@ -280,12 +290,9 @@ async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array 
             const isPng = head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4E && head[3] === 0x47;
             const isWebp = head[0] === 0x52 && head[1] === 0x49 && head[2] === 0x46 && head[3] === 0x46;
 
-            if (!isVideo && !isJpeg && !isPng && !isWebp) continue;
+            if (!isJpeg && !isPng && !isWebp) continue;
 
-            const min = isVideo ? MIN_VIDEO_BYTES : MIN_IMAGE_BYTES;
-            const max = isVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
-
-            if (buf.byteLength < min || buf.byteLength > max) continue;
+            if (buf.byteLength < MIN_IMAGE_BYTES || buf.byteLength > MAX_IMAGE_BYTES) continue;
 
             console.log(`      ✅ Скачано: ${Math.round(buf.byteLength / 1024)} КБ`);
             return buf;
@@ -294,24 +301,25 @@ async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array 
     return null;
 }
 
-// v10.0: ГЕНЕРАЦИЯ ТЕКСТА ПОД ГОРОДСКУЮ ПОВЕСТКУ
-async function formatCityPost(title: string, desc: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
+// v10.1: ГЕНЕРАЦИЯ ТЕКСТА
+async function formatCityPost(title: string, desc: string, credit: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
     try {
-        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Стиль — спокойный, информативный, как у городского журнала. Мы пишем про транспорт, парки, культуру, спорт, образование, фестивали.
+        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни городов и архитектуре. Стиль — спокойный, информативный, как у городского журнала. Мы пишем про транспорт, парки, культуру, спорт, архитектуру.
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}.
 
-ИСХОДНЫЙ МАТЕРИАЛ (описание к фото/видео):
-${desc || title}
+ИСХОДНЫЙ МАТЕРИАЛ (название и описание фото):
+Название: ${title}
+Описание: ${desc}
 
 ЗАДАЧА:
 1. headline — короткий заголовок до 8 слов. Без эмодзи. Без многоточий.
-2. body — 2-3 абзаца. Первый абзац начинай с 📍. Расскажи, что на кадре, где это в Москве, почему это интересно. Если в исходнике нет деталей — используй общие формулировки («В Москве...», «На одной из городских площадок...»).
+2. body — 2-3 абзаца. Первый абзац начинай с 📍. Расскажи, что на кадре, где это, почему интересно. Если деталей мало — используй общие формулировки («На фото — ...», «Кадр запечатлел...»).
 3. importance — от 1 до 10. Городские новости — 4-6. Крупные события — 7-8.
-4. hashtag — один тег: #Москва, #Транспорт, #Парки, #Культура, #Спорт, #Образование, #Фестивали.
+4. hashtag — один тег: #Москва, #Архитектура, #Город, #Транспорт, #Парки, #Культура.
 
 Верни ТОЛЬКО JSON:
-{"headline":"...","body":"📍 ...","importance":5,"hashtag":"#Москва"}`;
+{"headline":"...","body":"📍 ...","importance":5,"hashtag":"#Город"}`;
 
         const aiProviders = [
             { name: "CheapDev (DeepSeek V4.1 Flash)", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
@@ -369,7 +377,7 @@ ${desc || title}
                 headline: String(llmResult.headline || title.slice(0, 60)),
                 body: String(llmResult.body || `📍 ${desc}`),
                 importance: Math.max(2, Math.min(10, Number(llmResult.importance) || 5)),
-                hashtag: String(llmResult.hashtag || "#Москва")
+                hashtag: String(llmResult.hashtag || "#Город")
             };
         }
 
@@ -377,10 +385,10 @@ ${desc || title}
             headline: title.slice(0, 60),
             body: `📍 ${desc || title}`,
             importance: 5,
-            hashtag: "#Москва"
+            hashtag: "#Город"
         };
     } catch (e) {
-        return { headline: title.slice(0, 60), body: `📍 ${desc || title}`, importance: 5, hashtag: "#Москва" };
+        return { headline: title.slice(0, 60), body: `📍 ${desc || title}`, importance: 5, hashtag: "#Город" };
     }
 }
 
@@ -459,22 +467,21 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ГОРОД В КАДРЕ v10.0: Запуск (Mosphoto Only) ===");
+    console.log("=== ГОРОД В КАДРЕ v10.1: Запуск (Wikimedia Commons) ===");
 
     const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
     const isCooldownActive = (Date.now() - lastPostTime) < POST_COOLDOWN_MS;
 
     try { const stat = await kv.cleanup(); console.log(`Очистка state: оставлено ${stat.kept}`); } catch (e) { }
 
-    const items = await fetchMosphotoItems();
-    console.log(`Кандидатов из Мосфото: ${items.length}`);
+    const items = await fetchWikimediaItems();
+    console.log(`Кандидатов из Wikimedia Commons: ${items.length}`);
 
     if (items.length === 0) {
-        console.log("💤 Мосфото не отдал материалы. Ожидание.");
+        console.log("💤 Wikimedia Commons не отдал материалы. Ожидание.");
         return false;
     }
 
-    // Сортируем по свежести (у нас postDate = Date.now() - i*час)
     items.sort((a, b) => b.postDate - a.postDate);
 
     let published = 0;
@@ -487,13 +494,12 @@ async function run(): Promise<boolean> {
             const contentHash = await getContentHash(item.desc);
             if (contentHash && (await kv.get(["cityframe", "content", contentHash])).value) { continue; }
 
-            // Проверка на дубли по медиа
             const mediaHash = await getTextHash(item.mediaUrl);
             if ((await kv.get(["cityframe", "media", mediaHash])).value) { continue; }
 
             console.log(`\nОбработка: ${item.title.slice(0, 60)}...`);
 
-            const post = await formatCityPost(item.title, item.desc);
+            const post = await formatCityPost(item.title, item.desc, item.credit);
 
             if (!post.headline || !post.body || post.body.length < 20) {
                 console.log("❌ Слишком короткий пост.");
@@ -510,26 +516,25 @@ async function run(): Promise<boolean> {
                 continue;
             }
 
-            // Скачиваем медиа
-            console.log(`  📥 Скачиваем ${item.mediaType}...`);
-            const mediaBytes = await downloadBuffer(item.mediaUrl, item.mediaType === "video");
+            console.log(`  📥 Скачиваем изображение...`);
+            const mediaBytes = await downloadBuffer(item.mediaUrl, false);
             if (!mediaBytes) {
                 console.log("❌ Медиа не скачалось.");
                 continue;
             }
 
-            const token = await uploadToMax(mediaBytes, item.mediaType);
+            const token = await uploadToMax(mediaBytes, "image");
             if (!token) {
                 console.log("❌ Не удалось загрузить в MAX.");
                 continue;
             }
 
-            // v10.0: ОБЯЗАТЕЛЬНЫЙ КРЕДИТ ПО ЛИЦЕНЗИИ
+            // v10.1: КРЕДИТ ПО ЛИЦЕНЗИИ WIKIMEDIA
             let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
             postHtml += `⚡️ <b>ГОРОД В КАДРЕ</b> | ${post.hashtag}\n`;
-            postHtml += `📷 Источник: <a href="https://foto.mos.ru">foto.mos.ru</a>`;
+            postHtml += `📷 ${escapeHtml(item.credit)}`;
 
-            const sent = await sendPostToMax(postHtml, [{ token, type: item.mediaType }]);
+            const sent = await sendPostToMax(postHtml, [{ token, type: "image" }]);
             if (sent) {
                 console.log("🔥 ОПУБЛИКОВАНО: " + post.headline);
                 published++;
