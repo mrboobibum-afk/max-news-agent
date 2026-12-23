@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v10.1 - WIKIMEDIA COMMONS)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v10.2 - CITY LIFESTYLE)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -44,9 +44,19 @@ const CURRENT_YEAR = NOW.getFullYear();
 
 const USER_AGENT = "CityFrameBot/1.0 (https://github.com/mrboobium-afk/max-news-agent; admin@example.com)";
 
-// v10.1: WIKIMEDIA COMMONS API
+// v10.2: КАТЕГОРИИ ПОД ГОРОДСКОЙ ЛАЙФСТАЙЛ
 const COMMONS_API = "https://commons.wikimedia.org/w/api.php";
-const COMMONS_CATEGORIES = ["Moscow", "Saint Petersburg", "Russia", "City", "Architecture"];
+const COMMONS_CATEGORIES = [
+    "Parks in Moscow",
+    "Bridges in Moscow",
+    "Moscow Metro stations",
+    "Architecture of Moscow",
+    "Streets in Moscow",
+    "Embankments in Moscow",
+    "Railway stations in Moscow",
+    "Monuments and memorials in Moscow",
+    "Cultural heritage monuments in Moscow"
+];
 
 const I_AGENTS_REGEX = /(?:медуза|meduza|deutsche welle|радио\s*свобода|svoboda|можем объяснить|the bell|thebell|insider|инсайдер|новая газета|yurydud|\bsota\b)/i;
 const I_AGENT_DISCLAIMER = "⚠️ Упомянутое лицо или организация включены Минюстом России в реестр иностранных агентов.";
@@ -92,18 +102,6 @@ class FileKV {
         };
         try { await Deno.writeTextFile(this.file, JSON.stringify(d, null, 2) + "\n"); }
         catch (e) { console.error("Ошибка записи state:", e); }
-    }
-
-    async getAllTopics() {
-        const d = await this.load();
-        const now = Date.now();
-        const res: any[] = [];
-        for (const [k, v] of Object.entries<any>(d.entries)) {
-            if (k.startsWith('["cityframe","topic",') && v?.value) {
-                if (!v.expiresAt || v.expiresAt > now) res.push(v.value);
-            }
-        }
-        return res;
     }
 
     async cleanup(): Promise<{ kept: number }> {
@@ -189,14 +187,36 @@ async function getTextHash(text: string): Promise<string> {
     return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-// v10.1: ЗАГРУЗКА ИЗ WIKIMEDIA COMMONS
+// v10.2: ЗАПРОС К ВИКИПЕДИИ ДЛЯ ОПИСАНИЯ МЕСТА
+async function fetchWikipediaSummary(query: string): Promise<string> {
+    if (!query || query.length < 3) return "";
+    try {
+        const url = `https://ru.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=1&format=json&origin=*`;
+        const res = await fetch(url, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(10000) });
+        if (!res.ok) return "";
+        const data = await res.json();
+        const first = data?.query?.search?.[0];
+        if (!first?.title) return "";
+
+        const summaryUrl = `https://ru.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&titles=${encodeURIComponent(first.title)}&format=json&origin=*`;
+        const sRes = await fetch(summaryUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(10000) });
+        if (!sRes.ok) return "";
+        const sData = await sRes.json();
+        const pages = sData?.query?.pages || {};
+        const page = Object.values<any>(pages)[0];
+        return cleanText(page?.extract || "").slice(0, 600);
+    } catch (e) {
+        return "";
+    }
+}
+
+// v10.2: ЗАГРУЗКА ИЗ WIKIMEDIA COMMONS + ВИКИПЕДИЯ
 async function fetchWikimediaItems(): Promise<any[]> {
     const items: any[] = [];
     const seen = new Set<string>();
 
     for (const category of COMMONS_CATEGORIES) {
         try {
-            // 1. Получаем список файлов в категории
             const listUrl = `${COMMONS_API}?action=query&list=categorymembers&cmtitle=Category:${encodeURIComponent(category)}&cmtype=file&cmlimit=10&format=json&origin=*`;
             const listRes = await fetch(listUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(15000) });
             if (!listRes.ok) continue;
@@ -205,7 +225,6 @@ async function fetchWikimediaItems(): Promise<any[]> {
 
             if (members.length === 0) continue;
 
-            // 2. Получаем imageinfo для найденных файлов (url + метаданные)
             const titles = members.map((m: any) => m.title).join("|");
             const infoUrl = `${COMMONS_API}?action=query&titles=${encodeURIComponent(titles)}&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1200&format=json&origin=*`;
             const infoRes = await fetch(infoUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(15000) });
@@ -221,20 +240,28 @@ async function fetchWikimediaItems(): Promise<any[]> {
                 const thumbUrl = imageinfo.thumburl || imageUrl;
                 const extmeta = imageinfo.extmetadata || {};
 
-                const title = cleanText(page.title?.replace(/^File:/, "") || category);
+                const rawTitle = cleanText(page.title?.replace(/^File:/, "").replace(/\.[a-z]+$/i, "") || category);
                 const description = cleanText(extmeta.ImageDescription?.value || "");
                 const artist = cleanText(extmeta.Artist?.value || "Wikimedia Commons");
                 const license = cleanText(extmeta.LicenseShortName?.value || "CC");
 
-                if (isGibberish(title) || !imageUrl) continue;
+                if (isGibberish(rawTitle) || !imageUrl) continue;
 
                 const postKey = `commons_${category}_${simpleHash(imageUrl)}`;
                 if (seen.has(postKey)) continue;
                 seen.add(postKey);
 
+                // v10.2: подтягиваем описание из Википедии по названию
+                let wikiSummary = "";
+                const cleanQuery = rawTitle.replace(/[_-]/g, " ").replace(/\s+\d+$/, "").slice(0, 60);
+                if (cleanQuery.length > 4) {
+                    wikiSummary = await fetchWikipediaSummary(cleanQuery);
+                }
+
                 items.push({
-                    title: title.slice(0, 80),
-                    desc: description || title,
+                    title: rawTitle.slice(0, 80),
+                    desc: description || rawTitle,
+                    wikiSummary,
                     mediaUrl: thumbUrl,
                     mediaType: "image",
                     sourceName: "Wikimedia Commons",
@@ -250,8 +277,8 @@ async function fetchWikimediaItems(): Promise<any[]> {
     return items;
 }
 
-// v10.1: СКАЧИВАНИЕ МЕДИА
-async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array | null> {
+// v10.2: СКАЧИВАНИЕ И РЕСАЙЗ
+async function downloadBuffer(url: string): Promise<Uint8Array | null> {
     if (!url) return null;
 
     let referer = "https://commons.wikimedia.org/";
@@ -259,12 +286,10 @@ async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array 
 
     const urlsToTry = [url, `https://wsrv.nl/?url=${encodeURIComponent(url)}`, `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`];
 
-    const timeout = isVideo ? 300000 : DOWNLOAD_TIMEOUT_MS;
-
     for (const candidateUrl of urlsToTry) {
         try {
             const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), timeout);
+            const timeoutId = setTimeout(() => controller.abort(), DOWNLOAD_TIMEOUT_MS);
 
             const response = await fetch(candidateUrl, {
                 method: "GET",
@@ -291,7 +316,6 @@ async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array 
             const isWebp = head[0] === 0x52 && head[1] === 0x49 && head[2] === 0x46 && head[3] === 0x46;
 
             if (!isJpeg && !isPng && !isWebp) continue;
-
             if (buf.byteLength < MIN_IMAGE_BYTES || buf.byteLength > MAX_IMAGE_BYTES) continue;
 
             console.log(`      ✅ Скачано: ${Math.round(buf.byteLength / 1024)} КБ`);
@@ -301,25 +325,50 @@ async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array 
     return null;
 }
 
-// v10.1: ГЕНЕРАЦИЯ ТЕКСТА
-async function formatCityPost(title: string, desc: string, credit: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
+// v10.2: РЕСАЙЗ ДО 1200px
+async function resizeImageIfNeeded(bytes: Uint8Array): Promise<Uint8Array> {
     try {
-        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни городов и архитектуре. Стиль — спокойный, информативный, как у городского журнала. Мы пишем про транспорт, парки, культуру, спорт, архитектуру.
+        const img = await Image.decode(bytes);
+        const maxW = 1200;
+        if (img.width <= maxW) return bytes;
+        const scale = maxW / img.width;
+        const newH = Math.round(img.height * scale);
+        img.resize(maxW, newH);
+        const out = await img.encode();
+        console.log(`      📐 Ресайз: ${img.width}x${img.height} → ${maxW}x${newH}`);
+        return out;
+    } catch (e) {
+        console.log("⚠️ Ресайз не удался, отправляем как есть.");
+        return bytes;
+    }
+}
+
+// v10.2: ГЕНЕРАЦИЯ ТЕКСТА ПОД ЛАЙФСТАЙЛ
+async function formatCityPost(title: string, desc: string, wikiSummary: string, category: string): Promise<{ headline: string, body: string, importance: number, hashtag: string }> {
+    try {
+        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Стиль — спокойный, дружелюбный, как у городского журнала. Мы рассказываем о местах: парки, мосты, станции метро, архитектура, улицы, набережные, вокзалы, памятники.
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}.
 
-ИСХОДНЫЙ МАТЕРИАЛ (название и описание фото):
-Название: ${title}
+ИНФОРМАЦИЯ О МЕСТЕ:
+Название файла: ${title}
 Описание: ${desc}
+Из Википедии: ${wikiSummary || "нет данных"}
+Категория: ${category}
 
 ЗАДАЧА:
-1. headline — короткий заголовок до 8 слов. Без эмодзи. Без многоточий.
-2. body — 2-3 абзаца. Первый абзац начинай с 📍. Расскажи, что на кадре, где это, почему интересно. Если деталей мало — используй общие формулировки («На фото — ...», «Кадр запечатлел...»).
-3. importance — от 1 до 10. Городские новости — 4-6. Крупные события — 7-8.
-4. hashtag — один тег: #Москва, #Архитектура, #Город, #Транспорт, #Парки, #Культура.
+1. headline — короткий заголовок до 8 слов. Без эмодзи. Без многоточий. Например: «Парк Горького: главная зона отдыха Москвы» или «Мост через Москву-реку: история и виды».
+2. body — 2-3 абзаца. Первый абзац начинай с 📍. Расскажи:
+   - что это за место;
+   - чем оно интересно (1-2 факта из описания/Википедии);
+   - практический совет: как добраться, когда лучше посетить, что рядом (если данных нет — общая рекомендация «стоит увидеть»).
+3. importance — от 1 до 10. Обычные места — 4-5. Известные — 6-7.
+4. hashtag — один тег: #Парки, #Мосты, #Метро, #Архитектура, #Улицы, #Набережные, #Вокзалы, #Памятники, #Москва.
+
+Если информации о месте мало — пиши общие формулировки, но не выдумывай конкретные факты.
 
 Верни ТОЛЬКО JSON:
-{"headline":"...","body":"📍 ...","importance":5,"hashtag":"#Город"}`;
+{"headline":"...","body":"📍 ...","importance":5,"hashtag":"#Москва"}`;
 
         const aiProviders = [
             { name: "CheapDev (DeepSeek V4.1 Flash)", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
@@ -377,7 +426,7 @@ async function formatCityPost(title: string, desc: string, credit: string): Prom
                 headline: String(llmResult.headline || title.slice(0, 60)),
                 body: String(llmResult.body || `📍 ${desc}`),
                 importance: Math.max(2, Math.min(10, Number(llmResult.importance) || 5)),
-                hashtag: String(llmResult.hashtag || "#Город")
+                hashtag: String(llmResult.hashtag || "#Москва")
             };
         }
 
@@ -385,10 +434,10 @@ async function formatCityPost(title: string, desc: string, credit: string): Prom
             headline: title.slice(0, 60),
             body: `📍 ${desc || title}`,
             importance: 5,
-            hashtag: "#Город"
+            hashtag: "#Москва"
         };
     } catch (e) {
-        return { headline: title.slice(0, 60), body: `📍 ${desc || title}`, importance: 5, hashtag: "#Город" };
+        return { headline: title.slice(0, 60), body: `📍 ${desc || title}`, importance: 5, hashtag: "#Москва" };
     }
 }
 
@@ -467,7 +516,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ГОРОД В КАДРЕ v10.1: Запуск (Wikimedia Commons) ===");
+    console.log("=== ГОРОД В КАДРЕ v10.2: Запуск (City Lifestyle) ===");
 
     const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
     const isCooldownActive = (Date.now() - lastPostTime) < POST_COOLDOWN_MS;
@@ -499,7 +548,7 @@ async function run(): Promise<boolean> {
 
             console.log(`\nОбработка: ${item.title.slice(0, 60)}...`);
 
-            const post = await formatCityPost(item.title, item.desc, item.credit);
+            const post = await formatCityPost(item.title, item.desc, item.wikiSummary, item.sourceName);
 
             if (!post.headline || !post.body || post.body.length < 20) {
                 console.log("❌ Слишком короткий пост.");
@@ -517,11 +566,14 @@ async function run(): Promise<boolean> {
             }
 
             console.log(`  📥 Скачиваем изображение...`);
-            const mediaBytes = await downloadBuffer(item.mediaUrl, false);
+            let mediaBytes = await downloadBuffer(item.mediaUrl);
             if (!mediaBytes) {
                 console.log("❌ Медиа не скачалось.");
                 continue;
             }
+
+            // v10.2: ресайз, чтобы не были огромными
+            mediaBytes = await resizeImageIfNeeded(mediaBytes);
 
             const token = await uploadToMax(mediaBytes, "image");
             if (!token) {
@@ -529,7 +581,6 @@ async function run(): Promise<boolean> {
                 continue;
             }
 
-            // v10.1: КРЕДИТ ПО ЛИЦЕНЗИИ WIKIMEDIA
             let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
             postHtml += `⚡️ <b>ГОРОД В КАДРЕ</b> | ${post.hashtag}\n`;
             postHtml += `📷 ${escapeHtml(item.credit)}`;
