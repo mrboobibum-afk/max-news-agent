@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v9.7 - NEW TG + SOFT ENGLISH)
+// MAX NEWS AGENT — «ФАКТОР» (v9.8 - NO MEDIA FOR RISKY CHANNELS)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -18,7 +18,6 @@ const LOOP_SLEEP_MIN_MS = 3 * 60 * 1000;
 const LOOP_SLEEP_MAX_MS = 5 * 60 * 1000; 
 const POST_COOLDOWN_MS = 7 * 60 * 1000; 
 
-// v9.7: поднято до 18 часов для зарубежных RSS
 const MAX_POST_AGE_MS = 18 * 60 * 60 * 1000; 
 const MEDIA_PACKET_MAX = 10; 
 const MIN_IMPORTANCE = 4; 
@@ -53,7 +52,9 @@ const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная ново�
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
-// v9.7: ДОБАВЛЕНЫ ostorozhno_novosti и rozetked
+// v9.8: КАНАЛЫ, ОТ КОТОРЫХ БЕРЁМ ТОЛЬКО ТЕКСТ, БЕЗ МЕДИА
+const NO_MEDIA_CHANNELS = new Set(["ostorozhno_novosti", "rozetked"]);
+
 const TG_LIVE_CHANNELS = [
     "government_rus", "news_kremlin", "kremlinpress",
     "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press",
@@ -685,26 +686,31 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                 const postKey = postIdMatch ? postIdMatch[1] : "tg_" + simpleHash(sanitized);
                 const sourcePage = `https://t.me/${postKey}`;
 
-                const images = [
-                    ...post.matchAll(/<a[^>]+class="tgme_widget_message_photo_wrap[^"]*"[^>]+style="[^"]*background-image:url\('([^']+)'\)/gi),
-                    ...post.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)
-                ].map(m => m[1]).filter(u => !isTrashUrl(u) && !u.includes("avatar") && !u.includes("userpic"));
-
+                // v9.8: ДЛЯ NO_MEDIA_CHANNELS МЕДИА НЕ СОБИРАЕМ
+                let images: string[] = [];
                 let videos: string[] = [];
-                const postDirectVideos = [...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"']+\.mp4[^\s"']*/gi)].map(m => m[0]); videos.push(...postDirectVideos);
-                
-                if (postKey) {
-                    try {
-                        const embedUrl = `https://t.me/${postKey}?embed=1&mode=tme`;
-                        const vRes = await fetch(embedUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(8000) });
-                        if (vRes.ok) { const vHtml = await vRes.text(); const embedDirectLinks = [...vHtml.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"']+\.mp4[^\s"']*/gi)].map(m => m[0]); const tagVideoLinks = [...vHtml.matchAll(/<video[^>]+src=["']([^"']+)["']/gi), ...vHtml.matchAll(/<source[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]); videos.push(...embedDirectLinks, ...tagVideoLinks); }
-                    } catch(e) {}
-                }
 
-                videos = [...new Set(videos)];
+                if (!NO_MEDIA_CHANNELS.has(ch)) {
+                    images = [
+                        ...post.matchAll(/<a[^>]+class="tgme_widget_message_photo_wrap[^"]*"[^>]+style="[^"]*background-image:url\('([^']+)'\)/gi),
+                        ...post.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)
+                    ].map(m => m[1]).filter(u => !isTrashUrl(u) && !u.includes("avatar") && !u.includes("userpic"));
 
-                if (videos.length > 0) {
-                    console.log(`  🎬 Найдено видео в посте: ${videos.length} шт.`);
+                    const postDirectVideos = [...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"']+\.mp4[^\s"']*/gi)].map(m => m[0]); videos.push(...postDirectVideos);
+                    
+                    if (postKey) {
+                        try {
+                            const embedUrl = `https://t.me/${postKey}?embed=1&mode=tme`;
+                            const vRes = await fetch(embedUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(8000) });
+                            if (vRes.ok) { const vHtml = await vRes.text(); const embedDirectLinks = [...vHtml.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"']+\.mp4[^\s"']*/gi)].map(m => m[0]); const tagVideoLinks = [...vHtml.matchAll(/<video[^>]+src=["']([^"']+)["']/gi), ...vHtml.matchAll(/<source[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]); videos.push(...embedDirectLinks, ...tagVideoLinks); }
+                        } catch(e) {}
+                    }
+
+                    videos = [...new Set(videos)];
+
+                    if (videos.length > 0) {
+                        console.log(`  🎬 Найдено видео в посте: ${videos.length} шт.`);
+                    }
                 }
 
                 const mediaUrls: any[] = [];
@@ -977,7 +983,6 @@ ${cleanDesc}
                 return { headline: "", body: "", importance: 0, is_ad: false, hashtag: "", is_fake: false, disclaimer: "" };
             }
 
-            // v9.7: СМЯГЧЕНА ПРОВЕРКА АНГЛИЙСКОГО — режем только если >60% латиницы И НЕТ кириллицы
             const latinCount = (bodyStr.match(/[a-zA-Z]/g) || []).length;
             const cyrillicCount = (bodyStr.match(/[а-яА-Я]/g) || []).length;
             const totalLetters = latinCount + cyrillicCount;
@@ -1081,6 +1086,8 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
 
     for (const c of ordered) {
         if (!c.mediaUrl || isTrashUrl(c.mediaUrl)) continue;
+        // v9.8: дополнительный фильтр для NO_MEDIA_CHANNELS
+        if (c.sourceName && NO_MEDIA_CHANNELS.has(c.sourceName)) continue;
         if (seen.has(c.mediaUrl)) continue;
         seen.add(c.mediaUrl);
         packet.push(c);
@@ -1117,7 +1124,7 @@ function getCycleKey(item: any): string {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v9.7: Запуск (New TG + Soft English) ===");
+    console.log("=== ФАКТОР v9.8: Запуск (No Media for Risky Channels) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
