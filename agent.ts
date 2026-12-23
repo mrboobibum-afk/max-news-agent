@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v10.7 - MOSCOW RSS + MEDIA PACKET)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v10.9 - SOFT FILTER + WAIT COOLDOWN)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -16,11 +16,13 @@ const CHEAPDEV_API_URL = "https://cheapdev.ru/v1/chat/completions";
 const MAX_RUNTIME_MS = 3.75 * 60 * 60 * 1000;
 const LOOP_SLEEP_MIN_MS = 3 * 60 * 1000;
 const LOOP_SLEEP_MAX_MS = 5 * 60 * 1000;
-const POST_COOLDOWN_MS = 7 * 60 * 1000;
+// v10.9: кулдаун снижен до 3 минут
+const POST_COOLDOWN_MS = 3 * 60 * 1000;
 
 const MAX_POST_AGE_MS = 24 * 60 * 60 * 1000;
 const MEDIA_PACKET_MAX = 10;
-const MIN_IMPORTANCE = 4;
+// v10.9: важность снижена до 3
+const MIN_IMPORTANCE = 3;
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
 
 const STATE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
@@ -44,16 +46,12 @@ const CURRENT_YEAR = NOW.getFullYear();
 
 const USER_AGENT = "CityFrameBot/1.0 (https://github.com/mrboobium-afk/max-news-agent; admin@example.com)";
 
-// v10.7: РАСШИРЕННЫЙ ФИЛЬТР «МОСКВА»
 const MOSCOW_REGEX = /(?:москв|подмосковь|зеленоград|тинао|новая москва|московск(?:ий|ая|ое|ие)|столиц(?:а|ы|е)|мкад|садовое\s+кольцо|ттк|арбат|замоскворечь|хамовник|пресн|таганк|сокольник|измайлов|кунцев|строгин|митин|люблин|перов|бабушкин|медведков|ясенев|черемушк|бирюлев|новогиреев|солнцев|крылатск|раменк|марьин|капотн|печатник|текстильщик|южнопортов|нижегородск|лефортов|басман|красносельск|мещанск|тверск|дорогомилов|филевск|хорошев|войковск|головинск|дегунин|останкин|ростовкин|бутырск|алтуфьев|лианозов|бибирев|северное\s+измайлово|северное\s+тушино|северное\s+медведково|южное\s+тушино|южное\s+бутово|южное\s+медведково|южное\s+чертаново|центральный\s+округ|зао|юзао|сзао|свао|ювао|вао|сао|собянин|реноваци|мцд|мцк|мосметро|мосводоканал|мосгаз|мосэнерго|мосгортранс|московский\s+транспорт|московские\s+школы|московские\s+больницы|московские\s+поликлиники|московские\s+парки|московские\s+улицы|московские\s+дворы|московские\s+тарифы|московские\s+дороги|московские\s+пробки|московская\s+погода|московский\s+регион|московская\s+область)/i;
 
-// v10.7: ГОРОДСКИЕ ТЕМЫ
 const CITY_TOPIC_REGEX = /(?:метро|метрополитен|мцд|мцк|транспорт|автобус|трамвай|троллейбус|электричк|дорог|пробк|парковк|благоустройств|ремонт|строительств|жкх|коммунальн|отоплен|водоснабж|тариф|парк|сквер|набережн|мост|вокзал|аэропорт|архитектур|памятник|музей|выставк|театр|фестиваль|концерт|праздник|ярмарк|школ|больниц|поликлиник|детск|роддом|вуз|университет|колледж|реноваци|расселен|переселен|новостройк|жк|квартал|район|округ|двор|подъезд|лифт|крыш|фасад|тротуар|велодорожк|парковк|платн|штраф|эвакуац)/i;
 
-// v10.7: ЧП И ПРОИСШЕСТВИЯ
 const CHP_REGEX = /(?:пожар|возгорани|огонь|горит|взрыв|взорвал|обрушен|авар|чп|теракт|катастроф|крушен|дтп|столкновен|наезд|сбил|погиб|пострадал|жертв|травм|упал|рухнул|затоп|подтоплен|потоп|прорвало|труб|снегопад|метель|гололед|гололёд|ураган|шторм|гроза|мороз|жара|смог|дым|эвакуац|спасател|мчс|полици|скорая|розыск|пропал|утонул|отравил|укус|напад|стрельб|нож|драк|грабеж|краж|мошеннич|взлом|поджог|поджигател|нарушен|ограничен|перекрыт|закрыт|эвакуирован)/i;
 
-// v10.7: МОСКОВСКИЕ RSS (БЕЗ ВОДЯНЫХ ЗНАКОВ)
 const NEWS_FEEDS = [
     { name: "mos.ru", url: "https://www.mos.ru/rss" },
     { name: "Вечерняя Москва", url: "https://vm.ru/rss/mailru/all.xml" },
@@ -207,18 +205,45 @@ async function getTextHash(text: string): Promise<string> {
     return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
+// v10.9: ОСЛАБЛЕННЫЙ ФИЛЬТР — ПУСКАЕМ ГОРОДСКИЕ ТЕМЫ И ЧП ДАЖЕ БЕЗ «МОСКВА»
 function isMoscowNews(title: string, desc: string): boolean {
     const text = `${title || ""} ${desc || ""}`;
-    const hasMoscow = MOSCOW_REGEX.test(text);
-    const hasCityTopic = CITY_TOPIC_REGEX.test(text);
-    const hasChp = CHP_REGEX.test(text);
-
-    if (hasMoscow) return true;
-    if (hasCityTopic && hasChp) return true;
+    if (MOSCOW_REGEX.test(text)) return true;
+    if (CITY_TOPIC_REGEX.test(text)) return true;
+    if (CHP_REGEX.test(text)) return true;
     return false;
 }
 
-// v10.7: RSS С ПАКЕТОМ МЕДИА (КАК В ФАКТОРЕ)
+function extractImgFromHtml(html: string): string[] {
+    const urls: string[] = [];
+    const matches = html.matchAll(/<img[^>]+src=["']([^"']+)["']/gi);
+    for (const m of matches) {
+        if (m[1] && !isTrashUrl(m[1])) urls.push(m[1]);
+    }
+    return [...new Set(urls)];
+}
+
+async function fetchOgImage(pageUrl: string): Promise<string[]> {
+    if (!pageUrl) return [];
+    try {
+        const res = await fetch(pageUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(10000) });
+        if (!res.ok) return [];
+        const html = await res.text();
+        const imgs: string[] = [];
+        const ogMatches = html.matchAll(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/gi);
+        for (const m of ogMatches) {
+            if (m[1] && !isTrashUrl(m[1])) imgs.push(m[1]);
+        }
+        const twMatches = html.matchAll(/<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/gi);
+        for (const m of twMatches) {
+            if (m[1] && !isTrashUrl(m[1])) imgs.push(m[1]);
+        }
+        return [...new Set(imgs)].slice(0, 3);
+    } catch (e) {
+        return [];
+    }
+}
+
 async function fetchRssNews(): Promise<any[]> {
     const items: any[] = [];
     const now = Date.now();
@@ -248,7 +273,6 @@ async function fetchRssNews(): Promise<any[]> {
 
                 const postKey = `news_${feed.name}_${simpleHash(title + link)}`;
 
-                // v10.7: СОБИРАЕМ ПАКЕТ МЕДИА (enclosure + media:content)
                 const enclosureAttrs = raw.match(/<enclosure\b([^>]*)\/?\s*>/i)?.[1] || "";
                 const enclosureUrl = enclosureAttrs.match(/url=["']([^"']+)["']/i)?.[1] || "";
                 const enclosureType = enclosureAttrs.match(/type=["']([^"']+)["']/i)?.[1] || "";
@@ -267,8 +291,15 @@ async function fetchRssNews(): Promise<any[]> {
                 const enclosureVideo = enclosureType.startsWith("video/") ? enclosureUrl : null;
                 const mediaThumbnail = raw.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i)?.[1];
 
-                const uniqueImages = [...new Set([enclosureImg, ...mediaImages, mediaThumbnail].filter(Boolean).filter(u => !isTrashUrl(u)))];
-                const uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos].filter(Boolean).filter(u => !isTrashUrl(u)))];
+                const htmlImgs = extractImgFromHtml(descHtml);
+
+                let uniqueImages = [...new Set([enclosureImg, ...mediaImages, mediaThumbnail, ...htmlImgs].filter(Boolean).filter(u => !isTrashUrl(u)))];
+                let uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos].filter(Boolean).filter(u => !isTrashUrl(u)))];
+
+                if (uniqueImages.length === 0 && uniqueVideos.length === 0 && link) {
+                    const ogImgs = await fetchOgImage(link);
+                    uniqueImages = [...new Set([...uniqueImages, ...ogImgs].filter(Boolean).filter(u => !isTrashUrl(u)))];
+                }
 
                 const mediaUrls: any[] = [];
                 uniqueVideos.forEach(v => mediaUrls.push({ mediaUrl: v, mediaType: "video", sourceName: feed.name, sourceType: "rss", postKey }));
@@ -288,6 +319,7 @@ async function fetchRssNews(): Promise<any[]> {
                         });
                     });
                 } else {
+                    console.log(`  ⚠️ Нет медиа для: ${title.slice(0, 50)}... (источник: ${feed.name})`);
                     items.push({
                         title: title.slice(0, 100),
                         desc,
@@ -405,11 +437,10 @@ function isTrashUrl(url: string): boolean {
     if (
         low.includes("yandex") || low.includes("yadro") || low.includes("google-analytics") ||
         low.includes("mc.yandex") || low.includes("counter") || low.includes("pixel") ||
-        low.includes("banner") || low.includes("/card") || low.includes("textcard") ||
-        low.includes("share") || low.includes("logo") || low.includes("avatar") ||
-        low.includes("userpic") || low.includes("stub") || low.includes("1x1") || low.endsWith(".svg") ||
+        low.includes("/static/") || low.includes("/assets/") || low.includes("/img/logo") ||
+        low.includes("avatar") || low.includes("userpic") || low.includes("stub") || low.includes("1x1") || low.endsWith(".svg") ||
         low.includes("google.com") || low.includes("data:image") || low.includes("base64,") ||
-        low.includes("brand") || low.includes("icon") || low.includes("mockup")
+        low.includes("mockup")
     ) {
         return true;
     }
@@ -417,7 +448,10 @@ function isTrashUrl(url: string): boolean {
 }
 
 async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array | null> {
-    if (!url || isTrashUrl(url)) return null;
+    if (!url || isTrashUrl(url)) {
+        if (url && isTrashUrl(url)) console.log(`      ⛔ URL отрезан фильтром: ${url.slice(0, 80)}`);
+        return null;
+    }
     let referer = "https://www.mos.ru/";
     try { referer = new URL(url).origin; } catch(e) {}
 
@@ -705,15 +739,22 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ГОРОД В КАДРЕ v10.7: Запуск (Moscow RSS + Media Packet) ===");
+    console.log("=== ГОРОД В КАДРЕ v10.9: Запуск (Soft Filter + Wait Cooldown) ===");
 
-    const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
-    const timeSinceLastPost = Date.now() - lastPostTime;
-    const isCooldownActive = timeSinceLastPost < POST_COOLDOWN_MS;
+    let lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
+    let timeSinceLastPost = Date.now() - lastPostTime;
+    let isCooldownActive = timeSinceLastPost < POST_COOLDOWN_MS;
 
     if (isCooldownActive) {
-        const waitMin = Math.round((POST_COOLDOWN_MS - timeSinceLastPost) / 60000);
-        console.log(`⏳ Замок активен. Ждем ${waitMin} мин.`);
+        const waitMs = POST_COOLDOWN_MS - timeSinceLastPost;
+        if (waitMs < 120000) {
+            console.log(`⏳ Кулдаун почти прошёл. Ждем ${Math.round(waitMs / 1000)} сек...`);
+            await new Promise(r => setTimeout(r, waitMs));
+            isCooldownActive = false;
+        } else {
+            const waitMin = Math.round(waitMs / 60000);
+            console.log(`⏳ Замок активен. Ждем ${waitMin} мин.`);
+        }
     }
 
     try { const stat = await kv.cleanup(); console.log(`Очистка state: оставлено ${stat.kept}`); } catch (e) { }
@@ -744,7 +785,6 @@ async function run(): Promise<boolean> {
     candidates.sort((a, b) => b.postDate - a.postDate);
 
     let published = 0;
-
     const processedKeys = new Set<string>();
 
     for (const item of candidates.slice(0, 15)) {
@@ -807,6 +847,8 @@ async function run(): Promise<boolean> {
                     } catch (e) { }
                     if (uploaded.length >= MEDIA_PACKET_MAX) break;
                 }
+            } else {
+                console.log("  ⚠️ Медиа-пакет пуст, пост уйдёт без медиа.");
             }
 
             let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
@@ -846,7 +888,7 @@ while (Date.now() - startTime < MAX_RUNTIME_MS) {
     let posted = false;
     try { posted = await run(); } catch (globalError) { console.error("🚨 ГЛОБАЛЬНАЯ ОШИБКА:", globalError); }
     if (posted) {
-        console.log(`\n😴 Ждем 7 минут...`);
+        console.log(`\n😴 Ждем 3 минуты...`);
         await new Promise(r => setTimeout(r, LOOP_SLEEP_MIN_MS));
     } else {
         const sleepMs = LOOP_SLEEP_MIN_MS + Math.random() * (LOOP_SLEEP_MAX_MS - LOOP_SLEEP_MIN_MS);
