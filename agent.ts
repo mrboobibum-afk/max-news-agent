@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v11.8 - FIX TRUNCATE + STYLE)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v11.9 - GEOPOLITICS FILTER + MSKINT STYLE)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -16,7 +16,7 @@ const CHEAPDEV_API_URL = "https://cheapdev.ru/v1/chat/completions";
 const MAX_RUNTIME_MS = 3.75 * 60 * 60 * 1000;
 const LOOP_SLEEP_MIN_MS = 3 * 60 * 1000;
 const LOOP_SLEEP_MAX_MS = 5 * 60 * 1000;
-const POST_COOLDOWN_MS = 20 * 60 * 1000;
+const POST_COOLDOWN_MS = 15 * 60 * 1000;
 
 const MAX_POST_AGE_MS = 24 * 60 * 60 * 1000;
 const MEDIA_PACKET_MAX = 10;
@@ -71,6 +71,10 @@ const NEWS_FEEDS = [
 ];
 
 const MOSCOW_REGEX = /(?:москв|подмосковь|зеленоград|тинао|новая москва|московск(?:ий|ая|ое|ие)|столиц(?:а|ы|е)|мкад|садовое\s+кольцо|ттк|арбат|замоскворечь|хамовник|пресн|таганк|сокольник|измайлов|кунцев|строгин|митин|люблин|перов|бабушкин|медведков|ясенев|черемушк|бирюлев|новогиреев|солнцев|крылатск|раменк|марьин|капотн|печатник|текстильщик|южнопортов|нижегородск|лефортов|басман|красносельск|мещанск|тверск|дорогомилов|филевск|хорошев|войковск|головинск|дегунин|останкин|ростовкин|бутырск|алтуфьев|лианозов|бибирев|северное\s+измайлово|северное\s+тушино|северное\s+медведково|южное\s+тушино|южное\s+бутово|южное\s+медведково|южное\s+чертаново|центральный\s+округ|зао|юзао|сзао|свао|ювао|вао|сао|собянин|реноваци|мцд|мцк|мосметро|мосводоканал|мосгаз|мосэнерго|мосгортранс|московский\s+транспорт|московские\s+школы|московские\s+больницы|московские\s+поликлиники|московские\s+парки|московские\s+улицы|московские\s+дворы|московские\s+тарифы|московские\s+дороги|московские\s+пробки|московская\s+погода|московский\s+регион|московская\s+область)/i;
+
+const MOSCOW_ANCHOR_REGEX = /(?:в\s+москв|москв|кремл|собянин|мкад|метро|москвич|красная\s+площадь|москва-река|лефортов|внуково|шереметьево|домодедово|останкин|лужник|зарядь|горького\s+парк|сокольник|измайлов|вднх|туапсе|центр\s+москвы)/i;
+
+const GEOPOLITICS_REGEX = /(?:нато|нato|рютте|украин|киев|путин|сво\b|спецоперац|запад\b|евросоюз|европейск|сша|вашингтон|белый\s+дом|трамп|байден|зеленск|переговор|санкци|геополитик|госдеп|минобороны\s+сша|британ|лондон|берлин|париж|макрон|шольц|таск|форбс|уиткофф|кушнер|дмитриев|лова\s+трап|лова\s+путин|кредит\s+киев)/i;
 
 const CHP_REGEX = /(?:пожар|возгорани|огонь|горит|взрыв|взорвал|обрушен|авар|чп|теракт|катастроф|крушен|дтп|столкновен|наезд|сбил|погиб|пострадал|жертв|травм|упал|рухнул|затоп|подтоплен|потоп|прорвало|труб|снегопад|метель|гололед|гололёд|ураган|шторм|гроза|мороз|жара|смог|дым|эвакуац|спасател|мчс|полици|скорая|розыск|пропал|утонул|отравил|укус|напад|стрельб|нож|драк|грабеж|краж|мошеннич|взлом|поджог|поджигател|нарушен|ограничен|перекрыт|закрыт|эвакуирован)/i;
 
@@ -389,7 +393,6 @@ async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array 
     return null;
 }
 
-// v11.8: ПОЧИНКА ОБРЕЗКОВ
 function fixTruncated(text: string, sourceText: string): string {
     const trimmed = text.trim();
     if (!trimmed) return trimmed;
@@ -497,9 +500,15 @@ async function fetchRssFeeds(): Promise<any[]> {
                 if (BORING_TOPICS.some(r => r.test(`${title} ${desc}`))) continue;
                 if (!title || desc.length < 30) continue;
 
-                // v11.8: ФИЛЬТР — МОСКВА ИЛИ МОСКОВСКИЙ RSS
                 const isMoscowFeed = ["mos.ru", "m24", "mskagency", "Вечерняя Москва", "360.ru"].includes(feed.name);
-                if (!isMoscowFeed && !MOSCOW_REGEX.test(`${title} ${desc}`)) continue;
+                const fullText = `${title} ${desc}`;
+
+                // v11.9: ГЕОПОЛИТИКА ТОЛЬКО С МОСКВОЙ
+                const hasGeo = GEOPOLITICS_REGEX.test(fullText);
+                const hasMoscowAnchor = MOSCOW_ANCHOR_REGEX.test(fullText);
+                if (hasGeo && !hasMoscowAnchor) continue;
+
+                if (!isMoscowFeed && !MOSCOW_REGEX.test(fullText) && !hasMoscowAnchor) continue;
 
                 const postKey = `${feed.name.toLowerCase()}_${simpleHash(title + link)}`;
 
@@ -570,8 +579,8 @@ ${title}
 ${desc}
 
 ПРАВИЛА:
-1. headline — до 7 слов. Можно один эмодзи в начале. Без канцелярита.
-2. body — МАКСИМУМ 2 коротких абзаца, всего до 40 слов. Первый абзац начинай с одного уместного эмодзи (📍, 🏙️, 🚇, 🏛️, ⚡️, 🚨). Второй — короткий факт или деталь.
+1. headline — до 7 слов. Можно один эмодзи в начале (❗️, 😢, 🥄, 🤯, 🚂, ⚡️, 📍). Без канцелярита.
+2. body — МАКСИМУМ 2 коротких абзаца, всего до 35 слов. Первый абзац начинай с одного уместного эмодзи. Второй — короткий факт или деталь.
 3. НИКАКИХ фраз: «не про Москву», «пропускаем», «не по теме», «свидетельствует о», «важны для истории», «стоит отметить», «таким образом».
 4. Один факт — одна мысль. Если деталей мало — просто опиши суть.
 5. importance — от 1 до 10. Городские новости — 4-6. Крупные — 7-8. ЧП — 8-9.
@@ -615,7 +624,7 @@ ${desc}
 
         if (llmResult) {
             let bodyStr = String(llmResult.body || "");
-            bodyStr = truncateBySentence(bodyStr, 40);
+            bodyStr = truncateBySentence(bodyStr, 35);
             let headlineStr = truncateByWord(String(llmResult.headline || title.slice(0, 60)), 120);
             headlineStr = fixTruncated(headlineStr, title);
             bodyStr = fixTruncated(bodyStr, desc);
@@ -695,7 +704,7 @@ async function commitStateToGit() {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ГОРОД В КАДРЕ v11.8: Запуск (Fix Truncate + Style) ===");
+    console.log("=== ГОРОД В КАДРЕ v11.9: Запуск (Geopolitics Filter + Mskint Style) ===");
 
     const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -742,7 +751,7 @@ async function run(): Promise<boolean> {
     });
 
     const topCandidates = uniqueCandidates.slice(0, 25);
-    let skippedDup = 0, skippedImportance = 0, skippedNoMedia = 0, published = 0;
+    let skippedDup = 0, skippedImportance = 0, skippedNoMedia = 0, skippedGeo = 0, published = 0;
     const recentDescs: string[] = (await kv.get(["cityframe", "recent_descs"])).value || [];
     const recentTitles: string[] = (await kv.get(["cityframe", "recent_titles"])).value || [];
     const processedInThisCycle = new Set<string>();
@@ -757,6 +766,13 @@ async function run(): Promise<boolean> {
             if (isGibberish(item.title) || isGibberish(item.desc)) { skippedDup++; continue; }
             if (BORING_TOPICS.some(r => r.test(`${item.title} ${item.desc}`))) { skippedDup++; continue; }
 
+            // v11.9: ГЕОПОЛИТИКА БЕЗ МОСКВЫ — ПРОПУСК
+            const fullText = `${item.title} ${item.desc}`;
+            if (GEOPOLITICS_REGEX.test(fullText) && !MOSCOW_ANCHOR_REGEX.test(fullText)) {
+                console.log(`⏭️ Пропуск: геополитика без Москвы.`);
+                skippedGeo++; continue;
+            }
+
             const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(item.title)))).map(b => b.toString(16).padStart(2, "0")).join("");
             if ((await kv.get(["cityframe", "pub", hash])).value) { skippedDup++; continue; }
             if (await isSemanticDuplicate(item.title, item.desc)) { console.log("⏭️ Пропуск: смысловой дубль."); skippedDup++; continue; }
@@ -768,7 +784,7 @@ async function run(): Promise<boolean> {
             for (const pastDesc of recentDescs) { if (isSimilar(item.desc, pastDesc)) { isSimilarFound = true; break; } }
             if (isSimilarFound) { skippedDup++; continue; }
 
-            const isChp = CHP_REGEX.test(`${item.title} ${item.desc}`);
+            const isChp = CHP_REGEX.test(fullText);
             if (isCooldownActive && !isChp) { console.log(`❌ Пропуск (кулдаун): ${item.title.slice(0, 50)}...`); skippedImportance++; continue; }
 
             console.log("\nОбработка: " + item.title.slice(0, 80));
@@ -791,7 +807,6 @@ async function run(): Promise<boolean> {
             const textHash = await getTextHash(post.body);
             if ((await kv.get(["cityframe", "texthash", textHash])).value) { skippedDup++; continue; }
 
-            // v11.8: ВОПРОС ТОЛЬКО ЕСЛИ НЕ ЧП И ИЗРЕДКА
             let bodyFinal = post.body;
             if (!isChp && post.importance <= 6 && Math.random() < 0.2) {
                 const q = ENGAGEMENT_QUESTIONS[(lastQuestionIdx + 1) % ENGAGEMENT_QUESTIONS.length];
@@ -851,7 +866,7 @@ async function run(): Promise<boolean> {
         } catch (e) { console.error("Ошибка:", e); }
     }
 
-    console.log(`\nИтого: дублей ${skippedDup}, неважных ${skippedImportance}, без медиа ${skippedNoMedia}, опубликовано ${published}`);
+    console.log(`\nИтого: дублей ${skippedDup}, гео-пропуск ${skippedGeo}, неважных ${skippedImportance}, без медиа ${skippedNoMedia}, опубликовано ${published}`);
     return false;
 }
 
@@ -860,7 +875,7 @@ while (Date.now() - startTime < MAX_RUNTIME_MS) {
     let posted = false;
     try { posted = await run(); } catch (globalError) { console.error("🚨 ГЛОБАЛЬНАЯ ОШИБКА:", globalError); }
     if (posted) {
-        console.log(`\n😴 Ждем 20 минут...`);
+        console.log(`\n😴 Ждем 15 минут...`);
         await new Promise(r => setTimeout(r, LOOP_SLEEP_MIN_MS));
     } else {
         const sleepMs = LOOP_SLEEP_MIN_MS + Math.random() * (LOOP_SLEEP_MAX_MS - LOOP_SLEEP_MIN_MS);
