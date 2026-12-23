@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ФАКТОР» (v9.3 - DEDUP FIX + COOLDOWN FIX)
+// MAX NEWS AGENT — «ФАКТОР» (v9.4 - CLEAN SOURCES + NO CREDITS)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -44,8 +44,6 @@ const CURRENT_YEAR = NOW.getFullYear();
 const CURRENT_MONTH = NOW.getMonth();
 const CURRENT_DAY = NOW.getDate();
 
-const CREDIT_REQUIRED_CHANNELS = new Set(["mash", "shot_shot", "bazabazon", "tass_agency", "rbc_news", "rian_ru", "readovkanews", "dva_majors", "rybar", "wargonzo"]);
-
 const I_AGENTS_REGEX = /(?:медуза|meduza|deutsche welle|радио\s*свобода|svoboda|можем объяснить|the bell|thebell|insider|инсайдер|новая газета|yurydud|\bsota\b)/i;
 const I_AGENT_DISCLAIMER = "⚠️ Упомянутое лицо или организация включены Минюстом России в реестр иностранных агентов.";
 const BANNED_ORGS_REGEX = /(?:исламское государство|игил|аль-каида|аль каида|джебхат ан-нусра|хайят тахрир аш-шам|правый сектор|батальон азов|уна-унсо|свобода россии|легион свобода россии|\bрдк\b|русский добровольческий корпус)/i;
@@ -54,6 +52,7 @@ const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная ново�
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
+// v9.4: ТОЛЬКО ОФИЦИАЛЬНЫЕ ГОССТРУКТУРЫ
 const TG_LIVE_CHANNELS = [
     "government_rus", "news_kremlin", "kremlinpress",
     "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press",
@@ -62,38 +61,17 @@ const TG_LIVE_CHANNELS = [
     "mintsifry", "minenergo_official", "minpromtorg_ru", "mcx_ru", "mintrudrf",
     "minstroyrf", "minzdrav_ru", "minobrnaukiofficial", "minsport_russia",
     "mincultrussia", "mintransrussia", "prirodovedenie_rus", "minvostok",
-    "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo",
-    "rian_ru", "tass_agency", "rbc_news", "vesti_news", "rt_russian",
-    "1tv_news", "ntvru", "izvestya", "rgru_news",
-    "readovkanews", "shot_shot", "mash", "bezobrazie", "truexanews",
-    "voenkor_kotenok", "rybar", "dva_majors", "boris_rozhin", "wargonzo",
-    "RVvoenkor"
+    "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo"
 ];
 
+// v9.4: ЧИСТЫЕ RSS (без ТАСС/РИА/РБК/Интерфакс/Известия/RT/Вести/НТВ/Первый/Life/КП/РЕН/БФМ/URA/Правда/360tv/News.ru)
 const NEWS_FEEDS = [
-    { name: "ТАСС", url: "https://tass.ru/rss/v2.xml" },
-    { name: "РИА Новости", url: "https://ria.ru/export/rss2/archive/index.xml" },
-    { name: "Интерфакс", url: "https://www.interfax.ru/rss.asp" },
-    { name: "РБК", url: "https://rssexport.rbc.ru/rbcnews/news/30/full.rss" },
     { name: "Российская газета", url: "https://rg.ru/xml/index.xml" },
     { name: "АиФ", url: "https://aif.ru/rss/news.php" },
     { name: "Коммерсантъ", url: "https://www.kommersant.ru/RSS/main.xml" },
     { name: "Ведомости", url: "https://www.vedomosti.ru/rss/news" },
-    { name: "Известия", url: "https://iz.ru/xml/rss/all.xml" },
-    { name: "RT на русском", url: "https://russian.rt.com/rss" },
     { name: "Газета.Ru", url: "https://www.gazeta.ru/export/rss/lenta.xml" },
     { name: "Взгляд", url: "https://vz.ru/rss.xml" },
-    { name: "Вести", url: "https://www.vesti.ru/vesti.rss" },
-    { name: "НТВ", url: "https://www.ntv.ru/novosti/rss/" },
-    { name: "Первый канал", url: "https://www.1tv.ru/rss/news" },
-    { name: "Life.ru", url: "https://life.ru/s/rss/news" },
-    { name: "КП", url: "https://www.kp.ru/rss/allsections.xml" },
-    { name: "News.ru", url: "https://news.ru/rss/" },
-    { name: "360tv", url: "https://360tv.ru/rss/" },
-    { name: "РЕН ТВ", url: "https://ren.tv/rss" },
-    { name: "БФМ", url: "https://www.bfm.ru/rss.xml" },
-    { name: "URA.ру", url: "https://ura.news/rss" },
-    { name: "Правда.ру", url: "https://www.pravda.ru/export.xml" },
     { name: "N+1", url: "https://nplus1.ru/rss" },
     { name: "TechInsider", url: "https://techinsider.ru/rss/" },
     { name: "Лайфхакер", url: "https://lifehacker.ru/feed/" },
@@ -101,11 +79,15 @@ const NEWS_FEEDS = [
     { name: "РБК Стиль", url: "https://style.rbc.ru/rss" },
     { name: "N1 Serbia", url: "https://n1info.rs/feed/" },
     { name: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml" },
+    { name: "BBC Business", url: "https://feeds.bbci.co.uk/news/business/rss.xml" },
+    { name: "BBC Tech", url: "https://feeds.bbci.co.uk/news/technology/rss.xml" },
     { name: "Deutsche Welle", url: "https://rss.dw.com/rdf/rss-en-all" },
     { name: "Euronews", url: "https://www.euronews.com/rss" },
     { name: "Al Jazeera", url: "https://www.aljazeera.com/xml/rss/all.xml" },
     { name: "Sky News World", url: "https://feeds.skynews.com/feeds/rss/world.xml" },
-    { name: "France 24", url: "https://www.france24.com/en/rss" }
+    { name: "France 24", url: "https://www.france24.com/en/rss" },
+    { name: "Reuters World", url: "https://www.reutersagency.com/feed/?best-topics=world&post_type=best" },
+    { name: "NPR World", url: "https://feeds.npr.org/1004/rss.xml" }
 ];
 
 const BORING_TOPICS = [
@@ -381,7 +363,6 @@ function isSimilar(text1: string, text2: string): boolean {
     return similarity > SIMILARITY_THRESHOLD;
 }
 
-// v9.3: УСИЛЕННАЯ СЕМАНТИЧЕСКАЯ ПРОВЕРКА + ЯКОРНЫЕ ИМЕНА/ЧИСЛА
 async function isSemanticDuplicate(title: string, desc?: string): Promise<boolean> {
     const fullText = title + " " + (desc || "");
     const newEntities = getSemanticEntities(fullText);
@@ -401,10 +382,8 @@ async function isSemanticDuplicate(title: string, desc?: string): Promise<boolea
             if (pastEntities.has(e)) matches++;
         }
         
-        // v9.3: порог 3 остался, но добавлен префиксный матч
         if (matches >= 3) return true;
         
-        // v9.3: порог 2 при наличии имени собственного или числа
         if (matches >= 2) {
             let uniqueMatches = 0;
             for (const e of newEntities) {
@@ -413,8 +392,7 @@ async function isSemanticDuplicate(title: string, desc?: string): Promise<boolea
             if (uniqueMatches >= 2) return true;
         }
         
-        // v9.3: ЯКОРНАЯ ПРОВЕРКА — имя собственное + число
-        const pastNames = getProperNames(item.title + " " + (item.desc || ""));
+        const pastNames = getProperNames((item.title || "") + " " + (item.desc || ""));
         let nameMatches = 0;
         for (const n of newNames) {
             if (pastNames.has(n)) nameMatches++;
@@ -494,7 +472,8 @@ function isTrashUrl(url: string): boolean {
             low.includes("og") || low.includes("share") || low.includes("promo") || low.includes("banner")
         )) ||
         low.includes("default") || low.includes("og_image") || low.includes("og-image") || 
-        low.includes("share_image") || low.includes("share-image") || low.includes("placeholder")
+        low.includes("share_image") || low.includes("share-image") || low.includes("placeholder") ||
+        low.includes("watermark") || low.includes("водян")
     ) {
         return true;
     }
@@ -1124,7 +1103,6 @@ async function commitStateToGit() {
     } catch (e) { console.error("Ошибка коммита:", e); }
 }
 
-// v9.3: КЛЮЧ ДЛЯ processedInThisCycle — заголовок + первое имя собственное
 function getCycleKey(item: any): string {
     const text = (item.title || "") + " " + (item.desc || "");
     const names = [...getProperNames(text)].sort();
@@ -1133,7 +1111,7 @@ function getCycleKey(item: any): string {
 }
 
 async function run(): Promise<boolean> {
-    console.log("=== ФАКТОР v9.3: Запуск (Dedup Fix + Cooldown Fix) ===");
+    console.log("=== ФАКТОР v9.4: Запуск (Clean Sources + No Credits) ===");
     
     const lastPostTime = (await kv.get(["factor", "last_post_time"])).value || 0;
     const timeSinceLastPost = Date.now() - lastPostTime;
@@ -1214,7 +1192,6 @@ async function run(): Promise<boolean> {
             for (const pastDesc of recentDescs) { if (isSimilar(item.desc, pastDesc)) { isSimilarFound = true; break; } }
             if (isSimilarFound) { skippedDup++; continue; }
 
-            // v9.3: УРЕЗАН isBreaking — убраны беспорядк, суд, уголовное, выросло
             const isBreaking = /(?:теракт|подстанц|сбили.*над москвой|атака.*на москву|бомбят|бомбежка|прилет|пво|обстрел|поражен|всу|вс\s+рф|минобороны|фронт|сожгли|пожар|чп|убийство|убит|путин|кремль|взорвался|взорвалась|погибли|концлагерь|массов.*беспорядк|восстание|переворот)/i.test(item.desc);
             
             if (!isBreaking && isCooldownActive) {
@@ -1303,21 +1280,7 @@ async function run(): Promise<boolean> {
             let postHtml = `<b>${escapeHtml(post.headline)}</b>\n\n${post.body}\n\n`;
             postHtml += `⚡️ <b>ФАКТОР</b> | ${post.hashtag}`;
             
-            const mediaCredits = new Map<string, string>();
-            for (const media of mediaPacket) {
-                if (CREDIT_REQUIRED_CHANNELS.has(media.sourceName?.toLowerCase()) && uploaded.some(u => u.type === media.mediaType)) {
-                    const creditText = media.mediaType === "video" ? "🎞️ Видео" : "📷 Фото";
-                    mediaCredits.set(media.sourceName, `${creditText}: ${media.sourceName}`);
-                }
-            }
-            if (mediaCredits.size > 0) {
-                postHtml += "\n\n";
-                for (const [sourceName, text] of mediaCredits) {
-                    const mediaPage = mediaPacket.find(m => m.sourceName === sourceName)?.sourcePage;
-                    if (mediaPage) postHtml += `<a href="${escapeHtml(mediaPage)}">${escapeHtml(text)}</a>\n`;
-                    else postHtml += `${escapeHtml(text)}\n`;
-                }
-            }
+            // v9.4: БЛОК MEDIA CREDITS УДАЛЕН ПОЛНОСТЬЮ
             
             if (post.disclaimer) {
                 if (post.is_fake) {
