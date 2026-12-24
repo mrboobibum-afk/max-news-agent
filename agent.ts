@@ -1633,12 +1633,12 @@ async function run(): Promise<boolean> {
     const cooldownUntil = nextPostAt || (lastPostTime ? lastPostTime + 55 * 60 * 1000 : 0);
     const cooldownActive = Date.now() < cooldownUntil;
     const hasUrgentCandidate = candidates.some(isFreshUrgent);
-    const mskHour = getMskHour();
-    const inRegularWindow = mskHour >= REGULAR_POSTING_START_HOUR && mskHour < REGULAR_POSTING_END_HOUR;
+    const scheduleHour = getMskHour();
+    const inRegularWindow = scheduleHour >= REGULAR_POSTING_START_HOUR && scheduleHour < REGULAR_POSTING_END_HOUR;
 
     console.log("📈 Редакционный режим MAX: ориентир @mskint — около 15,8 поста/сутки; лимит канала 14, вечерний приоритет 21:00–23:00 МСК.");
     if (!inRegularWindow && !hasUrgentCandidate) {
-        const waitHours = (REGULAR_POSTING_START_HOUR - mskHour + 24) % 24;
+        const waitHours = (REGULAR_POSTING_START_HOUR - scheduleHour + 24) % 24;
         console.log(`🌙 Ночное окно: обычные публикации приостановлены до 08:00 МСК (примерно через ${waitHours} ч.).`);
         return false;
     }
