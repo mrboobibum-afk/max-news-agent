@@ -1,0 +1,68 @@
+name: MAX image and video post smoke test
+
+on:
+  push:
+    branches:
+      - "max-post-smoke-test"
+    paths:
+      - "agent.ts"
+      - ".github/workflows/max-post-smoke-test.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: max-post-smoke-test
+  cancel-in-progress: false
+
+jobs:
+  publish-test-messages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Deno
+        uses: denoland/setup-deno@v1
+        with:
+          deno-version: v1.x
+      - name: Verify MAX credentials
+        env:
+          MAX_BOT_TOKEN: ${{ secrets.MAX_BOT_TOKEN }}
+          TARGET_CHAT_ID: ${{ secrets.TARGET_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "$MAX_BOT_TOKEN" ]; then
+            echo "::error::MAX_BOT_TOKEN repository secret is missing."
+            exit 1
+          fi
+          if [ -z "$TARGET_CHAT_ID" ]; then
+            echo "::error::TARGET_CHAT_ID repository secret is missing; no message will be sent."
+            exit 1
+          fi
+      - name: Install official MAX TLS trust certificates
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt -o /tmp/russian_trusted_root_ca_pem.crt
+          curl --fail --location --silent --show-error https://gu-st.ru/content/lending/russian_trusted_sub_ca_pem.crt -o /tmp/russian_trusted_sub_ca_pem.crt
+          openssl x509 -in /tmp/russian_trusted_root_ca_pem.crt -noout -subject -issuer
+          openssl x509 -in /tmp/russian_trusted_sub_ca_pem.crt -noout -subject -issuer
+          cat /tmp/russian_trusted_root_ca_pem.crt /tmp/russian_trusted_sub_ca_pem.crt > /tmp/max-trusted-ca.pem
+          echo "DENO_CERT=/tmp/max-trusted-ca.pem" >> "$GITHUB_ENV"
+      - name: Type-check
+        run: deno check agent.ts
+      - name: Publish one clearly labeled image test and one video test
+        env:
+          MAX_BOT_TOKEN: ${{ secrets.MAX_BOT_TOKEN }}
+          TARGET_CHAT_ID: ${{ secrets.TARGET_CHAT_ID }}
+          MAX_POST_TEST_MODE: "1"
+          DENO_TLS_CA_STORE: "system,mozilla"
+        run: deno run --allow-net --allow-env --allow-read --allow-write agent.ts
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: max-post-test-report
+          path: max-post-test-report.json
+          if-no-files-found: warn
+          retention-days: 7
