@@ -387,6 +387,51 @@ function isUrlWatermarkRisk(url: string): boolean {
     return URL_WATERMARK_RISK_REGEX.test(url);
 }
 
+function isNonEditorialMediaUrl(url: string): boolean {
+    return /(?:qrcode|qr[-_]?code|barcode|invite|invitation|share[-_]?qr|avatar|userpic|profile[-_]?photo|site[-_]?logo|sprite|favicon|banner[-_]?ad)/i.test(url);
+}
+
+// Reject QR/service graphics using image pixels, not just filenames.
+async function isQrCodeImage(bytes: Uint8Array): Promise<boolean> {
+    try {
+        const image = await Image.decode(bytes);
+        if (image.width < 120 || image.height < 120) return false;
+        image.resize(192, 192);
+        const dark = (x: number, y: number): boolean => {
+            const rgba = image.getRGBAAt(x, y);
+            return (0.299 * rgba[0] + 0.587 * rgba[1] + 0.114 * rgba[2]) < 128;
+        };
+        const hasFinderPair = (horizontal: boolean): boolean => {
+            for (let line = 8; line < 184; line += 3) {
+                const runs: Array<{ dark: boolean; length: number }> = [];
+                let current = dark(horizontal ? 0 : line, horizontal ? line : 0);
+                let length = 0;
+                for (let pos = 0; pos < 192; pos++) {
+                    const value = dark(horizontal ? pos : line, horizontal ? line : pos);
+                    if (value === current) length++;
+                    else { runs.push({ dark: current, length }); current = value; length = 1; }
+                }
+                runs.push({ dark: current, length });
+                let matches = 0;
+                for (let i = 0; i <= runs.length - 5; i++) {
+                    const r = runs.slice(i, i + 5);
+                    if (!r[0].dark || r[1].dark || !r[2].dark || r[3].dark || !r[4].dark) continue;
+                    const unit = (r[0].length + r[1].length + r[3].length + r[4].length) / 4;
+                    if (unit < 2 || r[2].length < unit * 2.2 || r[2].length > unit * 4.2) continue;
+                    if (r.some((part, index) => index !== 2 && (part.length < unit * 0.45 || part.length > unit * 1.8))) continue;
+                    matches++;
+                    i += 4;
+                }
+                if (matches >= 2) return true;
+            }
+            return false;
+        };
+        return hasFinderPair(true) && hasFinderPair(false);
+    } catch {
+        return false;
+    }
+}
+
 function getRoots(str: string): string[] {
     const stops = new Set(["россия", "москва", "сегодня", "вчера", "сообщили", "после", "видео", "новости", "словам", "данный", "момент", "стало", "известно", "заявил", "сообщил", "рассказал"]);
     return cleanText(str).toLowerCase().replace(/[^a-zа-я0-9]+/gi, " ").split(" ")
@@ -698,6 +743,10 @@ async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array 
             !(detected.mime === "video/mp4" && contentType.includes("octet-stream"))) {
             console.warn(`⚠️ MIME не совпадает с содержимым: ${contentType} / ${detected.mime}`);
         }
+        if (detected.kind === "image" && await isQrCodeImage(buff)) {
+            console.warn("⏭️ QR-код/служебное изображение отклонено; вложение не отправляется.");
+            return null;
+        }
         console.log(`✅ Проверен оригинал: ${detected.mime}, ${Math.round(buff.byteLength / 1024)} КБ`);
         return buff;
     } catch (e: any) {
@@ -760,20 +809,27 @@ function truncateBySentence(text: string, maxWords: number): string {
 
 function extractVideoFromHtml(html: string): string[] {
     const urls: string[] = [];
-    const videoSrc = [...html.matchAll(/<video[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]);
-    const sourceSrc = [...html.matchAll(/<source[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]);
-    const iframeSrc = [...html.matchAll(/<iframe[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]);
-    for (const u of [...videoSrc, ...sourceSrc, ...iframeSrc]) {
-        if (u && !isTrashUrl(u)) urls.push(u);
+    // Only direct video elements or explicitly typed video sources.
+    // Generic iframe embeds can point to unrelated players, ads, or previews.
+    for (const match of html.matchAll(/<(?:video|source)\\b[^>]*>/gi)) {
+        const tag = match[0];
+        const src = tag.match(/\\bsrc=["']([^"']+)["']/i)?.[1] || "";
+        const type = tag.match(/\\btype=["']([^"']+)["']/i)?.[1]?.toLowerCase() || "";
+        if (!src || isTrashUrl(src) || isNonEditorialMediaUrl(src)) continue;
+        if (type.startsWith("video/") || /\\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(src)) urls.push(src);
     }
     return [...new Set(urls)];
 }
 
 function extractImgFromHtml(html: string): string[] {
     const urls: string[] = [];
-    const matches = html.matchAll(/<img[^>]+src=["']([^"']+)["']/gi);
-    for (const m of matches) {
-        if (m[1] && !isTrashUrl(m[1])) urls.push(m[1]);
+    for (const match of html.matchAll(/<img\\b[^>]*>/gi)) {
+        const tag = match[0];
+        const src = tag.match(/\\bsrc=["']([^"']+)["']/i)?.[1] || "";
+        const meta = [tag.match(/\\bclass=["']([^"']+)["']/i)?.[1] || "", tag.match(/\\balt=["']([^"']+)["']/i)?.[1] || "", tag.match(/\\btitle=["']([^"']+)["']/i)?.[1] || ""].join(" ").toLowerCase();
+        if (!src || isTrashUrl(src) || isNonEditorialMediaUrl(src)) continue;
+        if (/(?:logo|avatar|icon|sprite|favicon|qr|barcode|banner|placeholder|social|share|advert|promo)/i.test(meta)) continue;
+        urls.push(src);
     }
     return [...new Set(urls)];
 }
@@ -921,10 +977,11 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                 let images: string[] = [];
                 let videos: string[] = [];
                 if (!watermarkRisk && !NO_MEDIA_CHANNELS.has(ch)) {
-                    images = [
-                        ...post.matchAll(/<a[^>]+class="tgme_widget_message_photo_wrap[^"]*"[^>]+style="[^"]*background-image:\s*url\(['"]?([^'")]+)['"]?\)/gi),
-                        ...post.matchAll(/<img[^>]+src="([^"]+)"/gi)
-                    ].map(m => m[1]).filter(u => !isTrashUrl(u) && !isLogoOrEmblemUrl(u) && !u.includes("avatar") && !u.includes("userpic"));
+                    // Telegram's explicit photo wrapper is the post attachment.
+                    // Generic <img> tags also include avatars and interface images.
+                    images = [...post.matchAll(/<a[^>]+class="tgme_widget_message_photo_wrap[^"]*"[^>]+style="[^"]*background-image:\s*url\(['"]?([^'")]+)['"]?\)/gi)]
+                        .map(m => m[1])
+                        .filter(u => !isTrashUrl(u) && !isLogoOrEmblemUrl(u) && !isNonEditorialMediaUrl(u));
                     if (!NO_VIDEO_CHANNELS.has(ch)) {
                         videos = [...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"'<>]+?\.mp4[^\s"'<>]*/g)].map(m => m[0]).filter(u => !isLogoOrEmblemUrl(u));
                     }
@@ -1702,6 +1759,9 @@ async function downloadBufferForAudit(url: string, isVideo: boolean): Promise<{ 
         if (!detected) return { bytes: null, reason: "unknown_file_signature", httpStatus: response.status, contentType, finalUrl };
         if (detected.kind !== (isVideo ? "video" : "image")) {
             return { bytes: null, reason: "media_type_mismatch_" + detected.kind, httpStatus: response.status, contentType, finalUrl };
+        }
+        if (!isVideo && await isQrCodeImage(bytes)) {
+            return { bytes: null, reason: "qr_code_or_service_graphic", httpStatus: response.status, contentType, finalUrl };
         }
         return { bytes, reason: "ok", httpStatus: response.status, contentType, finalUrl };
     } catch (error: any) {
