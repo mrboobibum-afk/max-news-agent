@@ -1736,6 +1736,40 @@ async function runMediaAudit(): Promise<void> {
         if (telegramPosts.length && posts.length < limit) posts.push(telegramPosts.shift());
     }
 
+    // Mirror the production runtime's URL de-duplication so the audit can
+    // distinguish raw feed repeats (which may be channel logos/previews) from
+    // media assignments that would actually reach candidate selection.
+    const runtimeOrderedItems = [...allItems].sort((a, b) => (b.postDate || 0) - (a.postDate || 0));
+    const runtimeSeenMediaUrls = new Set<string>();
+    const runtimeEligibleMediaAssignments: any[] = [];
+    const runtimeDuplicateMediaUrlsSuppressed: any[] = [];
+    for (const item of runtimeOrderedItems) {
+        if (!item?.mediaUrl) continue;
+        if (runtimeSeenMediaUrls.has(item.mediaUrl)) {
+            runtimeDuplicateMediaUrlsSuppressed.push({
+                mediaUrl: item.mediaUrl,
+                source: item.sourceName || "unknown",
+                postUrl: item.sourcePage || "",
+                title: item.title || ""
+            });
+            continue;
+        }
+        runtimeSeenMediaUrls.add(item.mediaUrl);
+        runtimeEligibleMediaAssignments.push({
+            mediaUrl: item.mediaUrl,
+            mediaType: item.mediaType || "unknown",
+            source: item.sourceName || "unknown",
+            postUrl: item.sourcePage || ""
+        });
+    }
+    const runtimeAssignmentUrlCounts = runtimeEligibleMediaAssignments.reduce((acc: Record<string, number>, item: any) => {
+        acc[item.mediaUrl] = (acc[item.mediaUrl] || 0) + 1;
+        return acc;
+    }, {});
+    const runtimeDuplicateEligibleAssignments = Object.entries(runtimeAssignmentUrlCounts)
+        .filter(([, count]) => count > 1)
+        .map(([mediaUrl, count]) => ({ mediaUrl, count }));
+
     const candidatesByPost = new Map<string, any[]>();
     for (const item of allItems) {
         if (!item?.postKey || !item?.mediaUrl) continue;
@@ -1846,6 +1880,9 @@ async function runMediaAudit(): Promise<void> {
             return acc;
         }, {}),
         duplicateMediaReferences: duplicateReferences,
+        runtimeEligibleMediaCount: runtimeEligibleMediaAssignments.length,
+        runtimeDuplicateMediaUrlsSuppressed: runtimeDuplicateMediaUrlsSuppressed,
+        runtimeDuplicateEligibleAssignments,
         newsWithoutMedia: posts.filter(p => !(candidatesByPost.get(p.postKey) || []).length).map(p => ({
             source: p.sourceName || "unknown",
             sourceType: p.sourceType || "unknown",
