@@ -634,7 +634,7 @@ function extractArticleMedia(
     // Open Graph / Twitter metadata usually points to the publisher's article image.
     for (const tag of html.matchAll(/<meta\b[^>]*>/gi)) {
         const rawTag = tag[0];
-        const attr = (name: string) => rawTag.match(new RegExp("\b" + name + "\\s*=\\s*['\"]([^'\"]+)['\"]", "i"))?.[1] || "";
+        const attr = (name: string) => rawTag.match(new RegExp("\\b" + name + "\\s*=\\s*['\"]([^'\"]+)['\"]", "i"))?.[1] || "";
         const key = (attr("property") || attr("name") || attr("itemprop")).toLowerCase();
         const value = attr("content");
         if (!value) continue;
