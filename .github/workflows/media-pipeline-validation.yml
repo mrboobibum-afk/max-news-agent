@@ -47,12 +47,21 @@ jobs:
             echo "::error::MAX_BOT_TOKEN repository secret is missing."
             exit 1
           fi
+      - name: Install official MAX TLS trust certificates
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt -o /tmp/russian_trusted_root_ca_pem.crt
+          curl --fail --location --silent --show-error https://gu-st.ru/content/lending/russian_trusted_sub_ca_pem.crt -o /tmp/russian_trusted_sub_ca_pem.crt
+          openssl x509 -in /tmp/russian_trusted_root_ca_pem.crt -noout -subject -issuer
+          openssl x509 -in /tmp/russian_trusted_sub_ca_pem.crt -noout -subject -issuer
+          cat /tmp/russian_trusted_root_ca_pem.crt /tmp/russian_trusted_sub_ca_pem.crt > /tmp/max-trusted-ca.pem
+          echo "DENO_CERT=/tmp/max-trusted-ca.pem" >> "$GITHUB_ENV"
       - name: Upload one image and one video to MAX without publishing
         env:
           MAX_BOT_TOKEN: ${{ secrets.MAX_BOT_TOKEN }}
           MAX_UPLOAD_TEST_MODE: "1"
           MAX_UPLOAD_TEST_TYPES: "both"
-          DENO_TLS_CA_STORE: "system"
+          DENO_TLS_CA_STORE: "system,mozilla"
         run: deno run --allow-net --allow-env --allow-read --allow-write agent.ts
       - name: Upload test report
         if: always()
