@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v12.6 - VIDEO FROM RSS + NEW FEEDS)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v12.7 - VARIABLE LENGTH)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -58,7 +58,6 @@ const TG_LIVE_CHANNELS = [
     "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo"
 ];
 
-// v12.6: ДОБАВЛЕНЫ mosregtoday, riamo, govoritmoskva + mos.ru/news
 const NEWS_FEEDS = [
     { name: "mos.ru", url: "https://www.mos.ru/rss" },
     { name: "mos.ru/news", url: "https://www.mos.ru/news/rss.xml" },
@@ -474,7 +473,6 @@ function truncateBySentence(text: string, maxWords: number): string {
     return sliced.trim();
 }
 
-// v12.6: ИЗВЛЕКАЕМ ВИДЕО ИЗ HTML ОПИСАНИЯ
 function extractVideoFromHtml(html: string): string[] {
     const urls: string[] = [];
     const videoSrc = [...html.matchAll(/<video[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]);
@@ -669,7 +667,6 @@ async function fetchRssFeeds(): Promise<any[]> {
                 const postKey = `${feed.name.toLowerCase()}_${simpleHash(title + link)}`;
                 const skipVideo = NO_VIDEO_CHANNELS.has(feed.name);
 
-                // v12.6: ВИДЕО ИЗ HTML ОПИСАНИЯ
                 const htmlVideos = skipVideo ? [] : extractVideoFromHtml(descHtml);
                 const htmlImgs = extractImgFromHtml(descHtml);
 
@@ -726,9 +723,10 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     return packet;
 }
 
+// v12.7: БЕЗ ЖЁСТКОГО ЛИМИТА ДЛИНЫ — ИИ САМ ВЫБИРАЕТ
 async function formatCityPost(title: string, desc: string): Promise<{ text: string, importance: number, hashtag: string }> {
     try {
-        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как @mskint: коротко, по факту, с лёгкой эмоцией, без канцелярита. ВАЖНО: пиши ТОЛЬКО о Москве. Если новость не про Москву — верни пустой text.
+        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как @mskint: коротко или длинно — сам выбирай по сути. ВАЖНО: пиши ТОЛЬКО о Москве. Если новость не про Москву — верни пустой text.
 
 ТЕМЫ (как у @mskint):
 — Городская инфраструктура: МЦД, метро, вокзалы, тоннели, мосты, парки, благоустройство.
@@ -751,7 +749,7 @@ ${title}
 ${desc}
 
 ПРАВИЛА:
-1. Один пост = один факт. Длина РАЗНАЯ: от 1 строки (10 слов) до 4 строк (50 слов).
+1. Один пост = одна суть. Длина РАЗНАЯ: коротко (10–20 слов) для простых новостей, длинно (60–120 слов) для важных — с деталями, цитатой, контекстом. Выбирай сам по сути.
 2. НАЧНИ с рубрики + эмодзи: ⚡️ Срочно, 🌤 Погода, 🚇 Транспорт, 🚨 ЧП, 🏙 Город, 💸 Экономика, 🎭 Культура, 🏛 История, 😷 Здоровье. Потом — короткий заголовок (до 7 слов), потом — суть.
 3. НИКАКИХ фраз: «не про Москву», «пропускаем», «не по теме», «свидетельствует о», «важны для истории», «стоит отметить», «таким образом».
 4. НЕ добавляй вопросов и призывов в конце — только факт.
@@ -776,10 +774,10 @@ ${desc}
                     let bodyPayload: any;
                     let headers: any = { "Content-Type": "application/json" };
                     if (provider.type === "google") {
-                        bodyPayload = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", maxOutputTokens: 1500 } };
+                        bodyPayload = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", maxOutputTokens: 2500 } };
                     } else {
                         headers["Authorization"] = `Bearer ${provider.key}`;
-                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.3, max_tokens: 1500, stream: false };
+                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.3, max_tokens: 2500, stream: false };
                     }
                     const r = await fetch(provider.url, { method: "POST", headers, body: JSON.stringify(bodyPayload), signal: AbortSignal.timeout(LLM_TIMEOUT_MS) });
                     if (r.ok) {
@@ -796,7 +794,7 @@ ${desc}
 
         if (llmResult) {
             let textStr = String(llmResult.text || "");
-            textStr = truncateBySentence(textStr, 50);
+            // v12.7: без жёсткого лимита — только чиним обрывки
             textStr = fixTruncated(textStr, desc);
             return {
                 text: textStr || `⚡️ Срочно. ${title}. ${desc}`,
@@ -812,7 +810,7 @@ ${desc}
 
 async function formatHistoryPost(title: string, desc: string, wikiSummary: string): Promise<{ text: string, importance: number, hashtag: string }> {
     try {
-        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как @mskint: коротко, живо, с лёгкой эмоцией. ЭТО ИСТОРИЧЕСКАЯ ВСТАВКА — начни с 🏛 История.
+        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши как @mskint: коротко или длинно — сам выбирай. ЭТО ИСТОРИЧЕСКАЯ ВСТАВКА — начни с 🏛 История.
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}.
 
@@ -822,7 +820,7 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
 Из Википедии: ${wikiSummary || "нет данных"}
 
 ПРАВИЛА:
-1. Один факт — одна мысль. Длина от 1 строки до 4 строк.
+1. Один факт — одна мысль. Длина РАЗНАЯ: коротко (10–20 слов) или длинно (60–100 слов) — по сути.
 2. НАЧНИ с 🏛 История. Потом — короткий заголовок (до 7 слов), потом — суть.
 3. НИКАКИХ фраз: «свидетельствует о», «важны для истории», «складывается из», «стоит отметить», «таким образом».
 4. НЕ добавляй вопросов и призывов — только факт.
@@ -847,10 +845,10 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
                     let bodyPayload: any;
                     let headers: any = { "Content-Type": "application/json" };
                     if (provider.type === "google") {
-                        bodyPayload = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", maxOutputTokens: 1500 } };
+                        bodyPayload = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", maxOutputTokens: 2500 } };
                     } else {
                         headers["Authorization"] = `Bearer ${provider.key}`;
-                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.3, max_tokens: 1500, stream: false };
+                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.3, max_tokens: 2500, stream: false };
                     }
                     const r = await fetch(provider.url, { method: "POST", headers, body: JSON.stringify(bodyPayload), signal: AbortSignal.timeout(LLM_TIMEOUT_MS) });
                     if (r.ok) {
@@ -867,7 +865,6 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
 
         if (llmResult) {
             let textStr = String(llmResult.text || "");
-            textStr = truncateBySentence(textStr, 50);
             textStr = fixTruncated(textStr, desc);
             return {
                 text: textStr || `🏛 История. ${title}. ${desc}`,
@@ -952,7 +949,7 @@ async function run(): Promise<boolean> {
         return false;
     }
 
-    console.log(`=== ГОРОД В КАДРЕ v12.6: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
+    console.log(`=== ГОРОД В КАДРЕ v12.7: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
 
     const cooldownMs = getCooldownMs();
     const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
