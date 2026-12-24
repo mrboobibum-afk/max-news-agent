@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v12.5 - FULL MSKINT TOPICS)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v12.6 - VIDEO FROM RSS + NEW FEEDS)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -58,12 +58,17 @@ const TG_LIVE_CHANNELS = [
     "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo"
 ];
 
+// v12.6: ДОБАВЛЕНЫ mosregtoday, riamo, govoritmoskva + mos.ru/news
 const NEWS_FEEDS = [
     { name: "mos.ru", url: "https://www.mos.ru/rss" },
+    { name: "mos.ru/news", url: "https://www.mos.ru/news/rss.xml" },
     { name: "Вечерняя Москва", url: "https://vm.ru/rss/mailru/all.xml" },
     { name: "m24", url: "https://www.m24.ru/yandex.xml" },
     { name: "mskagency", url: "https://www.mskagency.ru/rss/yandex.xml" },
     { name: "360.ru", url: "https://360.ru/rss/" },
+    { name: "mosregtoday", url: "https://mosregtoday.ru/rss/" },
+    { name: "riamo", url: "https://riamo.ru/rss/" },
+    { name: "govoritmoskva", url: "https://govoritmoskva.ru/rss/news/9/" },
     { name: "Российская газета", url: "https://rg.ru/xml/index.xml" },
     { name: "Коммерсантъ", url: "https://www.kommersant.ru/RSS/main.xml" },
     { name: "Ведомости", url: "https://www.vedomosti.ru/rss/news" }
@@ -469,6 +474,27 @@ function truncateBySentence(text: string, maxWords: number): string {
     return sliced.trim();
 }
 
+// v12.6: ИЗВЛЕКАЕМ ВИДЕО ИЗ HTML ОПИСАНИЯ
+function extractVideoFromHtml(html: string): string[] {
+    const urls: string[] = [];
+    const videoSrc = [...html.matchAll(/<video[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]);
+    const sourceSrc = [...html.matchAll(/<source[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]);
+    const iframeSrc = [...html.matchAll(/<iframe[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]);
+    for (const u of [...videoSrc, ...sourceSrc, ...iframeSrc]) {
+        if (u && !isTrashUrl(u)) urls.push(u);
+    }
+    return [...new Set(urls)];
+}
+
+function extractImgFromHtml(html: string): string[] {
+    const urls: string[] = [];
+    const matches = html.matchAll(/<img[^>]+src=["']([^"']+)["']/gi);
+    for (const m of matches) {
+        if (m[1] && !isTrashUrl(m[1])) urls.push(m[1]);
+    }
+    return [...new Set(urls)];
+}
+
 async function fetchWikipediaSummary(query: string): Promise<string> {
     if (!query || query.length < 3) return "";
     try {
@@ -632,14 +658,21 @@ async function fetchRssFeeds(): Promise<any[]> {
                 if (isGibberish(title) || isGibberish(desc)) continue;
                 if (BORING_TOPICS.some(r => r.test(`${title} ${desc}`))) continue;
                 if (!title || desc.length < 30) continue;
-                const isMoscowFeed = ["mos.ru", "m24", "mskagency", "Вечерняя Москва", "360.ru"].includes(feed.name);
+
+                const isMoscowFeed = ["mos.ru", "mos.ru/news", "m24", "mskagency", "Вечерняя Москва", "360.ru", "mosregtoday", "riamo", "govoritmoskva"].includes(feed.name);
                 const fullText = `${title} ${desc}`;
                 const hasGeo = GEOPOLITICS_REGEX.test(fullText);
                 const hasMoscowAnchor = MOSCOW_ANCHOR_REGEX.test(fullText);
                 if (hasGeo && !hasMoscowAnchor) continue;
                 if (!isMoscowFeed && !MOSCOW_REGEX.test(fullText) && !hasMoscowAnchor) continue;
+
                 const postKey = `${feed.name.toLowerCase()}_${simpleHash(title + link)}`;
                 const skipVideo = NO_VIDEO_CHANNELS.has(feed.name);
+
+                // v12.6: ВИДЕО ИЗ HTML ОПИСАНИЯ
+                const htmlVideos = skipVideo ? [] : extractVideoFromHtml(descHtml);
+                const htmlImgs = extractImgFromHtml(descHtml);
+
                 const enclosureAttrs = raw.match(/<enclosure\b([^>]*)\/?\s*>/i)?.[1] || "";
                 const enclosureUrl = enclosureAttrs.match(/url=["']([^"']+)["']/i)?.[1] || "";
                 const enclosureType = enclosureAttrs.match(/type=["']([^"']+)["']/i)?.[1] || "";
@@ -655,8 +688,10 @@ async function fetchRssFeeds(): Promise<any[]> {
                 const enclosureImg = enclosureType.startsWith("image/") ? enclosureUrl : null;
                 const enclosureVideo = (!skipVideo && enclosureType.startsWith("video/")) ? enclosureUrl : null;
                 const mediaThumbnail = raw.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i)?.[1];
-                let uniqueImages = [...new Set([enclosureImg, ...mediaImages, mediaThumbnail].filter(Boolean).filter(u => !isTrashUrl(u)))];
-                let uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos].filter(Boolean).filter(u => !isTrashUrl(u)))];
+
+                let uniqueImages = [...new Set([enclosureImg, ...mediaImages, mediaThumbnail, ...htmlImgs].filter(Boolean).filter(u => !isTrashUrl(u)))];
+                let uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos, ...htmlVideos].filter(Boolean).filter(u => !isTrashUrl(u)))];
+
                 const mediaUrls: any[] = [];
                 uniqueVideos.forEach(v => mediaUrls.push({ mediaUrl: v, mediaType: "video", sourceName: feed.name, sourceType: "rss", postKey, postDate: pubDate }));
                 uniqueImages.forEach(i => mediaUrls.push({ mediaUrl: i, mediaType: "image", sourceName: feed.name, sourceType: "rss", postKey, postDate: pubDate }));
@@ -917,7 +952,7 @@ async function run(): Promise<boolean> {
         return false;
     }
 
-    console.log(`=== ГОРОД В КАДРЕ v12.5: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
+    console.log(`=== ГОРОД В КАДРЕ v12.6: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
 
     const cooldownMs = getCooldownMs();
     const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
