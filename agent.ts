@@ -654,7 +654,8 @@ async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array 
     } catch { return null; }
 
     const controller = new AbortController();
-    const timeout = isVideo ? 300000 : DOWNLOAD_TIMEOUT_MS;
+    const auditMode = Deno.env.get("MEDIA_AUDIT_MODE") === "1";
+    const timeout = auditMode ? (isVideo ? 60000 : 45000) : (isVideo ? 300000 : DOWNLOAD_TIMEOUT_MS);
     const timeoutId = setTimeout(() => controller.abort(), timeout);
     try {
         // Download the publisher's original URL only. Third-party image proxies can
@@ -1655,7 +1656,17 @@ async function runMediaAudit(): Promise<void> {
         const existing = byPost.get(item.postKey);
         if (!existing || (!existing.mediaUrl && item.mediaUrl)) byPost.set(item.postKey, item);
     }
-    const posts = [...byPost.values()].slice(0, limit);
+
+    // Alternate RSS and Telegram so the first sample cannot be dominated by one source.
+    const allPosts = [...byPost.values()];
+    const rssPosts = allPosts.filter(p => p.sourceType === "rss");
+    const telegramPosts = allPosts.filter(p => p.sourceType === "tg");
+    const posts: any[] = [];
+    while (posts.length < limit && (rssPosts.length || telegramPosts.length)) {
+        if (rssPosts.length && posts.length < limit) posts.push(rssPosts.shift());
+        if (telegramPosts.length && posts.length < limit) posts.push(telegramPosts.shift());
+    }
+
     const candidatesByPost = new Map<string, any[]>();
     for (const item of allItems) {
         if (!item?.postKey || !item?.mediaUrl) continue;
@@ -1664,15 +1675,29 @@ async function runMediaAudit(): Promise<void> {
         candidatesByPost.set(item.postKey, list);
     }
 
-    const tasks: any[] = [];
+    // One image and one video per selected news item; globally deduplicate identical URLs.
+    const uniqueTasks = new Map<string, any>();
+    const duplicateReferences: any[] = [];
     for (const post of posts) {
         const candidates = candidatesByPost.get(post.postKey) || [];
-        const imageCandidate = candidates.find(c => c.mediaType === "image");
-        const videoCandidate = candidates.find(c => c.mediaType === "video");
-        if (imageCandidate) tasks.push({ post, media: imageCandidate });
-        if (videoCandidate) tasks.push({ post, media: videoCandidate });
+        for (const mediaType of ["image", "video"]) {
+            const candidate = candidates.find(c => c.mediaType === mediaType);
+            if (!candidate?.mediaUrl) continue;
+            const existing = uniqueTasks.get(candidate.mediaUrl);
+            if (existing) {
+                existing.references.push({ source: post.sourceName || "unknown", title: post.title || "", postUrl: post.sourcePage || "" });
+                duplicateReferences.push({ mediaUrl: candidate.mediaUrl, repeatedFor: post.sourcePage || "" });
+                continue;
+            }
+            uniqueTasks.set(candidate.mediaUrl, {
+                post,
+                media: candidate,
+                references: [{ source: post.sourceName || "unknown", title: post.title || "", postUrl: post.sourcePage || "" }]
+            });
+        }
     }
 
+    const tasks = [...uniqueTasks.values()];
     const results: any[] = [];
     let cursor = 0;
     const worker = async () => {
@@ -1692,6 +1717,7 @@ async function runMediaAudit(): Promise<void> {
                 status: bytes && detected ? "PASS" : "FAIL",
                 detectedMime: detected?.mime || null,
                 sizeBytes: bytes?.byteLength || 0,
+                references: task.references,
                 check: "HTTP download + binary signature + size/type validation"
             });
         }
@@ -1710,8 +1736,10 @@ async function runMediaAudit(): Promise<void> {
         mediaCandidatesChecked: results.length,
         passed: results.filter(r => r.status === "PASS").length,
         failed: results.filter(r => r.status === "FAIL").length,
+        duplicateMediaReferences: duplicateReferences,
         newsWithoutMedia: posts.filter(p => !(candidatesByPost.get(p.postKey) || []).length).map(p => ({
             source: p.sourceName || "unknown",
+            sourceType: p.sourceType || "unknown",
             title: p.title || "",
             postUrl: p.sourcePage || ""
         })),
@@ -1725,7 +1753,9 @@ async function runMediaAudit(): Promise<void> {
         mediaCandidatesChecked: report.mediaCandidatesChecked,
         passed: report.passed,
         failed: report.failed,
-        newsWithoutMedia: report.newsWithoutMedia.length
+        duplicateMediaReferences: report.duplicateMediaReferences.length,
+        newsWithoutMedia: report.newsWithoutMedia.length,
+        sourcesChecked: [...new Set(posts.map(p => p.sourceType))]
     }, null, 2));
     console.log("Отчёт сохранён: media-audit-report.json");
 }
