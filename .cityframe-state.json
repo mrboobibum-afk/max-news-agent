@@ -88,8 +88,8 @@
         "cityframe",
         "history_backoff_until"
       ],
-      "value": 1798123797163,
-      "expiresAt": 1798726797163
+      "value": 1798125784370,
+      "expiresAt": 1798728784370
     },
     "[\"cityframe\",\"last_media_type\"]": {
       "key": [
@@ -2221,9 +2221,15 @@
         "1st saratovskiy proyezd moscow",
         "2 я бородинская 20220731 113022",
         "12 я новокузьминская улица i20220806 145730",
-        "улицы москвы 20260510 152559"
+        "улицы москвы 20260510 152559",
+        "moscow embankment in north tushino park 21255985391",
+        "канал имени москвы в августе 2016 года 03",
+        "moscow shoreline of the moscow canal near leningradsky bridge 31244046870",
+        "moscow pribrezhny proezd park area 31244046430",
+        "moscow pribrezhny proezd park area 31469778842",
+        "moscow canal bay near leningradsky bridge 31244045430"
       ],
-      "expiresAt": 1798726797161
+      "expiresAt": 1798728784368
     },
     "[\"cityframe\",\"pub\",\"dc2139dffc4f5671e0bd6253f6e49cea230a9729365f3aae5502f06ca47568ee\"]": {
       "key": [
