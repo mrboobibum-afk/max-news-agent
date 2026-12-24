@@ -19,7 +19,7 @@ const LOOP_SLEEP_MAX_MS = 4 * 60 * 1000;
 
 const MAX_POST_AGE_MS = 24 * 60 * 60 * 1000;
 const MEDIA_PACKET_MAX = 10;
-const MIN_IMPORTANCE = 2;
+const MIN_IMPORTANCE = 6;
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
 const META_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const COMMONS_REPEAT_DAYS = 14;
@@ -190,6 +190,7 @@ const META_KEYS = new Set([
     '["cityframe","posts_since_history"]',
     '["cityframe","history_backoff_until"]',
     '["cityframe","last_post_time"]',
+    '["cityframe","next_post_at"]',
     '["cityframe","last_media_type"]',
     '["cityframe","last_topic_kind"]',
     '["cityframe","recent_descs"]',
@@ -211,13 +212,10 @@ function getCooldownMs(): number {
     const h = getMskHour();
     const d = getMskDay();
     const isWeekend = d === 0 || d === 6;
-    let base = 4 * 60 * 1000;
-    if (h >= 0 && h < 7) base = 15 * 60 * 1000;
-    else if (h >= 7 && h < 10) base = 8 * 60 * 1000;
-    else if (h >= 10 && h < 19) base = 4 * 60 * 1000;
-    else if (h >= 19 && h < 23) base = 2 * 60 * 1000;
-    else base = 10 * 60 * 1000;
-    return isWeekend ? Math.round(base * 1.5) : base;
+    // Ordinary publishing cadence: 12–20 minutes; a little slower overnight.
+    const minMinutes = h >= 0 && h < 7 ? 15 : 12;
+    const maxMinutes = 20;
+    return Math.round((minMinutes + Math.random() * (maxMinutes - minMinutes)) * 60000);
 }
 
 class FileKV {
@@ -1166,16 +1164,18 @@ async function formatCityPost(title: string, desc: string, isHistorical = false)
             ? `\nВНИМАНИЕ: ЭТО ИСТОРИЧЕСКАЯ СВОДКА / АРХИВ. Обязательно начни строго с «🏛️ История Москвы.».`
             : "";
 
-        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы и России. Пиши живо, как @mskint: коротко, цепко, с настроением и лёгкой иронией. Без канцелярита.
+        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы и России. Ориентир по ритму и подаче — @mskint, но не копируй его тексты и не перепечатывай его посты.
 
-ГЛАВНАЯ ЗАДАЧА: сделать пост, который хочется дочитать. Первая строка — крючок: цифра, факт, интрига или эмодзи-настроение (😱, 🤷♂️, 🙅♂️, ⚡️, 🔥, 😂, ❤️). Можно HTML <b>жирный</b> для ключевых цифр/названий. Абзацы по 1–2 предложения.
+ГЛАВНАЯ ЗАДАЧА: делать живую городскую ленту с характером, а не пересказывать RSS. Первая строка — конкретный крючок: необычный факт, цифра, событие, контраст или короткая эмоциональная реакция. Один-два уместных эмодзи, без эмодзи-спама. Можно HTML <b>жирный</b> для важной цифры или названия. Абзацы короткие.
 
-ТЕМЫ (как у @mskint):
-- Городская инфраструктура, транспорт, ЖКХ, погода, ЧП.
-- Культура, лайфстайл, курьёзы, находки, животные.
-- Социалка, законы, недвижимость, здоровье.
-- Наука, технологии, гаджеты.
-- Федеральные и мировые инфоповоды, если они цепляют (как «Губка Боб», видеоигры, парковка за 370 тысяч).
+РЕДАКЦИОННЫЕ ТЕМЫ:
+- Городская жизнь: транспорт, улицы, дворы, ЖКХ, стройки, необычные места и изменения.
+- Необычные городские истории, находки, животные, люди, курьёзы и вирусные видео.
+- Культура, события, выставки, прогулки, еда и городские открытия.
+- Практичная повседневность: погода, здоровье, цены, жильё, работа, сервисы и полезные изменения правил.
+- Наука, технологии, гаджеты и неожиданные факты для широкой аудитории.
+- Федеральные и мировые темы — только если они действительно цепляют широкую аудиторию; не превращай канал в политическую сводку.
+- Чередуй городские новости, полезные факты, человеческие истории, лёгкие курьёзы и действительно важные события.
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}.${histInstruction}
 
@@ -1184,19 +1184,19 @@ ${title}
 ${desc}
 
 ПРАВИЛА:
-1. Один пост = одна суть. Длина РАЗНАЯ: коротко (10-30 слов) или средне (40-90 слов).
-2. Начинай с эмодзи-настроения и факта, рубрику вставляй только по смыслу. Для лайфстайла/истории — «👀 Лайфстайл» / «🏛️ История Москвы.». Эмодзи-реакции приветствуются (😱 🤷♂️ 🙅♂️ ⚡️ 🔥 😂 ❤️).
-3. Живой тон: можно иронию, «а вы знали?», «как вам такое?» — но только в лайфстайле/курьёзах, не в ЧП.
-4. НИКАКИХ фраз: «не про Москву», «пропускаем», «не по теме», «свидетельствует о», «важны для истории», «стоит отметить», «таким образом», «подробности на сайте», «читайте на сайте», «узнайте больше».
-5. В срочных новостях и ЧП вопросов не добавляй. В лайфстайл/курьёзах можно один короткий живой вопрос в конце.
-6. importance — от 1 до 10.
-7. Без хэштегов.
-8. ЕСЛИ ИСХОДНИК — РЕКЛАМА/ПАРТНЁРКА/ПРОМО — ВЕРНИ СТРОГО: {"text":"","importance":0,"hashtag":""}.
-9. ЕСЛИ В ИСХОДНИКЕ НЕТ КОНКРЕТИКИ — ВЕРНИ СТРОГО: {"text":"","importance":0,"hashtag":""}.
-10. Если в исходнике медиа с водяным знаком, но есть альтернативный чистый источник — используй его.
+1. Один пост = одна мысль. Короткий формат — 10–30 слов; средний — 40–90 слов. Не растягивай простую новость.
+2. Начинай сразу с сути и сильной детали. Эмодзи ставь только если усиливает настроение; не добавляй постоянные рубрики к каждой новости.
+3. Живой тон и лёгкая ирония допустимы в лайфстайле и курьёзах. В ЧП и важных новостях — спокойно и точно.
+4. Не выдумывай факты, цифры, цитаты, последствия, географию и детали, которых нет в исходнике. Если информации недостаточно — верни пустой текст.
+5. Не используй канцелярит и фразы: «свидетельствует о», «важны для истории», «стоит отметить», «таким образом», «подробности на сайте», «читайте на сайте», «узнайте больше».
+6. Не добавляй шаблонное «по данным ТАСС» или название источника в начале. Источник указывай только если без него теряется важный контекст.
+7. В срочных новостях и ЧП вопросов не добавляй. В лайфстайле и курьёзах можно один короткий вопрос.
+8. importance — редакционная оценка от 1 до 10: 9–10 — срочно/очень значимо; 7–8 — сильная и интересная новость; 6 — годная публикация при наличии конкретики; 1–5 — не публиковать.
+9. Без хэштегов и без обязательной подписи канала.
+10. Если исходник — реклама, партнёрка или промо, верни пустой текст и importance 0.
 
 Верни ТОЛЬКО JSON:
-{"text":"...","importance":5,"hashtag":""}`;
+{"text":"...","importance":7,"hashtag":""}`;
 
         const aiProviders = [
             { name: "CheapDev (DeepSeek V4.1 Flash)", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
@@ -1216,7 +1216,7 @@ ${desc}
                         bodyPayload = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } };
                     } else {
                         headers["Authorization"] = `Bearer ${provider.key}`;
-                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.85 };
+                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.65 };
                     }
                     const r = await fetch(provider.url, { method: "POST", headers, body: JSON.stringify(bodyPayload), signal: AbortSignal.timeout(LLM_TIMEOUT_MS) });
                     if (r.ok) {
@@ -1434,16 +1434,14 @@ async function run(): Promise<boolean> {
     console.log(`=== ГОРОД В КАДРЕ v14.4: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
     if (isNight) console.log(`🌙 Ночной режим (МСК ${mskHour}:00) — только важное/ЧП/интересное.`);
 
-    const cooldownMs = getCooldownMs();
+    const nextPostAt = (await kv.get(["cityframe", "next_post_at"])).value || 0;
     const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
-    const timeSinceLastPost = Date.now() - lastPostTime;
-    const isCooldownActive = timeSinceLastPost < cooldownMs;
-    if (isCooldownActive) {
-        const waitMin = Math.max(1, Math.round((cooldownMs - timeSinceLastPost) / 60000));
-        console.log(`⏳ Замок активен. Ждём ~${waitMin} мин.`);
-        if (timeSinceLastPost + 90000 < cooldownMs) {
-            return false;
-        }
+    // Backward compatibility with state created before next_post_at existed.
+    const cooldownUntil = nextPostAt || (lastPostTime ? lastPostTime + 12 * 60 * 1000 : 0);
+    if (Date.now() < cooldownUntil) {
+        const waitMin = Math.max(1, Math.ceil((cooldownUntil - Date.now()) / 60000));
+        console.log(`⏳ Следующая обычная публикация через ~${waitMin} мин.`);
+        return false;
     }
 
     try { const stat = await kv.cleanup(); console.log(`Очистка state: оставлено ${stat.kept}`); } catch (e) {}
@@ -1670,7 +1668,7 @@ async function run(): Promise<boolean> {
             }
 
             let postHtml = post.text;
-            postHtml += `\n\n📰 <b>ГОРОД В КАДРЕ</b>`;
+            // No forced channel footer: keep the feed native and uncluttered.
             if (historical) postHtml += `\n📜 Историческая сводка (архив)`;
             if (isHistoryPost && item.credit) postHtml += `\n\n📷 ${escapeHtml(item.credit)}`;
 
@@ -1692,6 +1690,9 @@ async function run(): Promise<boolean> {
                 const newMediaType = uploaded.some(u => u.type === "video") ? "video" : (uploaded.length > 0 ? "image" : "none");
                 const newTopicKind = getTopicKind(fullText);
                 await kv.set(["cityframe", "last_post_time"], Date.now(), { expireIn: META_TTL_MS });
+                const nextCooldownMs = getCooldownMs();
+                await kv.set(["cityframe", "next_post_at"], Date.now() + nextCooldownMs, { expireIn: META_TTL_MS });
+                console.log(`⏱️ Следующий обычный пост не раньше чем через ${Math.round(nextCooldownMs / 60000)} мин.`);
                 await kv.set(["cityframe", "last_media_type"], newMediaType, { expireIn: META_TTL_MS });
                 await kv.set(["cityframe", "last_topic_kind"], newTopicKind, { expireIn: META_TTL_MS });
                 await kv.set(["cityframe", "post_counter"], postCounter + 1, { expireIn: META_TTL_MS });
