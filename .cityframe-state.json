@@ -88,8 +88,8 @@
         "cityframe",
         "history_backoff_until"
       ],
-      "value": 1798128077702,
-      "expiresAt": 1798731077702
+      "value": 1798130042015,
+      "expiresAt": 1798733042015
     },
     "[\"cityframe\",\"last_media_type\"]": {
       "key": [
@@ -2227,9 +2227,18 @@
         "moscow shoreline of the moscow canal near leningradsky bridge 31244046870",
         "moscow pribrezhny proezd park area 31244046430",
         "moscow pribrezhny proezd park area 31469778842",
-        "moscow canal bay near leningradsky bridge 31244045430"
+        "moscow canal bay near leningradsky bridge 31244045430",
+        "meshchansky district moscow russia panoramio 57",
+        "academic district moscow russia panoramio 58",
+        "amo zil",
+        "chertanovo severnoye district moscow russia panoramio 12",
+        "kapitsa 2019",
+        "litvyakplaque",
+        "medinsky and shoigu 2021 12 04",
+        "church of the descent of the holy spirit in lazarevskoe cemetery moscow 01",
+        "kosmonavtov avenue july 2025 0 5"
       ],
-      "expiresAt": 1798731077700
+      "expiresAt": 1798733042013
     },
     "[\"cityframe\",\"pub\",\"dc2139dffc4f5671e0bd6253f6e49cea230a9729365f3aae5502f06ca47568ee\"]": {
       "key": [
