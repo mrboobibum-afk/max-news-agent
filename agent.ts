@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v13.7 - CLEAN MEDIA + EMBLEM FILTER)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v13.8 - LIVE STYLE, NO HASHTAGS, ROTATION)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -22,6 +22,7 @@ const MEDIA_PACKET_MAX = 10;
 const MIN_IMPORTANCE = 2;
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
 const META_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const COMMONS_REPEAT_DAYS = 14;
 
 const STATE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const STATE_MAX_ENTRIES = 300;
@@ -59,7 +60,7 @@ const UNOFFICIAL_TG_CHANNELS = new Set<string>([
 ]);
 
 const FIRST_MEDIA_ONLY_CHANNELS = new Set<string>([
-    // при необходимости сюда можно вписать конкретные каналы
+    "moscowach"
 ]);
 
 const TG_LIVE_CHANNELS = [
@@ -101,7 +102,17 @@ const COMMONS_CATEGORIES = [
     "Embankments in Moscow",
     "Railway stations in Moscow",
     "Monuments and memorials in Moscow",
-    "Cultural heritage monuments in Moscow"
+    "Cultural heritage monuments in Moscow",
+    "Squares in Moscow",
+    "Fountains in Moscow",
+    "Museums in Moscow",
+    "Theatres in Moscow",
+    "Universities in Moscow",
+    "Hospitals in Moscow",
+    "Markets in Moscow",
+    "Gardens in Moscow",
+    "Churches in Moscow",
+    "Historical images of Moscow"
 ];
 
 const MOSCOW_REGEX = /(?:москв|подмосковь|зеленоград|тинао|новая москва|московск(?:ий|ая|ое|ие)|столиц(?:а|ы|е)|мкад|садовое\s+кольцо|ттк|арбат|замоскворечь|хамовник|пресн|таганк|сокольник|измайлов|кунцев|строгин|митин|люблин|перов|бабушкин|медведков|ясенев|черемушк|бирюлев|новогиреев|солнцев|крылатск|раменк|марьин|капотн|печатник|текстильщик|южнопортов|нижегородск|лефортов|басман|красносельск|мещанск|тверск|дорогомилов|филевск|хорошев|войковск|головинск|дегунин|останкин|ростовкин|бутырск|алтуфьев|лианозов|бибирев|северное\s+измайлово|северное\s+тушино|северное\s+медведково|южное\s+тушино|южное\s+бутово|южное\s+медведково|южное\s+чертаново|центральный\s+округ|зао|юзао|сзао|свао|ювао|вао|сао|собянин|реноваци|мцд|мцк|мосметро|мосводоканал|мосгаз|мосэнерго|мосгортранс|московский\s+транспорт|московские\s+школы|московские\s+больницы|московские\s+поликлиники|московские\s+парки|московские\s+улицы|московские\s+дворы|московские\s+тарифы|московские\s+дороги|московские\s+пробки|московская\s+погода|московский\s+регион|московская\s+область)/i;
@@ -112,7 +123,9 @@ const GEOPOLITICS_REGEX = /(?:нато|нato|рютте|украин|киев|п
 
 const CHP_REGEX = /(?:пожар|возгорани|огонь|горит|взрыв|взорвал|обрушен|авар|чп|теракт|катастроф|крушен|дтп|столкновен|наезд|сбил|погиб|пострадал|жертв|травм|упал|рухнул|затоп|подтоплен|потоп|прорвало|труб|снегопад|метель|гололед|гололёд|ураган|шторм|гроза|мороз|жара|смог|дым|эвакуац|спасател|мчс|полици|скорая|розыск|пропал|утонул|отравил|укус|напад|стрельб|нож|драк|грабеж|краж|мошеннич|взлом|поджог|поджигател|нарушен|ограничен|перекрыт|закрыт|эвакуирован)/i;
 
-const LIFESTYLE_REGEX = /(?:курь[её]з|истори[яи]|находк|странн|необычн|исследован|уч[её]н|психолог|опрос|зумер|миллениал|жител[иь]|москвич|ресторан|кафе|парк|прогулк|выходн|кофе|еда|животн|собак|кошк|корги|метро|курьер|доставк|погод|снег|мороз|жар|дожд|гроза|голол[её]д)/i;
+const LIFESTYLE_REGEX = /(?:курь[её]з|истори[яи]|находк|странн|необычн|исследован|уч[её]н|психолог|опрос|зумер|миллениал|жител[иь]|москвич|ресторан|кафе|парк|прогулк|выходн|кофе|еда|животн|собак|кошк|корги|метро|курьер|доставк|погод|снег|мороз|жар|дожд|гроза|голол[её]д|луна|кот|лис|птиц|зоопарк|снеговик|ёлка|елк|каток|новогодн)/i;
+
+const OFFICIAL_DRY_REGEX = /(?:госсовет|наградил|вручил|заседание|совещание|подписал\s+указ|принял\s+участие|рабочая\s+поездка|встретился\s+с|посетил|президент\s+россии|правительство\s+рф|мишустин|путин\s+провел)/i;
 
 const I_AGENTS_REGEX = /(?:медуза|meduza|deutsche\s+welle|\bdw\b|радио\s*свобода|svoboda|можем\s+объяснить|the\s*bell|thebell|insider|инсайдер|новая\s+газета|yurydud|дудь|\bsota\b|голос\s+америки|настоящее\s+время|радио\s+европа|холод\b|важные\s+истории|bellingcat|беллингкэт|reuters|фбк|фонд\s+борьбы\s+с\s+коррупцией|навальн|шлосберг|певчих|кара-?мурза|соболь|яшин|кац\b|волков\b|жданов\b)/i;
 const I_AGENT_DISCLAIMER = "⚠️ Упомянутое лицо или организация включены Минюстом России в реестр иностранных агентов.";
@@ -163,6 +176,7 @@ const META_KEYS = new Set([
     '["cityframe","history_backoff_until"]',
     '["cityframe","last_post_time"]',
     '["cityframe","last_media_type"]',
+    '["cityframe","last_topic_kind"]',
     '["cityframe","recent_descs"]',
     '["cityframe","recent_titles"]',
     '["cityframe","commons_seen"]'
@@ -637,10 +651,13 @@ function isTechnicalFilename(name: string): boolean {
 async function fetchWikimediaItems(): Promise<any[]> {
     const items: any[] = [];
     const seen = new Set<string>();
-    const seenCommons = new Set<string>(((await kv.get(["cityframe", "commons_seen"])).value as string[]) || []);
+    const now = Date.now();
+    const repeatMs = COMMONS_REPEAT_DAYS * 24 * 60 * 60 * 1000;
+    const seenMap: Record<string, number> = ((await kv.get(["cityframe", "commons_seen"])).value as Record<string, number>) || {};
+    const seenSet = new Set<string>(Object.keys(seenMap));
     for (const category of COMMONS_CATEGORIES) {
         try {
-            const listUrl = `${COMMONS_API}?action=query&list=categorymembers&cmtitle=Category:${encodeURIComponent(category)}&cmtype=file&cmlimit=20&format=json`;
+            const listUrl = `${COMMONS_API}?action=query&list=categorymembers&cmtitle=Category:${encodeURIComponent(category)}&cmtype=file&cmlimit=30&format=json`;
             const listRes = await fetch(listUrl, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(15000) });
             if (!listRes.ok) continue;
             const listData = await listRes.json();
@@ -667,9 +684,9 @@ async function fetchWikimediaItems(): Promise<any[]> {
                 const normTitle = normalizeCommonsTitle(rawTitle);
                 const postKey = `commons_${category}_${simpleHash(imageinfo.url)}`;
                 if (seen.has(postKey)) continue;
-                if (seenCommons.has(normTitle)) continue;
+                const lastSeen = seenMap[normTitle] || 0;
+                if (lastSeen && (now - lastSeen) < repeatMs) continue;
                 seen.add(postKey);
-                seenCommons.add(normTitle);
                 let wikiSummary = "";
                 const cleanQuery = rawTitle.replace(/[_]/g, " ").replace(/\s+\d+$/, "").slice(0, 60);
                 if (cleanQuery.length > 4) wikiSummary = await fetchWikipediaSummary(cleanQuery);
@@ -690,8 +707,14 @@ async function fetchWikimediaItems(): Promise<any[]> {
             }
         } catch (e) {}
     }
-    await kv.set(["cityframe", "commons_seen"], [...seenCommons].slice(-500), { expireIn: META_TTL_MS });
     return items;
+}
+
+async function markCommonsSeen(normTitle: string) {
+    const seenMap: Record<string, number> = ((await kv.get(["cityframe", "commons_seen"])).value as Record<string, number>) || {};
+    seenMap[normTitle] = Date.now();
+    const entries = Object.entries(seenMap).sort((a, b) => b[1] - a[1]).slice(0, 800);
+    await kv.set(["cityframe", "commons_seen"], Object.fromEntries(entries), { expireIn: META_TTL_MS });
 }
 
 async function fetchTelegramLiveFeed(): Promise<any[]> {
@@ -717,15 +740,13 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                 if (isAdvertisement(sanitized)) continue;
                 if (LOGO_EMBLEM_REGEX.test(sanitized) && /(?:логотип|эмблем|герб)/i.test(sanitized)) continue;
 
-                const mentionedHandles = extractMentionedHandles(textRaw + " " + post, ch);
                 const isUnofficial = UNOFFICIAL_TG_CHANNELS.has(ch);
                 const watermarkRisk = isUnofficial && (
                     WATERMARK_RISK_REGEX.test(textRaw) ||
-                    WATERMARK_RISK_REGEX.test(post) ||
-                    mentionedHandles.length > 0
+                    WATERMARK_RISK_REGEX.test(post)
                 );
                 if (watermarkRisk) {
-                    console.log(`⚠️ Водяной знак/чужой источник в @${ch} — медиа не прикрепляем, только текст.`);
+                    console.log(`⚠️ Водяной знак в @${ch} — медиа не прикрепляем, только текст.`);
                 }
 
                 const firstSentence = sanitized.split(/(?<=[.!?])\s/)[0] || sanitized;
@@ -914,15 +935,16 @@ ${desc}
 
 ПРАВИЛА:
 1. Один пост = одна суть. Длина РАЗНАЯ: короткая молния (10-25 слов) для простых/срочных новостей, средне (40-80 слов) для важных, лайфстайл/истории (30-90 слов).
-2. НАЧНИ с рубрики + эмодзи: ⚡️ Срочно, ❗️ Важно, 🚨 ЧП, ☃️ Погода, 🚇 Транспорт, 🏗️ Город, 🏙️ Москва, 📈 Экономика, 🎭 Культура, 🏛️ История Москвы, 🧠 Наука, 🏥 Здоровье, 📋 Социалка, 🏠 Недвижимость, 👀 Лайфстайл. Если это архивный кадр/старое видео/историческая справка — ОБЯЗАТЕЛЬНО «🏛️ История Москвы.», а не «👀 Лайфстайл.».
-3. НИКАКИХ фраз: «не про Москву», «пропускаем», «не по теме», «свидетельствует о», «важны для истории», «стоит отметить», «таким образом».
-4. В срочных новостях и ЧП вопросов не добавляй. В лайфстайл/курьёзных постах можно добавить один короткий живой вопрос в конце (например: «А вы как думаете?», «У вас так же?»).
+2. НАЧНИ с рубрики + эмодзи или просто с эмодзи/факта: ⚡️ Срочно, ❗️ Важно, 🚨 ЧП, ☃️ Погода, 🚇 Транспорт, 🏗️ Город, 🏙️ Москва, 📈 Экономика, 🎭 Культура, 🏛️ История Москвы, 🧠 Наука, 🏥 Здоровье, 📋 Социалка, 🏠 Недвижимость, 👀 Лайфстайл. Если это архивный кадр/старое видео/историческая справка — ОБЯЗАТЕЛЬНО «🏛️ История Москвы.», а не «👀 Лайфстайл.».
+3. НИКАКИХ фраз: «не про Москву», «пропускаем», «не по теме», «свидетельствует о», «важны для истории», «стоит отметить», «таким образом», «подробности на сайте», «читайте на сайте», «узнайте больше».
+4. В срочных новостях и ЧП вопросов не добавляй. В лайфстайл/курьёзных постах можно добавить один короткий живой вопрос в конце.
 5. importance — от 1 до 10. Городские — 4-6. Крупные — 7-8. ЧП — 8-9. Лайфстайл — 4-6.
-6. hashtag — 0 или 1 тег: #Москва, #Транспорт, #Погода, #ЧП, #Культура, #Город, #Лайфстайл, #ИсторияМосквы, #Общество. Если тег не нужен — оставь пустую строку.
-7. ЕСЛИ ИСХОДНИК — РЕКЛАМА, НАТИВНАЯ ИНТЕГРАЦИЯ, ПАРТНЁРСКИЙ МАТЕРИАЛ ИЛИ ПРОМО ТОВАРА/УСЛУГИ (рассрочка, замер, дизайн-проект, «под ключ», гарантия, цены, бренд в кавычках, призывы заказать/оставить заявку) — ВЕРНИ СТРОГО: {"text":"","importance":0,"hashtag":""}.
+6. Без хэштегов.
+7. ЕСЛИ ИСХОДНИК — РЕКЛАМА/ПАРТНЁРКА/ПРОМО — ВЕРНИ СТРОГО: {"text":"","importance":0,"hashtag":""}.
+8. ЕСЛИ В ИСХОДНИКЕ НЕТ КОНКРЕТИКИ (что именно обсуждали, какие решения, цифры, факты) И ТОЛЬКО ОБЩАЯ ФРАЗА ВРОДЕ «принял участие», «обсудили вопросы», «подробности на сайте» — ВЕРНИ СТРОГО: {"text":"","importance":0,"hashtag":""}.
 
 Верни ТОЛЬКО JSON:
-{"text":"⚡️ Срочно. Заголовок. Суть.","importance":5,"hashtag":"#Москва"}`;
+{"text":"⚡️ Срочно. Заголовок. Суть.","importance":5,"hashtag":""}`;
 
         const aiProviders = [
             { name: "CheapDev (DeepSeek V4.1 Flash)", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
@@ -942,7 +964,7 @@ ${desc}
                         bodyPayload = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } };
                     } else {
                         headers["Authorization"] = `Bearer ${provider.key}`;
-                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.65 };
+                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.7 };
                     }
                     const r = await fetch(provider.url, { method: "POST", headers, body: JSON.stringify(bodyPayload), signal: AbortSignal.timeout(LLM_TIMEOUT_MS) });
                     if (r.ok) {
@@ -970,18 +992,18 @@ ${desc}
             return {
                 text: textStr,
                 importance: Math.max(2, Math.min(10, Number(llmResult.importance) || 5)),
-                hashtag: String(llmResult.hashtag || "").trim()
+                hashtag: ""
             };
         }
         if (isHistorical) {
-            return { text: `🏛️ История Москвы. ${title}. ${desc}`, importance: 5, hashtag: "#ИсторияМосквы" };
+            return { text: `🏛️ История Москвы. ${title}. ${desc}`, importance: 5, hashtag: "" };
         }
-        return { text: `⚡️ Срочно. ${title}. ${desc}`, importance: 5, hashtag: "#Москва" };
+        return { text: `⚡️ Срочно. ${title}. ${desc}`, importance: 5, hashtag: "" };
     } catch (e) {
         if (isHistorical) {
-            return { text: `🏛️ История Москвы. ${title}. ${desc}`, importance: 5, hashtag: "#ИсторияМосквы" };
+            return { text: `🏛️ История Москвы. ${title}. ${desc}`, importance: 5, hashtag: "" };
         }
-        return { text: `⚡️ Срочно. ${title}. ${desc}`, importance: 5, hashtag: "#Москва" };
+        return { text: `⚡️ Срочно. ${title}. ${desc}`, importance: 5, hashtag: "" };
     }
 }
 
@@ -1004,10 +1026,10 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
 3. НИКАКИХ фраз: «свидетельствует о», «важны для истории», «складывается из», «стоит отметить», «таким образом».
 4. НЕ добавляй вопросов и призывов — только факт.
 5. importance — от 1 до 10. Обычные места — 4-5. Известные — 6-7.
-6. hashtag — строго #ИсторияМосквы.
+6. Без хэштегов.
 
 Верни ТОЛЬКО JSON:
-{"text":"🏛️ История Москвы. Заголовок. Суть.","importance":5,"hashtag":"#ИсторияМосквы"}`;
+{"text":"🏛️ История Москвы. Заголовок. Суть.","importance":5,"hashtag":""}`;
 
         const aiProviders = [
             { name: "CheapDev (DeepSeek V4.1 Flash)", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
@@ -1053,12 +1075,12 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
             return {
                 text: textStr,
                 importance: Math.max(2, Math.min(10, Number(llmResult.importance) || 5)),
-                hashtag: "#ИсторияМосквы"
+                hashtag: ""
             };
         }
-        return { text: `🏛️ История Москвы. ${title}. ${desc}`, importance: 5, hashtag: "#ИсторияМосквы" };
+        return { text: `🏛️ История Москвы. ${title}. ${desc}`, importance: 5, hashtag: "" };
     } catch (e) {
-        return { text: `🏛️ История Москвы. ${title}. ${desc}`, importance: 5, hashtag: "#ИсторияМосквы" };
+        return { text: `🏛️ История Москвы. ${title}. ${desc}`, importance: 5, hashtag: "" };
     }
 }
 
@@ -1126,12 +1148,19 @@ async function commitStateToGit() {
     } catch (e) { console.error("Ошибка коммита:", e); }
 }
 
+function getTopicKind(text: string): "lifestyle" | "chp" | "official" | "city" {
+    if (LIFESTYLE_REGEX.test(text)) return "lifestyle";
+    if (CHP_REGEX.test(text)) return "chp";
+    if (OFFICIAL_DRY_REGEX.test(text)) return "official";
+    return "city";
+}
+
 async function run(): Promise<boolean> {
     const mskHour = getMskHour();
     const mskDay = getMskDay();
     const isNight = mskHour >= 0 && mskHour < 7;
 
-    console.log(`=== ГОРОД В КАДРЕ v13.7: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
+    console.log(`=== ГОРОД В КАДРЕ v13.8: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
     if (isNight) console.log(`🌙 Ночной режим (МСК ${mskHour}:00) — только важное/ЧП/интересное.`);
 
     const cooldownMs = getCooldownMs();
@@ -1152,6 +1181,7 @@ async function run(): Promise<boolean> {
     const postsSinceHistory: number = (await kv.get(["cityframe", "posts_since_history"])).value ?? 0;
     const historyBackoffUntil: number = (await kv.get(["cityframe", "history_backoff_until"])).value ?? 0;
     const lastMediaType: string = (await kv.get(["cityframe", "last_media_type"])).value || "none";
+    const lastTopicKind: string = (await kv.get(["cityframe", "last_topic_kind"])).value || "city";
     const nextIsHistory = postsSinceHistory >= 4 && Date.now() >= historyBackoffUntil;
 
     const mediaRoll = Math.random();
@@ -1197,11 +1227,22 @@ async function run(): Promise<boolean> {
                 if (preferMedia === "image") return c.mediaType === "image" ? 6 : (c.mediaType === "video" ? -2 : 0);
                 return c.mediaType === "none" ? 4 : (c.mediaType === "video" ? -4 : -1);
             };
-            const antiRepeat = (c: any) => {
+            const antiRepeatMedia = (c: any) => {
                 if (lastMediaType === "video" && c.mediaType === "video") return -4;
                 if (lastMediaType === "image" && c.mediaType === "image") return -2;
                 if (lastMediaType === "none" && c.mediaType === "none") return -2;
                 return 0;
+            };
+            const topicBonus = (c: any) => {
+                const kind = getTopicKind(`${c.title} ${c.desc}`);
+                let bonus = 0;
+                if (kind === "lifestyle") bonus += 6;
+                else if (kind === "chp") bonus += 4;
+                else if (kind === "official") bonus -= 6;
+                else bonus += 2;
+                if (lastTopicKind === "official" && kind !== "official") bonus += 4;
+                if (lastTopicKind === "lifestyle" && kind === "lifestyle") bonus -= 3;
+                return bonus;
             };
             const aMoscowBonus = MOSCOW_REGEX.test(`${a.title} ${a.desc}`) ? 3 : 0;
             const bMoscowBonus = MOSCOW_REGEX.test(`${b.title} ${b.desc}`) ? 3 : 0;
@@ -1211,8 +1252,8 @@ async function run(): Promise<boolean> {
             const bCityTg = cityTgNames.has(b.sourceName) ? 2 : 0;
             const aTg = a.sourceType === "tg" ? 1 : 0;
             const bTg = b.sourceType === "tg" ? 1 : 0;
-            const aScore = prefScore(a) + antiRepeat(a) + aMoscowBonus + aLifestyle + aCityTg + aTg;
-            const bScore = prefScore(b) + antiRepeat(b) + bMoscowBonus + bLifestyle + bCityTg + bTg;
+            const aScore = prefScore(a) + antiRepeatMedia(a) + topicBonus(a) + aMoscowBonus + aLifestyle + aCityTg + aTg;
+            const bScore = prefScore(b) + antiRepeatMedia(b) + topicBonus(b) + bMoscowBonus + bLifestyle + bCityTg + bTg;
             if (aScore !== bScore) return bScore - aScore;
             return b.postDate - a.postDate;
         });
@@ -1242,14 +1283,6 @@ async function run(): Promise<boolean> {
 
             if (isGibberish(item.title) || isGibberish(item.desc)) continue;
             if (BORING_TOPICS.some(r => r.test(`${item.title} ${item.desc}`))) continue;
-
-            if (isHistoryPost && item.normTitle) {
-                const seenCommons = new Set<string>(((await kv.get(["cityframe", "commons_seen"])).value as string[]) || []);
-                if (seenCommons.has(item.normTitle)) {
-                    console.log("❌ Викисклад: уже было (normTitle)");
-                    continue;
-                }
-            }
 
             const fullText = `${item.title} ${item.desc}`;
             if (isAdvertisement(fullText)) { console.log("❌ Реклама/нативная интеграция"); continue; }
@@ -1283,12 +1316,13 @@ async function run(): Promise<boolean> {
             if (!post.text || post.text.length < 10) { console.log("❌ Пустой пост."); continue; }
             if (isAdvertisement(post.text)) { console.log("❌ Реклама в сгенерированном тексте"); continue; }
             if (/^(?:не\s+про\s+москву|пропускаем|не\s+по\s+теме|не\s+подходит)/i.test(post.text.trim())) { console.log("❌ Служебный/мусорный текст."); continue; }
+            if (/подробности\s+на\s+сайте|читайте\s+на\s+сайте|узнайте\s+больше/i.test(post.text)) { console.log("❌ Отсылка на сайт без сути."); continue; }
             if (post.importance < MIN_IMPORTANCE) { console.log("❌ importance < MIN_IMPORTANCE"); continue; }
 
             const historical = isHistoryPost || historicalFlag || /^(?:🏛️|🏛|📜)\s*Истори/i.test(post.text.trim()) || /История\s+Москвы/i.test(post.text);
             if (historical) {
                 post.text = normalizeHistoricalText(post.text);
-                post.hashtag = "#ИсторияМосквы";
+                post.hashtag = "";
             }
 
             if (isNight && !isChp && post.importance < 6) {
@@ -1296,13 +1330,13 @@ async function run(): Promise<boolean> {
                 continue;
             }
 
-            const isCulturePost = /^(?:🎭|🎨|🎬|🎼)\s*Культура/i.test(post.text) || /#Культура/i.test(post.hashtag);
+            const isCulturePost = /^(?:🎭|🎨|🎬|🎼)\s*Культура/i.test(post.text);
             if (isCulturePost && mediaPacket.length > 1 && !item.credit) {
                 mediaPacket = mediaPacket.slice(0, 1);
                 console.log("🎭 Культура без credit: берём только первое медиа");
             }
 
-            const isLifestylePost = !historical && (/^(?:👀|🕶️|😎)\s*Лайфстайл/i.test(post.text) || /#Лайфстайл/i.test(post.hashtag) || (LIFESTYLE_REGEX.test(fullText) && !isChp));
+            const isLifestylePost = !historical && (/^(?:👀|🕶️|😎)\s*Лайфстайл/i.test(post.text) || LIFESTYLE_REGEX.test(fullText) && !isChp && !OFFICIAL_DRY_REGEX.test(fullText));
             if (isLifestylePost && mediaPacket.length === 0 && !isHistoryPost) {
                 console.log("❌ Лайфстайл без медиа — пропуск");
                 continue;
@@ -1343,7 +1377,7 @@ async function run(): Promise<boolean> {
             }
 
             let postHtml = post.text;
-            postHtml += `\n\n📰 <b>ГОРОД В КАДРЕ</b>${post.hashtag ? ` | ${post.hashtag}` : ""}`;
+            postHtml += `\n\n📰 <b>ГОРОД В КАДРЕ</b>`;
             if (historical) postHtml += `\n📜 Историческая сводка (архив)`;
             if (isHistoryPost && item.credit) postHtml += `\n\n📷 ${escapeHtml(item.credit)}`;
 
@@ -1363,12 +1397,15 @@ async function run(): Promise<boolean> {
                 console.log("🔥 ОПУБЛИКОВАНО: " + post.text.slice(0, 80));
                 published++;
                 const newMediaType = uploaded.some(u => u.type === "video") ? "video" : (uploaded.length > 0 ? "image" : "none");
+                const newTopicKind = getTopicKind(fullText);
                 await kv.set(["cityframe", "last_post_time"], Date.now(), { expireIn: META_TTL_MS });
                 await kv.set(["cityframe", "last_media_type"], newMediaType, { expireIn: META_TTL_MS });
+                await kv.set(["cityframe", "last_topic_kind"], newTopicKind, { expireIn: META_TTL_MS });
                 await kv.set(["cityframe", "post_counter"], postCounter + 1, { expireIn: META_TTL_MS });
                 if (isHistoryPost) {
                     await kv.set(["cityframe", "posts_since_history"], 0, { expireIn: META_TTL_MS });
                     await kv.set(["cityframe", "history_backoff_until"], 0, { expireIn: META_TTL_MS });
+                    if (item.normTitle) await markCommonsSeen(item.normTitle);
                 } else {
                     await kv.set(["cityframe", "posts_since_history"], postsSinceHistory + 1, { expireIn: META_TTL_MS });
                 }
