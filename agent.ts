@@ -1639,9 +1639,60 @@ async function run(): Promise<boolean> {
     return false;
 }
 
+async function downloadBufferForAudit(url: string, isVideo: boolean): Promise<{ bytes: Uint8Array | null; reason: string; httpStatus: number | null; contentType: string; finalUrl: string }> {
+    if (!url || isTrashUrl(url)) return { bytes: null, reason: "rejected_url", httpStatus: null, contentType: "", finalUrl: "" };
+    let referer = "";
+    try {
+        const parsed = new URL(url);
+        if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return { bytes: null, reason: "unsupported_protocol", httpStatus: null, contentType: "", finalUrl: "" };
+        referer = parsed.origin;
+    } catch {
+        return { bytes: null, reason: "invalid_url", httpStatus: null, contentType: "", finalUrl: "" };
+    }
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), isVideo ? 60000 : 30000);
+    try {
+        const response = await fetch(url, {
+            method: "GET",
+            headers: {
+                "User-Agent": USER_AGENT,
+                "Referer": referer,
+                "Accept": isVideo ? "video/mp4,video/webm,video/*;q=0.8" : "image/jpeg,image/png,image/webp,*/*;q=0.5"
+            },
+            signal: controller.signal,
+            redirect: "follow"
+        });
+        const contentType = (response.headers.get("content-type") || "").toLowerCase();
+        const finalUrl = response.url || url;
+        if (!response.ok) return { bytes: null, reason: "http_" + response.status, httpStatus: response.status, contentType, finalUrl };
+        if (contentType.includes("text/html") || contentType.includes("application/json") ||
+            contentType.includes("application/xml") || contentType.includes("mpegurl")) {
+            return { bytes: null, reason: "non_media_content_type", httpStatus: response.status, contentType, finalUrl };
+        }
+        const contentLength = Number(response.headers.get("content-length") || 0);
+        const max = isVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
+        if (contentLength > max) return { bytes: null, reason: "content_length_over_limit", httpStatus: response.status, contentType, finalUrl };
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        const min = isVideo ? MIN_VIDEO_BYTES : MIN_IMAGE_BYTES;
+        if (bytes.byteLength < min) return { bytes: null, reason: "file_too_small", httpStatus: response.status, contentType, finalUrl };
+        if (bytes.byteLength > max) return { bytes: null, reason: "file_too_large", httpStatus: response.status, contentType, finalUrl };
+        const detected = detectMediaMime(bytes);
+        if (!detected) return { bytes: null, reason: "unknown_file_signature", httpStatus: response.status, contentType, finalUrl };
+        if (detected.kind !== (isVideo ? "video" : "image")) {
+            return { bytes: null, reason: "media_type_mismatch_" + detected.kind, httpStatus: response.status, contentType, finalUrl };
+        }
+        return { bytes, reason: "ok", httpStatus: response.status, contentType, finalUrl };
+    } catch (error: any) {
+        const reason = error?.name === "AbortError" ? "timeout" : "network_" + (error?.name || "error");
+        return { bytes: null, reason, httpStatus: null, contentType: "", finalUrl: "" };
+    } finally {
+        clearTimeout(timeoutId);
+    }
+}
+
 async function runMediaAudit(): Promise<void> {
-    const rawLimit = Number(Deno.env.get("MEDIA_AUDIT_LIMIT") || "10");
-    const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(10, Math.floor(rawLimit))) : 10;
+    const rawLimit = Number(Deno.env.get("MEDIA_AUDIT_LIMIT") || "30");
+    const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(30, Math.floor(rawLimit))) : 30;
     console.log(`=== MEDIA AUDIT: лимит новостей ${limit} ===`);
     console.log("Режим только чтения: MAX API, публикация и сохранение состояния отключены.");
 
@@ -1657,7 +1708,6 @@ async function runMediaAudit(): Promise<void> {
         if (!existing || (!existing.mediaUrl && item.mediaUrl)) byPost.set(item.postKey, item);
     }
 
-    // Alternate RSS and Telegram so the first sample cannot be dominated by one source.
     const allPosts = [...byPost.values()];
     const rssPosts = allPosts.filter(p => p.sourceType === "rss");
     const telegramPosts = allPosts.filter(p => p.sourceType === "tg");
@@ -1675,7 +1725,6 @@ async function runMediaAudit(): Promise<void> {
         candidatesByPost.set(item.postKey, list);
     }
 
-    // One image and one video per selected news item; globally deduplicate identical URLs.
     const uniqueTasks = new Map<string, any>();
     const duplicateReferences: any[] = [];
     for (const post of posts) {
@@ -1704,9 +1753,10 @@ async function runMediaAudit(): Promise<void> {
         while (cursor < tasks.length) {
             const task = tasks[cursor++];
             const media = task.media;
+            const isVideo = media.mediaType === "video";
             console.log(`🔬 Проверка ${task.post.sourceName}: ${task.post.title}`);
-            const bytes = await downloadBuffer(media.mediaUrl, media.mediaType === "video");
-            const detected = bytes ? detectMediaMime(bytes) : null;
+            const checked = await downloadBufferForAudit(media.mediaUrl, isVideo);
+            const detected = checked.bytes ? detectMediaMime(checked.bytes) : null;
             results.push({
                 source: media.sourceName || task.post.sourceName || "unknown",
                 sourceType: media.sourceType || task.post.sourceType || "unknown",
@@ -1714,11 +1764,15 @@ async function runMediaAudit(): Promise<void> {
                 postUrl: task.post.sourcePage || "",
                 mediaUrl: media.mediaUrl,
                 mediaType: media.mediaType,
-                status: bytes && detected ? "PASS" : "FAIL",
+                status: checked.bytes && detected ? "PASS" : "FAIL",
+                failureReason: checked.bytes ? null : checked.reason,
+                httpStatus: checked.httpStatus,
+                responseContentType: checked.contentType,
+                finalUrl: checked.finalUrl,
                 detectedMime: detected?.mime || null,
-                sizeBytes: bytes?.byteLength || 0,
+                sizeBytes: checked.bytes?.byteLength || 0,
                 references: task.references,
-                check: "HTTP download + binary signature + size/type validation"
+                check: "HTTP response + binary signature + size/type validation"
             });
         }
     };
@@ -1736,6 +1790,10 @@ async function runMediaAudit(): Promise<void> {
         mediaCandidatesChecked: results.length,
         passed: results.filter(r => r.status === "PASS").length,
         failed: results.filter(r => r.status === "FAIL").length,
+        failureReasons: results.filter(r => r.status === "FAIL").reduce((acc: Record<string, number>, r: any) => {
+            acc[r.failureReason || "unknown"] = (acc[r.failureReason || "unknown"] || 0) + 1;
+            return acc;
+        }, {}),
         duplicateMediaReferences: duplicateReferences,
         newsWithoutMedia: posts.filter(p => !(candidatesByPost.get(p.postKey) || []).length).map(p => ({
             source: p.sourceName || "unknown",
@@ -1743,6 +1801,7 @@ async function runMediaAudit(): Promise<void> {
             title: p.title || "",
             postUrl: p.sourcePage || ""
         })),
+        sources: [...new Set(posts.map(p => p.sourceName || "unknown"))],
         results
     };
     await Deno.writeTextFile("media-audit-report.json", JSON.stringify(report, null, 2) + "\n");
@@ -1753,6 +1812,7 @@ async function runMediaAudit(): Promise<void> {
         mediaCandidatesChecked: report.mediaCandidatesChecked,
         passed: report.passed,
         failed: report.failed,
+        failureReasons: report.failureReasons,
         duplicateMediaReferences: report.duplicateMediaReferences.length,
         newsWithoutMedia: report.newsWithoutMedia.length,
         sourcesChecked: [...new Set(posts.map(p => p.sourceType))]
