@@ -26,3 +26,38 @@ jobs:
           deno-version: v1.x
       - name: Type-check agent
         run: deno check agent.ts
+
+  max-upload-only:
+    if: github.event_name == 'pull_request'
+    needs: deno-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Deno
+        uses: denoland/setup-deno@v1
+        with:
+          deno-version: v1.x
+      - name: Verify MAX token secret
+        env:
+          MAX_BOT_TOKEN: ${{ secrets.MAX_BOT_TOKEN }}
+        run: |
+          if [ -z "$MAX_BOT_TOKEN" ]; then
+            echo "::error::MAX_BOT_TOKEN repository secret is missing."
+            exit 1
+          fi
+      - name: Upload one image and one video to MAX without publishing
+        env:
+          MAX_BOT_TOKEN: ${{ secrets.MAX_BOT_TOKEN }}
+          MAX_UPLOAD_TEST_MODE: "1"
+          MAX_UPLOAD_TEST_TYPES: "both"
+        run: deno run --allow-net --allow-env --allow-read --allow-write agent.ts
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: max-upload-test-report
+          path: max-upload-test-report.json
+          if-no-files-found: warn
+          retention-days: 7
