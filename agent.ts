@@ -611,7 +611,14 @@ function extractArticleMedia(
                 } else if (["embedurl"].includes(k) && /video/i.test(String(value["@type"] || ""))) {
                     add(child, "video", 3);
                 }
-            } else walk(child, depth + 1);
+            } else if (typeof child === "object") {
+                // ImageObject commonly nests its URL one level below "image".
+                if (key.toLowerCase() === "image" && child && typeof child === "object") {
+                    const imageUrl = (child as any).url || (child as any).contentUrl;
+                    if (typeof imageUrl === "string") add(imageUrl, "image", 2);
+                }
+                walk(child, depth + 1);
+            }
         }
     };
     for (const script of html.matchAll(/<script\b[^>]*type=['"]application\/ld\+json['"][^>]*>([\s\S]*?)<\/script>/gi)) {
@@ -1057,14 +1064,14 @@ async function fetchRssFeeds(): Promise<any[]> {
     return items;
 }
 
-function getMediaPacket(item: any, candidates: any[]): any[] {
+function getMediaPacket(item: any, candidates: any[], preferredType: "image" | "video" = "video"): any[] {
     const packet: any[] = [];
     const seen = new Set<string>();
     if (!item.postKey) return [];
     const samePost = candidates.filter(c => c.postKey === item.postKey);
     const videos = samePost.filter(c => c.mediaType === "video");
     const imgs = samePost.filter(c => c.mediaType === "image");
-    const ordered = [...videos, ...imgs];
+    const ordered = preferredType === "video" ? [...videos, ...imgs] : [...imgs, ...videos];
     for (const c of ordered) {
         if (!c.mediaUrl || isTrashUrl(c.mediaUrl) || isLogoOrEmblemUrl(c.mediaUrl)) continue;
         if (seen.has(c.mediaUrl)) continue;
@@ -1073,25 +1080,6 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
         if (packet.length >= MEDIA_PACKET_MAX) break;
     }
     return packet;
-}
-
-function findCleanAlternativeMedia(item: any, candidates: any[]): any[] {
-    const itemText = `${item.title} ${item.desc}`;
-    const itemRoots = new Set(getRoots(itemText));
-    const alternatives: any[] = [];
-    for (const c of candidates) {
-        if (c === item) continue;
-        if (!c.mediaUrl || isTrashUrl(c.mediaUrl) || isLogoOrEmblemUrl(c.mediaUrl)) continue;
-        if (isUrlWatermarkRisk(c.mediaUrl)) continue;
-        const cText = `${c.title} ${c.desc}`;
-        const cRoots = getRoots(cText);
-        let overlap = 0;
-        for (const r of cRoots) if (itemRoots.has(r)) overlap++;
-        if (overlap >= 2) {
-            alternatives.push(c);
-        }
-    }
-    return alternatives.slice(0, MEDIA_PACKET_MAX);
 }
 
 async function formatCityPost(title: string, desc: string, isHistorical = false): Promise<{ text: string; importance: number; hashtag: string }> {
@@ -1503,7 +1491,7 @@ async function run(): Promise<boolean> {
             const historicalFlag = isHistoryPost || isHistoricalContent(fullText);
 
             console.log("\nОбзорка: " + item.title.slice(0, 80));
-            let mediaPacket = isHistoryPost ? [] : getMediaPacket(item, mediaPool);
+            let mediaPacket = isHistoryPost ? [] : getMediaPacket(item, mediaPool, preferMedia);
 
             // Strict provenance: use only files attached to this exact source post.
             // If one URL is risky, discard it; do not borrow a loosely matching
