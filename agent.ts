@@ -1954,18 +1954,30 @@ async function runMaxUploadTest(): Promise<void> {
 
         // Intentionally call only POST /uploads and the returned upload URL.
         // Never call sendPostToMax, /messages, or commitStateToGit from this mode.
-        const token = await uploadToMax(bytes, type);
-        results.push({
-            type,
-            status: "PASS",
-            source: selected.sourceName || "unknown",
-            postUrl: selected.sourcePage || "",
-            title: selected.title || "",
-            sizeBytes: bytes.byteLength,
-            mime: detectMediaMime(bytes)?.mime || "unknown",
-            tokenReceived: Boolean(token)
-        });
-        console.log(`✅ MAX upload succeeded: ${type}, ${bytes.byteLength} bytes; token received (value hidden).`);
+        try {
+            const token = await uploadToMax(bytes, type);
+            results.push({
+                type,
+                status: "PASS",
+                source: selected.sourceName || "unknown",
+                postUrl: selected.sourcePage || "",
+                title: selected.title || "",
+                sizeBytes: bytes.byteLength,
+                mime: detectMediaMime(bytes)?.mime || "unknown",
+                tokenReceived: Boolean(token)
+            });
+            console.log(`✅ MAX upload succeeded: ${type}, ${bytes.byteLength} bytes; token received (value hidden).`);
+        } catch (error: any) {
+            results.push({
+                type,
+                status: "FAIL",
+                source: selected.sourceName || "unknown",
+                postUrl: selected.sourcePage || "",
+                sizeBytes: bytes.byteLength,
+                reason: String(error?.message || error).slice(0, 300)
+            });
+            console.error(`MAX upload failed for ${type}: ${String(error?.message || error).slice(0, 300)}`);
+        }
     }
 
     const report = {
