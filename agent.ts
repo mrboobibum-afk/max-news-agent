@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v13.5 - LIFESTYLE+MEDIA, DEDUP 3)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v13.6 - CLEAN MEDIA, LIFESTYLE+MEDIA, DEDUP)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -43,6 +43,11 @@ const TODAY_STR = NOW.toLocaleDateString('ru-RU', { year: 'numeric', month: 'lon
 const CURRENT_YEAR = NOW.getFullYear();
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
+
+// Каналы/фиды, откуда медиа не берём (только текст) из-за водяных знаков/логотипов
+const NO_MEDIA_CHANNELS = new Set<string>([
+    "360.ru", "m24", "mskagency", "vm.ru", "Вечерняя Москва"
+]);
 
 const NO_VIDEO_CHANNELS = new Set<string>([
     "360.ru", "m24", "mskagency", "vm.ru", "Вечерняя Москва"
@@ -121,7 +126,7 @@ const BANNED_ORG_DISCLAIMER = "⚠️ Упомянутая организаци�
 const FAKE_NEWS_TRIGGER_REGEX = /(?:фейк|вброс|фейков|неподтвержденн(?:ая|ой)\s+информац|слухи\s+о)/i;
 const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная новость является непроверенным вбросом или фейком!</b>";
 
-const WATERMARK_RISK_REGEX = /(?:mash|shot|baza|readovka|рыбарь|112|осторожно\s*новости|военный\s*осведомитель|два\s*майора|оперативные\s*сводки|подслушано|честный\s*детектив)/i;
+const WATERMARK_RISK_REGEX = /(?:mash|shot|baza|readovka|рыбарь|112|360\.ru|m24|москва\s*24|осторожно\s*новости|военный\s*осведомитель|два\s*майора|оперативные\s*сводки|подслушано|честный\s*детектив)/i;
 
 const AD_HARD_REGEX = /(?:erid\s*[:=]?\s*[A-Za-z0-9_-]{6,}|ИНН\s*:?\s*\d{10,12}|ОГРН\s*:?\s*\d{13,15}|ООО\s+["«]|Реклама\s*[.:]|на\s+правах\s+рекламы|рекламодатель|партн[её]рск(?:ий|ая|ое)\s+материал)/i;
 
@@ -348,7 +353,7 @@ function getRoots(str: string): string[] {
     const stops = new Set(["россия", "москва", "сегодня", "вчера", "сообщили", "после", "видео", "новости", "словам", "данный", "момент", "стало", "известно", "заявил", "сообщил", "рассказал"]);
     return cleanText(str).toLowerCase().replace(/[^a-zа-я0-9]+/gi, " ").split(" ")
         .filter(w => w.length >= 5 && !stops.has(w))
-        .map(w => w.slice(0, 6));
+        .map(w => w.slice(0, 5)); // усиленная нормализация: 5 символов
 }
 
 function getWordSet(text: string): Set<string> {
@@ -371,15 +376,15 @@ function isSimilar(text1: string, text2: string): boolean {
 function getProperNames(text: string): Set<string> {
     const stop = new Set(["россия", "москва", "сегодня", "вчера", "после", "видео", "новости", "словам", "данный", "момент", "стало", "известно", "заявил", "сообщил", "рассказал", "который", "которая", "которое", "которые", "этот", "эта", "эти", "было", "будет", "может", "также", "только", "всего", "более", "менее", "около", "человек", "люди", "страна", "страны", "город", "города", "один", "одна", "одно", "очень", "уже", "еще", "ещё", "при", "для", "что", "как", "где", "кто", "чем", "теперь", "сейчас", "год", "года", "году", "годы", "декабря", "января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября"]);
     const names = text.match(/\b[А-ЯЁ][а-яё]{3,}\b/g) || [];
-    return new Set(names.map(n => n.toLowerCase().slice(0, 6)).filter(n => !stop.has(n)));
+    return new Set(names.map(n => n.toLowerCase().slice(0, 5)).filter(n => !stop.has(n)));
 }
 
 function getSemanticEntities(text: string): Set<string> {
     const lower = text.toLowerCase();
     const stopWords = new Set(["россия", "москва", "сегодня", "вчера", "сообщили", "после", "видео", "новости", "словам", "данный", "момент", "стало", "известно", "заявил", "сообщил", "рассказал", "который", "которая", "которое", "которые", "этот", "эта", "это", "эти", "было", "будет", "может", "также", "только", "всего", "более", "менее", "около", "человек", "люди", "страна", "страны", "город", "города", "один", "одна", "одно", "очень", "уже", "еще", "ещё", "при", "для", "что", "как", "где", "кто", "чем", "теперь", "сейчас", "год", "года", "году", "годы"]);
-    const words = lower.replace(/[^a-zа-я0-9\s]/gi, " ").split(/\s+/).filter(w => w.length >= 4 && !stopWords.has(w)).map(w => w.slice(0, 6));
+    const words = lower.replace(/[^a-zа-я0-9\s]/gi, " ").split(/\s+/).filter(w => w.length >= 4 && !stopWords.has(w)).map(w => w.slice(0, 5));
     const properNames = text.match(/\b[А-ЯЁ][а-яё]{3,}\b/g) || [];
-    const names = properNames.map(n => n.toLowerCase().slice(0, 6)).filter(n => !stopWords.has(n));
+    const names = properNames.map(n => n.toLowerCase().slice(0, 5)).filter(n => !stopWords.has(n));
     const numbers = text.match(/\b\d{2,}\b/g) || [];
     const set = new Set<string>();
     words.forEach(w => set.add(w));
@@ -400,7 +405,6 @@ async function isSemanticDuplicate(title: string, desc?: string): Promise<boolea
         if (pastEntities.size === 0) continue;
         let matches = 0;
         for (const e of newEntities) if (pastEntities.has(e)) matches++;
-        // Порог 3 редких совпадения (для ловли перефразированных повторов)
         if (matches >= 3) return true;
         const pastNames = getProperNames((item.title || "") + " " + (item.desc || ""));
         let nameMatches = 0;
@@ -409,7 +413,7 @@ async function isSemanticDuplicate(title: string, desc?: string): Promise<boolea
         let numMatches = 0;
         for (const n of newNums) for (const pn of pastNums) if (pn.startsWith(n) || n.startsWith(pn)) { numMatches++; break; }
         if (nameMatches >= 2 && numMatches >= 1) return true;
-        if (nameMatches >= 3) return true;
+        if (nameMatches >= 2) return true; // 2 уникальных имени/названия ловят перефразированные повторы
     }
     return false;
 }
@@ -428,7 +432,7 @@ async function isDuplicate(title: string, desc?: string): Promise<boolean> {
         const set = new Set(item.roots || []);
         let tm = 0;
         for (const r of titleRoots) if (set.has(r)) tm++;
-        if (tm >= 3) return true;
+        if (tm >= 2) return true; // снижено до 2 совпадений корней в заголовке
         let fm = 0;
         for (const r of allRoots) if (set.has(r)) fm++;
         if (fm >= 4 && titleRoots.length > 0) return true;
@@ -726,7 +730,7 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
 
                 let images: string[] = [];
                 let videos: string[] = [];
-                if (!watermarkRisk) {
+                if (!watermarkRisk && !NO_MEDIA_CHANNELS.has(ch)) {
                     images = [
                         ...post.matchAll(/<a[^>]+class="tgme_widget_message_photo_wrap[^"]*"[^>]+style="[^"]*background-image:\s*url\(['"]?([^'")]+)['"]?\)/gi),
                         ...post.matchAll(/<img[^>]+src="([^"]+)"/gi)
@@ -797,12 +801,13 @@ async function fetchRssFeeds(): Promise<any[]> {
                 if (!isMoscowFeed && !MOSCOW_REGEX.test(fullText) && !hasMoscowAnchor) continue;
 
                 const postKey = `${feed.name.toLowerCase()}_${simpleHash(title + link)}`;
-                const skipVideo = NO_VIDEO_CHANNELS.has(feed.name);
+                const skipVideo = NO_VIDEO_CHANNELS.has(feed.name) || NO_MEDIA_CHANNELS.has(feed.name);
+                const skipAllMedia = NO_MEDIA_CHANNELS.has(feed.name);
                 const watermarkRisk = WATERMARK_RISK_REGEX.test(fullText) || WATERMARK_RISK_REGEX.test(descHtml);
                 const mentionedHandles = extractMentionedHandles(fullText);
 
                 const htmlVideos = (skipVideo || watermarkRisk) ? [] : extractVideoFromHtml(descHtml);
-                const htmlImgs = extractImgFromHtml(descHtml);
+                const htmlImgs = (skipAllMedia || watermarkRisk) ? [] : extractImgFromHtml(descHtml);
 
                 const enclosureAttrs = raw.match(/<enclosure\b([^>]*)\/?>/i)?.[1] || "";
                 const enclosureUrl = enclosureAttrs.match(/url=["']([^"']+)["']/i)?.[1] || "";
@@ -814,13 +819,13 @@ async function fetchRssFeeds(): Promise<any[]> {
                     return { url, type };
                 }).filter(x => x.url && !isTrashUrl(x.url));
 
-                const mediaImages = parsedMediaContents
+                const mediaImages = (skipAllMedia || watermarkRisk) ? [] : parsedMediaContents
                     .filter(x => x.type.startsWith("image/") || /\.(?:jpe?g|png|webp|gif)(?:\?|#|$)/i.test(x.url)).map(x => x.url);
                 const mediaVideos = (skipVideo || watermarkRisk) ? [] : parsedMediaContents
                     .filter(x => x.type.startsWith("video/") || /\.(?:mp4|m3u8|mov)(?:\?|#|$)/i.test(x.url)).map(x => x.url);
-                const enclosureImg = enclosureType.startsWith("image/") ? enclosureUrl : null;
+                const enclosureImg = (!skipAllMedia && !watermarkRisk && enclosureType.startsWith("image/")) ? enclosureUrl : null;
                 const enclosureVideo = (!skipVideo && !watermarkRisk && enclosureType.startsWith("video/")) ? enclosureUrl : null;
-                const mediaThumbnail = raw.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i)?.[1];
+                const mediaThumbnail = (!skipAllMedia && !watermarkRisk) ? raw.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i)?.[1] : null;
 
                 let uniqueImages = [...new Set([enclosureImg, ...mediaImages, mediaThumbnail, ...htmlImgs].filter(Boolean).filter(u => !isTrashUrl(u)))];
                 let uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos, ...htmlVideos].filter(Boolean).filter(u => !isTrashUrl(u)))];
@@ -1118,7 +1123,7 @@ async function run(): Promise<boolean> {
     const mskDay = getMskDay();
     const isNight = mskHour >= 0 && mskHour < 7;
 
-    console.log(`=== ГОРОД В КАДРЕ v13.5: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
+    console.log(`=== ГОРОД В КАДРЕ v13.6: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
     if (isNight) console.log(`🌙 Ночной режим (МСК ${mskHour}:00) — только важное/ЧП/интересное.`);
 
     const cooldownMs = getCooldownMs();
@@ -1283,8 +1288,7 @@ async function run(): Promise<boolean> {
                 continue;
             }
 
-            // Лайфстайл всегда с медиа
-            const isLifestylePost = !historical && (/^(?:👀|🕶️|😎)\s*Лайфстайл/i.test(post.text) || /#Лайфстайл/i.test(post.hashtag) || LIFESTYLE_REGEX.test(fullText) && !isChp);
+            const isLifestylePost = !historical && (/^(?:👀|🕶️|😎)\s*Лайфстайл/i.test(post.text) || /#Лайфстайл/i.test(post.hashtag) || (LIFESTYLE_REGEX.test(fullText) && !isChp));
             if (isLifestylePost && mediaPacket.length === 0 && !isHistoryPost) {
                 console.log("❌ Лайфстайл без медиа — пропуск");
                 continue;
