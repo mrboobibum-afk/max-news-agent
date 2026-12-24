@@ -16,6 +16,8 @@ const CHEAPDEV_API_URL = "https://cheapdev.ru/v1/chat/completions";
 const MAX_RUNTIME_MS = 3.75 * 60 * 60 * 1000;
 const LOOP_SLEEP_MIN_MS = 2 * 60 * 1000;
 const LOOP_SLEEP_MAX_MS = 4 * 60 * 1000;
+const COOLDOWN_RECHECK_MAX_MS = 15 * 60 * 1000;
+let suggestedLoopSleepMs = 0;
 
 const MAX_POST_AGE_MS = 24 * 60 * 60 * 1000;
 const MEDIA_PACKET_MAX = 10;
@@ -1560,15 +1562,23 @@ async function run(): Promise<boolean> {
         mixedCandidates.sort((a, b) => (b.postDate || 0) - (a.postDate || 0));
         const seenMediaUrls = new Set<string>();
         const mediaCandidates: any[] = [];
+        let duplicateMediaCount = 0;
         for (const candidate of mixedCandidates) {
             if (candidate.mediaUrl) {
                 if (seenMediaUrls.has(candidate.mediaUrl)) {
-                    console.log(`⏭️ Повторное медиа пропущено: ${candidate.sourceName || "unknown"} / ${candidate.postKey || "unknown"}`);
-                    continue;
+                    // Preserve the story for text publication, but never attach
+                    // the same CDN asset to several unrelated posts.
+                    duplicateMediaCount++;
+                    candidate.mediaUrl = "";
+                    candidate.mediaType = "none";
+                } else {
+                    seenMediaUrls.add(candidate.mediaUrl);
                 }
-                seenMediaUrls.add(candidate.mediaUrl);
             }
             mediaCandidates.push(candidate);
+        }
+        if (duplicateMediaCount > 0) {
+            console.log(`⏭️ Повторные медиа: ${duplicateMediaCount}; новости сохранены для текстового отбора без повторных вложений.`);
         }
         mediaPool = mediaCandidates;
 
@@ -1643,8 +1653,10 @@ async function run(): Promise<boolean> {
         return false;
     }
     if (cooldownActive && !hasUrgentCandidate) {
-        const waitMin = Math.max(1, Math.ceil((cooldownUntil - Date.now()) / 60000));
-        console.log(`⏳ Следующая обычная публикация не раньше чем через ~${waitMin} мин.`);
+        const remainingMs = Math.max(LOOP_SLEEP_MIN_MS, cooldownUntil - Date.now());
+        const waitMin = Math.max(1, Math.ceil(remainingMs / 60000));
+        suggestedLoopSleepMs = Math.min(remainingMs, COOLDOWN_RECHECK_MAX_MS);
+        console.log(`⏳ Следующая обычная публикация не раньше чем через ~${waitMin} мин.; повторная проверка через ~${Math.ceil(suggestedLoopSleepMs / 60000)} мин.`);
         return false;
     }
     if (postsToday >= DAILY_POST_LIMIT && !hasUrgentCandidate) {
@@ -2227,8 +2239,11 @@ while (Date.now() - startTime < MAX_RUNTIME_MS) {
         console.log(`\n😴 Ждём 2 минуты...`);
         await new Promise(r => setTimeout(r, LOOP_SLEEP_MIN_MS));
     } else {
-        const sleepMs = LOOP_SLEEP_MIN_MS + Math.random() * (LOOP_SLEEP_MAX_MS - LOOP_SLEEP_MIN_MS);
-        console.log(`\n⏳ Ожидание ${Math.round(sleepMs / 60000)} мин...`);
+        const sleepMs = suggestedLoopSleepMs > 0
+            ? suggestedLoopSleepMs
+            : LOOP_SLEEP_MIN_MS + Math.random() * (LOOP_SLEEP_MAX_MS - LOOP_SLEEP_MIN_MS);
+        suggestedLoopSleepMs = 0;
+        console.log(`\n⏳ Ожидание ${Math.max(1, Math.round(sleepMs / 60000))} мин...`);
         await new Promise(r => setTimeout(r, sleepMs));
     }
 }
