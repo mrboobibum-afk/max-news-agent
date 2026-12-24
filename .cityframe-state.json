@@ -6,16 +6,16 @@
         "cityframe",
         "last_post_time"
       ],
-      "value": 1798129877060,
-      "expiresAt": 1798734677060
+      "value": 1798131981081,
+      "expiresAt": 1798736781081
     },
     "[\"cityframe\",\"post_counter\"]": {
       "key": [
         "cityframe",
         "post_counter"
       ],
-      "value": 97,
-      "expiresAt": 1798734677064
+      "value": 98,
+      "expiresAt": 1798736781087
     },
     "[\"cityframe\",\"recent_descs\"]": {
       "key": [
@@ -23,7 +23,6 @@
         "recent_descs"
       ],
       "value": [
-        "Коммунальная авария оставила более 19 тысяч жителей заполярного города Дудинка без света, воды и отопления в 25-градусный мороз. Электричество восстановили, но перемерзшие трубы начали лопаться: квартиры затапливает, люди топят снег, пациентов больниц перевозят в соседние города. Что происходит в городе и как устраняют последствия — в материале «Вечерней Москвы».",
         "Шоу мыльных пузырей, фокусы и хороводы с Дедом Морозом и Снегурочкой устроили для маленьких пациентов Детского научно-клинического центра имени Рошаля в Красногорске. Новогоднюю программу подготовили участники движения «Волонтеры Подмосковья».",
         "Ледибой* обчистил москвича на знаменитой улице разврата в Таиланде. Турист остался без денег и паспорта и был вынужден ночевать на пляже, сообщает Baza .",
         "Страховой Дом ВСК провел анализ статистики по риску полной гибели автомобилей (так называемый «тотал») в рамках КАСКО за 2026 год. Исследование показало, что подавляющее большинство подобных страховых событий происходит из-за дорожно-транспортных происшествий. Географически чаще всего такие случаи фиксировались в Москве и Санкт-Петербурге, а самой уязвимой возрастной категорией оказались водители в возрасте 41–50 лет.",
@@ -42,9 +41,10 @@
         "Горожан призвали быть внимательными на улице",
         "41-летняя Айза-Лилуна Ай столкнулась с неожиданной проблемой после возвращения с Бали в Москву. Семья нашла подходящую школу для сыновей, однако стоимость обучения заставила родителей продолжить поиски, сообщает Super.",
         "Об этом сообщается на официальном сайте мэра столицы",
-        "В подмосковном Егорьевске открылась необычная выставка микроскульптуры местного художника Вадима Дугина. Увидеть ювелирные работы, созданные на крошечном грифеле, жители и гости округа могут в салоне-мастерской «Горлица в Бережках», пишет REGIONS ."
+        "В подмосковном Егорьевске открылась необычная выставка микроскульптуры местного художника Вадима Дугина. Увидеть ювелирные работы, созданные на крошечном грифеле, жители и гости округа могут в салоне-мастерской «Горлица в Бережках», пишет REGIONS .",
+        "took this image using my mobile phone, on 8 September, 2008. Pond in a park, Mosfilm Studios, Moscow."
       ],
-      "expiresAt": 1798734677073
+      "expiresAt": 1798736781099
     },
     "[\"cityframe\",\"recent_titles\"]": {
       "key": [
@@ -52,7 +52,6 @@
         "recent_titles"
       ],
       "value": [
-        "🚨 ЧП. Дудинка осталась без тепла в 25-градусный мороз. Авария на ЛЭП оставила 19 тысяч жителей без ",
         "👀 Лайфстайл. В Центре Рошаля в Красногорске устроили Новый год для маленьких пациентов: шоу мыльных",
         "👀 Лайфстайл. Москвич отправился за приключениями на Уолкин-стрит в Таиланде, а получил классику: ле",
         "🚇 Транспорт. Страховщики ВСК посчитали, как часто машины уходят в «тотал» по КАСКО. В 2026-м больши",
@@ -71,25 +70,26 @@
         "☃️ Погода. Ночью в Москве минус и гололедица. Синоптики просят быть внимательнее на улице: тротуары ",
         "👀 Лайфстайл. 41-летняя Айза-Лилуна Ай вернулась с Бали в Москву и занялась школой для сыновей. Подх",
         "🏛️ История Москвы. Собянин был на Госсовете, где обсуждали историко-культурное наследие. Подробност",
-        "🎭 Культура. В подмосковном Егорьевске открылась выставка микроскульптуры Вадима Дугина. Художник со"
+        "🎭 Культура. В подмосковном Егорьевске открылась выставка микроскульптуры Вадима Дугина. Художник со",
+        "🏛️ История Москвы. Пруды Мосфильма. Каскадные пруды в парке киностудии «Мосфильм» 8 сентября 2008 г"
       ],
-      "expiresAt": 1798734677074
+      "expiresAt": 1798736781100
     },
     "[\"cityframe\",\"posts_since_history\"]": {
       "key": [
         "cityframe",
         "posts_since_history"
       ],
-      "value": 25,
-      "expiresAt": 1798734677065
+      "value": 0,
+      "expiresAt": 1798736781088
     },
     "[\"cityframe\",\"history_backoff_until\"]": {
       "key": [
         "cityframe",
         "history_backoff_until"
       ],
-      "value": 1798131859331,
-      "expiresAt": 1798734859331
+      "value": 0,
+      "expiresAt": 1798736781090
     },
     "[\"cityframe\",\"last_media_type\"]": {
       "key": [
@@ -97,7 +97,7 @@
         "last_media_type"
       ],
       "value": "image",
-      "expiresAt": 1798734677062
+      "expiresAt": 1798736781084
     },
     "[\"cityframe\",\"content\",\"3b00dacc2b5cf327577cfa163ca20e99d99b3e3a7456fb8f3eddc340a2d0efa0\"]": {
       "key": [
@@ -2163,82 +2163,83 @@
         "cityframe",
         "commons_seen"
       ],
-      "value": [
-        "altaiaya street 5 7",
-        "altaiaya street 10",
-        "above the pond panoramio",
-        "along the small park panoramio",
-        "autumn on the whitestone street panoramio",
-        "270 ул гвардейская panoramio",
-        "77 сад у завода прожектор",
-        "autumn stories 236672169",
-        "a photo of a berezovaya roshca park in moscow russia 02",
-        "a photo of a berezovaya roshca park in moscow russia 01",
-        "altyfievo park 2012 10 19 01",
-        "altyfievo park 2012 10 19 02",
-        "4mayrehearsal 09",
-        "iron tree of love",
-        "подмостье panoramio",
-        "koptevskiy overpass 1908 demolition planned коптевский путепровод планируется по",
-        "karacharovskiy puteprovod 1",
-        "moscow likhoborskaya embankment 11 western gate 21552170263",
-        "moscow butakovsky bridge of the mkad 21247959955",
-        "moscow dmitrovskoe highway north of the likhoborka river 31574068745",
-        "moscow footbridge over cherkizovsky pond 1",
-        "padlocks on a bridge in moscow each is placed by newlyweds 15448386780",
-        "iмост через чермянку 20210602 114143",
-        "michurinsky prospect bridge interior",
-        "mnyovniki",
-        "hypercube book",
-        "книга гиперкуб",
-        "moscow kantemirovskaya street 29k1 2022 05",
-        "коломенская зал станции 10 05 2023",
-        "arbat street architecture",
-        "дом садовника серая дача",
-        "city planning meeting 1967",
-        "history of architecture of moscow 02",
-        "history of architecture of moscow 04",
-        "project of datacenter 1969",
-        "конференцзал ргсу",
-        "диплом xv смотр конкурса моспроект 2 первой степени присужд нный юрию сем новичу",
-        "диплом xv смотр конкурса моспроект 2 второй степени присужд нный юрию сем новичу",
-        "диплом за разработку проекта здания гостиницы вцспс спутник присужд нный маневич",
-        "диплом испол кома московского совета депутатов трудящихся 1й степени за лучшие п",
-        "seal of the architectural workshop of the moscow council",
-        "5thvoykpr02",
-        "10th radialnaya street",
-        "11th radialnaya street",
-        "500px photo 152459181",
-        "500px photo 152459211",
-        "2 й пр перова поля 2а",
-        "1 й проезд перова поля",
-        "2npodmosksst01",
-        "3npodmosksst01",
-        "3npodmosksst02",
-        "2npodmosksst02",
-        "3 й новомихалковский проезд 1",
-        "3 й новомихалковский проезд 2",
-        "1st saratovskiy proyezd moscow",
-        "2 я бородинская 20220731 113022",
-        "12 я новокузьминская улица i20220806 145730",
-        "улицы москвы 20260510 152559",
-        "moscow embankment in north tushino park 21255985391",
-        "канал имени москвы в августе 2016 года 03",
-        "moscow shoreline of the moscow canal near leningradsky bridge 31244046870",
-        "moscow pribrezhny proezd park area 31244046430",
-        "moscow pribrezhny proezd park area 31469778842",
-        "moscow canal bay near leningradsky bridge 31244045430",
-        "meshchansky district moscow russia panoramio 57",
-        "academic district moscow russia panoramio 58",
-        "amo zil",
-        "chertanovo severnoye district moscow russia panoramio 12",
-        "kapitsa 2019",
-        "litvyakplaque",
-        "medinsky and shoigu 2021 12 04",
-        "church of the descent of the holy spirit in lazarevskoe cemetery moscow 01",
-        "kosmonavtov avenue july 2025 0 5"
-      ],
-      "expiresAt": 1798734859329
+      "value": {
+        "0": "altaiaya street 5 7",
+        "1": "altaiaya street 10",
+        "2": "above the pond panoramio",
+        "3": "along the small park panoramio",
+        "4": "autumn on the whitestone street panoramio",
+        "5": "270 ул гвардейская panoramio",
+        "6": "77 сад у завода прожектор",
+        "7": "autumn stories 236672169",
+        "8": "a photo of a berezovaya roshca park in moscow russia 02",
+        "9": "a photo of a berezovaya roshca park in moscow russia 01",
+        "10": "altyfievo park 2012 10 19 01",
+        "11": "altyfievo park 2012 10 19 02",
+        "12": "4mayrehearsal 09",
+        "13": "iron tree of love",
+        "14": "подмостье panoramio",
+        "15": "koptevskiy overpass 1908 demolition planned коптевский путепровод планируется по",
+        "16": "karacharovskiy puteprovod 1",
+        "17": "moscow likhoborskaya embankment 11 western gate 21552170263",
+        "18": "moscow butakovsky bridge of the mkad 21247959955",
+        "19": "moscow dmitrovskoe highway north of the likhoborka river 31574068745",
+        "20": "moscow footbridge over cherkizovsky pond 1",
+        "21": "padlocks on a bridge in moscow each is placed by newlyweds 15448386780",
+        "22": "iмост через чермянку 20210602 114143",
+        "23": "michurinsky prospect bridge interior",
+        "24": "mnyovniki",
+        "25": "hypercube book",
+        "26": "книга гиперкуб",
+        "27": "moscow kantemirovskaya street 29k1 2022 05",
+        "28": "коломенская зал станции 10 05 2023",
+        "29": "arbat street architecture",
+        "30": "дом садовника серая дача",
+        "31": "city planning meeting 1967",
+        "32": "history of architecture of moscow 02",
+        "33": "history of architecture of moscow 04",
+        "34": "project of datacenter 1969",
+        "35": "конференцзал ргсу",
+        "36": "диплом xv смотр конкурса моспроект 2 первой степени присужд нный юрию сем новичу",
+        "37": "диплом xv смотр конкурса моспроект 2 второй степени присужд нный юрию сем новичу",
+        "38": "диплом за разработку проекта здания гостиницы вцспс спутник присужд нный маневич",
+        "39": "диплом испол кома московского совета депутатов трудящихся 1й степени за лучшие п",
+        "40": "seal of the architectural workshop of the moscow council",
+        "41": "5thvoykpr02",
+        "42": "10th radialnaya street",
+        "43": "11th radialnaya street",
+        "44": "500px photo 152459181",
+        "45": "500px photo 152459211",
+        "46": "2 й пр перова поля 2а",
+        "47": "1 й проезд перова поля",
+        "48": "2npodmosksst01",
+        "49": "3npodmosksst01",
+        "50": "3npodmosksst02",
+        "51": "2npodmosksst02",
+        "52": "3 й новомихалковский проезд 1",
+        "53": "3 й новомихалковский проезд 2",
+        "54": "1st saratovskiy proyezd moscow",
+        "55": "2 я бородинская 20220731 113022",
+        "56": "12 я новокузьминская улица i20220806 145730",
+        "57": "улицы москвы 20260510 152559",
+        "58": "moscow embankment in north tushino park 21255985391",
+        "59": "канал имени москвы в августе 2016 года 03",
+        "60": "moscow shoreline of the moscow canal near leningradsky bridge 31244046870",
+        "61": "moscow pribrezhny proezd park area 31244046430",
+        "62": "moscow pribrezhny proezd park area 31469778842",
+        "63": "moscow canal bay near leningradsky bridge 31244045430",
+        "64": "meshchansky district moscow russia panoramio 57",
+        "65": "academic district moscow russia panoramio 58",
+        "66": "amo zil",
+        "67": "chertanovo severnoye district moscow russia panoramio 12",
+        "68": "kapitsa 2019",
+        "69": "litvyakplaque",
+        "70": "medinsky and shoigu 2021 12 04",
+        "71": "church of the descent of the holy spirit in lazarevskoe cemetery moscow 01",
+        "72": "kosmonavtov avenue july 2025 0 5",
+        "cascading ponds mosfilm moscow": 1798131981091
+      },
+      "expiresAt": 1798736781091
     },
     "[\"cityframe\",\"pub\",\"dc2139dffc4f5671e0bd6253f6e49cea230a9729365f3aae5502f06ca47568ee\"]": {
       "key": [
@@ -4544,6 +4545,84 @@
       ],
       "value": true,
       "expiresAt": 1798216277071
+    },
+    "[\"cityframe\",\"last_topic_kind\"]": {
+      "key": [
+        "cityframe",
+        "last_topic_kind"
+      ],
+      "value": "city",
+      "expiresAt": 1798736781085
+    },
+    "[\"cityframe\",\"pub\",\"a54e1f661cb2de37bfb2599d92f16a09862cd4447b8308a8edf3c71208aa907d\"]": {
+      "key": [
+        "cityframe",
+        "pub",
+        "a54e1f661cb2de37bfb2599d92f16a09862cd4447b8308a8edf3c71208aa907d"
+      ],
+      "value": true,
+      "expiresAt": 1798218381093
+    },
+    "[\"cityframe\",\"topic\",\"a54e1f661cb2de37bfb2599d92f16a09862cd4447b8308a8edf3c71208aa907d\"]": {
+      "key": [
+        "cityframe",
+        "topic",
+        "a54e1f661cb2de37bfb2599d92f16a09862cd4447b8308a8edf3c71208aa907d"
+      ],
+      "value": {
+        "title": "Cascading ponds Mosfilm Moscow",
+        "desc": "took this image using my mobile phone, on 8 September, 2008. Pond in a park, Mosfilm Studios, Moscow.",
+        "roots": [
+          "casca",
+          "ponds",
+          "mosfi",
+          "mosco",
+          "image",
+          "using",
+          "mobil",
+          "phone",
+          "septe",
+          "mosfi",
+          "studi",
+          "mosco"
+        ],
+        "entities": [
+          "casca",
+          "ponds",
+          "mosfi",
+          "mosco",
+          "took",
+          "this",
+          "image",
+          "using",
+          "mobil",
+          "phone",
+          "septe",
+          "2008",
+          "pond",
+          "park",
+          "studi"
+        ]
+      },
+      "expiresAt": 1798218381094
+    },
+    "[\"cityframe\",\"texthash\",\"11c62648ba12080d0a78c77894b44a938b9d6ecb11db5846f020f197542b0566\"]": {
+      "key": [
+        "cityframe",
+        "texthash",
+        "11c62648ba12080d0a78c77894b44a938b9d6ecb11db5846f020f197542b0566"
+      ],
+      "value": true,
+      "expiresAt": 1798218381096
+    },
+    "[\"cityframe\",\"content\",\"610ec2e04a24b5a25a043951f83ddb704645883b65e1ef0fc452bc47c0479692\"]": {
+      "key": [
+        "cityframe",
+        "content",
+        "610ec2e04a24b5a25a043951f83ddb704645883b65e1ef0fc452bc47c0479692"
+      ],
+      "value": true,
+      "expiresAt": 1798218381098
     }
   }
 }
