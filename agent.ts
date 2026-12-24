@@ -30,6 +30,9 @@ const REGULAR_POSTING_START_HOUR = 8;
 const REGULAR_POSTING_END_HOUR = 24;
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
 const META_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const ARTICLE_PAGE_CACHE_TTL_MS = 12 * 60 * 60 * 1000;
+const ARTICLE_PAGE_FAILURE_TTL_MS = 30 * 60 * 1000;
+const ARTICLE_PAGE_CACHE_MAX = 300;
 const COMMONS_REPEAT_DAYS = 14;
 
 const STATE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
@@ -210,7 +213,8 @@ const META_KEYS = new Set([
     '["cityframe","last_topic_kind"]',
     '["cityframe","recent_descs"]',
     '["cityframe","recent_titles"]',
-    '["cityframe","commons_seen"]'
+    '["cityframe","commons_seen"]',
+    '["cityframe","article_page_cache"]'
 ]);
 
 function getMskHour(): number {
@@ -1049,9 +1053,96 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
     return liveItems;
 }
 
-async function fetchRssFeeds(): Promise<any[]> {
+async function fetchRssFeeds(persistCache = true): Promise<any[]> {
     const items: any[] = [];
     const now = Date.now();
+    type ArticlePageCacheEntry = { checkedAt: number; expiresAt: number; status: "ok" | "empty" | "failed"; media: Array<{ mediaUrl: string; mediaType: "image" | "video"; mediaPriority?: number; mediaOrigin?: string }> };
+    const articlePageCache: Record<string, ArticlePageCacheEntry> =
+        ((await kv.get(["cityframe", "article_page_cache"])).value as Record<string, ArticlePageCacheEntry>) || {};
+    const articlePageInFlight = new Map<string, Promise<ArticlePageCacheEntry>>();
+    let articlePageFetches = 0;
+    let articlePageCacheHits = 0;
+    let articlePageFailures = 0;
+
+    const getArticlePageCacheKey = (rawUrl: string): string => {
+        try {
+            const url = new URL(rawUrl);
+            url.hash = "";
+            return url.toString();
+        } catch {
+            return rawUrl.trim();
+        }
+    };
+
+    const loadArticlePageMedia = async (
+        link: string,
+        sourceName: string,
+        postKey: string,
+        postDate: number
+    ): Promise<any[]> => {
+        const cacheKey = getArticlePageCacheKey(link);
+        const cached = articlePageCache[cacheKey];
+        if (cached && cached.expiresAt > Date.now()) {
+            articlePageCacheHits++;
+            return (cached.media || []).map(media => ({
+                ...media, sourceName, sourceType: "rss", sourcePage: link, postKey, postDate
+            }));
+        }
+
+        let pending = articlePageInFlight.get(cacheKey);
+        if (!pending) {
+            pending = (async (): Promise<ArticlePageCacheEntry> => {
+                const checkedAt = Date.now();
+                articlePageFetches++;
+                try {
+                    const response = await fetch(link, {
+                        headers: { "User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml" },
+                        signal: AbortSignal.timeout(12000),
+                        redirect: "follow"
+                    });
+                    if (!response.ok) {
+                        articlePageFailures++;
+                        return {
+                            checkedAt, expiresAt: checkedAt + ARTICLE_PAGE_FAILURE_TTL_MS,
+                            status: "failed", media: []
+                        };
+                    }
+                    const html = (await response.text()).slice(0, 2_500_000);
+                    const extracted = extractArticleMedia(html, response.url || link, sourceName, postKey, postDate);
+                    const media = extracted.map(item => ({
+                        mediaUrl: item.mediaUrl,
+                        mediaType: item.mediaType,
+                        mediaPriority: item.mediaPriority,
+                        mediaOrigin: item.mediaOrigin
+                    }));
+                    return {
+                        checkedAt, expiresAt: checkedAt + ARTICLE_PAGE_CACHE_TTL_MS,
+                        status: media.length ? "ok" : "empty", media
+                    };
+                } catch {
+                    articlePageFailures++;
+                    return {
+                        checkedAt, expiresAt: checkedAt + ARTICLE_PAGE_FAILURE_TTL_MS,
+                        status: "failed", media: []
+                    };
+                }
+            })();
+            articlePageInFlight.set(cacheKey, pending);
+        } else {
+            articlePageCacheHits++;
+        }
+
+        try {
+            const result = await pending;
+            articlePageCache[cacheKey] = result;
+            return (result.media || []).map(media => ({
+                ...media, sourceName, sourceType: "rss", sourcePage: link, postKey, postDate
+            }));
+        } finally {
+            articlePageInFlight.delete(cacheKey);
+        }
+    };
+
     await Promise.allSettled(NEWS_FEEDS.map(async (feed) => {
         try {
             const res = await fetch(feed.url, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(10000) });
@@ -1114,20 +1205,7 @@ async function fetchRssFeeds(): Promise<any[]> {
                 // original Open Graph, JSON-LD, and direct media assets.
                 let articleMedia: any[] = [];
                 if (link && uniqueImages.length === 0 && uniqueVideos.length === 0 && !watermarkRisk) {
-                    try {
-                        const articleResponse = await fetch(link, {
-                            headers: { "User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml" },
-                            signal: AbortSignal.timeout(12000),
-                            redirect: "follow"
-                        });
-                        if (articleResponse.ok) {
-                            const articleHtml = (await articleResponse.text()).slice(0, 2_500_000);
-                            articleMedia = extractArticleMedia(articleHtml, articleResponse.url || link, feed.name, postKey, pubDate);
-                            console.log(`🔎 ${feed.name}: медиа со страницы статьи — ${articleMedia.length}`);
-                        }
-                    } catch (e) {
-                        console.log(`⚠️ Не удалось проверить страницу статьи: ${feed.name}`);
-                    }
+                    articleMedia = await loadArticlePageMedia(link, feed.name, postKey, pubDate);
                 }
 
                 const mediaUrls: any[] = [];
@@ -1154,6 +1232,17 @@ async function fetchRssFeeds(): Promise<any[]> {
             }
         } catch (e) {}
     }));
+
+    const cacheNow = Date.now();
+    const cacheEntries = Object.entries(articlePageCache)
+        .filter(([, entry]) => entry && entry.expiresAt > cacheNow)
+        .sort((a, b) => b[1].checkedAt - a[1].checkedAt)
+        .slice(0, ARTICLE_PAGE_CACHE_MAX);
+    const compactCache = Object.fromEntries(cacheEntries);
+    if (persistCache) {
+        await kv.set(["cityframe", "article_page_cache"], compactCache, { expireIn: META_TTL_MS });
+    }
+    console.log(`🧾 Кэш страниц статей: запросов ${articlePageFetches}, попаданий/совпадений ${articlePageCacheHits}, ошибок ${articlePageFailures}, ${persistCache ? "сохранено" : "доступно"} ${cacheEntries.length} URL.`);
     return items;
 }
 
@@ -1936,7 +2025,7 @@ async function runMediaAudit(): Promise<void> {
 
     const [telegramItems, rssItems] = await Promise.all([
         fetchTelegramLiveFeed(),
-        fetchRssFeeds()
+        fetchRssFeeds(false)
     ]);
     const allItems = [...telegramItems, ...rssItems];
     const byPost = new Map<string, any>();
@@ -2138,7 +2227,7 @@ async function runMaxUploadTest(): Promise<void> {
 
     console.log("=== MAX UPLOAD-ONLY TEST ===");
     console.log("Тест загружает медиа в MAX и получает token. Публикация сообщений отключена.");
-    const [telegramItems, rssItems] = await Promise.all([fetchTelegramLiveFeed(), fetchRssFeeds()]);
+    const [telegramItems, rssItems] = await Promise.all([fetchTelegramLiveFeed(), fetchRssFeeds(false)]);
     const candidates = [...telegramItems, ...rssItems]
         .filter((item: any) => item?.mediaUrl && (item.mediaType === "image" || item.mediaType === "video"))
         .sort((a: any, b: any) => (b.postDate || 0) - (a.postDate || 0));
