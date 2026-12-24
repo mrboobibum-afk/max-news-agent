@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v13.8 - LIVE STYLE, NO HASHTAGS, ROTATION)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v13.9 - LIVE, NO HARD FILTERS)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -157,7 +157,6 @@ const HISTORICAL_REGEX = /(?:ретро[- ]?кадр|ретро[- ]?фото|с�
 
 const BORING_TOPICS = [
     /(?:прямо\s+сейчас|в\s+эфире|смотрите\s+трансляци|включайте\s+стрим)/i,
-    /(?:сесси[яи]|форум|круглый\s+стол|конференци[яи]|совещани[ея]|заседани[ея]|брифинг)/i,
     /(?:гороскоп|курс\s+валют|скидк|распродаж|черн[аы][яй]\s+пятниц)/i,
     /подписывайтесь\s+(?:на|по)/i,
     /переходите\s+по\s+ссылк/i,
@@ -654,7 +653,6 @@ async function fetchWikimediaItems(): Promise<any[]> {
     const now = Date.now();
     const repeatMs = COMMONS_REPEAT_DAYS * 24 * 60 * 60 * 1000;
     const seenMap: Record<string, number> = ((await kv.get(["cityframe", "commons_seen"])).value as Record<string, number>) || {};
-    const seenSet = new Set<string>(Object.keys(seenMap));
     for (const category of COMMONS_CATEGORIES) {
         try {
             const listUrl = `${COMMONS_API}?action=query&list=categorymembers&cmtitle=Category:${encodeURIComponent(category)}&cmtype=file&cmlimit=30&format=json`;
@@ -913,6 +911,9 @@ async function formatCityPost(title: string, desc: string, isHistorical = false)
 
         const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши живо, по-московски, как @mskint: коротко или длинно — сам решай по сути. Без канцелярита.
 
+ГЛАВНАЯ ЗАДАЧА: сделать пост, который хочется дочитать. Первая строка — цепляющая (факт, цифра, интрига, деталь), а не «Собянин принял участие».
+Можно использовать HTML <b>жирный</b> для ключевых цифр/названий (MAX поддерживает). Абзацы по 1–2 предложения.
+
 ТЕМЫ (как у @mskint):
 - Городская инфраструктура: МЦД, метро, вокзалы, тоннели, мосты, парки, благоустройство.
 - Транспорт: ВСМ, электрички, аэропорты, пробки, перекрытия, новые маршруты.
@@ -934,14 +935,14 @@ ${title}
 ${desc}
 
 ПРАВИЛА:
-1. Один пост = одна суть. Длина РАЗНАЯ: короткая молния (10-25 слов) для простых/срочных новостей, средне (40-80 слов) для важных, лайфстайл/истории (30-90 слов).
-2. НАЧНИ с рубрики + эмодзи или просто с эмодзи/факта: ⚡️ Срочно, ❗️ Важно, 🚨 ЧП, ☃️ Погода, 🚇 Транспорт, 🏗️ Город, 🏙️ Москва, 📈 Экономика, 🎭 Культура, 🏛️ История Москвы, 🧠 Наука, 🏥 Здоровье, 📋 Социалка, 🏠 Недвижимость, 👀 Лайфстайл. Если это архивный кадр/старое видео/историческая справка — ОБЯЗАТЕЛЬНО «🏛️ История Москвы.», а не «👀 Лайфстайл.».
+1. Один пост = одна суть. Длина РАЗНАЯ: короткая молния (10-25 слов) для простых/срочных, средне (40-80 слов) для важных, лайфстайл/истории (30-90 слов).
+2. Рубрика + эмодзи — по желанию. Можно начать просто с эмодзи и факта, а рубрику вставить в середину или опустить. НО: для лайфстайла обязательно «👀 Лайфстайл», для истории — «🏛️ История Москвы.». Если это архивный кадр/старое видео — только «🏛️ История Москвы.».
 3. НИКАКИХ фраз: «не про Москву», «пропускаем», «не по теме», «свидетельствует о», «важны для истории», «стоит отметить», «таким образом», «подробности на сайте», «читайте на сайте», «узнайте больше».
-4. В срочных новостях и ЧП вопросов не добавляй. В лайфстайл/курьёзных постах можно добавить один короткий живой вопрос в конце.
+4. В срочных новостях и ЧП вопросов не добавляй. В лайфстайл/курьёзах можно добавить один короткий живой вопрос в конце.
 5. importance — от 1 до 10. Городские — 4-6. Крупные — 7-8. ЧП — 8-9. Лайфстайл — 4-6.
 6. Без хэштегов.
 7. ЕСЛИ ИСХОДНИК — РЕКЛАМА/ПАРТНЁРКА/ПРОМО — ВЕРНИ СТРОГО: {"text":"","importance":0,"hashtag":""}.
-8. ЕСЛИ В ИСХОДНИКЕ НЕТ КОНКРЕТИКИ (что именно обсуждали, какие решения, цифры, факты) И ТОЛЬКО ОБЩАЯ ФРАЗА ВРОДЕ «принял участие», «обсудили вопросы», «подробности на сайте» — ВЕРНИ СТРОГО: {"text":"","importance":0,"hashtag":""}.
+8. ЕСЛИ В ИСХОДНИКЕ НЕТ КОНКРЕТИКИ (что именно обсуждали, какие решения, цифры, факты) — ВЕРНИ СТРОГО: {"text":"","importance":0,"hashtag":""}.
 
 Верни ТОЛЬКО JSON:
 {"text":"⚡️ Срочно. Заголовок. Суть.","importance":5,"hashtag":""}`;
@@ -964,7 +965,7 @@ ${desc}
                         bodyPayload = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } };
                     } else {
                         headers["Authorization"] = `Bearer ${provider.key}`;
-                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.7 };
+                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.75 };
                     }
                     const r = await fetch(provider.url, { method: "POST", headers, body: JSON.stringify(bodyPayload), signal: AbortSignal.timeout(LLM_TIMEOUT_MS) });
                     if (r.ok) {
@@ -1022,11 +1023,12 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
 
 ПРАВИЛА:
 1. Один факт — одна мысль. Длина РАЗНАЯ: коротко (10-20 слов) или длинно (60-100 слов) — по сути.
-2. НАЧНИ строго с «🏛️ История Москвы.». Потом — короткий заголовок (до 7 слов), потом — суть.
+2. НАЧНИ строго с «🏛️ История Москвы.». Потом — короткий цепляющий заголовок (до 7 слов), потом — суть.
 3. НИКАКИХ фраз: «свидетельствует о», «важны для истории», «складывается из», «стоит отметить», «таким образом».
 4. НЕ добавляй вопросов и призывов — только факт.
 5. importance — от 1 до 10. Обычные места — 4-5. Известные — 6-7.
 6. Без хэштегов.
+7. Можно использовать HTML <b>жирный</b> для ключевых дат/названий.
 
 Верни ТОЛЬКО JSON:
 {"text":"🏛️ История Москвы. Заголовок. Суть.","importance":5,"hashtag":""}`;
@@ -1049,7 +1051,7 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
                         bodyPayload = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } };
                     } else {
                         headers["Authorization"] = `Bearer ${provider.key}`;
-                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.6 };
+                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.65 };
                     }
                     const r = await fetch(provider.url, { method: "POST", headers, body: JSON.stringify(bodyPayload), signal: AbortSignal.timeout(LLM_TIMEOUT_MS) });
                     if (r.ok) {
@@ -1160,7 +1162,7 @@ async function run(): Promise<boolean> {
     const mskDay = getMskDay();
     const isNight = mskHour >= 0 && mskHour < 7;
 
-    console.log(`=== ГОРОД В КАДРЕ v13.8: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
+    console.log(`=== ГОРОД В КАДРЕ v13.9: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
     if (isNight) console.log(`🌙 Ночной режим (МСК ${mskHour}:00) — только важное/ЧП/интересное.`);
 
     const cooldownMs = getCooldownMs();
@@ -1236,20 +1238,20 @@ async function run(): Promise<boolean> {
             const topicBonus = (c: any) => {
                 const kind = getTopicKind(`${c.title} ${c.desc}`);
                 let bonus = 0;
-                if (kind === "lifestyle") bonus += 6;
-                else if (kind === "chp") bonus += 4;
-                else if (kind === "official") bonus -= 6;
+                if (kind === "lifestyle") bonus += 8;
+                else if (kind === "chp") bonus += 5;
+                else if (kind === "official") bonus -= 8;
                 else bonus += 2;
-                if (lastTopicKind === "official" && kind !== "official") bonus += 4;
-                if (lastTopicKind === "lifestyle" && kind === "lifestyle") bonus -= 3;
+                if (lastTopicKind === "official" && kind !== "official") bonus += 5;
+                if (lastTopicKind === "lifestyle" && kind === "lifestyle") bonus -= 4;
                 return bonus;
             };
             const aMoscowBonus = MOSCOW_REGEX.test(`${a.title} ${a.desc}`) ? 3 : 0;
             const bMoscowBonus = MOSCOW_REGEX.test(`${b.title} ${b.desc}`) ? 3 : 0;
             const aLifestyle = LIFESTYLE_REGEX.test(`${a.title} ${a.desc}`) ? 2 : 0;
             const bLifestyle = LIFESTYLE_REGEX.test(`${b.title} ${b.desc}`) ? 2 : 0;
-            const aCityTg = cityTgNames.has(a.sourceName) ? 2 : 0;
-            const bCityTg = cityTgNames.has(b.sourceName) ? 2 : 0;
+            const aCityTg = cityTgNames.has(a.sourceName) ? 3 : 0;
+            const bCityTg = cityTgNames.has(b.sourceName) ? 3 : 0;
             const aTg = a.sourceType === "tg" ? 1 : 0;
             const bTg = b.sourceType === "tg" ? 1 : 0;
             const aScore = prefScore(a) + antiRepeatMedia(a) + topicBonus(a) + aMoscowBonus + aLifestyle + aCityTg + aTg;
@@ -1336,7 +1338,7 @@ async function run(): Promise<boolean> {
                 console.log("🎭 Культура без credit: берём только первое медиа");
             }
 
-            const isLifestylePost = !historical && (/^(?:👀|🕶️|😎)\s*Лайфстайл/i.test(post.text) || LIFESTYLE_REGEX.test(fullText) && !isChp && !OFFICIAL_DRY_REGEX.test(fullText));
+            const isLifestylePost = !historical && (/^(?:👀|🕶️|😎)\s*Лайфстайл/i.test(post.text) || (LIFESTYLE_REGEX.test(fullText) && !isChp && !OFFICIAL_DRY_REGEX.test(fullText)));
             if (isLifestylePost && mediaPacket.length === 0 && !isHistoryPost) {
                 console.log("❌ Лайфстайл без медиа — пропуск");
                 continue;
