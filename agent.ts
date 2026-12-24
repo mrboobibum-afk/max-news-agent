@@ -634,7 +634,7 @@ function extractArticleMedia(
     // Open Graph / Twitter metadata usually points to the publisher's article image.
     for (const tag of html.matchAll(/<meta\b[^>]*>/gi)) {
         const rawTag = tag[0];
-        const attr = (name: string) => rawTag.match(new RegExp("\\b" + name + "\\s*=\\s*['\"]([^'\"]+)['\"]", "i"))?.[1] || "";
+        const attr = (name: string) => rawTag.match(new RegExp("\b" + name + "\\s*=\\s*['\"]([^'\"]+)['\"]", "i"))?.[1] || "";
         const key = (attr("property") || attr("name") || attr("itemprop")).toLowerCase();
         const value = attr("content");
         if (!value) continue;
@@ -674,7 +674,7 @@ function extractArticleMedia(
     for (const match of html.matchAll(/<(?:img|source|video)\b[^>]*>/gi)) {
         const tag = match[0];
         const isVideo = /^<(?:source|video)\b/i.test(tag);
-        const attr = (name: string) => tag.match(new RegExp("\\b" + name + "\\s*=\\s*['\"]([^'\"]+)['\"]", "i"))?.[1] || "";
+        const attr = (name: string) => tag.match(new RegExp("\b" + name + "\\s*=\\s*['\"]([^'\"]+)['\"]", "i"))?.[1] || "";
         const classAndAlt = (attr("class") + " " + attr("alt") + " " + attr("title")).toLowerCase();
         if (/(?:logo|avatar|icon|sprite|banner|placeholder|social|share)/i.test(classAndAlt)) continue;
         const raw = attr("src") || attr("data-src") || attr("data-original") || attr("data-lazy-src");
@@ -811,22 +811,22 @@ function extractVideoFromHtml(html: string): string[] {
     const urls: string[] = [];
     // Only direct video elements or explicitly typed video sources.
     // Generic iframe embeds can point to unrelated players, ads, or previews.
-    for (const match of html.matchAll(/<(?:video|source)\\b[^>]*>/gi)) {
+    for (const match of html.matchAll(/<(?:video|source)\b[^>]*>/gi)) {
         const tag = match[0];
-        const src = tag.match(/\\bsrc=["']([^"']+)["']/i)?.[1] || "";
-        const type = tag.match(/\\btype=["']([^"']+)["']/i)?.[1]?.toLowerCase() || "";
+        const src = tag.match(/\bsrc=["']([^"']+)["']/i)?.[1] || "";
+        const type = tag.match(/\btype=["']([^"']+)["']/i)?.[1]?.toLowerCase() || "";
         if (!src || isTrashUrl(src) || isNonEditorialMediaUrl(src)) continue;
-        if (type.startsWith("video/") || /\\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(src)) urls.push(src);
+        if (type.startsWith("video/") || /\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(src)) urls.push(src);
     }
     return [...new Set(urls)];
 }
 
 function extractImgFromHtml(html: string): string[] {
     const urls: string[] = [];
-    for (const match of html.matchAll(/<img\\b[^>]*>/gi)) {
+    for (const match of html.matchAll(/<img\b[^>]*>/gi)) {
         const tag = match[0];
-        const src = tag.match(/\\bsrc=["']([^"']+)["']/i)?.[1] || "";
-        const meta = [tag.match(/\\bclass=["']([^"']+)["']/i)?.[1] || "", tag.match(/\\balt=["']([^"']+)["']/i)?.[1] || "", tag.match(/\\btitle=["']([^"']+)["']/i)?.[1] || ""].join(" ").toLowerCase();
+        const src = tag.match(/\bsrc=["']([^"']+)["']/i)?.[1] || "";
+        const meta = [tag.match(/\bclass=["']([^"']+)["']/i)?.[1] || "", tag.match(/\balt=["']([^"']+)["']/i)?.[1] || "", tag.match(/\btitle=["']([^"']+)["']/i)?.[1] || ""].join(" ").toLowerCase();
         if (!src || isTrashUrl(src) || isNonEditorialMediaUrl(src)) continue;
         if (/(?:logo|avatar|icon|sprite|favicon|qr|barcode|banner|placeholder|social|share|advert|promo)/i.test(meta)) continue;
         urls.push(src);
