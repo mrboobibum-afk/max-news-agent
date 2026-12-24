@@ -558,7 +558,15 @@ function simpleHash(str: string): string {
 }
 
 function isTrashUrl(url: string): boolean {
-    const low = url.toLowerCase();
+    // Signed CDN query strings are random access tokens; never classify media
+    // by incidental words inside those tokens. Apply URL filters to host/path.
+    let low = url.toLowerCase();
+    try {
+        const parsed = new URL(url);
+        low = `${parsed.hostname}${parsed.pathname}`.toLowerCase();
+    } catch {
+        // Keep the raw value so malformed URLs remain subject to rejection.
+    }
     if (/(?:meme|funny|joke|humor|прикол|смешн|anekdot|анекдот)/i.test(low)) return true;
     if (
         low.includes("gerb") || low.includes("coat_of_arms") || low.includes("coat-of-arms") ||
