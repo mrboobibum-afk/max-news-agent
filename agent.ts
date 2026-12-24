@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v13.0 - NO ADS + HISTORY MARK)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v13.1 - LEGAL SAFE)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -48,8 +48,7 @@ const NO_VIDEO_CHANNELS = new Set<string>([
     "360.ru", "m24", "mskagency", "vm.ru", "Вечерняя Москва"
 ]);
 
-const TG_LIVE_CHANNELS = [
-    // Официальные
+const OFFICIAL_TG_CHANNELS = new Set<string>([
     "government_rus", "news_kremlin", "kremlinpress",
     "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press",
     "genprocru", "rosgvardofficial",
@@ -57,12 +56,16 @@ const TG_LIVE_CHANNELS = [
     "mintsifry", "minenergo_official", "minpromtorg_ru", "mcx_ru", "mintrudrf",
     "minstroyrf", "minzdrav_ru", "minobrnaukiofficial", "minsport_russia",
     "mincultrussia", "mintransrussia", "prirodovedenie_rus", "minvostok",
-    "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo",
-    // Городские / виральные / ЧП в духе @mskint
+    "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo"
+]);
+
+const UNOFFICIAL_TG_CHANNELS = new Set<string>([
     "moscowach", "moscow_life", "moscow_chp", "chp_moscow", "msk_life",
     "moscow_news", "mosmetro", "mosgortrans", "transport_moscow",
     "moscow_walks", "moscow_places", "moscow_afisha"
-];
+]);
+
+const TG_LIVE_CHANNELS = [...OFFICIAL_TG_CHANNELS, ...UNOFFICIAL_TG_CHANNELS];
 
 const NEWS_FEEDS = [
     { name: "mos.ru", url: "https://www.mos.ru/rss" },
@@ -102,11 +105,19 @@ const CHP_REGEX = /(?:пожар|возгорани|огонь|горит|взр
 
 const LIFESTYLE_REGEX = /(?:курь[её]з|истори[яи]|находк|странн|необычн|исследован|уч[её]н|психолог|опрос|зумер|миллениал|жител[иь]|москвич|ресторан|кафе|парк|прогулк|выходн|кофе|еда|животн|собак|кошк|корги|метро|курьер|доставк|погод|снег|мороз|жар|дожд|гроза|голол[её]д)/i;
 
-const I_AGENTS_REGEX = /(?:медуза|meduza|deutsche welle|радио\s*свобода|svoboda|можем объяснить|the bell|thebell|insider|инсайдер|новая газета|yurydud|\bsota\b)/i;
+const I_AGENTS_REGEX = /(?:медуза|meduza|deutsche\s+welle|\bdw\b|радио\s*свобода|svoboda|можем\s+объяснить|the\s*bell|thebell|insider|инсайдер|новая\s+газета|yurydud|дудь|\bsota\b|голос\s+америки|настоящее\s+время|радио\s+европа|холод\b|важные\s+истории|bellingcat|беллингкэт|reuters|фбк|фонд\s+борьбы\s+с\s+коррупцией|навальн|шлосберг|певчих|кара-?мурза|соболь|яшин|кац\b|волков\b|жданов\b)/i;
 const I_AGENT_DISCLAIMER = "⚠️ Упомянутое лицо или организация включены Минюстом России в реестр иностранных агентов.";
-const BANNED_ORGS_REGEX = /(?:исламское государство|игил|аль-каида|аль каида|джебхат ан-нусра|хайят тахрир аш-шам|правый сектор|батальон азов|уна-унсо|свобода россии|легион свобода россии|\bрдк\b|русский добровольческий корпус)/i;
+
+const BANNED_ORGS_REGEX = /(?:исламское\s+государство|игил|игиш|аль-?каида|джебхат\s+ан-?нусра|джабхат\s+ан-?нусра|хайят\s+тахрир\s+аш-?шам|правый\s+сектор|батальон\s+["«]?азов["»]?|полк\s+["«]?азов["»]?|уна-?унсо|свобода\s+россии|легион\s+["«]?свобода\s+россии["»]?|\bрдк\b|\bкрдк\b|\bбрдк\b|русский\s+добровольческий\s+корпус|фбк|фонд\s+борьбы\s+с\s+коррупцией|штабы\s+навального|террористическ(?:ая|ой)\s+организац|экстремистск(?:ая|ой)\s+организац)/i;
 const BANNED_ORG_DISCLAIMER = "⚠️ Упомянутая организация признана экстремистской или террористической; её деятельность запрещена на территории РФ.";
+
+const FAKE_NEWS_TRIGGER_REGEX = /(?:фейк|вброс|фейков|неподтвержденн(?:ая|ой)\s+информац|слухи\s+о)/i;
 const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная новость является непроверенным вбросом или фейком!</b>";
+
+const LEGAL_DISCLAIMER_COPYRIGHT = "ℹ️ Медиафайлы используются в информационных целях (ст. 1274 ГК РФ). Права на фото и видео принадлежат их правообладателям.";
+const LEGAL_DISCLAIMER_WATERMARK = "ℹ️ На материале может присутствовать водяной знак или логотип исходного источника. Удаление водяных знаков не производилось.";
+
+const WATERMARK_RISK_REGEX = /(?:mash|shot|baza|readovka|рыбарь|112|осторожно\s*новости|военный\s*осведомитель|два\s*майора|оперативные\s*сводки|подслушано|честный\s*детектив|\bмк\b|\bкп\b)/i;
 
 const AD_HARD_REGEX = /(?:erid\s*[:=]?\s*[A-Za-z0-9_-]{6,}|ИНН\s*:?\s*\d{10,12}|ОГРН\s*:?\s*\d{13,15}|ООО\s+["«]|Реклама\s*[.:]|на\s+правах\s+рекламы|рекламодатель|партн[её]рск(?:ий|ая|ое)\s+материал)/i;
 
@@ -118,8 +129,7 @@ const AD_SOFT_PATTERNS: RegExp[] = [
     /(?:гарантия\s+на\s+(?:работы|материалы))/i,
     /(?:бесплатн(?:ый|ая|ое)\s+(?:выезд|замер|дизайн|расч[её]т|проект))/i,
     /(?:оставьте\s+заявку|закажите|звоните|пишите\s+в\s+директ)/i,
-    /(?:цена\s+от|только\s+сегодня|до\s+конца\s+месяца|подарок\s+при\s+заказе)/i,
-    /(?:в|от|у)\s+[«"](?!(?:Москв|Росси|Кремл|Московск|Собянин)[а-яё]*[»"])[A-ZА-ЯA-Za-z][^»"]{2,}[»"]/i
+    /(?:цена\s+от|только\s+сегодня|до\s+конца\s+месяца|подарок\s+при\s+заказе)/i
 ];
 
 const HISTORICAL_REGEX = /(?:архивн|ретро[- ]?кадр|ретро[- ]?фото|старинн|в\s+советск|советск(?:ое|ая|ий|ие)\s+время|в\s+прошлом\s+веке|много\s+лет\s+назад|\d+\s+лет\s+назад|в\s+(?:18|19)\d{2}\s+год|в\s+20[0-1]\d\s+год|истори[яи]\s+москв|историческ(?:ая|ий|ое)\s+(?:сводк|кадр|снимок|фото|справк|факт)|как\s+выглядел[ао]?\s+москв|тогда\s+и\s+сейчас|легендарн(?:ый|ая|ое)\s+(?:кадр|снимок|фото)|старое\s+(?:видео|фото|кадр)|архив)/i;
@@ -309,6 +319,51 @@ function normalizeHistoricalText(text: string): string {
     const rubricPrefix = /^(?:(?:👀|⚡️|⚡|❗️|❗|🚨|☃️|☃|🚇|🏗️|🏗|🏙️|🏙|📈|🎭|📜|🧠|🏥|📋|🏠)\s*)?(?:Срочно|Важно|ЧП|Погода|Транспорт|Город|Москва|Экономика|Культура|История(?:\s+Москвы)?|Лайфстайл|Наука|Здоровье|Социалка|Недвижимость)\s*[.:—-]\s*/i;
     t = t.replace(rubricPrefix, "").trim();
     return `🏛️ История Москвы. ${t}`.trim();
+}
+
+function extractMentionedHandles(text: string, exclude?: string): string[] {
+    const res = new Set<string>();
+    if (!text) return [];
+    for (const m of text.matchAll(/(?:t\.me\/|@)([a-zA-Z0-9_]{3,})/gi)) {
+        const h = m[1].toLowerCase();
+        if (exclude && h === exclude.toLowerCase()) continue;
+        res.add(h);
+    }
+    return [...res];
+}
+
+function buildLegalDisclaimers(params: {
+    sourceText: string;
+    generatedText: string;
+    sourceName?: string;
+    sourcePage?: string;
+    credit?: string;
+    mediaAttached: boolean;
+    watermarkRisk?: boolean;
+}): string[] {
+    const combined = [
+        params.sourceText || "",
+        params.generatedText || "",
+        params.sourceName || "",
+        params.sourcePage || "",
+        params.credit || ""
+    ].join(" ");
+    const out: string[] = [];
+    const lower = combined.toLowerCase();
+
+    if (BANNED_ORGS_REGEX.test(combined)) out.push(BANNED_ORG_DISCLAIMER);
+
+    if (I_AGENTS_REGEX.test(combined) || /иноагент|иностранн(?:ый|ого|ым)\s+агент/i.test(lower)) {
+        out.push(I_AGENT_DISCLAIMER);
+    }
+
+    if (FAKE_NEWS_TRIGGER_REGEX.test(combined)) out.push(FAKE_NEWS_DISCLAIMER);
+
+    if (params.mediaAttached) {
+        out.push(LEGAL_DISCLAIMER_COPYRIGHT);
+        if (params.watermarkRisk) out.push(LEGAL_DISCLAIMER_WATERMARK);
+    }
+    return [...new Set(out)];
 }
 
 function getRoots(str: string): string[] {
@@ -640,7 +695,9 @@ async function fetchWikimediaItems(): Promise<any[]> {
                     category,
                     postKey,
                     postDate: Date.now() - items.length * 3600000,
-                    credit: `Фото: Wikimedia Commons / ${artist} (${license})`
+                    credit: `Фото: Wikimedia Commons / ${artist} (${license})`,
+                    watermarkRisk: false,
+                    mentionedHandles: []
                 });
             }
         } catch (e) {}
@@ -669,31 +726,60 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                 if (BORING_TOPICS.some(r => r.test(textRaw))) continue;
                 const sanitized = cleanText(textRaw);
                 if (isAdvertisement(sanitized)) continue;
+
+                const mentionedHandles = extractMentionedHandles(textRaw + " " + post, ch);
+                const isUnofficial = UNOFFICIAL_TG_CHANNELS.has(ch);
+                const watermarkRisk = isUnofficial && (
+                    WATERMARK_RISK_REGEX.test(textRaw) ||
+                    WATERMARK_RISK_REGEX.test(post) ||
+                    mentionedHandles.length > 0
+                );
+
                 const firstSentence = sanitized.split(/(?<=[.!?])\s/)[0] || sanitized;
                 let truncatedTitle = firstSentence;
                 if (truncatedTitle.trim().length < 15) truncatedTitle = sanitized;
                 const postIdMatch = post.match(/data-post="([^"]+)"/i);
                 const postKey = postIdMatch ? postIdMatch[1] : "tg_" + simpleHash(sanitized);
                 const sourcePage = `https://t.me/${postKey}`;
-                let images: string[] = [
-                    ...post.matchAll(/<a[^>]+class="tgme_widget_message_photo_wrap[^"]*"[^>]+style="[^"]*background-image:\s*url\(['"]?([^'")]+)['"]?\)/gi),
-                    ...post.matchAll(/<img[^>]+src="([^"]+)"/gi)
-                ].map(m => m[1]).filter(u => !isTrashUrl(u) && !u.includes("avatar") && !u.includes("userpic"));
+
+                let images: string[] = [];
                 let videos: string[] = [];
-                if (!NO_VIDEO_CHANNELS.has(ch)) {
-                    videos = [...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"'<>]+?\.mp4[^\s"'<>]*/g)].map(m => m[0]);
+
+                if (!watermarkRisk) {
+                    images = [
+                        ...post.matchAll(/<a[^>]+class="tgme_widget_message_photo_wrap[^"]*"[^>]+style="[^"]*background-image:\s*url\(['"]?([^'")]+)['"]?\)/gi),
+                        ...post.matchAll(/<img[^>]+src="([^"]+)"/gi)
+                    ].map(m => m[1]).filter(u => !isTrashUrl(u) && !u.includes("avatar") && !u.includes("userpic"));
+                    if (!NO_VIDEO_CHANNELS.has(ch)) {
+                        videos = [...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"'<>]+?\.mp4[^\s"'<>]*/g)].map(m => m[0]);
+                    }
+                } else {
+                    console.log(`⚠️ Водяной знак/чужой источник в @${ch} — медиа не прикрепляем, только текст.`);
                 }
+
                 videos = [...new Set(videos)];
                 const mediaUrls: any[] = [];
                 const uniqueImages = [...new Set(images)];
                 videos.forEach(url => mediaUrls.push({ mediaUrl: url, mediaType: "video", sourceName: ch, sourceType: "tg", sourcePage }));
                 uniqueImages.forEach(url => mediaUrls.push({ mediaUrl: url, mediaType: "image", sourceName: ch, sourceType: "tg", sourcePage }));
+
                 if (mediaUrls.length > 0) {
                     mediaUrls.forEach(media => {
-                        liveItems.push({ title: truncatedTitle, desc: sanitized, mediaUrl: media.mediaUrl, mediaType: media.mediaType, sourceName: media.sourceName, sourceType: media.sourceType, sourcePage: media.sourcePage, postKey, postDate });
+                        liveItems.push({
+                            title: truncatedTitle, desc: sanitized,
+                            mediaUrl: media.mediaUrl, mediaType: media.mediaType,
+                            sourceName: media.sourceName, sourceType: media.sourceType,
+                            sourcePage: media.sourcePage, postKey, postDate,
+                            watermarkRisk, mentionedHandles
+                        });
                     });
                 } else {
-                    liveItems.push({ title: truncatedTitle, desc: sanitized, mediaUrl: null, mediaType: "none", sourceName: ch, sourceType: "tg", sourcePage, postKey, postDate });
+                    liveItems.push({
+                        title: truncatedTitle, desc: sanitized,
+                        mediaUrl: null, mediaType: "none",
+                        sourceName: ch, sourceType: "tg", sourcePage, postKey, postDate,
+                        watermarkRisk, mentionedHandles
+                    });
                 }
             }
         } catch (e) {}
@@ -732,8 +818,10 @@ async function fetchRssFeeds(): Promise<any[]> {
 
                 const postKey = `${feed.name.toLowerCase()}_${simpleHash(title + link)}`;
                 const skipVideo = NO_VIDEO_CHANNELS.has(feed.name);
+                const watermarkRisk = WATERMARK_RISK_REGEX.test(fullText) || WATERMARK_RISK_REGEX.test(descHtml);
+                const mentionedHandles = extractMentionedHandles(fullText);
 
-                const htmlVideos = skipVideo ? [] : extractVideoFromHtml(descHtml);
+                const htmlVideos = (skipVideo || watermarkRisk) ? [] : extractVideoFromHtml(descHtml);
                 const htmlImgs = extractImgFromHtml(descHtml);
 
                 const enclosureAttrs = raw.match(/<enclosure\b([^>]*)\/?>/i)?.[1] || "";
@@ -748,10 +836,10 @@ async function fetchRssFeeds(): Promise<any[]> {
 
                 const mediaImages = parsedMediaContents
                     .filter(x => x.type.startsWith("image/") || /\.(?:jpe?g|png|webp|gif)(?:\?|#|$)/i.test(x.url)).map(x => x.url);
-                const mediaVideos = skipVideo ? [] : parsedMediaContents
+                const mediaVideos = (skipVideo || watermarkRisk) ? [] : parsedMediaContents
                     .filter(x => x.type.startsWith("video/") || /\.(?:mp4|m3u8|mov)(?:\?|#|$)/i.test(x.url)).map(x => x.url);
                 const enclosureImg = enclosureType.startsWith("image/") ? enclosureUrl : null;
-                const enclosureVideo = (!skipVideo && enclosureType.startsWith("video/")) ? enclosureUrl : null;
+                const enclosureVideo = (!skipVideo && !watermarkRisk && enclosureType.startsWith("video/")) ? enclosureUrl : null;
                 const mediaThumbnail = raw.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i)?.[1];
 
                 let uniqueImages = [...new Set([enclosureImg, ...mediaImages, mediaThumbnail, ...htmlImgs].filter(Boolean).filter(u => !isTrashUrl(u)))];
@@ -762,10 +850,22 @@ async function fetchRssFeeds(): Promise<any[]> {
                 uniqueImages.forEach(i => mediaUrls.push({ mediaUrl: i, mediaType: "image", sourceName: feed.name, sourceType: "rss", sourcePage: link }));
                 if (mediaUrls.length > 0) {
                     mediaUrls.forEach(media => {
-                        items.push({ title: title.slice(0, 100), desc, mediaUrl: media.mediaUrl, mediaType: media.mediaType, sourceName: feed.name, sourceType: "rss", sourcePage: link, postKey, postDate: pubDate });
+                        items.push({
+                            title: title.slice(0, 100), desc,
+                            mediaUrl: media.mediaUrl, mediaType: media.mediaType,
+                            sourceName: feed.name, sourceType: "rss",
+                            sourcePage: link, postKey, postDate: pubDate,
+                            watermarkRisk, mentionedHandles
+                        });
                     });
                 } else {
-                    items.push({ title: title.slice(0, 100), desc, mediaUrl: null, mediaType: "none", sourceName: feed.name, sourceType: "rss", sourcePage: link, postKey, postDate: pubDate });
+                    items.push({
+                        title: title.slice(0, 100), desc,
+                        mediaUrl: null, mediaType: "none",
+                        sourceName: feed.name, sourceType: "rss",
+                        sourcePage: link, postKey, postDate: pubDate,
+                        watermarkRisk, mentionedHandles
+                    });
                 }
             }
         } catch (e) {}
@@ -783,6 +883,7 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     const ordered = [...videos, ...imgs];
     for (const c of ordered) {
         if (!c.mediaUrl || isTrashUrl(c.mediaUrl)) continue;
+        if (c.watermarkRisk && c.mediaType === "video") continue;
         if (seen.has(c.mediaUrl)) continue;
         seen.add(c.mediaUrl);
         packet.push(c);
@@ -1040,7 +1141,7 @@ async function run(): Promise<boolean> {
     const mskDay = getMskDay();
     const isNight = mskHour >= 0 && mskHour < 7;
 
-    console.log(`=== ГОРОД В КАДРЕ v13.0: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
+    console.log(`=== ГОРОД В КАДРЕ v13.1: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
     if (isNight) console.log(`🌙 Ночной режим (МСК ${mskHour}:00) — только важное/ЧП/интересное.`);
 
     const cooldownMs = getCooldownMs();
@@ -1092,18 +1193,19 @@ async function run(): Promise<boolean> {
             seenPostKeys.add(key);
             candidates.push(c);
         }
-        const cityTgNames = new Set(["moscowach", "moscow_life", "moscow_chp", "chp_moscow", "msk_life", "moscow_news"]);
         candidates.sort((a, b) => {
+            const aOfficial = OFFICIAL_TG_CHANNELS.has(a.sourceName) ? 4 : 0;
+            const bOfficial = OFFICIAL_TG_CHANNELS.has(b.sourceName) ? 4 : 0;
             const aMediaScore = a.mediaType === "video" ? 2 : (a.mediaType === "image" ? 1 : 0);
             const bMediaScore = b.mediaType === "video" ? 2 : (b.mediaType === "image" ? 1 : 0);
+            const aWatermarkPenalty = a.watermarkRisk ? -5 : 0;
+            const bWatermarkPenalty = b.watermarkRisk ? -5 : 0;
             const aMoscowBonus = MOSCOW_REGEX.test(`${a.title} ${a.desc}`) ? 3 : 0;
             const bMoscowBonus = MOSCOW_REGEX.test(`${b.title} ${b.desc}`) ? 3 : 0;
-            const aLifestyle = LIFESTYLE_REGEX.test(`${a.title} ${a.desc}`) ? 2 : 0;
-            const bLifestyle = LIFESTYLE_REGEX.test(`${b.title} ${b.desc}`) ? 2 : 0;
-            const aCityTg = cityTgNames.has(a.sourceName) ? 2 : 0;
-            const bCityTg = cityTgNames.has(b.sourceName) ? 2 : 0;
-            const aScore = aMediaScore + (a.sourceType === "tg" ? 1 : 0) + aMoscowBonus + aLifestyle + aCityTg;
-            const bScore = bMediaScore + (b.sourceType === "tg" ? 1 : 0) + bMoscowBonus + bLifestyle + bCityTg;
+            const aLifestyle = LIFESTYLE_REGEX.test(`${a.title} ${a.desc}`) ? 1 : 0;
+            const bLifestyle = LIFESTYLE_REGEX.test(`${b.title} ${b.desc}`) ? 1 : 0;
+            const aScore = aOfficial + aMediaScore + aWatermarkPenalty + aMoscowBonus + aLifestyle + (a.sourceType === "tg" ? 1 : 0);
+            const bScore = bOfficial + bMediaScore + bWatermarkPenalty + bMoscowBonus + bLifestyle + (b.sourceType === "tg" ? 1 : 0);
             if (aScore !== bScore) return bScore - aScore;
             return b.postDate - a.postDate;
         });
@@ -1183,13 +1285,6 @@ async function run(): Promise<boolean> {
             const textHash = await getTextHash(post.text);
             if ((await kv.get(["cityframe", "texthash", textHash])).value) { console.log("❌ textHash уже в state"); continue; }
 
-            const combinedText = post.text.toLowerCase();
-            let finalDisclaimer = "";
-            if (BANNED_ORGS_REGEX.test(combinedText)) finalDisclaimer = BANNED_ORG_DISCLAIMER;
-            if (I_AGENTS_REGEX.test(combinedText) && !finalDisclaimer.includes("иностранным агентом")) {
-                finalDisclaimer = finalDisclaimer ? `${finalDisclaimer}\n${I_AGENT_DISCLAIMER}` : I_AGENT_DISCLAIMER;
-            }
-
             const uploaded: Array<{ token: string; type: "image" | "video" }> = [];
 
             if (isHistoryPost) {
@@ -1202,6 +1297,7 @@ async function run(): Promise<boolean> {
                 uploaded.push({ token, type: "image" });
             } else {
                 for (const media of mediaPacket) {
+                    if (media.watermarkRisk && media.mediaType === "video") continue;
                     let mediaBytes = await downloadBuffer(media.mediaUrl, media.mediaType === "video");
                     if (!mediaBytes) continue;
                     try {
@@ -1216,8 +1312,35 @@ async function run(): Promise<boolean> {
             let postHtml = post.text;
             postHtml += `\n\n📰 <b>ГОРОД В КАДРЕ</b>${post.hashtag ? ` | ${post.hashtag}` : ""}`;
             if (historical) postHtml += `\n📜 <b>Историческая сводка</b> (архив)`;
-            if (isHistoryPost && item.credit) postHtml += `\n\n📷 ${escapeHtml(item.credit)}`;
-            if (finalDisclaimer) postHtml += `\n\n${escapeHtml(finalDisclaimer)}`;
+
+            const mediaAttached = uploaded.length > 0 || isHistoryPost;
+            if (isHistoryPost && item.credit) {
+                postHtml += `\n\n📷 ${escapeHtml(item.credit)}`;
+            } else if (mediaAttached && !isHistoryPost) {
+                const srcLabel = item.sourceType === "tg" ? `@${item.sourceName}` : item.sourceName;
+                const mediaIcon = uploaded.some(u => u.type === "video") ? "🎥" : "📷";
+                postHtml += `\n\n${mediaIcon} Источник медиа: ${escapeHtml(srcLabel)}`;
+                if (Array.isArray(item.mentionedHandles) && item.mentionedHandles.length > 0) {
+                    const extra = item.mentionedHandles.slice(0, 2).map(h => `@${h}`).join(", ");
+                    postHtml += ` (упомянут источник: ${escapeHtml(extra)})`;
+                }
+            }
+
+            const legalDisclaimers = buildLegalDisclaimers({
+                sourceText: fullText,
+                generatedText: post.text,
+                sourceName: item.sourceName,
+                sourcePage: item.sourcePage,
+                credit: item.credit,
+                mediaAttached,
+                watermarkRisk: Boolean(item.watermarkRisk)
+            });
+
+            for (const d of legalDisclaimers) {
+                if (!postHtml.includes(d)) {
+                    postHtml += `\n\n${d}`;
+                }
+            }
 
             const sent = await sendPostToMax(postHtml, uploaded);
             if (sent) {
