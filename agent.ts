@@ -20,6 +20,12 @@ const LOOP_SLEEP_MAX_MS = 4 * 60 * 1000;
 const MAX_POST_AGE_MS = 24 * 60 * 60 * 1000;
 const MEDIA_PACKET_MAX = 10;
 const MIN_IMPORTANCE = 6;
+// MAX benchmark: @mskint averages about 15.8 posts/day. Keep Cityframe slightly
+// more selective to avoid flooding a smaller channel.
+const DAILY_POST_LIMIT = 14;
+const DAILY_MILITARY_LIMIT = 3;
+const REGULAR_POSTING_START_HOUR = 8;
+const REGULAR_POSTING_END_HOUR = 24;
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
 const META_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const COMMONS_REPEAT_DAYS = 14;
@@ -221,9 +227,11 @@ function getMskDateKey(): string {
 
 function getCooldownMs(): number {
     const h = getMskHour();
-    // Ordinary publishing cadence: 12–20 minutes; a little slower overnight.
-    const minMinutes = h >= 0 && h < 7 ? 15 : 12;
-    const maxMinutes = 20;
+    // One post roughly every 55–100 minutes; slightly denser in the evening
+    // peak observed for @mskint on MAX (21:00–23:00 Moscow time).
+    const eveningPeak = h >= 18 && h <= 23;
+    const minMinutes = eveningPeak ? 55 : 70;
+    const maxMinutes = eveningPeak ? 80 : 100;
     return Math.round((minMinutes + Math.random() * (maxMinutes - minMinutes)) * 60000);
 }
 
@@ -1391,8 +1399,65 @@ async function sendPostToMax(text: string, media: Array<{ token: string; type: "
     for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
         try {
             const res = await fetch(MAX_API + "/messages?chat_id=" + encodeURIComponent(TARGET_CHAT_ID), { method: "POST", headers: { "Content-Type": "application/json", "Authorization": MAX_BOT_TOKEN }, body: JSON.stringify(body), signal: AbortSignal.timeout(30000) });
-            if (res.ok) return true;
-            const errText = await res.text();
+            const responseText = await res.text();
+            if (res.ok) {
+                let responseData: any;
+                try { responseData = JSON.parse(responseText); }
+                catch {
+                    console.error("🚨 MAX вернул успешный HTTP-статус, но ответ не является JSON. Публикация не подтверждена.");
+                    return false;
+                }
+                const created = responseData?.message;
+                const messageId = created?.body?.mid || created?.mid || "";
+                const recipientChatId = created?.recipient?.chat_id;
+                const recipientType = created?.recipient?.chat_type;
+                if (!messageId) {
+                    console.error("🚨 MAX вернул 2xx, но в ответе нет message.body.mid. Публикация не подтверждена.");
+                    console.error("Ответ MAX: " + responseText.slice(0, 700));
+                    return false;
+                }
+                if (String(recipientChatId ?? "") !== String(TARGET_CHAT_ID) || recipientType !== "channel") {
+                    console.error(`🚨 MAX вернул сообщение, но получатель не совпадает с целевым каналом. Ожидался ${TARGET_CHAT_ID}/channel, получен ${recipientChatId ?? "нет ID"}/${recipientType ?? "нет типа"}; mid=${messageId}`);
+                    return false;
+                }
+
+                // Read the created message back by its server-issued ID. A successful
+                // POST response with a valid mid and matching channel is already an
+                // acceptance; GET is an additional consistency check, not a reason
+                // to resend and accidentally create a duplicate.
+                try {
+                    const verify = await fetch(MAX_API + "/messages/" + encodeURIComponent(messageId), {
+                        headers: { "Authorization": MAX_BOT_TOKEN },
+                        signal: AbortSignal.timeout(15000)
+                    });
+                    if (verify.ok) {
+                        const verifyData = await verify.json();
+                        const stored = verifyData?.message;
+                        const storedMid = stored?.mid || stored?.body?.mid || "";
+                        const storedChatId = verifyData?.recipient?.chat_id ?? verifyData?.message?.recipient?.chat_id;
+                        const storedChatType = verifyData?.recipient?.chat_type ?? verifyData?.message?.recipient?.chat_type;
+                        if (storedMid && storedMid !== messageId) {
+                            console.error(`🚨 MAX read-back returned a different message ID: expected ${messageId}, got ${storedMid}`);
+                            return false;
+                        }
+                        if (storedChatId != null && String(storedChatId) !== String(TARGET_CHAT_ID)) {
+                            console.error(`🚨 MAX read-back recipient mismatch for mid=${messageId}: ${storedChatId}`);
+                            return false;
+                        }
+                        if (storedChatType && storedChatType !== "channel") {
+                            console.error(`🚨 MAX read-back is not a channel post for mid=${messageId}: ${storedChatType}`);
+                            return false;
+                        }
+                        console.log(`✅ MAX подтвердил созданный пост: mid=${messageId}, channel_id=${recipientChatId}`);
+                    } else {
+                        console.warn(`⚠️ POST принят MAX (mid=${messageId}, channel_id=${recipientChatId}), но GET-проверка вернула HTTP ${verify.status}. Повторную отправку не выполняем.`);
+                    }
+                } catch (verifyError: any) {
+                    console.warn(`⚠️ POST принят MAX (mid=${messageId}, channel_id=${recipientChatId}), но GET-проверка недоступна: ${verifyError?.message || verifyError}. Повторную отправку не выполняем.`);
+                }
+                return true;
+            }
+            const errText = responseText;
             let errorCode = "";
             try {
                 const errorBody = JSON.parse(errText);
@@ -1410,7 +1475,7 @@ async function sendPostToMax(text: string, media: Array<{ token: string; type: "
                 await new Promise(resolve => setTimeout(resolve, delay));
                 continue;
             }
-            console.error(`🚨 ОШИБКА ОТПРАВКИ В MAX: ${errText.slice(0, 200)}`);
+            console.error(`🚨 ОШИБКА ОТПРАВКИ В MAX: ${errText.slice(0, 500)}`);
             return false;
         } catch (e: any) {
             console.error(`🚨 СЕТЕВАЯ ОШИБКА: ${e.message}`);
@@ -1565,20 +1630,28 @@ async function run(): Promise<boolean> {
 
     const nextPostAt = (await kv.get(["cityframe", "next_post_at"])).value || 0;
     const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
-    const cooldownUntil = nextPostAt || (lastPostTime ? lastPostTime + 12 * 60 * 1000 : 0);
+    const cooldownUntil = nextPostAt || (lastPostTime ? lastPostTime + 55 * 60 * 1000 : 0);
     const cooldownActive = Date.now() < cooldownUntil;
     const hasUrgentCandidate = candidates.some(isFreshUrgent);
+    const mskHour = getMskHour();
+    const inRegularWindow = mskHour >= REGULAR_POSTING_START_HOUR && mskHour < REGULAR_POSTING_END_HOUR;
 
+    console.log("📈 Редакционный режим MAX: ориентир @mskint — около 15,8 поста/сутки; лимит канала 14, вечерний приоритет 21:00–23:00 МСК.");
+    if (!inRegularWindow && !hasUrgentCandidate) {
+        const waitHours = (REGULAR_POSTING_START_HOUR - mskHour + 24) % 24;
+        console.log(`🌙 Ночное окно: обычные публикации приостановлены до 08:00 МСК (примерно через ${waitHours} ч.).`);
+        return false;
+    }
     if (cooldownActive && !hasUrgentCandidate) {
         const waitMin = Math.max(1, Math.ceil((cooldownUntil - Date.now()) / 60000));
-        console.log(`⏳ Следующая обычная публикация через ~${waitMin} мин.`);
+        console.log(`⏳ Следующая обычная публикация не раньше чем через ~${waitMin} мин.`);
         return false;
     }
-    if (postsToday >= 40 && !hasUrgentCandidate) {
-        console.log("🛑 Дневной лимит обычных публикаций достигнут: 40.");
+    if (postsToday >= DAILY_POST_LIMIT && !hasUrgentCandidate) {
+        console.log(`🛑 Дневной лимит обычных публикаций достигнут: ${DAILY_POST_LIMIT}.`);
         return false;
     }
-    console.log(`📊 Сегодня: ${postsToday}/40 обычных публикаций; военная тематика: ${militaryPostsToday}/10.`);
+    console.log(`📊 Сегодня: ${postsToday}/${DAILY_POST_LIMIT} обычных публикаций; военная тематика: ${militaryPostsToday}/${DAILY_MILITARY_LIMIT}.`);
 
     console.log(`Кандидатов: ${candidates.length}`);
     if (candidates.length === 0) {
@@ -1623,9 +1696,9 @@ async function run(): Promise<boolean> {
             const isUrgent = isFreshUrgent(item);
             const isMilitary = MILITARY_REGEX.test(fullText);
             if (cooldownActive && !isUrgent) continue;
-            if (postsToday >= 40 && !isUrgent) continue;
-            if (isMilitary && militaryPostsToday >= 10) {
-                console.log("⛔ Дневной лимит военной тематики достигнут: 10.");
+            if (postsToday >= DAILY_POST_LIMIT && !isUrgent) continue;
+            if (isMilitary && militaryPostsToday >= DAILY_MILITARY_LIMIT) {
+                console.log(`⛔ Дневной лимит военной тематики достигнут: ${DAILY_MILITARY_LIMIT}.`);
                 continue;
             }
             const historicalFlag = isHistoryPost || isHistoricalContent(fullText);
