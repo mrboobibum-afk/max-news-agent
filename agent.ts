@@ -1014,8 +1014,12 @@ async function fetchRssFeeds(): Promise<any[]> {
                 const mediaThumbnail = (!skipAllMedia && !watermarkRisk) ? raw.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i)?.[1] : null;
                 const safeThumb = mediaThumbnail && !isLogoOrEmblemUrl(mediaThumbnail) ? mediaThumbnail : null;
 
-                let uniqueImages = [...new Set([enclosureImg, ...mediaImages, safeThumb, ...htmlImgs].filter(Boolean).filter(u => !isTrashUrl(u) && !isLogoOrEmblemUrl(u)))];
-                let uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos, ...htmlVideos].filter(Boolean).filter(u => !isTrashUrl(u) && !isLogoOrEmblemUrl(u)))];
+                let uniqueImages = [...new Set([enclosureImg, ...mediaImages, safeThumb, ...htmlImgs]
+                    .filter((u): u is string => typeof u === "string" && !!u)
+                    .filter(u => !isTrashUrl(u) && !isLogoOrEmblemUrl(u)))];
+                let uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos, ...htmlVideos]
+                    .filter((u): u is string => typeof u === "string" && !!u)
+                    .filter(u => !isTrashUrl(u) && !isLogoOrEmblemUrl(u)))];
 
                 // If the feed omits media, inspect the exact article page for its
                 // original Open Graph, JSON-LD, and direct media assets.
