@@ -1,0 +1,61 @@
+name: Remove MAX smoke-test posts
+
+on:
+  push:
+    branches:
+      - "max-post-smoke-test"
+    paths:
+      - ".github/workflows/max-post-test-cleanup.yml"
+      - "agent.ts"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: max-post-test-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup-test-posts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Deno
+        uses: denoland/setup-deno@v1
+        with:
+          deno-version: v1.x
+      - name: Verify MAX token secret
+        env:
+          MAX_BOT_TOKEN: ${{ secrets.MAX_BOT_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$MAX_BOT_TOKEN" ]; then
+            echo "::error::MAX_BOT_TOKEN repository secret is missing."
+            exit 1
+          fi
+      - name: Install official MAX TLS trust certificates
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt -o /tmp/russian_trusted_root_ca_pem.crt
+          curl --fail --location --silent --show-error https://gu-st.ru/content/lending/russian_trusted_sub_ca_pem.crt -o /tmp/russian_trusted_sub_ca_pem.crt
+          cat /tmp/russian_trusted_root_ca_pem.crt /tmp/russian_trusted_sub_ca_pem.crt > /tmp/max-trusted-ca.pem
+          echo "DENO_CERT=/tmp/max-trusted-ca.pem" >> "$GITHUB_ENV"
+      - name: Type-check
+        run: deno check agent.ts
+      - name: Delete only the four known smoke-test messages
+        env:
+          MAX_BOT_TOKEN: ${{ secrets.MAX_BOT_TOKEN }}
+          MAX_POST_TEST_CLEANUP_MODE: "1"
+          MAX_POST_TEST_MESSAGE_IDS: "mid.ffffb84095ab659e01a2aa0a7248687b,mid.ffffb84095ab659e01a2aa0a8b067b94,mid.ffffb84095ab659e01a2aa0b0e8a287b,mid.ffffb84095ab659e01a2aa0b24d27b94"
+          DENO_TLS_CA_STORE: "system,mozilla"
+        run: deno run --allow-net --allow-env --allow-read --allow-write agent.ts
+      - name: Upload cleanup report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: max-post-test-cleanup-report
+          path: max-post-test-cleanup-report.json
+          if-no-files-found: warn
+          retention-days: 7
