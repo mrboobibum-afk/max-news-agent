@@ -1408,9 +1408,28 @@ async function run(): Promise<boolean> {
             if (i < tgCandidates.length) mixedCandidates.push(tgCandidates[i]);
             if (i < rssCandidates.length) mixedCandidates.push(rssCandidates[i]);
         }
-        mediaPool = mixedCandidates;
+
+        // A publisher may expose the same Telegram CDN photo on many adjacent
+        // posts (for example, a channel header/preview reused by the page parser).
+        // Keep the newest post's reference and prevent that URL from being attached
+        // to unrelated later candidates. Text-only candidates remain eligible.
+        mixedCandidates.sort((a, b) => (b.postDate || 0) - (a.postDate || 0));
+        const seenMediaUrls = new Set<string>();
+        const mediaCandidates: any[] = [];
+        for (const candidate of mixedCandidates) {
+            if (candidate.mediaUrl) {
+                if (seenMediaUrls.has(candidate.mediaUrl)) {
+                    console.log(`⏭️ Повторное медиа пропущено: ${candidate.sourceName || "unknown"} / ${candidate.postKey || "unknown"}`);
+                    continue;
+                }
+                seenMediaUrls.add(candidate.mediaUrl);
+            }
+            mediaCandidates.push(candidate);
+        }
+        mediaPool = mediaCandidates;
+
         const seenPostKeys = new Set<string>();
-        for (const c of mixedCandidates) {
+        for (const c of mediaCandidates) {
             const key = c.postKey || c.title;
             if (seenPostKeys.has(key)) continue;
             seenPostKeys.add(key);
