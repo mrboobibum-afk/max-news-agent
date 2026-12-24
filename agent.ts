@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v13.4 - FINAL MERGE)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v13.5 - LIFESTYLE+MEDIA, DEDUP 3)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -400,19 +400,16 @@ async function isSemanticDuplicate(title: string, desc?: string): Promise<boolea
         if (pastEntities.size === 0) continue;
         let matches = 0;
         for (const e of newEntities) if (pastEntities.has(e)) matches++;
+        // Порог 3 редких совпадения (для ловли перефразированных повторов)
         if (matches >= 3) return true;
-        if (matches >= 2) {
-            let uniqueMatches = 0;
-            for (const e of newEntities) if (pastEntities.has(e) && (/[А-ЯЁ]/.test(e) || /\d/.test(e))) uniqueMatches++;
-            if (uniqueMatches >= 2) return true;
-        }
         const pastNames = getProperNames((item.title || "") + " " + (item.desc || ""));
         let nameMatches = 0;
         for (const n of newNames) if (pastNames.has(n)) nameMatches++;
         const pastNums = new Set(((item.title || "") + " " + (item.desc || "")).match(/\b\d{2,}\b/g) || []);
         let numMatches = 0;
         for (const n of newNums) for (const pn of pastNums) if (pn.startsWith(n) || n.startsWith(pn)) { numMatches++; break; }
-        if (nameMatches >= 1 && numMatches >= 1) return true;
+        if (nameMatches >= 2 && numMatches >= 1) return true;
+        if (nameMatches >= 3) return true;
     }
     return false;
 }
@@ -1121,7 +1118,7 @@ async function run(): Promise<boolean> {
     const mskDay = getMskDay();
     const isNight = mskHour >= 0 && mskHour < 7;
 
-    console.log(`=== ГОРОД В КАДРЕ v13.4: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
+    console.log(`=== ГОРОД В КАДРЕ v13.5: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
     if (isNight) console.log(`🌙 Ночной режим (МСК ${mskHour}:00) — только важное/ЧП/интересное.`);
 
     const cooldownMs = getCooldownMs();
@@ -1286,6 +1283,13 @@ async function run(): Promise<boolean> {
                 continue;
             }
 
+            // Лайфстайл всегда с медиа
+            const isLifestylePost = !historical && (/^(?:👀|🕶️|😎)\s*Лайфстайл/i.test(post.text) || /#Лайфстайл/i.test(post.hashtag) || LIFESTYLE_REGEX.test(fullText) && !isChp);
+            if (isLifestylePost && mediaPacket.length === 0 && !isHistoryPost) {
+                console.log("❌ Лайфстайл без медиа — пропуск");
+                continue;
+            }
+
             let isTitleSimilar = false;
             for (const pastTitle of recentTitles) { if (isSimilar(post.text.slice(0, 100), pastTitle)) { isTitleSimilar = true; break; } }
             if (isTitleSimilar) { console.log("❌ isTitleSimilar vs recentTitles"); continue; }
@@ -1312,6 +1316,10 @@ async function run(): Promise<boolean> {
                         if (token) uploaded.push({ token, type: media.mediaType });
                     } catch (e) {}
                     if (uploaded.length >= MEDIA_PACKET_MAX) break;
+                }
+                if (isLifestylePost && uploaded.length === 0) {
+                    console.log("❌ Лайфстайл: медиа не скачалось — пропуск");
+                    continue;
                 }
                 if (uploaded.length === 0 && mediaPacket.length > 0 && post.importance < 7) continue;
             }
