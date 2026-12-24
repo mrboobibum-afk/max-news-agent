@@ -7,6 +7,12 @@ on:
     paths:
       - "agent.ts"
       - ".github/workflows/max-post-smoke-test.yml"
+  pull_request:
+    branches:
+      - "media-pipeline-original-sources"
+    paths:
+      - "agent.ts"
+      - ".github/workflows/max-post-smoke-test.yml"
 
 permissions:
   contents: read
