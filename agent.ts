@@ -653,9 +653,7 @@ function extractArticleMedia(
                 if (["image", "contenturl", "thumbnailurl"].includes(k)) {
                     const isVideo = /video/i.test(String(value["@type"] || ""));
                     add(child, isVideo && k === "contenturl" ? "video" : "image", 2);
-                } else if (["embedurl"].includes(k) && /video/i.test(String(value["@type"] || ""))) {
-                    add(child, "video", 3);
-                }
+
             } else if (typeof child === "object") {
                 // ImageObject commonly nests its URL one level below "image".
                 if (key.toLowerCase() === "image" && child && typeof child === "object") {
@@ -673,15 +671,23 @@ function extractArticleMedia(
     // Direct image/video elements and lazy-loaded image attributes.
     for (const match of html.matchAll(/<(?:img|source|video)\b[^>]*>/gi)) {
         const tag = match[0];
-        const isVideo = /^<(?:source|video)\b/i.test(tag);
-        const attr = (name: string) => tag.match(new RegExp("\b" + name + "\\s*=\\s*['\"]([^'\"]+)['\"]", "i"))?.[1] || "";
+        const isVideoTag = /^<video\b/i.test(tag);
+        const isSourceTag = /^<source\b/i.test(tag);
+        const attr = (name: string) => tag.match(new RegExp("\\b" + name + "\\s*=\\s*['\"]([^'\"]+)['\"]", "i"))?.[1] || "";
         const classAndAlt = (attr("class") + " " + attr("alt") + " " + attr("title")).toLowerCase();
-        if (/(?:logo|avatar|icon|sprite|banner|placeholder|social|share)/i.test(classAndAlt)) continue;
+        if (/(?:logo|avatar|icon|sprite|banner|placeholder|social|share|qr|barcode|advert|promo)/i.test(classAndAlt)) continue;
         const raw = attr("src") || attr("data-src") || attr("data-original") || attr("data-lazy-src");
-        if (raw) add(raw, isVideo ? "video" : "image", 4);
+        const mediaType = attr("type").toLowerCase();
+        if (raw) {
+            if (isVideoTag || (isSourceTag && (mediaType.startsWith("video/") || /\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(raw)))) {
+                add(raw, "video", 4);
+            } else if (!isSourceTag || mediaType.startsWith("image/") || /\.(?:jpe?g|png|webp|gif)(?:[?#]|$)/i.test(raw)) {
+                add(raw, "image", 4);
+            }
+        }
         const srcset = attr("srcset") || attr("data-srcset");
         if (srcset) {
-            const largest = srcset.split(",").map(x => x.trim().split(/\\s+/)[0]).filter(Boolean).pop();
+            const largest = srcset.split(",").map(x => x.trim().split(/\s+/)[0]).filter(Boolean).pop();
             if (largest) add(largest, "image", 5);
         }
     }
