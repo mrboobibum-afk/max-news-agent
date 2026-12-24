@@ -2131,6 +2131,75 @@ async function runMaxPostSmokeTest(): Promise<void> {
 }
 
 
+
+async function runMaxPostTestCleanup(): Promise<void> {
+    if (!MAX_BOT_TOKEN) throw new Error("MAX_BOT_TOKEN is missing; no delete request was sent.");
+    const rawIds = Deno.env.get("MAX_POST_TEST_MESSAGE_IDS") || "";
+    const ids = [...new Set(rawIds.split(",").map(value => value.trim()).filter(Boolean))];
+    if (!ids.length || ids.some(id => !/^mid\.[A-Za-z0-9._-]+$/.test(id))) {
+        throw new Error("MAX_POST_TEST_MESSAGE_IDS is empty or contains an invalid message ID.");
+    }
+
+    console.log(`=== MAX TEST POST CLEANUP: ${ids.length} messages ===`);
+    const results: any[] = [];
+    for (const messageId of ids) {
+        try {
+            const response = await fetch(
+                MAX_API + "/messages?message_id=" + encodeURIComponent(messageId),
+                {
+                    method: "DELETE",
+                    headers: { "Authorization": MAX_BOT_TOKEN },
+                    signal: AbortSignal.timeout(30000)
+                }
+            );
+            const responseText = await response.text();
+            let responseJson: any = {};
+            try { responseJson = JSON.parse(responseText); } catch {}
+            const success = response.ok && responseJson?.success !== false;
+            results.push({
+                messageId,
+                status: success ? "DELETED" : "FAIL",
+                httpStatus: response.status,
+                reason: success ? null : responseText.slice(0, 300)
+            });
+            console.log(success
+                ? `🧹 Deleted test message ${messageId}`
+                : `⚠️ Could not delete test message ${messageId}: HTTP ${response.status}`);
+        } catch (error: any) {
+            results.push({
+                messageId,
+                status: "FAIL",
+                reason: String(error?.message || error).slice(0, 300)
+            });
+        }
+        await new Promise(resolve => setTimeout(resolve, 600));
+    }
+
+    const report = {
+        generatedAt: new Date().toISOString(),
+        mode: "max-post-test-cleanup",
+        stateWritten: false,
+        requested: ids.length,
+        deleted: results.filter(result => result.status === "DELETED").length,
+        failed: results.filter(result => result.status !== "DELETED").length,
+        results
+    };
+    await Deno.writeTextFile("max-post-test-cleanup-report.json", JSON.stringify(report, null, 2) + "\n");
+    console.log(JSON.stringify(report, null, 2));
+    if (report.failed > 0) throw new Error("Some test messages could not be deleted; inspect cleanup report.");
+}
+
+
+if (Deno.env.get("MAX_POST_TEST_CLEANUP_MODE") === "1") {
+    try {
+        await runMaxPostTestCleanup();
+        Deno.exit(0);
+    } catch (error) {
+        console.error("MAX POST TEST CLEANUP FAILED:", error);
+        Deno.exit(1);
+    }
+}
+
 if (Deno.env.get("MAX_POST_TEST_MODE") === "1") {
     try {
         await runMaxPostSmokeTest();
