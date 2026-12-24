@@ -88,8 +88,8 @@
         "cityframe",
         "history_backoff_until"
       ],
-      "value": 1798120051512,
-      "expiresAt": 1798723051512
+      "value": 1798121965422,
+      "expiresAt": 1798724965422
     },
     "[\"cityframe\",\"last_media_type\"]": {
       "key": [
@@ -2204,9 +2204,26 @@
         "диплом xv смотр конкурса моспроект 2 второй степени присужд нный юрию сем новичу",
         "диплом за разработку проекта здания гостиницы вцспс спутник присужд нный маневич",
         "диплом испол кома московского совета депутатов трудящихся 1й степени за лучшие п",
-        "seal of the architectural workshop of the moscow council"
+        "seal of the architectural workshop of the moscow council",
+        "5thvoykpr02",
+        "10th radialnaya street",
+        "11th radialnaya street",
+        "500px photo 152459181",
+        "500px photo 152459211",
+        "2 й пр перова поля 2а",
+        "1 й проезд перова поля",
+        "2npodmosksst01",
+        "3npodmosksst01",
+        "3npodmosksst02",
+        "2npodmosksst02",
+        "3 й новомихалковский проезд 1",
+        "3 й новомихалковский проезд 2",
+        "1st saratovskiy proyezd moscow",
+        "2 я бородинская 20220731 113022",
+        "12 я новокузьминская улица i20220806 145730",
+        "улицы москвы 20260510 152559"
       ],
-      "expiresAt": 1798723051510
+      "expiresAt": 1798724965419
     },
     "[\"cityframe\",\"pub\",\"dc2139dffc4f5671e0bd6253f6e49cea230a9729365f3aae5502f06ca47568ee\"]": {
       "key": [
