@@ -6,1645 +6,16 @@
         "cityframe",
         "last_post_time"
       ],
-      "value": 1798103430117,
-      "expiresAt": 1798708230117
-    },
-    "[\"cityframe\",\"pub\",\"7ff5cf2959805c7d0d96de76ef75904828e9e79761c58c61f41071b5281bc584\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "7ff5cf2959805c7d0d96de76ef75904828e9e79761c58c61f41071b5281bc584"
-      ],
-      "value": true,
-      "expiresAt": 1798117826814
-    },
-    "[\"cityframe\",\"media\",\"7048bbecc499abbc4b6f7381c6c043dafec13ab08f656c932a5c33cfebd1ed78\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "7048bbecc499abbc4b6f7381c6c043dafec13ab08f656c932a5c33cfebd1ed78"
-      ],
-      "value": true,
-      "expiresAt": 1798117826815
-    },
-    "[\"cityframe\",\"content\",\"fbcb1bb21f5f9526cb2e256b340776c423e290cfced47d5e3f2df4d7dd3cc9c0\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "fbcb1bb21f5f9526cb2e256b340776c423e290cfced47d5e3f2df4d7dd3cc9c0"
-      ],
-      "value": true,
-      "expiresAt": 1798117826815
-    },
-    "[\"cityframe\",\"pub\",\"54c6655a25ea6b74477524dee151069c098358bd07947336b450e5c468e97dcc\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "54c6655a25ea6b74477524dee151069c098358bd07947336b450e5c468e97dcc"
-      ],
-      "value": true,
-      "expiresAt": 1798118392593
-    },
-    "[\"cityframe\",\"media\",\"a7fefecca1ee836f8ad5c7575330c263f94670ccbf8a5fd50d82fa0d4e1c7ffa\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "a7fefecca1ee836f8ad5c7575330c263f94670ccbf8a5fd50d82fa0d4e1c7ffa"
-      ],
-      "value": true,
-      "expiresAt": 1798118392594
-    },
-    "[\"cityframe\",\"content\",\"3660353da5ee6c3fc8a3a673ba601ae8e279401a7fdc9c19bad88ed401f77ecc\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "3660353da5ee6c3fc8a3a673ba601ae8e279401a7fdc9c19bad88ed401f77ecc"
-      ],
-      "value": true,
-      "expiresAt": 1798118392594
-    },
-    "[\"cityframe\",\"pub\",\"6d30ff85955fb33d6812a99577eb7c17097e0c2cf35bd234bb4be9eb701cee27\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "6d30ff85955fb33d6812a99577eb7c17097e0c2cf35bd234bb4be9eb701cee27"
-      ],
-      "value": true,
-      "expiresAt": 1798118991293
-    },
-    "[\"cityframe\",\"media\",\"517eca277973ead6dbe8daca078f73d98d1bc43e0877392fc7f050b29c597534\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "517eca277973ead6dbe8daca078f73d98d1bc43e0877392fc7f050b29c597534"
-      ],
-      "value": true,
-      "expiresAt": 1798118991293
-    },
-    "[\"cityframe\",\"content\",\"546ec92a659182d7addf686eb8aebf894d7db59178b387822b7537d7934d7621\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "546ec92a659182d7addf686eb8aebf894d7db59178b387822b7537d7934d7621"
-      ],
-      "value": true,
-      "expiresAt": 1798118991294
-    },
-    "[\"cityframe\",\"pub\",\"936ad2934e0a325e6e09680cb18147ad993477c7c5fbe7c0bd44df12515b6cf9\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "936ad2934e0a325e6e09680cb18147ad993477c7c5fbe7c0bd44df12515b6cf9"
-      ],
-      "value": true,
-      "expiresAt": 1798119553939
-    },
-    "[\"cityframe\",\"media\",\"9ee887f5b91013157d304f6703e87da64a5965481ece16016b60369c37e16edc\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "9ee887f5b91013157d304f6703e87da64a5965481ece16016b60369c37e16edc"
-      ],
-      "value": true,
-      "expiresAt": 1798119553943
-    },
-    "[\"cityframe\",\"content\",\"2cec0e9e430c17fbdc49ac5111d4de6455feda3bc91a273eb696f265777ab1ca\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "2cec0e9e430c17fbdc49ac5111d4de6455feda3bc91a273eb696f265777ab1ca"
-      ],
-      "value": true,
-      "expiresAt": 1798119553946
-    },
-    "[\"cityframe\",\"pub\",\"353ee0f9a620d84979f8e69151af4e2635acd4cde024607b409097e828a77692\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "353ee0f9a620d84979f8e69151af4e2635acd4cde024607b409097e828a77692"
-      ],
-      "value": true,
-      "expiresAt": 1798120041778
-    },
-    "[\"cityframe\",\"media\",\"15dcdeb0041cf8a9a4d4aec58e53d205dcc1fe46c49028cac5fd9b8fb982f171\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "15dcdeb0041cf8a9a4d4aec58e53d205dcc1fe46c49028cac5fd9b8fb982f171"
-      ],
-      "value": true,
-      "expiresAt": 1798120041779
-    },
-    "[\"cityframe\",\"content\",\"9d1ced25f94e8a700834b2823095f5fe9fbf11df9d338e96c316b04bc6238515\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "9d1ced25f94e8a700834b2823095f5fe9fbf11df9d338e96c316b04bc6238515"
-      ],
-      "value": true,
-      "expiresAt": 1798120041779
-    },
-    "[\"cityframe\",\"pub\",\"80a9620875c260f66964582933665be424bc7171d0d4e200809359db5764e348\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "80a9620875c260f66964582933665be424bc7171d0d4e200809359db5764e348"
-      ],
-      "value": true,
-      "expiresAt": 1798120606501
-    },
-    "[\"cityframe\",\"media\",\"8edde0fa92b8bb1d3da313c6d659bb94fec592e860da5afb36b582e24f0df70e\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "8edde0fa92b8bb1d3da313c6d659bb94fec592e860da5afb36b582e24f0df70e"
-      ],
-      "value": true,
-      "expiresAt": 1798120606501
-    },
-    "[\"cityframe\",\"content\",\"bde64f54cf0b85bd8efee401cf0c97e4121d3a1ba4dfe2db17bb543a3919706c\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "bde64f54cf0b85bd8efee401cf0c97e4121d3a1ba4dfe2db17bb543a3919706c"
-      ],
-      "value": true,
-      "expiresAt": 1798120606502
-    },
-    "[\"cityframe\",\"pub\",\"8a2153b93c6be6fa1d0f88e5e7a4fb14f84689b74f733c85a2705f702a91f3b7\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "8a2153b93c6be6fa1d0f88e5e7a4fb14f84689b74f733c85a2705f702a91f3b7"
-      ],
-      "value": true,
-      "expiresAt": 1798121633732
-    },
-    "[\"cityframe\",\"media\",\"2b95d08b414613dcec6bc4cc3c13da15a3c852e51c16ccc743d4f7395f9744f7\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "2b95d08b414613dcec6bc4cc3c13da15a3c852e51c16ccc743d4f7395f9744f7"
-      ],
-      "value": true,
-      "expiresAt": 1798121633733
-    },
-    "[\"cityframe\",\"content\",\"13733f3ea538efbe83d1009228fbdb66e8875066529bd7cb95af2d8541fc1522\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "13733f3ea538efbe83d1009228fbdb66e8875066529bd7cb95af2d8541fc1522"
-      ],
-      "value": true,
-      "expiresAt": 1798121633733
+      "value": 1798103862722,
+      "expiresAt": 1798708662722
     },
     "[\"cityframe\",\"post_counter\"]": {
       "key": [
         "cityframe",
         "post_counter"
       ],
-      "value": 64,
-      "expiresAt": 1798708230119
-    },
-    "[\"cityframe\",\"pub\",\"9dedc104e9772403e8b01781b90681f5549381757db82edc21f2ee9566b5a117\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "9dedc104e9772403e8b01781b90681f5549381757db82edc21f2ee9566b5a117"
-      ],
-      "value": true,
-      "expiresAt": 1798122127538
-    },
-    "[\"cityframe\",\"content\",\"85d972d9fa3abb7f9c3eb78eb4a65c30183051ab87dc962c3feb9892c90ca845\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "85d972d9fa3abb7f9c3eb78eb4a65c30183051ab87dc962c3feb9892c90ca845"
-      ],
-      "value": true,
-      "expiresAt": 1798122127539
-    },
-    "[\"cityframe\",\"pub\",\"e65c545a2ea12aaac44edf95c350fd0d20f2fb6e1011cfd7e5729ca4f3fecfcc\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "e65c545a2ea12aaac44edf95c350fd0d20f2fb6e1011cfd7e5729ca4f3fecfcc"
-      ],
-      "value": true,
-      "expiresAt": 1798122840740
-    },
-    "[\"cityframe\",\"content\",\"aa7e7e04d8c032ff9a62ec03885e20742a284086c6a9615b275bfb01b4e22132\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "aa7e7e04d8c032ff9a62ec03885e20742a284086c6a9615b275bfb01b4e22132"
-      ],
-      "value": true,
-      "expiresAt": 1798122840741
-    },
-    "[\"cityframe\",\"pub\",\"33e9bbfbb0bfe45ba3b4c05dd4f6b12c3b7a284a233b9c8e7c94be32ccfd8597\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "33e9bbfbb0bfe45ba3b4c05dd4f6b12c3b7a284a233b9c8e7c94be32ccfd8597"
-      ],
-      "value": true,
-      "expiresAt": 1798123487514
-    },
-    "[\"cityframe\",\"content\",\"7c752d9646ebc6689399779e429cf05e29119ce1f49bc48c4fd7abd8f7a4aeda\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "7c752d9646ebc6689399779e429cf05e29119ce1f49bc48c4fd7abd8f7a4aeda"
-      ],
-      "value": true,
-      "expiresAt": 1798123487514
-    },
-    "[\"cityframe\",\"pub\",\"3b93f015da7a74e3aba4e76a7e53ee3884a4b3ad6e6174632a035d5065eeb253\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "3b93f015da7a74e3aba4e76a7e53ee3884a4b3ad6e6174632a035d5065eeb253"
-      ],
-      "value": true,
-      "expiresAt": 1798124100323
-    },
-    "[\"cityframe\",\"media\",\"2ddd94356b113798c3d068960e31a610d9dd84f3f39797305ba8d33718ff6096\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "2ddd94356b113798c3d068960e31a610d9dd84f3f39797305ba8d33718ff6096"
-      ],
-      "value": true,
-      "expiresAt": 1798124100324
-    },
-    "[\"cityframe\",\"content\",\"cc220b5e914b90948f9d1de1deb0bc6ecf51c99ec61f77b2c6fd8f30bcc29970\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "cc220b5e914b90948f9d1de1deb0bc6ecf51c99ec61f77b2c6fd8f30bcc29970"
-      ],
-      "value": true,
-      "expiresAt": 1798124100324
-    },
-    "[\"cityframe\",\"pub\",\"337d202f447e9f3ab8c8fbaf8e423ba4b1e68de464a8ded5c9a9b07071ba5852\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "337d202f447e9f3ab8c8fbaf8e423ba4b1e68de464a8ded5c9a9b07071ba5852"
-      ],
-      "value": true,
-      "expiresAt": 1798124687645
-    },
-    "[\"cityframe\",\"content\",\"ec6fe9eaf4e0b42f24e3e54ed95feb61fd4d8de0f6cfc5b2881ef51de7b971ec\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "ec6fe9eaf4e0b42f24e3e54ed95feb61fd4d8de0f6cfc5b2881ef51de7b971ec"
-      ],
-      "value": true,
-      "expiresAt": 1798124687645
-    },
-    "[\"cityframe\",\"pub\",\"0d63e9877013c507635be61ed07f4d3afdad032ebbea43ae476cace68b24ed46\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "0d63e9877013c507635be61ed07f4d3afdad032ebbea43ae476cace68b24ed46"
-      ],
-      "value": true,
-      "expiresAt": 1798125231928
-    },
-    "[\"cityframe\",\"content\",\"d320992f9656ef1da629f30314dceb737edb6eb816c6180fe4af59ebba7a6404\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "d320992f9656ef1da629f30314dceb737edb6eb816c6180fe4af59ebba7a6404"
-      ],
-      "value": true,
-      "expiresAt": 1798125231928
-    },
-    "[\"cityframe\",\"pub\",\"387d64007d75a49a63f189869f9b7a8d11d549bd1a645abb104aa024b84f12dd\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "387d64007d75a49a63f189869f9b7a8d11d549bd1a645abb104aa024b84f12dd"
-      ],
-      "value": true,
-      "expiresAt": 1798125815807
-    },
-    "[\"cityframe\",\"media\",\"d263d867ae7a06db2ba5fe49857042e900780bc4e4c408c55420fbbace5c6ee4\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "d263d867ae7a06db2ba5fe49857042e900780bc4e4c408c55420fbbace5c6ee4"
-      ],
-      "value": true,
-      "expiresAt": 1798125815807
-    },
-    "[\"cityframe\",\"content\",\"1ee587fb2cecabd93f75af28cad10fece80ad7888d06bc4d38c15b4ed75d52e8\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "1ee587fb2cecabd93f75af28cad10fece80ad7888d06bc4d38c15b4ed75d52e8"
-      ],
-      "value": true,
-      "expiresAt": 1798125815807
-    },
-    "[\"cityframe\",\"pub\",\"aeadd87be515b00296d1405c0dcd0c017a4af57ae5084d854d83f782b07891b6\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "aeadd87be515b00296d1405c0dcd0c017a4af57ae5084d854d83f782b07891b6"
-      ],
-      "value": true,
-      "expiresAt": 1798126846047
-    },
-    "[\"cityframe\",\"content\",\"245be503228cc8fadfa5ad8f34f397f4d6781fde1fea40299eabdf42ec5567f9\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "245be503228cc8fadfa5ad8f34f397f4d6781fde1fea40299eabdf42ec5567f9"
-      ],
-      "value": true,
-      "expiresAt": 1798126846048
-    },
-    "[\"cityframe\",\"pub\",\"07120e310ebab287951ba0d3c613923a373f1738dcffb4326b25a3e85a622945\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "07120e310ebab287951ba0d3c613923a373f1738dcffb4326b25a3e85a622945"
-      ],
-      "value": true,
-      "expiresAt": 1798127531139
-    },
-    "[\"cityframe\",\"content\",\"1d347e00cc2047d8219d45ef55ad879333af522ca9ce48fa01a60112331faa13\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "1d347e00cc2047d8219d45ef55ad879333af522ca9ce48fa01a60112331faa13"
-      ],
-      "value": true,
-      "expiresAt": 1798127531140
-    },
-    "[\"cityframe\",\"pub\",\"1867246d15f81b3628d45121d9c33a15e95e29ac214a1e99029a55681bf0ee63\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "1867246d15f81b3628d45121d9c33a15e95e29ac214a1e99029a55681bf0ee63"
-      ],
-      "value": true,
-      "expiresAt": 1798128694379
-    },
-    "[\"cityframe\",\"media\",\"e83649e64096dee7ac15760e5a69611b23572bf290293a4c0c1a921498521218\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "e83649e64096dee7ac15760e5a69611b23572bf290293a4c0c1a921498521218"
-      ],
-      "value": true,
-      "expiresAt": 1798128694380
-    },
-    "[\"cityframe\",\"content\",\"f38f53a244eec5960665594e526130a0c39fa72fe3ef7a2b450fe6efe649e119\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "f38f53a244eec5960665594e526130a0c39fa72fe3ef7a2b450fe6efe649e119"
-      ],
-      "value": true,
-      "expiresAt": 1798128694398
-    },
-    "[\"cityframe\",\"pub\",\"8d9afed2205f96fb71877ecae01af438d64aa9b9a79c73f9ef0f27f0ad48d72f\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "8d9afed2205f96fb71877ecae01af438d64aa9b9a79c73f9ef0f27f0ad48d72f"
-      ],
-      "value": true,
-      "expiresAt": 1798128955732
-    },
-    "[\"cityframe\",\"media\",\"d8796abf2365097883351526490c363eaa335a26445365a41b45214c54c888d3\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "d8796abf2365097883351526490c363eaa335a26445365a41b45214c54c888d3"
-      ],
-      "value": true,
-      "expiresAt": 1798128955732
-    },
-    "[\"cityframe\",\"content\",\"f4c343cb8270dbd7fbf86657dea1264863a6ab9b6d1f3baa395e5c44de732516\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "f4c343cb8270dbd7fbf86657dea1264863a6ab9b6d1f3baa395e5c44de732516"
-      ],
-      "value": true,
-      "expiresAt": 1798128955733
-    },
-    "[\"cityframe\",\"pub\",\"5c742785d32dd8af31d92ccc74216948d1099c9efd8a4002d5502187b4d1ae12\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "5c742785d32dd8af31d92ccc74216948d1099c9efd8a4002d5502187b4d1ae12"
-      ],
-      "value": true,
-      "expiresAt": 1798129164553
-    },
-    "[\"cityframe\",\"media\",\"7234fb0b37dc66e403825fe99befbe423ff066d16b460da657d46fbb39d89f24\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "7234fb0b37dc66e403825fe99befbe423ff066d16b460da657d46fbb39d89f24"
-      ],
-      "value": true,
-      "expiresAt": 1798129164553
-    },
-    "[\"cityframe\",\"content\",\"12fe43192dd51ac1d863b5a271d3d743640585203422244004620ebaca7cfa36\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "12fe43192dd51ac1d863b5a271d3d743640585203422244004620ebaca7cfa36"
-      ],
-      "value": true,
-      "expiresAt": 1798129164553
-    },
-    "[\"cityframe\",\"pub\",\"5938f8643efcebc9f647b37cd06c003d55f17de04cc4addb36a1db153a5f46f2\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "5938f8643efcebc9f647b37cd06c003d55f17de04cc4addb36a1db153a5f46f2"
-      ],
-      "value": true,
-      "expiresAt": 1798129399481
-    },
-    "[\"cityframe\",\"media\",\"08f86fabc798f0ac351871763d4b0355063c1eb364b88da1e2ff7322d82446c1\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "08f86fabc798f0ac351871763d4b0355063c1eb364b88da1e2ff7322d82446c1"
-      ],
-      "value": true,
-      "expiresAt": 1798129399481
-    },
-    "[\"cityframe\",\"content\",\"f17a6b602c8fbe5ae1ebbac643aa497dcab0601002a7287e9efc871ec829f06c\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "f17a6b602c8fbe5ae1ebbac643aa497dcab0601002a7287e9efc871ec829f06c"
-      ],
-      "value": true,
-      "expiresAt": 1798129399481
-    },
-    "[\"cityframe\",\"pub\",\"06f84a154e874c0cff52d3e75b5eae56e5a9afc55a23d746bb5cbaa910396d10\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "06f84a154e874c0cff52d3e75b5eae56e5a9afc55a23d746bb5cbaa910396d10"
-      ],
-      "value": true,
-      "expiresAt": 1798129629736
-    },
-    "[\"cityframe\",\"media\",\"d90ecff1c418c61df4362807056c31b5beaf77be1f950c1cd43a14b8dbd8665c\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "d90ecff1c418c61df4362807056c31b5beaf77be1f950c1cd43a14b8dbd8665c"
-      ],
-      "value": true,
-      "expiresAt": 1798129629736
-    },
-    "[\"cityframe\",\"content\",\"83cf93cb3a704375eb0f0b5940425f8d138c99b5b4cb956df0156c582fe96587\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "83cf93cb3a704375eb0f0b5940425f8d138c99b5b4cb956df0156c582fe96587"
-      ],
-      "value": true,
-      "expiresAt": 1798129629736
-    },
-    "[\"cityframe\",\"pub\",\"fc7750b7d0bb899d92795dfc7252e37f21502e2d36650c0a2939215a9d9d12ed\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "fc7750b7d0bb899d92795dfc7252e37f21502e2d36650c0a2939215a9d9d12ed"
-      ],
-      "value": true,
-      "expiresAt": 1798129833202
-    },
-    "[\"cityframe\",\"media\",\"6c58969bbc01fef43811ea7e793c09653dfa07005f616aa377612e87ddb05517\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "6c58969bbc01fef43811ea7e793c09653dfa07005f616aa377612e87ddb05517"
-      ],
-      "value": true,
-      "expiresAt": 1798129833202
-    },
-    "[\"cityframe\",\"content\",\"1a81f502ae8a089b335a0c1b7229c4a8e7f6cea3253b4f1c5034ee8d1198a6e5\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "1a81f502ae8a089b335a0c1b7229c4a8e7f6cea3253b4f1c5034ee8d1198a6e5"
-      ],
-      "value": true,
-      "expiresAt": 1798129833202
-    },
-    "[\"cityframe\",\"pub\",\"52cdddbd943f8b3d7f53c07dca722432195c1f1e8ad92af3653e63fa4b294796\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "52cdddbd943f8b3d7f53c07dca722432195c1f1e8ad92af3653e63fa4b294796"
-      ],
-      "value": true,
-      "expiresAt": 1798130059687
-    },
-    "[\"cityframe\",\"media\",\"fbd8ca4d8347d47c042060b4308c8d7608d99c9ad3825737937fa127aa7120a8\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "fbd8ca4d8347d47c042060b4308c8d7608d99c9ad3825737937fa127aa7120a8"
-      ],
-      "value": true,
-      "expiresAt": 1798130059688
-    },
-    "[\"cityframe\",\"content\",\"737bfcb7208065483efe4341eeff5f4c1ff3efe1bac1f22dcdbe41e758511688\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "737bfcb7208065483efe4341eeff5f4c1ff3efe1bac1f22dcdbe41e758511688"
-      ],
-      "value": true,
-      "expiresAt": 1798130059752
-    },
-    "[\"cityframe\",\"pub\",\"0eb22fb327a61b2b41818284ab90ced8b1e95d86205c6d47ec9c330ed533bcb6\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "0eb22fb327a61b2b41818284ab90ced8b1e95d86205c6d47ec9c330ed533bcb6"
-      ],
-      "value": true,
-      "expiresAt": 1798130269587
-    },
-    "[\"cityframe\",\"media\",\"a1b8493278a502d86da82d6583a1a56c818f6e9cec24c15e7ca966721cb03d45\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "a1b8493278a502d86da82d6583a1a56c818f6e9cec24c15e7ca966721cb03d45"
-      ],
-      "value": true,
-      "expiresAt": 1798130269588
-    },
-    "[\"cityframe\",\"content\",\"28b182625a51d35bea4fba921c6236dfaf818722029f27e907caad48859241f9\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "28b182625a51d35bea4fba921c6236dfaf818722029f27e907caad48859241f9"
-      ],
-      "value": true,
-      "expiresAt": 1798130269599
-    },
-    "[\"cityframe\",\"pub\",\"8c59c994f074575125301a92ae26e9344aee3dfdca5ad6f3b947e141a320bb2b\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "8c59c994f074575125301a92ae26e9344aee3dfdca5ad6f3b947e141a320bb2b"
-      ],
-      "value": true,
-      "expiresAt": 1798130473887
-    },
-    "[\"cityframe\",\"media\",\"88a973bdf4f3adf68964c73fb6705341af6c10747e9910f7c3666239005b92f0\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "88a973bdf4f3adf68964c73fb6705341af6c10747e9910f7c3666239005b92f0"
-      ],
-      "value": true,
-      "expiresAt": 1798130473887
-    },
-    "[\"cityframe\",\"content\",\"6ed2ce568f7fe10fb8a798cac317a3c3949c2976587fd8099e7deaa5904d4792\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "6ed2ce568f7fe10fb8a798cac317a3c3949c2976587fd8099e7deaa5904d4792"
-      ],
-      "value": true,
-      "expiresAt": 1798130473888
-    },
-    "[\"cityframe\",\"pub\",\"a159018b72b609ba3dd99fbd054638f98e26da0f92815ebcfa3f515245e14b27\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "a159018b72b609ba3dd99fbd054638f98e26da0f92815ebcfa3f515245e14b27"
-      ],
-      "value": true,
-      "expiresAt": 1798130675645
-    },
-    "[\"cityframe\",\"media\",\"1dc7b0a889b261f9e8136e33937bfff357f350d8860241bb6e061dfb84875e3a\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "1dc7b0a889b261f9e8136e33937bfff357f350d8860241bb6e061dfb84875e3a"
-      ],
-      "value": true,
-      "expiresAt": 1798130675646
-    },
-    "[\"cityframe\",\"content\",\"24de8ce70d2bacf308c8cabd4b22ada2624c6202abb382873067ff363133f354\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "24de8ce70d2bacf308c8cabd4b22ada2624c6202abb382873067ff363133f354"
-      ],
-      "value": true,
-      "expiresAt": 1798130675646
-    },
-    "[\"cityframe\",\"pub\",\"17d5ea236e1efdd1c890b8b42f6de859c633dcc0e47e7c883a8b2faf2874d44d\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "17d5ea236e1efdd1c890b8b42f6de859c633dcc0e47e7c883a8b2faf2874d44d"
-      ],
-      "value": true,
-      "expiresAt": 1798130903827
-    },
-    "[\"cityframe\",\"media\",\"6664c0c80e26d2f2a8a7f96b956fff64d78c191af11e9cf1813834b0004f6fdc\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "6664c0c80e26d2f2a8a7f96b956fff64d78c191af11e9cf1813834b0004f6fdc"
-      ],
-      "value": true,
-      "expiresAt": 1798130903828
-    },
-    "[\"cityframe\",\"content\",\"fb8c6ab12439db3db9e4b6f2b226013e74f23dfae367b6b486a7a89e6a09ecfd\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "fb8c6ab12439db3db9e4b6f2b226013e74f23dfae367b6b486a7a89e6a09ecfd"
-      ],
-      "value": true,
-      "expiresAt": 1798130903828
-    },
-    "[\"cityframe\",\"pub\",\"20ae85397cec64da2b807592f372107cada62092d1de9c04110118af42e74293\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "20ae85397cec64da2b807592f372107cada62092d1de9c04110118af42e74293"
-      ],
-      "value": true,
-      "expiresAt": 1798131155388
-    },
-    "[\"cityframe\",\"media\",\"22f80527a752bab6e519b5c7a8aa5794dab34e15db394fc1239d01e401b2c65a\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "22f80527a752bab6e519b5c7a8aa5794dab34e15db394fc1239d01e401b2c65a"
-      ],
-      "value": true,
-      "expiresAt": 1798131155389
-    },
-    "[\"cityframe\",\"content\",\"d3eba58cc2bce9518c0dc6ed9531cf6c51258606c2836a3f97fceae6238d4cf8\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "d3eba58cc2bce9518c0dc6ed9531cf6c51258606c2836a3f97fceae6238d4cf8"
-      ],
-      "value": true,
-      "expiresAt": 1798131155389
-    },
-    "[\"cityframe\",\"pub\",\"e94167de3db9c2aa1d2bf0ea1f3cc72176aeeab50690e8c2a8abd6238c7f82f0\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "e94167de3db9c2aa1d2bf0ea1f3cc72176aeeab50690e8c2a8abd6238c7f82f0"
-      ],
-      "value": true,
-      "expiresAt": 1798131358447
-    },
-    "[\"cityframe\",\"media\",\"8cefda4d57a053f6fac5a3612d671763b4b3eba4f46b13c65e3294039b1e15c6\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "8cefda4d57a053f6fac5a3612d671763b4b3eba4f46b13c65e3294039b1e15c6"
-      ],
-      "value": true,
-      "expiresAt": 1798131358448
-    },
-    "[\"cityframe\",\"content\",\"c49c958d70cb5ad0a602874e65a1f86fc4951523f774ec3a44db052197d29f96\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "c49c958d70cb5ad0a602874e65a1f86fc4951523f774ec3a44db052197d29f96"
-      ],
-      "value": true,
-      "expiresAt": 1798131358448
-    },
-    "[\"cityframe\",\"pub\",\"ba190e0a09bb49f0536adf46da07373248d71daa9b6c3a64cf7966f3159bd417\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "ba190e0a09bb49f0536adf46da07373248d71daa9b6c3a64cf7966f3159bd417"
-      ],
-      "value": true,
-      "expiresAt": 1798131587361
-    },
-    "[\"cityframe\",\"media\",\"d9eb3c0e8bed3c856bd58d13b4d37a9e0ccafa41822ff34bc15cbc0a6e8bbb6c\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "d9eb3c0e8bed3c856bd58d13b4d37a9e0ccafa41822ff34bc15cbc0a6e8bbb6c"
-      ],
-      "value": true,
-      "expiresAt": 1798131587362
-    },
-    "[\"cityframe\",\"content\",\"eb434d2e5ed06bd0cc2958ce6e11b265c91f66f48b9ccdb84b9a1de3439fc041\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "eb434d2e5ed06bd0cc2958ce6e11b265c91f66f48b9ccdb84b9a1de3439fc041"
-      ],
-      "value": true,
-      "expiresAt": 1798131587362
-    },
-    "[\"cityframe\",\"pub\",\"f837896554de4dc279eade9452bad0a0ddd62969bacf2375c18746cf78cb5c3d\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "f837896554de4dc279eade9452bad0a0ddd62969bacf2375c18746cf78cb5c3d"
-      ],
-      "value": true,
-      "expiresAt": 1798131790441
-    },
-    "[\"cityframe\",\"media\",\"777888d4a774d3a2dcd4b383a645351d38581ae26db3269f6b61229cca48f501\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "777888d4a774d3a2dcd4b383a645351d38581ae26db3269f6b61229cca48f501"
-      ],
-      "value": true,
-      "expiresAt": 1798131790442
-    },
-    "[\"cityframe\",\"content\",\"33eed1fd8b6691aec2f94aed7fe1b3bf0ff1b4fb0215388f63d06035c2b9dda3\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "33eed1fd8b6691aec2f94aed7fe1b3bf0ff1b4fb0215388f63d06035c2b9dda3"
-      ],
-      "value": true,
-      "expiresAt": 1798131790442
-    },
-    "[\"cityframe\",\"pub\",\"098c5b651831c95fa83e816ac7cc2f0727d0d91726ffad8cff2a6db377482e6d\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "098c5b651831c95fa83e816ac7cc2f0727d0d91726ffad8cff2a6db377482e6d"
-      ],
-      "value": true,
-      "expiresAt": 1798132034922
-    },
-    "[\"cityframe\",\"media\",\"74703b7c8f198da828bf6553c2803e332787112ccf58c013f5bfbafc9c6524e8\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "74703b7c8f198da828bf6553c2803e332787112ccf58c013f5bfbafc9c6524e8"
-      ],
-      "value": true,
-      "expiresAt": 1798132034922
-    },
-    "[\"cityframe\",\"content\",\"7b34f381810da3f9a76346802dae2c509553ab59ead57fda438cc91f4453efad\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "7b34f381810da3f9a76346802dae2c509553ab59ead57fda438cc91f4453efad"
-      ],
-      "value": true,
-      "expiresAt": 1798132034923
-    },
-    "[\"cityframe\",\"pub\",\"871cc1c44fa86a281390a9371e9e3acf4c7d9eec6370a8c52ad422d5a7681faa\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "871cc1c44fa86a281390a9371e9e3acf4c7d9eec6370a8c52ad422d5a7681faa"
-      ],
-      "value": true,
-      "expiresAt": 1798132452982
-    },
-    "[\"cityframe\",\"media\",\"8275929510718f1fd80088c2afd4fa5e183eb15fe8a5811be57e204206cd127b\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "8275929510718f1fd80088c2afd4fa5e183eb15fe8a5811be57e204206cd127b"
-      ],
-      "value": true,
-      "expiresAt": 1798132452983
-    },
-    "[\"cityframe\",\"content\",\"ea71de863ead9a8d12a0c2d0d225141d56ff5f8b6bd58ee1e7c35bb8141d2397\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "ea71de863ead9a8d12a0c2d0d225141d56ff5f8b6bd58ee1e7c35bb8141d2397"
-      ],
-      "value": true,
-      "expiresAt": 1798132452983
-    },
-    "[\"cityframe\",\"pub\",\"d96bb02c1006ba6ceb86d260cd058cc826d1cc5d0b48faade5c7bad85f5ba05a\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "d96bb02c1006ba6ceb86d260cd058cc826d1cc5d0b48faade5c7bad85f5ba05a"
-      ],
-      "value": true,
-      "expiresAt": 1798132682701
-    },
-    "[\"cityframe\",\"media\",\"efe6d246d47864e3f7b09180b9271c7d754f767264b1c829b2c1973ae6b62223\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "efe6d246d47864e3f7b09180b9271c7d754f767264b1c829b2c1973ae6b62223"
-      ],
-      "value": true,
-      "expiresAt": 1798132682702
-    },
-    "[\"cityframe\",\"content\",\"dd2adf0a1a63bc12b6e160ea6ef8419f32fecd8625cada3df25f56aaa4a84589\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "dd2adf0a1a63bc12b6e160ea6ef8419f32fecd8625cada3df25f56aaa4a84589"
-      ],
-      "value": true,
-      "expiresAt": 1798132682702
-    },
-    "[\"cityframe\",\"pub\",\"f10d368e6a3782db129c619fae80e0d7525d1f32bf23fd196cac2a4ff8dd4688\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "f10d368e6a3782db129c619fae80e0d7525d1f32bf23fd196cac2a4ff8dd4688"
-      ],
-      "value": true,
-      "expiresAt": 1798133078251
-    },
-    "[\"cityframe\",\"media\",\"6f8e0bf4262aff4e48d04510f394c495dd1e25d7a1fed3edcca9e7772c24fe54\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "6f8e0bf4262aff4e48d04510f394c495dd1e25d7a1fed3edcca9e7772c24fe54"
-      ],
-      "value": true,
-      "expiresAt": 1798133078251
-    },
-    "[\"cityframe\",\"content\",\"4a5b5aa2f3d0f71f3f4f61ca137937bcb684b26394a071f9c825024f27fdf55e\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "4a5b5aa2f3d0f71f3f4f61ca137937bcb684b26394a071f9c825024f27fdf55e"
-      ],
-      "value": true,
-      "expiresAt": 1798133078252
-    },
-    "[\"cityframe\",\"pub\",\"4693df79132a4fe5ef6880048384e238295b34044ee6abd2d87e77b0a1d4fd6b\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "4693df79132a4fe5ef6880048384e238295b34044ee6abd2d87e77b0a1d4fd6b"
-      ],
-      "value": true,
-      "expiresAt": 1798133507491
-    },
-    "[\"cityframe\",\"media\",\"f0e1bf7a7b35f1e4b1c2519c060ff55eb532fd566dba508ba52f231781b17036\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "f0e1bf7a7b35f1e4b1c2519c060ff55eb532fd566dba508ba52f231781b17036"
-      ],
-      "value": true,
-      "expiresAt": 1798133507491
-    },
-    "[\"cityframe\",\"content\",\"be71bc186865d9d5f674caca070c9d9990f49f0f77d06b445a2b29889623e9cf\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "be71bc186865d9d5f674caca070c9d9990f49f0f77d06b445a2b29889623e9cf"
-      ],
-      "value": true,
-      "expiresAt": 1798133507492
-    },
-    "[\"cityframe\",\"pub\",\"8768d2f070b20ee1d8b4fe2273a897a7670cdf4456ca83485e6e97b48b03584a\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "8768d2f070b20ee1d8b4fe2273a897a7670cdf4456ca83485e6e97b48b03584a"
-      ],
-      "value": true,
-      "expiresAt": 1798133722144
-    },
-    "[\"cityframe\",\"media\",\"c39f69cbd41623d4d1d8fa272225cc623b74d88b719ed5d37fce20e2d6b309e1\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "c39f69cbd41623d4d1d8fa272225cc623b74d88b719ed5d37fce20e2d6b309e1"
-      ],
-      "value": true,
-      "expiresAt": 1798133722144
-    },
-    "[\"cityframe\",\"content\",\"5841324f530d73037f42edeb3d60284e24d1c0d32955b33c6beb04e99fc9b9c8\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "5841324f530d73037f42edeb3d60284e24d1c0d32955b33c6beb04e99fc9b9c8"
-      ],
-      "value": true,
-      "expiresAt": 1798133722145
-    },
-    "[\"cityframe\",\"pub\",\"73b08b9d108beb34cf817a12e4f48f0a2eeee3df7c3ba434b930690f0bad0837\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "73b08b9d108beb34cf817a12e4f48f0a2eeee3df7c3ba434b930690f0bad0837"
-      ],
-      "value": true,
-      "expiresAt": 1798133939789
-    },
-    "[\"cityframe\",\"media\",\"2865d90733f2864dbffcbb2f9cbb62de3e416bb5057576fba97f2d76eedc0815\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "2865d90733f2864dbffcbb2f9cbb62de3e416bb5057576fba97f2d76eedc0815"
-      ],
-      "value": true,
-      "expiresAt": 1798133939790
-    },
-    "[\"cityframe\",\"content\",\"daaf63b5f3d31cd33000c1eafb3148b73a10f03e9ef98fc452d69e15ed6befbc\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "daaf63b5f3d31cd33000c1eafb3148b73a10f03e9ef98fc452d69e15ed6befbc"
-      ],
-      "value": true,
-      "expiresAt": 1798133939790
-    },
-    "[\"cityframe\",\"pub\",\"417f44d44d797b0dafae08608441493b922c22775d114d8dc32329c64b32a483\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "417f44d44d797b0dafae08608441493b922c22775d114d8dc32329c64b32a483"
-      ],
-      "value": true,
-      "expiresAt": 1798134144089
-    },
-    "[\"cityframe\",\"media\",\"2060998cae6f84dc39b1a2e2ebbdf3fa8ac0606588f03b3d797d344d9c06bcc4\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "2060998cae6f84dc39b1a2e2ebbdf3fa8ac0606588f03b3d797d344d9c06bcc4"
-      ],
-      "value": true,
-      "expiresAt": 1798134144089
-    },
-    "[\"cityframe\",\"content\",\"7f36e8776889a628252beb79b6d4cd2cee9e530ceaf44cffa90c51d309b5694d\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "7f36e8776889a628252beb79b6d4cd2cee9e530ceaf44cffa90c51d309b5694d"
-      ],
-      "value": true,
-      "expiresAt": 1798134144089
-    },
-    "[\"cityframe\",\"pub\",\"196275e7c6e7dc4277846639d1b7b1925750a55768dfce658b8300e6d47b8429\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "196275e7c6e7dc4277846639d1b7b1925750a55768dfce658b8300e6d47b8429"
-      ],
-      "value": true,
-      "expiresAt": 1798134432050
-    },
-    "[\"cityframe\",\"media\",\"040807309b4371f645c54a70c701d9a8ddffbe170e5ff50feb9df942d69589f1\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "040807309b4371f645c54a70c701d9a8ddffbe170e5ff50feb9df942d69589f1"
-      ],
-      "value": true,
-      "expiresAt": 1798134432050
-    },
-    "[\"cityframe\",\"content\",\"d68f87079e2ecce12097750968b5a69b5d10292a321ca85ac7ca423779107f5d\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "d68f87079e2ecce12097750968b5a69b5d10292a321ca85ac7ca423779107f5d"
-      ],
-      "value": true,
-      "expiresAt": 1798134432050
-    },
-    "[\"cityframe\",\"pub\",\"c7998835255599a2f6a45973923d014d5678aa3d7ccb87bf2fc396fb2e1fc5ac\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "c7998835255599a2f6a45973923d014d5678aa3d7ccb87bf2fc396fb2e1fc5ac"
-      ],
-      "value": true,
-      "expiresAt": 1798134850589
-    },
-    "[\"cityframe\",\"media\",\"6d04370922eb292f87094be3407efdf6d838fd9ef7fb49c7da0ff7fa127ae909\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "6d04370922eb292f87094be3407efdf6d838fd9ef7fb49c7da0ff7fa127ae909"
-      ],
-      "value": true,
-      "expiresAt": 1798134850589
-    },
-    "[\"cityframe\",\"content\",\"908f19dc108f07189467a7484b33bcd1ecd95619ba46f4861bac9287177040ca\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "908f19dc108f07189467a7484b33bcd1ecd95619ba46f4861bac9287177040ca"
-      ],
-      "value": true,
-      "expiresAt": 1798134850591
-    },
-    "[\"cityframe\",\"pub\",\"a4d059cd1a954f9db03b04a13a42f2fec3157dfb6707f9a91e87f0994655530f\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "a4d059cd1a954f9db03b04a13a42f2fec3157dfb6707f9a91e87f0994655530f"
-      ],
-      "value": true,
-      "expiresAt": 1798135053737
-    },
-    "[\"cityframe\",\"media\",\"ac6a236544e6dc1e858cbf030e9432785f5c9b8b115681520c1fc8883b922da0\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "ac6a236544e6dc1e858cbf030e9432785f5c9b8b115681520c1fc8883b922da0"
-      ],
-      "value": true,
-      "expiresAt": 1798135053737
-    },
-    "[\"cityframe\",\"content\",\"a9c3d4910535c1033c0230b015b8c8b3d6e7202a168240de3a0a3837e2abd045\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "a9c3d4910535c1033c0230b015b8c8b3d6e7202a168240de3a0a3837e2abd045"
-      ],
-      "value": true,
-      "expiresAt": 1798135053738
-    },
-    "[\"cityframe\",\"pub\",\"0495081fea99d1d23c4d9b56e262b674d63ac11353e481f369f066ae9f30d4a8\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "0495081fea99d1d23c4d9b56e262b674d63ac11353e481f369f066ae9f30d4a8"
-      ],
-      "value": true,
-      "expiresAt": 1798135281226
-    },
-    "[\"cityframe\",\"media\",\"4928fcf9b7b54c4f31ccf96ca043a370a557c982ed6ff3408e676085b3b8d773\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "4928fcf9b7b54c4f31ccf96ca043a370a557c982ed6ff3408e676085b3b8d773"
-      ],
-      "value": true,
-      "expiresAt": 1798135281227
-    },
-    "[\"cityframe\",\"content\",\"987c09d012571ad6bc2483e42ea7c7b285185a215047815e4c89d90faf87eecd\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "987c09d012571ad6bc2483e42ea7c7b285185a215047815e4c89d90faf87eecd"
-      ],
-      "value": true,
-      "expiresAt": 1798135281227
-    },
-    "[\"cityframe\",\"pub\",\"1de0c48120fa65da1f761ce0998659e455c020b50b85b0d66b4657221672e79c\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "1de0c48120fa65da1f761ce0998659e455c020b50b85b0d66b4657221672e79c"
-      ],
-      "value": true,
-      "expiresAt": 1798135501533
-    },
-    "[\"cityframe\",\"media\",\"f718195ad4aa69a72f8ecbc3ae1331d16eb5637118631646152e84e2120b93e0\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "f718195ad4aa69a72f8ecbc3ae1331d16eb5637118631646152e84e2120b93e0"
-      ],
-      "value": true,
-      "expiresAt": 1798135501534
-    },
-    "[\"cityframe\",\"content\",\"0dea9891a98dbe8d7d64934d2f6062ddf4403b946006a481715c77f6d0086b46\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "0dea9891a98dbe8d7d64934d2f6062ddf4403b946006a481715c77f6d0086b46"
-      ],
-      "value": true,
-      "expiresAt": 1798135501534
-    },
-    "[\"cityframe\",\"pub\",\"4a6425b239350cf1eebdba52d480e0b680e0a20c2652124f20f3b0ffbff25663\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "4a6425b239350cf1eebdba52d480e0b680e0a20c2652124f20f3b0ffbff25663"
-      ],
-      "value": true,
-      "expiresAt": 1798135722031
-    },
-    "[\"cityframe\",\"media\",\"c6313362c87b279a12678240a08b7a7ac23af21896f0efb672909bbb8d1299f3\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "c6313362c87b279a12678240a08b7a7ac23af21896f0efb672909bbb8d1299f3"
-      ],
-      "value": true,
-      "expiresAt": 1798135722032
-    },
-    "[\"cityframe\",\"content\",\"e90b576b436a0cf330021196d484b30b26ba2b2152eaadb9b2646c3ded1fc714\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "e90b576b436a0cf330021196d484b30b26ba2b2152eaadb9b2646c3ded1fc714"
-      ],
-      "value": true,
-      "expiresAt": 1798135722032
-    },
-    "[\"cityframe\",\"pub\",\"b12eef12ee025b6d58c283716a3142d68c6de5a5b034293cfbacf974a9a2032e\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "b12eef12ee025b6d58c283716a3142d68c6de5a5b034293cfbacf974a9a2032e"
-      ],
-      "value": true,
-      "expiresAt": 1798135920915
-    },
-    "[\"cityframe\",\"media\",\"ec9a721d0617d678b455b1bff42be604e98feb595359ff66b35b860965eff527\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "ec9a721d0617d678b455b1bff42be604e98feb595359ff66b35b860965eff527"
-      ],
-      "value": true,
-      "expiresAt": 1798135920915
-    },
-    "[\"cityframe\",\"content\",\"1c1902788cdab7f969bc4e0a1e3cbfa2dfde1b8251420ce47f760ee81afe90d7\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "1c1902788cdab7f969bc4e0a1e3cbfa2dfde1b8251420ce47f760ee81afe90d7"
-      ],
-      "value": true,
-      "expiresAt": 1798135920916
-    },
-    "[\"cityframe\",\"pub\",\"3803bd821b635a10262957f5c2153ca64bae7b6af2d41bf0609fd7a8cd60f0e8\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "3803bd821b635a10262957f5c2153ca64bae7b6af2d41bf0609fd7a8cd60f0e8"
-      ],
-      "value": true,
-      "expiresAt": 1798136124854
-    },
-    "[\"cityframe\",\"media\",\"08f9ba6e65642f488089304b7e6af1f527735824b953cda15debb30b9381034f\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "08f9ba6e65642f488089304b7e6af1f527735824b953cda15debb30b9381034f"
-      ],
-      "value": true,
-      "expiresAt": 1798136124854
-    },
-    "[\"cityframe\",\"content\",\"ecf5f1bfa3aba4cf598ee70f0f3a853eba45a5f96667dc276db0c0284fc8191f\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "ecf5f1bfa3aba4cf598ee70f0f3a853eba45a5f96667dc276db0c0284fc8191f"
-      ],
-      "value": true,
-      "expiresAt": 1798136124855
-    },
-    "[\"cityframe\",\"pub\",\"39d67e79e541fd62c7d4407462be7e0526a9dca7bb882c8b76f1eb43c4aeca61\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "39d67e79e541fd62c7d4407462be7e0526a9dca7bb882c8b76f1eb43c4aeca61"
-      ],
-      "value": true,
-      "expiresAt": 1798136325970
-    },
-    "[\"cityframe\",\"media\",\"1db25ed019dbe46be0db51b7e01b2ca9049839a66bff2be00aba7b26a74020b0\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "1db25ed019dbe46be0db51b7e01b2ca9049839a66bff2be00aba7b26a74020b0"
-      ],
-      "value": true,
-      "expiresAt": 1798136325971
-    },
-    "[\"cityframe\",\"content\",\"277699d1fc9e5bc05924d7208b9dea5f393e210240b1b16ff81e4c1eb0f4db56\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "277699d1fc9e5bc05924d7208b9dea5f393e210240b1b16ff81e4c1eb0f4db56"
-      ],
-      "value": true,
-      "expiresAt": 1798136325971
-    },
-    "[\"cityframe\",\"pub\",\"d608de2c5da606c99fa56e2ffba64a29a9979959d4ed1473a93510a1143fb480\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "d608de2c5da606c99fa56e2ffba64a29a9979959d4ed1473a93510a1143fb480"
-      ],
-      "value": true,
-      "expiresAt": 1798136534618
-    },
-    "[\"cityframe\",\"media\",\"01855741bd88e3b5f823eea4b6f071d160a799cae1ee62e94ae633205463ca24\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "01855741bd88e3b5f823eea4b6f071d160a799cae1ee62e94ae633205463ca24"
-      ],
-      "value": true,
-      "expiresAt": 1798136534619
-    },
-    "[\"cityframe\",\"content\",\"fcbb6733fa4e60b29f9b6cff69f6f6652185e32b891ca66ccc4a2cd74f35dc15\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "fcbb6733fa4e60b29f9b6cff69f6f6652185e32b891ca66ccc4a2cd74f35dc15"
-      ],
-      "value": true,
-      "expiresAt": 1798136534619
-    },
-    "[\"cityframe\",\"pub\",\"9b2877289682a9dfcb3d07ddd4cbf27e57f769cf4b1d866bd3eef3bcf7d6149c\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "9b2877289682a9dfcb3d07ddd4cbf27e57f769cf4b1d866bd3eef3bcf7d6149c"
-      ],
-      "value": true,
-      "expiresAt": 1798136730999
-    },
-    "[\"cityframe\",\"media\",\"13a60647d597e047964c3fa17885c1a7cc9357c3296433ea34f3521aecbaaab7\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "13a60647d597e047964c3fa17885c1a7cc9357c3296433ea34f3521aecbaaab7"
-      ],
-      "value": true,
-      "expiresAt": 1798136730999
-    },
-    "[\"cityframe\",\"content\",\"afb3ee34d114d8d22e6d89b1a4d1cdf8cfb598623a9d886eddb6a400272728b5\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "afb3ee34d114d8d22e6d89b1a4d1cdf8cfb598623a9d886eddb6a400272728b5"
-      ],
-      "value": true,
-      "expiresAt": 1798136730999
-    },
-    "[\"cityframe\",\"pub\",\"634b19ada90d86ad3ac523dc53f578a024e086c2dc51028e15dd6ad7e935ef02\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "634b19ada90d86ad3ac523dc53f578a024e086c2dc51028e15dd6ad7e935ef02"
-      ],
-      "value": true,
-      "expiresAt": 1798136932055
-    },
-    "[\"cityframe\",\"media\",\"fe99554d61453e8e44e615c8e56030cffc0a61ce575fbadc8583fe3024726724\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "fe99554d61453e8e44e615c8e56030cffc0a61ce575fbadc8583fe3024726724"
-      ],
-      "value": true,
-      "expiresAt": 1798136932055
-    },
-    "[\"cityframe\",\"content\",\"50de9a02fc3481d6abf4876bf97216a64630e9b24a1b7936e9ecac0be50a812a\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "50de9a02fc3481d6abf4876bf97216a64630e9b24a1b7936e9ecac0be50a812a"
-      ],
-      "value": true,
-      "expiresAt": 1798136932056
-    },
-    "[\"cityframe\",\"pub\",\"f2eca3b655f9e23accf034f6f6c46cb26961ca967c97083c0e5eb6371e721ab8\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "f2eca3b655f9e23accf034f6f6c46cb26961ca967c97083c0e5eb6371e721ab8"
-      ],
-      "value": true,
-      "expiresAt": 1798137131232
-    },
-    "[\"cityframe\",\"media\",\"b393fc8ac3cc06d1892fc43afeac4d1dba311df549cb422285d26bf74326fd77\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "b393fc8ac3cc06d1892fc43afeac4d1dba311df549cb422285d26bf74326fd77"
-      ],
-      "value": true,
-      "expiresAt": 1798137131233
-    },
-    "[\"cityframe\",\"content\",\"9d04570622df96f6836e3db45e7fb4bee3842ff94775fc2b6768d971b5b6ce50\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "9d04570622df96f6836e3db45e7fb4bee3842ff94775fc2b6768d971b5b6ce50"
-      ],
-      "value": true,
-      "expiresAt": 1798137131233
-    },
-    "[\"cityframe\",\"pub\",\"1de47f4bb698154817b2ba37698bf97b747e2b58c9f2bdacc7c67175c7ff94d2\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "1de47f4bb698154817b2ba37698bf97b747e2b58c9f2bdacc7c67175c7ff94d2"
-      ],
-      "value": true,
-      "expiresAt": 1798137340539
-    },
-    "[\"cityframe\",\"media\",\"70ad47853771c255e7cfd0ccdbcef71762776ef11f6fb9c5b7d4b293c55cec4c\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "70ad47853771c255e7cfd0ccdbcef71762776ef11f6fb9c5b7d4b293c55cec4c"
-      ],
-      "value": true,
-      "expiresAt": 1798137340539
-    },
-    "[\"cityframe\",\"content\",\"e27357ae8ad0d84c1be1309371f5584886a7e4354965469d6801b8653c7058f6\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "e27357ae8ad0d84c1be1309371f5584886a7e4354965469d6801b8653c7058f6"
-      ],
-      "value": true,
-      "expiresAt": 1798137340540
-    },
-    "[\"cityframe\",\"pub\",\"ebb77e241e46a7165c7afb4ce6289a7a68b016ecbd2ca2c55684e6b46e8f8a82\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "ebb77e241e46a7165c7afb4ce6289a7a68b016ecbd2ca2c55684e6b46e8f8a82"
-      ],
-      "value": true,
-      "expiresAt": 1798137551090
-    },
-    "[\"cityframe\",\"media\",\"802111fbd1d6da668c2a4aa5bb9aa81690a1e795b7c60056f728de17c7aa2b51\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "802111fbd1d6da668c2a4aa5bb9aa81690a1e795b7c60056f728de17c7aa2b51"
-      ],
-      "value": true,
-      "expiresAt": 1798137551091
-    },
-    "[\"cityframe\",\"content\",\"6d247a23e2598b98bf57585820ed5e0d719c7afdc7f3caa3eb8860887a80469b\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "6d247a23e2598b98bf57585820ed5e0d719c7afdc7f3caa3eb8860887a80469b"
-      ],
-      "value": true,
-      "expiresAt": 1798137551091
-    },
-    "[\"cityframe\",\"pub\",\"af879a25777b997cf6bdc4625460951465c5f315cddaa7fb394fd3a41ce02469\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "af879a25777b997cf6bdc4625460951465c5f315cddaa7fb394fd3a41ce02469"
-      ],
-      "value": true,
-      "expiresAt": 1798137775171
-    },
-    "[\"cityframe\",\"media\",\"1b781dca3d6a071dd5a85f54a5415633906853f4a415c54c1456974404a59083\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "1b781dca3d6a071dd5a85f54a5415633906853f4a415c54c1456974404a59083"
-      ],
-      "value": true,
-      "expiresAt": 1798137775171
-    },
-    "[\"cityframe\",\"content\",\"f34cb00c38ed9229194e092654890ec97b646445e00a4b477c9c1eec0a99c468\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "f34cb00c38ed9229194e092654890ec97b646445e00a4b477c9c1eec0a99c468"
-      ],
-      "value": true,
-      "expiresAt": 1798137775171
-    },
-    "[\"cityframe\",\"pub\",\"32c7d39a8980a45028916182adb94c91c9145cc4f5a5061ab8f97c463758db11\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "32c7d39a8980a45028916182adb94c91c9145cc4f5a5061ab8f97c463758db11"
-      ],
-      "value": true,
-      "expiresAt": 1798138008903
-    },
-    "[\"cityframe\",\"media\",\"c847fc420b88a4230d80c4b452016c2f92b0d6ee6ba6d524a2e96ef31065d7a9\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "c847fc420b88a4230d80c4b452016c2f92b0d6ee6ba6d524a2e96ef31065d7a9"
-      ],
-      "value": true,
-      "expiresAt": 1798138008904
-    },
-    "[\"cityframe\",\"content\",\"5acbde8c3cb726112cc2304770f1490226bafb27eb3b0d80430fe59f8b3003fc\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "5acbde8c3cb726112cc2304770f1490226bafb27eb3b0d80430fe59f8b3003fc"
-      ],
-      "value": true,
-      "expiresAt": 1798138008904
-    },
-    "[\"cityframe\",\"pub\",\"dcde2cf926748e2b4be8ff11ce42a949350dd2b7ec583b829558bdce215b1387\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "dcde2cf926748e2b4be8ff11ce42a949350dd2b7ec583b829558bdce215b1387"
-      ],
-      "value": true,
-      "expiresAt": 1798138210552
-    },
-    "[\"cityframe\",\"media\",\"4ba1ca15fb8ac22eb15529cdf02f025ddc2d96142037b85452b87e57497ee358\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "4ba1ca15fb8ac22eb15529cdf02f025ddc2d96142037b85452b87e57497ee358"
-      ],
-      "value": true,
-      "expiresAt": 1798138210552
-    },
-    "[\"cityframe\",\"content\",\"8002a788f8553571f64ac7545731cb9071c80015bf752e1b448dbf6ae2325967\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "8002a788f8553571f64ac7545731cb9071c80015bf752e1b448dbf6ae2325967"
-      ],
-      "value": true,
-      "expiresAt": 1798138210553
-    },
-    "[\"cityframe\",\"pub\",\"0974cb363b4aad2c4b624c491b4a5d9ee172076a3f2f468a561f61c96a9d4792\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "0974cb363b4aad2c4b624c491b4a5d9ee172076a3f2f468a561f61c96a9d4792"
-      ],
-      "value": true,
-      "expiresAt": 1798138413974
-    },
-    "[\"cityframe\",\"media\",\"a7c40ffdab9a3cd5fef80db28c17f133280db9a2d0eeb59e95f0acd6be7635fa\"]": {
-      "key": [
-        "cityframe",
-        "media",
-        "a7c40ffdab9a3cd5fef80db28c17f133280db9a2d0eeb59e95f0acd6be7635fa"
-      ],
-      "value": true,
-      "expiresAt": 1798138413974
-    },
-    "[\"cityframe\",\"content\",\"fc0a22043cace4ea10e9d33b1c6246c4f6ab7e68da8a4d03a46290c65ff1a0d7\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "fc0a22043cace4ea10e9d33b1c6246c4f6ab7e68da8a4d03a46290c65ff1a0d7"
-      ],
-      "value": true,
-      "expiresAt": 1798138413975
-    },
-    "[\"cityframe\",\"pub\",\"a5ffad8c77653c30e7e07191493e89b06c7835af0a8a40b77a05f4d4a7999b75\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "a5ffad8c77653c30e7e07191493e89b06c7835af0a8a40b77a05f4d4a7999b75"
-      ],
-      "value": true,
-      "expiresAt": 1798140228571
-    },
-    "[\"cityframe\",\"topic\",\"a5ffad8c77653c30e7e07191493e89b06c7835af0a8a40b77a05f4d4a7999b75\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "a5ffad8c77653c30e7e07191493e89b06c7835af0a8a40b77a05f4d4a7999b75"
-      ],
-      "value": {
-        "title": "🌐 Министерство транспорта РФ\n🎄 Дмитрий Ядров принял участие в акции «Ёлка желаний»\nПо доброй предновогодней традиции глава Минтранса исполнит мечты ребят из разных уголков страны",
-        "desc": "🌐 Министерство транспорта РФ\n🎄 Дмитрий Ядров принял участие в акции «Ёлка желаний»\nПо доброй предновогодней традиции глава Минтранса исполнит мечты ребят из разных уголков страны.\nВосьмилетний Владимир из города Волжский Волгоградской области загадал аэрохоккей, пятилетний Константин из Москвы мечтает о подарке-сюрпризе, а девятилетний Андрей из Кирова хочет посетить подводную лодку.\n«Я хочу всем пожелать прекрасного настроения в этот праздничный день, в новогоднюю ночь, чтобы все мечты наших детишек сбывались. Мы все будем для этого делать», - сказал Дмитрий Ядров.\nЖелаем ребятам всего самого доброго в наступающем Новом году! И обязательно расскажем об исполнении их желаний.\n@mintransrussia",
-        "roots": [
-          "минист",
-          "трансп",
-          "дмитри",
-          "ядров",
-          "принял",
-          "участи",
-          "акции",
-          "желани",
-          "доброй",
-          "предно",
-          "традиц",
-          "глава",
-          "минтра",
-          "исполн",
-          "мечты",
-          "ребят",
-          "разных",
-          "уголко",
-          "страны"
-        ],
-        "entities": [
-          "минист",
-          "трансп",
-          "дмитри",
-          "ядров",
-          "принял",
-          "участи",
-          "акции",
-          "желани",
-          "доброй",
-          "предно",
-          "традиц",
-          "глава",
-          "минтра",
-          "исполн",
-          "мечты",
-          "ребят",
-          "разных",
-          "уголко",
-          "восьми",
-          "владим",
-          "волжск",
-          "волгог",
-          "област",
-          "загада",
-          "аэрохо",
-          "пятиле",
-          "конста",
-          "москвы",
-          "мечтае",
-          "подарк",
-          "сюрпри",
-          "девяти",
-          "андрей",
-          "кирова",
-          "хочет",
-          "посети",
-          "подвод",
-          "лодку",
-          "хочу",
-          "всем",
-          "пожела",
-          "прекра",
-          "настро",
-          "праздн",
-          "день",
-          "нового",
-          "ночь",
-          "чтобы",
-          "наших",
-          "детише",
-          "сбывал",
-          "будем",
-          "этого",
-          "делать",
-          "сказал",
-          "желаем",
-          "ребята",
-          "самого",
-          "доброг",
-          "наступ",
-          "новом",
-          "обязат",
-          "расска",
-          "mintra"
-        ]
-      },
-      "expiresAt": 1798140228571
-    },
-    "[\"cityframe\",\"texthash\",\"d7e70b542a1dc126795e6dbd83d0b58d9bd1c11776e479294de8d9f072af9eb5\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "d7e70b542a1dc126795e6dbd83d0b58d9bd1c11776e479294de8d9f072af9eb5"
-      ],
-      "value": true,
-      "expiresAt": 1798140228572
-    },
-    "[\"cityframe\",\"content\",\"a94d3115d33a8cf44e165cc001dedf7053b8c9538dfd8cf5c75c7a346744be1a\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "a94d3115d33a8cf44e165cc001dedf7053b8c9538dfd8cf5c75c7a346744be1a"
-      ],
-      "value": true,
-      "expiresAt": 1798140228572
+      "value": 65,
+      "expiresAt": 1798708662723
     },
     "[\"cityframe\",\"recent_descs\"]": {
       "key": [
@@ -1652,7 +23,6 @@
         "recent_descs"
       ],
       "value": [
-        "Слова детской песенки вспоминаются, когда идешь по Тверскому бульвару, только елочка здесь не одна. В центре столицы стоят 22 новогодние красотки, каждую из которых нарядил дизайнер известного бренда косметики, одежды или ювелирных украшений. На еловых ветках развешаны не только привычные шарики, но и зеркала в рамках, огромные ленты, сатиновые гирлянды, фигурки балерин... Необычные украшения с интересом рассматривают москвичи и гости города.",
         "Вынесли приговор с неба\n💥 Экипажи оперативно-тактической авиации отработали авиабомбами ФАБ-500 с УМПК по пункту управления БПЛА противника в районе Копани.\n🔹 MAКС – территория СВОих",
         "Американская конгрессвумен считает, что европейским странам следует развивать экономические связи с Москвой",
         "“Ъ” стали известны подробности иска Генпрокуратуры к бывшей главе гражданской коллегии Четвертого кассационного суда общей юрисдикции (Краснодар) Ольге Борисовой и председателю состава Ольге Богатых, по которому Тверской райсуд Москвы взыскал с них 21 декабря в казну 79,6 млн руб. Суд пришел к выводу, что благодаря содействию судей предприниматели Шахлар Новрузов и Сергей Акопян смогли на время отложить выплаты по искам в пользу РФ. Судьи в отставке Борисова и Богатых настаивали, что не оказывали влияния на коллег.",
@@ -1671,9 +41,10 @@
         "📢 📢 📢 По факту пожара в центре Москвы возбуждено уголовное дело по признакам преступления, предусмотренного ст. 238 УК РФ (оказание услуг, не отвечающих требованиям безопасности) После ликвидации возгорания следователи и криминалисты столичного СК приступят…",
         "Above the pond",
         "▶️ МЧС в перспективе планирует набрать в ряды противопожарной службы до 7 тыс. военнослужащих срочной службы, сообщил в интервью ТАСС Куренков.\nВидео: МЧС России/ТАСС\n✔️ Подпишись на ТАСС в \"Максе\"",
-        "Участники рассчитывали вероятность взаимной любви методом гадания на ромашке, искали связь между напильником и компьютерами и разбирались в принципе действия солнечной панели."
+        "Участники рассчитывали вероятность взаимной любви методом гадания на ромашке, искали связь между напильником и компьютерами и разбирались в принципе действия солнечной панели.",
+        "📣 В нескольких районах Москвы проверяют работу системы оповещения."
       ],
-      "expiresAt": 1798708230125
+      "expiresAt": 1798708662726
     },
     "[\"cityframe\",\"recent_titles\"]": {
       "key": [
@@ -1681,7 +52,6 @@
         "recent_titles"
       ],
       "value": [
-        "🎄 На Тверском бульваре — аллея дизайнерских ёлок",
         "Вынесли приговор с неба\n💥 Экипажи оперативно-тактической ав",
         "📍 Конгрессвумен Луна: стремление стран НАТО изолировать Россию ошибочно. Американская конгрессвумен",
         "⚡️ Судьи заплатят за бизнесменов. Тверской суд Москвы взыскал 79,6 млн руб. с двух судей в отставке ",
@@ -1700,1934 +70,18 @@
         "🚨 ЧП. Пожар в центре Москвы: возбуждено уголовное дело по статье 238 УК РФ — оказание услуг, не отв",
         "🏛️ История Москвы. Над прудом. Архивный снимок из коллекции Panoramio: вид на московский пруд сверх",
         "❗️ Важно. МЧС планирует набирать в противопожарную службу до 7 тысяч срочников — об этом Куренков ра",
-        "🏙️ Москва. В столице назвали победителей и призёров метапредметной олимпиады для педагогов. Учителя"
+        "🏙️ Москва. В столице назвали победителей и призёров метапредметной олимпиады для педагогов. Учителя",
+        "⚡️ Срочно. В нескольких районах Москвы проверяют систему оповещения. Если услышите сирену — не пугай"
       ],
-      "expiresAt": 1798708230126
-    },
-    "[\"cityframe\",\"pub\",\"d1ee832804eb02fca23bad09d9fca0459e64a67ac9654faddc0ead20d163e812\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "d1ee832804eb02fca23bad09d9fca0459e64a67ac9654faddc0ead20d163e812"
-      ],
-      "value": true,
-      "expiresAt": 1798140460482
-    },
-    "[\"cityframe\",\"topic\",\"d1ee832804eb02fca23bad09d9fca0459e64a67ac9654faddc0ead20d163e812\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "d1ee832804eb02fca23bad09d9fca0459e64a67ac9654faddc0ead20d163e812"
-      ],
-      "value": {
-        "title": "⚡️ В течение дня в период с 8.00 до 20.00 мск дежурными силами ПВО перехвачены и уничтожены 207 украинских беспилотных летательных аппаратов самолетного типа над территориями Белгородской, Брянской, Воронежской, Вологодской, Калужской, Смоленской, Ростовской, Тверской, Ярославской областей, Московского региона и над акваторией Черного моря",
-        "desc": "⚡️ В течение дня в период с 8.00 до 20.00 мск дежурными силами ПВО перехвачены и уничтожены 207 украинских беспилотных летательных аппаратов самолетного типа над территориями Белгородской, Брянской, Воронежской, Вологодской, Калужской, Смоленской, Ростовской, Тверской, Ярославской областей, Московского региона и над акваторией Черного моря.\n🔹 Минобороны России",
-        "roots": [
-          "течени",
-          "период",
-          "дежурн",
-          "силами",
-          "перехв",
-          "уничто",
-          "украин",
-          "беспил",
-          "летате",
-          "аппара",
-          "самоле",
-          "террит",
-          "белгор",
-          "брянск",
-          "вороне",
-          "волого",
-          "калужс",
-          "смолен",
-          "ростов",
-          "тверск",
-          "яросла",
-          "област",
-          "москов",
-          "регион",
-          "аквато",
-          "черног"
-        ],
-        "entities": [
-          "течени",
-          "период",
-          "дежурн",
-          "силами",
-          "перехв",
-          "уничто",
-          "украин",
-          "беспил",
-          "летате",
-          "аппара",
-          "самоле",
-          "типа",
-          "террит",
-          "белгор",
-          "брянск",
-          "вороне",
-          "волого",
-          "калужс",
-          "смолен",
-          "ростов",
-          "тверск",
-          "яросла",
-          "област",
-          "москов",
-          "регион",
-          "аквато",
-          "черног",
-          "моря",
-          "минобо",
-          "россии",
-          "00",
-          "20",
-          "207"
-        ]
-      },
-      "expiresAt": 1798140460483
-    },
-    "[\"cityframe\",\"texthash\",\"55bd91eaae571456e636b27be6d587be3a33077795d82260ed30428d54edcee6\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "55bd91eaae571456e636b27be6d587be3a33077795d82260ed30428d54edcee6"
-      ],
-      "value": true,
-      "expiresAt": 1798140460483
-    },
-    "[\"cityframe\",\"content\",\"ce37f361cbed38248a327b6be53d212b3af422638c5887ff546dba6190e82912\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "ce37f361cbed38248a327b6be53d212b3af422638c5887ff546dba6190e82912"
-      ],
-      "value": true,
-      "expiresAt": 1798140460484
-    },
-    "[\"cityframe\",\"pub\",\"76fbd1a2ee370405707ce90d63dc7414ec477d598424d485075804535f8d51d9\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "76fbd1a2ee370405707ce90d63dc7414ec477d598424d485075804535f8d51d9"
-      ],
-      "value": true,
-      "expiresAt": 1798140736306
-    },
-    "[\"cityframe\",\"topic\",\"76fbd1a2ee370405707ce90d63dc7414ec477d598424d485075804535f8d51d9\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "76fbd1a2ee370405707ce90d63dc7414ec477d598424d485075804535f8d51d9"
-      ],
-      "value": {
-        "title": "СК назвал причину убийства пенсионерки и покушения на ее внучку в Москве",
-        "desc": "В Москве задержали подозреваемого в убийстве пенсионерки и покушении на ее внучку, стала известна возможная причина преступления. Об этом сообщила пресс-служба столичного СК.",
-        "roots": [
-          "назвал",
-          "причин",
-          "убийст",
-          "пенсио",
-          "покуше",
-          "внучку",
-          "москве"
-        ],
-        "entities": [
-          "назвал",
-          "причин",
-          "убийст",
-          "пенсио",
-          "покуше",
-          "внучку",
-          "москве",
-          "задерж",
-          "подозр",
-          "стала",
-          "извест",
-          "возмож",
-          "престу",
-          "этом",
-          "сообщи",
-          "пресс",
-          "служба",
-          "столич"
-        ]
-      },
-      "expiresAt": 1798140736307
-    },
-    "[\"cityframe\",\"texthash\",\"5a05862a3cddc08647f53cda57f5661a7b06ddaf79366bddbc3e1ff56e3d4f81\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "5a05862a3cddc08647f53cda57f5661a7b06ddaf79366bddbc3e1ff56e3d4f81"
-      ],
-      "value": true,
-      "expiresAt": 1798140736307
-    },
-    "[\"cityframe\",\"content\",\"4ff3871b19901c28d6b745e0283ada289bdc273d144333a5f97432cc471ad32d\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "4ff3871b19901c28d6b745e0283ada289bdc273d144333a5f97432cc471ad32d"
-      ],
-      "value": true,
-      "expiresAt": 1798140736308
-    },
-    "[\"cityframe\",\"pub\",\"f8d027298567d935902bea1a420be2b33d8175a3af07a6a43d41cd40054048dc\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "f8d027298567d935902bea1a420be2b33d8175a3af07a6a43d41cd40054048dc"
-      ],
-      "value": true,
-      "expiresAt": 1798141033221
-    },
-    "[\"cityframe\",\"topic\",\"f8d027298567d935902bea1a420be2b33d8175a3af07a6a43d41cd40054048dc\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "f8d027298567d935902bea1a420be2b33d8175a3af07a6a43d41cd40054048dc"
-      ],
-      "value": {
-        "title": "О главных событиях программы «Приоритет-2030»\n📍 Программу для расчета воздействия ветра на стальные опоры создали в Нижегородском государственном архитектурно-строительном университете",
-        "desc": "О главных событиях программы «Приоритет-2030»\n📍 Программу для расчета воздействия ветра на стальные опоры создали в Нижегородском государственном архитектурно-строительном университете. Инструмент нужен для проектирования опор связи, освещения, линий электропередачи и других высотных конструкций с трубчатым несущим стволом, где точность расчета аэродинамического воздействия напрямую влияет на надежность и металлоемкость решения.\n📍 Уникальный накопитель электроэнергии разработали в Дальневосточном государственном университете путей сообщения. Изделие прошло испытания на тяговой подстанции трамвайных линий Хабаровска и включено в реестр промышленной продукции Минпромторга России.\n📍 Геномы овец изучили биологи Северо-Кавказского федерального университета. Ученые оценили признаки овец трех пород — манычского мериноса, джалгинского мериноса и российского мясного мериноса — и в четырех генах-кандидатах выделили три локуса, связанные с мясной продуктивностью. Исследования проводили в Геномном центре СКФУ совместно с отделом генетики и биотехнологий Северо-Кавказского Федерального научного аграрного центра.\n📍 Цифровую систему управления пастбищами разрабатывают в ЧГУ им. А.А. Кадырова. Система будет анализировать состояние почвы и растительности, определять необходимость смены участков выпаса и учитывать потребность земель в восстановлении. Сейчас разработка проходит апробацию.\n📍 Соглашение о стратегическом сотрудничестве заключили Сам ГМУ и группа компаний «Р-Фарм». Партнеры будут совместно развивать клеточные и генетические технологии, нейротехнологии, регенеративную медицину и диагностические системы, а также готовить специалистов для здравоохранения и фармацевтики. Одно из ключевых направлений — создание платформы CAR-NK-терапии.\nРаботы ведутся в рамках национального проекта «Молодежь и дети».\n👻 МАХ | 💙 ВК | 📝 ДЗЕН",
-        "roots": [
-          "главны",
-          "событи",
-          "програ",
-          "приори",
-          "програ",
-          "расчет",
-          "воздей",
-          "ветра",
-          "стальн",
-          "опоры",
-          "создал",
-          "нижего",
-          "госуда",
-          "архите",
-          "строит",
-          "универ"
-        ],
-        "entities": [
-          "главны",
-          "событи",
-          "програ",
-          "приори",
-          "2030",
-          "расчет",
-          "воздей",
-          "ветра",
-          "стальн",
-          "опоры",
-          "создал",
-          "нижего",
-          "госуда",
-          "архите",
-          "строит",
-          "универ",
-          "инстру",
-          "нужен",
-          "проект",
-          "опор",
-          "связи",
-          "освеще",
-          "линий",
-          "электр",
-          "других",
-          "высотн",
-          "констр",
-          "трубча",
-          "несущи",
-          "стволо",
-          "точнос",
-          "аэроди",
-          "напрям",
-          "влияет",
-          "надежн",
-          "металл",
-          "решени",
-          "уникал",
-          "накопи",
-          "разраб",
-          "дальне",
-          "путей",
-          "сообще",
-          "издели",
-          "прошло",
-          "испыта",
-          "тягово",
-          "подста",
-          "трамва",
-          "хабаро",
-          "включе",
-          "реестр",
-          "промыш",
-          "продук",
-          "минпро",
-          "россии",
-          "геномы",
-          "овец",
-          "изучил",
-          "биолог",
-          "северо",
-          "кавказ",
-          "федера",
-          "ученые",
-          "оценил",
-          "призна",
-          "трех",
-          "пород",
-          "манычс",
-          "мерино",
-          "джалги",
-          "россий",
-          "мясног",
-          "четыре",
-          "генах",
-          "кандид",
-          "выдели",
-          "локуса",
-          "связан",
-          "мясной",
-          "исслед",
-          "провод",
-          "геномн",
-          "центре",
-          "скфу",
-          "совмес",
-          "отдело",
-          "генети",
-          "биотех",
-          "научно",
-          "аграрн",
-          "центра",
-          "цифров",
-          "систем",
-          "управл",
-          "пастби",
-          "кадыро",
-          "анализ",
-          "состоя",
-          "почвы",
-          "растит",
-          "опреде",
-          "необхо",
-          "смены",
-          "участк",
-          "выпаса",
-          "учитыв",
-          "потреб",
-          "земель",
-          "восста",
-          "проход",
-          "апроба",
-          "соглаш",
-          "страте",
-          "сотруд",
-          "заключ",
-          "группа",
-          "компан",
-          "фарм",
-          "партне",
-          "будут",
-          "развив",
-          "клеточ",
-          "технол",
-          "нейрот",
-          "регене",
-          "медици",
-          "диагно",
-          "готови",
-          "специа",
-          "здраво",
-          "фармац",
-          "ключев",
-          "направ",
-          "создан",
-          "платфо",
-          "терапи",
-          "работы",
-          "ведутс",
-          "рамках",
-          "национ",
-          "молоде",
-          "дети",
-          "дзен"
-        ]
-      },
-      "expiresAt": 1798141033222
-    },
-    "[\"cityframe\",\"texthash\",\"b2767155fae8fc13d0efe12a3f58dfa5b3598047af13c553309b14ddc4798356\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "b2767155fae8fc13d0efe12a3f58dfa5b3598047af13c553309b14ddc4798356"
-      ],
-      "value": true,
-      "expiresAt": 1798141033222
-    },
-    "[\"cityframe\",\"content\",\"e0d5a6f57a65ab6469b8fa8a96ac3057d1577785c1d36ce04428bc38b5405db2\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "e0d5a6f57a65ab6469b8fa8a96ac3057d1577785c1d36ce04428bc38b5405db2"
-      ],
-      "value": true,
-      "expiresAt": 1798141033223
-    },
-    "[\"cityframe\",\"pub\",\"62b35c5f5afa04591859d1adc183f8136ce78cec23c9dbe5b61cf382c0cc9071\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "62b35c5f5afa04591859d1adc183f8136ce78cec23c9dbe5b61cf382c0cc9071"
-      ],
-      "value": true,
-      "expiresAt": 1798141314505
-    },
-    "[\"cityframe\",\"topic\",\"62b35c5f5afa04591859d1adc183f8136ce78cec23c9dbe5b61cf382c0cc9071\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "62b35c5f5afa04591859d1adc183f8136ce78cec23c9dbe5b61cf382c0cc9071"
-      ],
-      "value": {
-        "title": "Сергей Собянин: Наградим юных московских атлетов за победу в Дакаре",
-        "desc": "IV летние Юношеские Олимпийские игры прошли с 31 октября по 13 ноября в Дакаре. В составе национальной команды выступали 13 спортсменов, в том числе четыре москвича.",
-        "roots": [
-          "сергей",
-          "собяни",
-          "наград",
-          "москов",
-          "атлето",
-          "победу",
-          "дакаре"
-        ],
-        "entities": [
-          "сергей",
-          "собяни",
-          "наград",
-          "юных",
-          "москов",
-          "атлето",
-          "победу",
-          "дакаре",
-          "летние",
-          "юношес",
-          "олимпи",
-          "игры",
-          "прошли",
-          "октябр",
-          "ноября",
-          "состав",
-          "национ",
-          "команд",
-          "выступ",
-          "спортс",
-          "числе",
-          "четыре",
-          "москви",
-          "31",
-          "13"
-        ]
-      },
-      "expiresAt": 1798141314506
-    },
-    "[\"cityframe\",\"texthash\",\"b5010c7bc2ac2e795007f31804634782905873f5f0e009f13725e9733492d455\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "b5010c7bc2ac2e795007f31804634782905873f5f0e009f13725e9733492d455"
-      ],
-      "value": true,
-      "expiresAt": 1798141314506
-    },
-    "[\"cityframe\",\"content\",\"49e5836b530a12164c54d67b288ae7d1f74810f3717e9a0eff3419b6f7508fc8\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "49e5836b530a12164c54d67b288ae7d1f74810f3717e9a0eff3419b6f7508fc8"
-      ],
-      "value": true,
-      "expiresAt": 1798141314507
-    },
-    "[\"cityframe\",\"pub\",\"424421ee3f59540ac27bdf565c623abf1fef882bbfcdcecb7fdaacd0f65824c1\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "424421ee3f59540ac27bdf565c623abf1fef882bbfcdcecb7fdaacd0f65824c1"
-      ],
-      "value": true,
-      "expiresAt": 1798141545136
-    },
-    "[\"cityframe\",\"topic\",\"424421ee3f59540ac27bdf565c623abf1fef882bbfcdcecb7fdaacd0f65824c1\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "424421ee3f59540ac27bdf565c623abf1fef882bbfcdcecb7fdaacd0f65824c1"
-      ],
-      "value": {
-        "title": "В день юбилея великой игры \"Спартак\" и \"Динамо\" устроили колючее дерби с потасовкой",
-        "desc": "Восемьдесят лет назад современники восторженно писали о рождении нового для страны вида спорта: \"Сердца зрителей покорены этим азартным, калейдоскопическим зрелищем\". Спустя годы, в день юбилея великой игры, азарт никуда не делся: в предельно колючем дерби московское \"Динамо\" обыграло \"Спартак\" на его льду со счетом 2:1.",
-        "roots": [
-          "юбилея",
-          "велико",
-          "спарта",
-          "динамо",
-          "устрои",
-          "колюче",
-          "дерби",
-          "потасо"
-        ],
-        "entities": [
-          "день",
-          "юбилея",
-          "велико",
-          "игры",
-          "спарта",
-          "динамо",
-          "устрои",
-          "колюче",
-          "дерби",
-          "потасо",
-          "восемь",
-          "назад",
-          "соврем",
-          "востор",
-          "писали",
-          "рожден",
-          "нового",
-          "вида",
-          "спорта",
-          "сердца",
-          "зрител",
-          "покоре",
-          "этим",
-          "азартн",
-          "калейд",
-          "зрелищ",
-          "спустя",
-          "азарт",
-          "никуда",
-          "делся",
-          "предел",
-          "москов",
-          "обыгра",
-          "льду",
-          "счетом"
-        ]
-      },
-      "expiresAt": 1798141545136
-    },
-    "[\"cityframe\",\"texthash\",\"b47d42776879e9fdf7a879eb8be162454d3e5dd84b9cb479413b0c5bf43ecb14\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "b47d42776879e9fdf7a879eb8be162454d3e5dd84b9cb479413b0c5bf43ecb14"
-      ],
-      "value": true,
-      "expiresAt": 1798141545137
-    },
-    "[\"cityframe\",\"content\",\"971248dbda068093f46f70cefe339cb5f8fe95b713725e4ee4e71d5f7d811391\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "971248dbda068093f46f70cefe339cb5f8fe95b713725e4ee4e71d5f7d811391"
-      ],
-      "value": true,
-      "expiresAt": 1798141545137
-    },
-    "[\"cityframe\",\"pub\",\"2b979a138694b0ecef36148bf7d4405061e1db7674ee1bf56bce4c03fb067ae5\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "2b979a138694b0ecef36148bf7d4405061e1db7674ee1bf56bce4c03fb067ae5"
-      ],
-      "value": true,
-      "expiresAt": 1798141758628
-    },
-    "[\"cityframe\",\"topic\",\"2b979a138694b0ecef36148bf7d4405061e1db7674ee1bf56bce4c03fb067ae5\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "2b979a138694b0ecef36148bf7d4405061e1db7674ee1bf56bce4c03fb067ae5"
-      ],
-      "value": {
-        "title": "Власти Краснодара объяснили громкие звуки в небе, испугавшие горожан",
-        "desc": "В среду вечером в администрации столицы Кубани со ссылкой на МЦУ города прокомментировали появившиеся в соцсетях многочисленные сообщения о громких звуках в небе, которые пугают жителей мегаполиса.",
-        "roots": [
-          "власти",
-          "красно",
-          "объясн",
-          "громки",
-          "звуки",
-          "испуга",
-          "горожа"
-        ],
-        "entities": [
-          "власти",
-          "красно",
-          "объясн",
-          "громки",
-          "звуки",
-          "небе",
-          "испуга",
-          "горожа",
-          "среду",
-          "вечеро",
-          "админи",
-          "столиц",
-          "кубани",
-          "ссылко",
-          "проком",
-          "появив",
-          "соцсет",
-          "многоч",
-          "сообще",
-          "звуках",
-          "пугают",
-          "жителе",
-          "мегапо"
-        ]
-      },
-      "expiresAt": 1798141758629
-    },
-    "[\"cityframe\",\"texthash\",\"9dd8d6e49b185621ba92732f511ce975b0c9dc90a55c0b67bf83b0549dbce274\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "9dd8d6e49b185621ba92732f511ce975b0c9dc90a55c0b67bf83b0549dbce274"
-      ],
-      "value": true,
-      "expiresAt": 1798141758629
-    },
-    "[\"cityframe\",\"content\",\"9dd8d6e49b185621ba92732f511ce975b0c9dc90a55c0b67bf83b0549dbce274\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "9dd8d6e49b185621ba92732f511ce975b0c9dc90a55c0b67bf83b0549dbce274"
-      ],
-      "value": true,
-      "expiresAt": 1798141758630
-    },
-    "[\"cityframe\",\"pub\",\"e6491bfb76a3132f9d8a22878953f9a6468b9038df5f8220b6c872f22b5c7751\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "e6491bfb76a3132f9d8a22878953f9a6468b9038df5f8220b6c872f22b5c7751"
-      ],
-      "value": true,
-      "expiresAt": 1798141983030
-    },
-    "[\"cityframe\",\"topic\",\"e6491bfb76a3132f9d8a22878953f9a6468b9038df5f8220b6c872f22b5c7751\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "e6491bfb76a3132f9d8a22878953f9a6468b9038df5f8220b6c872f22b5c7751"
-      ],
-      "value": {
-        "title": "Прокуратура проверит инцидент с отказом в перевозке собаки на поезде в Москву",
-        "desc": "Пассажиры оформляли билеты с выкупом купе для перевозки животного",
-        "roots": [
-          "прокур",
-          "провер",
-          "инциде",
-          "отказо",
-          "перево",
-          "собаки",
-          "поезде",
-          "москву"
-        ],
-        "entities": [
-          "прокур",
-          "провер",
-          "инциде",
-          "отказо",
-          "перево",
-          "собаки",
-          "поезде",
-          "москву",
-          "пассаж",
-          "оформл",
-          "билеты",
-          "выкупо",
-          "купе",
-          "животн"
-        ]
-      },
-      "expiresAt": 1798141983031
-    },
-    "[\"cityframe\",\"texthash\",\"37c9e1acc6e5da51e58aea9fad0fad88ded49cb6d89589f81fcdb6659a79f9d2\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "37c9e1acc6e5da51e58aea9fad0fad88ded49cb6d89589f81fcdb6659a79f9d2"
-      ],
-      "value": true,
-      "expiresAt": 1798141983032
-    },
-    "[\"cityframe\",\"content\",\"cb06354f6f14c45b6bd9bbc992f7867c0e476b7662f46473cbb407ba83cc7f83\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "cb06354f6f14c45b6bd9bbc992f7867c0e476b7662f46473cbb407ba83cc7f83"
-      ],
-      "value": true,
-      "expiresAt": 1798141983033
-    },
-    "[\"cityframe\",\"pub\",\"a2e5cbe0949a49040a3a84c2f435cad13ef02883eaebad54dca6c64e084ed0b2\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "a2e5cbe0949a49040a3a84c2f435cad13ef02883eaebad54dca6c64e084ed0b2"
-      ],
-      "value": true,
-      "expiresAt": 1798142203616
-    },
-    "[\"cityframe\",\"topic\",\"a2e5cbe0949a49040a3a84c2f435cad13ef02883eaebad54dca6c64e084ed0b2\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "a2e5cbe0949a49040a3a84c2f435cad13ef02883eaebad54dca6c64e084ed0b2"
-      ],
-      "value": {
-        "title": "Плотные облака помешают увидеть суперлуние в Москве в ночь на 24 декабря",
-        "desc": "Только на востоке Подмосковья могут возникнуть условия, при которых спутник Земли будет различим сквозь просветы в облаках",
-        "roots": [
-          "плотны",
-          "облака",
-          "помеша",
-          "увидет",
-          "суперл",
-          "москве",
-          "декабр"
-        ],
-        "entities": [
-          "плотны",
-          "облака",
-          "помеша",
-          "увидет",
-          "суперл",
-          "москве",
-          "ночь",
-          "декабр",
-          "восток",
-          "подмос",
-          "могут",
-          "возник",
-          "услови",
-          "которы",
-          "спутни",
-          "земли",
-          "различ",
-          "сквозь",
-          "просве",
-          "24"
-        ]
-      },
-      "expiresAt": 1798142203616
-    },
-    "[\"cityframe\",\"texthash\",\"70ae612a53c9fc80704dafc6850823d33a58b1f1cb7f24b0d0f60731678af19e\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "70ae612a53c9fc80704dafc6850823d33a58b1f1cb7f24b0d0f60731678af19e"
-      ],
-      "value": true,
-      "expiresAt": 1798142203617
-    },
-    "[\"cityframe\",\"content\",\"0591d3d7a1e5aba1ba1b29aa88af80512fb25bf98390f681b9d157a9d50032fd\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "0591d3d7a1e5aba1ba1b29aa88af80512fb25bf98390f681b9d157a9d50032fd"
-      ],
-      "value": true,
-      "expiresAt": 1798142203618
-    },
-    "[\"cityframe\",\"pub\",\"bdc1960dab23f609b040009e641808f5cb8b5b7ab4f4d18ec331eeb0f5c410a0\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "bdc1960dab23f609b040009e641808f5cb8b5b7ab4f4d18ec331eeb0f5c410a0"
-      ],
-      "value": true,
-      "expiresAt": 1798142417604
-    },
-    "[\"cityframe\",\"topic\",\"bdc1960dab23f609b040009e641808f5cb8b5b7ab4f4d18ec331eeb0f5c410a0\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "bdc1960dab23f609b040009e641808f5cb8b5b7ab4f4d18ec331eeb0f5c410a0"
-      ],
-      "value": {
-        "title": "Три человека пострадали в аварии с тремя машинами на МКАД на юго-востоке Москвы",
-        "desc": "Ребенок и двое взрослых пострадали при столкновении трех автомобилей на МКАД на юго-востоке столицы. Об этом Агентству городских новостей «Москва» сообщил осведомленный источник. «На внешней стороне 14 км МКАД столкнулись три легковых автомобиля. В результате ДТП пострадали двое взрослых и ребенок. Движение в районе аварии затруднено», – сказал собеседник агентства. Пострадавшим оказывается медпомощь.",
-        "roots": [
-          "челове",
-          "постра",
-          "аварии",
-          "тремя",
-          "машина",
-          "восток",
-          "москвы"
-        ],
-        "entities": [
-          "челове",
-          "постра",
-          "аварии",
-          "тремя",
-          "машина",
-          "мкад",
-          "восток",
-          "москвы",
-          "ребено",
-          "двое",
-          "взросл",
-          "столкн",
-          "трех",
-          "автомо",
-          "столиц",
-          "этом",
-          "агентс",
-          "городс",
-          "новост",
-          "осведо",
-          "источн",
-          "внешне",
-          "сторон",
-          "легков",
-          "резуль",
-          "движен",
-          "районе",
-          "затруд",
-          "сказал",
-          "собесе",
-          "оказыв",
-          "медпом",
-          "14"
-        ]
-      },
-      "expiresAt": 1798142417605
-    },
-    "[\"cityframe\",\"texthash\",\"7bda0750603143f3752deb6f1f8362e722651db508d9960e87299dc7b986d106\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "7bda0750603143f3752deb6f1f8362e722651db508d9960e87299dc7b986d106"
-      ],
-      "value": true,
-      "expiresAt": 1798142417605
-    },
-    "[\"cityframe\",\"content\",\"c0b89231f2cef4c5a68483c953d1ab10f2b55b853fc73719d161cb2ccc211b13\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "c0b89231f2cef4c5a68483c953d1ab10f2b55b853fc73719d161cb2ccc211b13"
-      ],
-      "value": true,
-      "expiresAt": 1798142417606
-    },
-    "[\"cityframe\",\"pub\",\"044c8e178f366985cdde95f7fdfe98b849837dfaac194a54fdc98b8271ae047c\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "044c8e178f366985cdde95f7fdfe98b849837dfaac194a54fdc98b8271ae047c"
-      ],
-      "value": true,
-      "expiresAt": 1798142624724
-    },
-    "[\"cityframe\",\"topic\",\"044c8e178f366985cdde95f7fdfe98b849837dfaac194a54fdc98b8271ae047c\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "044c8e178f366985cdde95f7fdfe98b849837dfaac194a54fdc98b8271ae047c"
-      ],
-      "value": {
-        "title": "Пользователи X обрушились на Каллас за новый кредит Киеву после ударов ВС РФ",
-        "desc": "Пользователи социальной сети X (заблокирована в РФ) резко отреагировали на заявление главы европейской дипломатии Каи Каллас о продолжении поддержки Украины и новом кредите для Киева. С таким заявлением она выступила на фоне ударов ВС РФ по украинской столице.",
-        "roots": [
-          "пользо",
-          "обруши",
-          "каллас",
-          "новый",
-          "кредит",
-          "киеву",
-          "ударов"
-        ],
-        "entities": [
-          "пользо",
-          "обруши",
-          "каллас",
-          "новый",
-          "кредит",
-          "киеву",
-          "ударов",
-          "социал",
-          "сети",
-          "заблок",
-          "резко",
-          "отреаг",
-          "заявле",
-          "главы",
-          "европе",
-          "диплом",
-          "продол",
-          "поддер",
-          "украин",
-          "новом",
-          "киева",
-          "таким",
-          "выступ",
-          "фоне",
-          "столиц"
-        ]
-      },
-      "expiresAt": 1798142624725
-    },
-    "[\"cityframe\",\"texthash\",\"44bd425f0f05dac19857b35d99d56991d6a13c475ab099c2abe8dd502e8e4210\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "44bd425f0f05dac19857b35d99d56991d6a13c475ab099c2abe8dd502e8e4210"
-      ],
-      "value": true,
-      "expiresAt": 1798142624726
-    },
-    "[\"cityframe\",\"content\",\"44bd425f0f05dac19857b35d99d56991d6a13c475ab099c2abe8dd502e8e4210\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "44bd425f0f05dac19857b35d99d56991d6a13c475ab099c2abe8dd502e8e4210"
-      ],
-      "value": true,
-      "expiresAt": 1798142624726
-    },
-    "[\"cityframe\",\"pub\",\"5d6d421ca081af5f28f012a30173e49bff08abfbfd87b5d9c3bb2c0994f29000\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "5d6d421ca081af5f28f012a30173e49bff08abfbfd87b5d9c3bb2c0994f29000"
-      ],
-      "value": true,
-      "expiresAt": 1798144162452
-    },
-    "[\"cityframe\",\"topic\",\"5d6d421ca081af5f28f012a30173e49bff08abfbfd87b5d9c3bb2c0994f29000\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "5d6d421ca081af5f28f012a30173e49bff08abfbfd87b5d9c3bb2c0994f29000"
-      ],
-      "value": {
-        "title": "Рютте предупредил страны НАТО о \"ловушке Путина\"",
-        "desc": "Рютте заявил о необходимости усилить помощь Украине на фоне якобы попыток Москвы ослабить единство НАТО",
-        "roots": [
-          "рютте",
-          "предуп",
-          "страны",
-          "ловушк",
-          "путина"
-        ],
-        "entities": [
-          "рютте",
-          "предуп",
-          "нато",
-          "ловушк",
-          "путина",
-          "необхо",
-          "усилит",
-          "помощь",
-          "украин",
-          "фоне",
-          "якобы",
-          "попыто",
-          "москвы",
-          "ослаби",
-          "единст"
-        ]
-      },
-      "expiresAt": 1798144162453
-    },
-    "[\"cityframe\",\"texthash\",\"0d6b48a337ae1572662c8a83013e951234e1a1e534743f950350eea0084b9a5c\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "0d6b48a337ae1572662c8a83013e951234e1a1e534743f950350eea0084b9a5c"
-      ],
-      "value": true,
-      "expiresAt": 1798144162453
-    },
-    "[\"cityframe\",\"content\",\"0d6b48a337ae1572662c8a83013e951234e1a1e534743f950350eea0084b9a5c\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "0d6b48a337ae1572662c8a83013e951234e1a1e534743f950350eea0084b9a5c"
-      ],
-      "value": true,
-      "expiresAt": 1798144162454
-    },
-    "[\"cityframe\",\"pub\",\"427054d6cafb4fff5aa825c008133d3868f1903f59156653d589af719c267bb8\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "427054d6cafb4fff5aa825c008133d3868f1903f59156653d589af719c267bb8"
-      ],
-      "value": true,
-      "expiresAt": 1798145199609
-    },
-    "[\"cityframe\",\"topic\",\"427054d6cafb4fff5aa825c008133d3868f1903f59156653d589af719c267bb8\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "427054d6cafb4fff5aa825c008133d3868f1903f59156653d589af719c267bb8"
-      ],
-      "value": {
-        "title": "На Тверском бульваре появилась аллея дизайнерских новогодних елок",
-        "desc": "Слова детской песенки вспоминаются, когда идешь по Тверскому бульвару, только елочка здесь не одна. В центре столицы стоят 22 новогодние красотки, каждую из которых нарядил дизайнер известного бренда косметики, одежды или ювелирных украшений. На еловых ветках развешаны не только привычные шарики, но и зеркала в рамках, огромные ленты, сатиновые гирлянды, фигурки балерин... Необычные украшения с интересом рассматривают москвичи и гости города.",
-        "roots": [
-          "тверск",
-          "бульва",
-          "появил",
-          "аллея",
-          "дизайн",
-          "нового"
-        ],
-        "entities": [
-          "тверск",
-          "бульва",
-          "появил",
-          "аллея",
-          "дизайн",
-          "нового",
-          "елок",
-          "слова",
-          "детско",
-          "песенк",
-          "вспоми",
-          "когда",
-          "идешь",
-          "елочка",
-          "здесь",
-          "центре",
-          "столиц",
-          "стоят",
-          "красот",
-          "каждую",
-          "которы",
-          "наряди",
-          "извест",
-          "бренда",
-          "космет",
-          "одежды",
-          "ювелир",
-          "украше",
-          "еловых",
-          "ветках",
-          "развеш",
-          "привыч",
-          "шарики",
-          "зеркал",
-          "рамках",
-          "огромн",
-          "ленты",
-          "сатино",
-          "гирлян",
-          "фигурк",
-          "балери",
-          "необыч",
-          "интере",
-          "рассма",
-          "москви",
-          "гости",
-          "22"
-        ]
-      },
-      "expiresAt": 1798145199610
-    },
-    "[\"cityframe\",\"texthash\",\"f438b1751585bb0a426133df8420c9e8319eb4d336959406282b6c5945b0e2e8\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "f438b1751585bb0a426133df8420c9e8319eb4d336959406282b6c5945b0e2e8"
-      ],
-      "value": true,
-      "expiresAt": 1798145199611
-    },
-    "[\"cityframe\",\"content\",\"86e16f5bc4c68f34c9b22f2633e4e7e6c43363752add4ab77b58ec9803ff0aeb\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "86e16f5bc4c68f34c9b22f2633e4e7e6c43363752add4ab77b58ec9803ff0aeb"
-      ],
-      "value": true,
-      "expiresAt": 1798145199612
-    },
-    "[\"cityframe\",\"last_question_idx\"]": {
-      "key": [
-        "cityframe",
-        "last_question_idx"
-      ],
-      "value": 1,
-      "expiresAt": null
-    },
-    "[\"cityframe\",\"pub\",\"6af863c17c97ff3e4f9bb45bf000eb1b777379c4a14ea42da4a958ccde009bb1\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "6af863c17c97ff3e4f9bb45bf000eb1b777379c4a14ea42da4a958ccde009bb1"
-      ],
-      "value": true,
-      "expiresAt": 1798146815123
-    },
-    "[\"cityframe\",\"topic\",\"6af863c17c97ff3e4f9bb45bf000eb1b777379c4a14ea42da4a958ccde009bb1\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "6af863c17c97ff3e4f9bb45bf000eb1b777379c4a14ea42da4a958ccde009bb1"
-      ],
-      "value": {
-        "title": "Вынесли приговор с неба\n💥 Экипажи оперативно-тактической авиации отработали авиабомбами ФАБ-500 с УМПК по пункту управления БПЛА противника в районе Копани",
-        "desc": "Вынесли приговор с неба\n💥 Экипажи оперативно-тактической авиации отработали авиабомбами ФАБ-500 с УМПК по пункту управления БПЛА противника в районе Копани.\n🔹 MAКС – территория СВОих",
-        "roots": [
-          "вынесл",
-          "пригов",
-          "экипаж",
-          "операт",
-          "тактич",
-          "авиаци",
-          "отрабо",
-          "авиабо",
-          "пункту",
-          "управл",
-          "против",
-          "районе",
-          "копани"
-        ],
-        "entities": [
-          "вынесл",
-          "пригов",
-          "неба",
-          "экипаж",
-          "операт",
-          "тактич",
-          "авиаци",
-          "отрабо",
-          "авиабо",
-          "умпк",
-          "пункту",
-          "управл",
-          "бпла",
-          "против",
-          "районе",
-          "копани",
-          "maкс",
-          "террит",
-          "своих",
-          "500"
-        ]
-      },
-      "expiresAt": 1798146815124
-    },
-    "[\"cityframe\",\"texthash\",\"3f4c4d23e93d9bf141e4f435ad5f1b9b77d0b09565d0595bf8fe6379ee71e343\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "3f4c4d23e93d9bf141e4f435ad5f1b9b77d0b09565d0595bf8fe6379ee71e343"
-      ],
-      "value": true,
-      "expiresAt": 1798146815125
-    },
-    "[\"cityframe\",\"content\",\"3f4c4d23e93d9bf141e4f435ad5f1b9b77d0b09565d0595bf8fe6379ee71e343\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "3f4c4d23e93d9bf141e4f435ad5f1b9b77d0b09565d0595bf8fe6379ee71e343"
-      ],
-      "value": true,
-      "expiresAt": 1798146815126
-    },
-    "[\"cityframe\",\"pub\",\"433c724f4d5753b91d1b46286185683bd89b39195b3714aea5f56c8a8b464759\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "433c724f4d5753b91d1b46286185683bd89b39195b3714aea5f56c8a8b464759"
-      ],
-      "value": true,
-      "expiresAt": 1798171227802
-    },
-    "[\"cityframe\",\"topic\",\"433c724f4d5753b91d1b46286185683bd89b39195b3714aea5f56c8a8b464759\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "433c724f4d5753b91d1b46286185683bd89b39195b3714aea5f56c8a8b464759"
-      ],
-      "value": {
-        "title": "Конгрессвумен Луна: стремление стран НАТО изолировать Россию ошибочно",
-        "desc": "Американская конгрессвумен считает, что европейским странам следует развивать экономические связи с Москвой",
-        "roots": [
-          "конгре",
-          "стремл",
-          "стран",
-          "изолир",
-          "россию",
-          "ошибоч"
-        ],
-        "entities": [
-          "конгре",
-          "луна",
-          "стремл",
-          "стран",
-          "нато",
-          "изолир",
-          "россию",
-          "ошибоч",
-          "америк",
-          "считае",
-          "европе",
-          "страна",
-          "следуе",
-          "развив",
-          "эконом",
-          "связи",
-          "москво"
-        ]
-      },
-      "expiresAt": 1798171227804
-    },
-    "[\"cityframe\",\"texthash\",\"6fd0b25a1c252203c4ea1c6cc6a4e73ae9268153966f9c664a256bfbc55032a1\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "6fd0b25a1c252203c4ea1c6cc6a4e73ae9268153966f9c664a256bfbc55032a1"
-      ],
-      "value": true,
-      "expiresAt": 1798171227805
-    },
-    "[\"cityframe\",\"content\",\"314c021358b8cce6317942a9922f0a6a82e5a6d8edd7ed08b2782986856d515f\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "314c021358b8cce6317942a9922f0a6a82e5a6d8edd7ed08b2782986856d515f"
-      ],
-      "value": true,
-      "expiresAt": 1798171227806
-    },
-    "[\"cityframe\",\"pub\",\"b1d626e75ae3fe90abc9e8024e69de39813101473b36f341588f9375068cb702\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "b1d626e75ae3fe90abc9e8024e69de39813101473b36f341588f9375068cb702"
-      ],
-      "value": true,
-      "expiresAt": 1798171453374
-    },
-    "[\"cityframe\",\"topic\",\"b1d626e75ae3fe90abc9e8024e69de39813101473b36f341588f9375068cb702\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "b1d626e75ae3fe90abc9e8024e69de39813101473b36f341588f9375068cb702"
-      ],
-      "value": {
-        "title": "Судьи расплачиваются за бизнесменов // Удовлетворен иск Генпрокуратуры к экс-главе гражданской колле",
-        "desc": "“Ъ” стали известны подробности иска Генпрокуратуры к бывшей главе гражданской коллегии Четвертого кассационного суда общей юрисдикции (Краснодар) Ольге Борисовой и председателю состава Ольге Богатых, по которому Тверской райсуд Москвы взыскал с них 21 декабря в казну 79,6 млн руб. Суд пришел к выводу, что благодаря содействию судей предприниматели Шахлар Новрузов и Сергей Акопян смогли на время отложить выплаты по искам в пользу РФ. Судьи в отставке Борисова и Богатых настаивали, что не оказывали влияния на коллег.",
-        "roots": [
-          "судьи",
-          "распла",
-          "бизнес",
-          "удовле",
-          "генпро",
-          "главе",
-          "гражда",
-          "колле"
-        ],
-        "entities": [
-          "судьи",
-          "распла",
-          "бизнес",
-          "удовле",
-          "генпро",
-          "главе",
-          "гражда",
-          "колле",
-          "стали",
-          "извест",
-          "подроб",
-          "иска",
-          "бывшей",
-          "коллег",
-          "четвер",
-          "кассац",
-          "суда",
-          "общей",
-          "юрисди",
-          "красно",
-          "ольге",
-          "борисо",
-          "предсе",
-          "состав",
-          "богаты",
-          "которо",
-          "тверск",
-          "райсуд",
-          "москвы",
-          "взыска",
-          "декабр",
-          "казну",
-          "пришел",
-          "выводу",
-          "благод",
-          "содейс",
-          "судей",
-          "предпр",
-          "шахлар",
-          "новруз",
-          "сергей",
-          "акопян",
-          "смогли",
-          "время",
-          "отложи",
-          "выплат",
-          "искам",
-          "пользу",
-          "отстав",
-          "настаи",
-          "оказыв",
-          "влияни",
-          "21",
-          "79"
-        ]
-      },
-      "expiresAt": 1798171453375
-    },
-    "[\"cityframe\",\"texthash\",\"24906782be8eaa34c10697fb9c7fc4b2568b930b409ac8e3db8b13f8fc5aa34e\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "24906782be8eaa34c10697fb9c7fc4b2568b930b409ac8e3db8b13f8fc5aa34e"
-      ],
-      "value": true,
-      "expiresAt": 1798171453375
-    },
-    "[\"cityframe\",\"content\",\"8d9870e95a39b9f7b46b5122b6bec1df264670806debaed8292286298060804c\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "8d9870e95a39b9f7b46b5122b6bec1df264670806debaed8292286298060804c"
-      ],
-      "value": true,
-      "expiresAt": 1798171453376
-    },
-    "[\"cityframe\",\"pub\",\"cdfca80bfd2b8467563e56cccee00b4e1a5d60e68ae974382304b0744b340121\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "cdfca80bfd2b8467563e56cccee00b4e1a5d60e68ae974382304b0744b340121"
-      ],
-      "value": true,
-      "expiresAt": 1798172134854
-    },
-    "[\"cityframe\",\"topic\",\"cdfca80bfd2b8467563e56cccee00b4e1a5d60e68ae974382304b0744b340121\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "cdfca80bfd2b8467563e56cccee00b4e1a5d60e68ae974382304b0744b340121"
-      ],
-      "value": {
-        "title": "Новогодние покупки без рисков: как цифровые сервисы столицы помогут избежать обмана",
-        "desc": "Перед покупкой рекомендуется внимательно изучить профиль продавца, отзывы о магазине и товаре, а также внимательно относиться к ссылкам и предоплате.",
-        "roots": [
-          "нового",
-          "покупк",
-          "рисков",
-          "цифров",
-          "сервис",
-          "столиц",
-          "помогу",
-          "избежа",
-          "обмана"
-        ],
-        "entities": [
-          "нового",
-          "покупк",
-          "рисков",
-          "цифров",
-          "сервис",
-          "столиц",
-          "помогу",
-          "избежа",
-          "обмана",
-          "перед",
-          "рекоме",
-          "внимат",
-          "изучит",
-          "профил",
-          "продав",
-          "отзывы",
-          "магази",
-          "товаре",
-          "относи",
-          "ссылка",
-          "предоп"
-        ]
-      },
-      "expiresAt": 1798172134855
-    },
-    "[\"cityframe\",\"texthash\",\"efb3e1280927dbbca2002c9f0f76f69df06c60c1030dd52541cdb64b025982ef\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "efb3e1280927dbbca2002c9f0f76f69df06c60c1030dd52541cdb64b025982ef"
-      ],
-      "value": true,
-      "expiresAt": 1798172134855
-    },
-    "[\"cityframe\",\"content\",\"34594f8646a83908f04fac79149f326370028fb5826b0e4be4e5bcbc65ec145d\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "34594f8646a83908f04fac79149f326370028fb5826b0e4be4e5bcbc65ec145d"
-      ],
-      "value": true,
-      "expiresAt": 1798172134856
-    },
-    "[\"cityframe\",\"pub\",\"13036c7bf5262c4fe58c78c194f1751f87a96a0bc5325fd64239f558622cb547\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "13036c7bf5262c4fe58c78c194f1751f87a96a0bc5325fd64239f558622cb547"
-      ],
-      "value": true,
-      "expiresAt": 1798172789765
-    },
-    "[\"cityframe\",\"topic\",\"13036c7bf5262c4fe58c78c194f1751f87a96a0bc5325fd64239f558622cb547\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "13036c7bf5262c4fe58c78c194f1751f87a96a0bc5325fd64239f558622cb547"
-      ],
-      "value": {
-        "title": "Убийцу астролога в Новой Москве отправили в СИЗО, ему 18 лет",
-        "desc": "Суд отправил под стражу 18-летнего юношу, который зарезал женщину в Новой Москве. Студенту предъявили обвинение в убийстве.",
-        "roots": [
-          "убийцу",
-          "астрол",
-          "новой",
-          "москве",
-          "отправ"
-        ],
-        "entities": [
-          "убийцу",
-          "астрол",
-          "новой",
-          "москве",
-          "отправ",
-          "сизо",
-          "стражу",
-          "летнег",
-          "юношу",
-          "зареза",
-          "женщин",
-          "студен",
-          "предъя",
-          "обвине",
-          "убийст",
-          "18"
-        ]
-      },
-      "expiresAt": 1798172789766
-    },
-    "[\"cityframe\",\"texthash\",\"f6a64652e841eb098b93a8f60b6857479732e52b1036aba8c3ee1e453d6ae9e8\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "f6a64652e841eb098b93a8f60b6857479732e52b1036aba8c3ee1e453d6ae9e8"
-      ],
-      "value": true,
-      "expiresAt": 1798172789767
-    },
-    "[\"cityframe\",\"content\",\"5198fb7fc5a0806438d7c70d46066ae5a627365c1494acd7821b554fed621049\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "5198fb7fc5a0806438d7c70d46066ae5a627365c1494acd7821b554fed621049"
-      ],
-      "value": true,
-      "expiresAt": 1798172789767
-    },
-    "[\"cityframe\",\"pub\",\"9a935900a1b1e30655e566f794925ec62be018d9013922251fc7d44e9779daa9\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "9a935900a1b1e30655e566f794925ec62be018d9013922251fc7d44e9779daa9"
-      ],
-      "value": true,
-      "expiresAt": 1798173524144
-    },
-    "[\"cityframe\",\"topic\",\"9a935900a1b1e30655e566f794925ec62be018d9013922251fc7d44e9779daa9\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "9a935900a1b1e30655e566f794925ec62be018d9013922251fc7d44e9779daa9"
-      ],
-      "value": {
-        "title": "Снежный покров в Москве после оттепели уменьшился до 4–8 сантиметров",
-        "desc": "На ВДНХ высота снежного покрова достигла 8 сантиметров, а в Тушине – всего 4 сантиметров",
-        "roots": [
-          "снежны",
-          "покров",
-          "москве",
-          "оттепе",
-          "уменьш",
-          "сантим"
-        ],
-        "entities": [
-          "снежны",
-          "покров",
-          "москве",
-          "оттепе",
-          "уменьш",
-          "сантим",
-          "вднх",
-          "высота",
-          "снежно",
-          "достиг",
-          "тушине"
-        ]
-      },
-      "expiresAt": 1798173524144
-    },
-    "[\"cityframe\",\"texthash\",\"cc754bad9660248e09ce90e63d1ab4244e5b0b03bb5cc7c5525e19ba2d26f98e\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "cc754bad9660248e09ce90e63d1ab4244e5b0b03bb5cc7c5525e19ba2d26f98e"
-      ],
-      "value": true,
-      "expiresAt": 1798173524145
-    },
-    "[\"cityframe\",\"content\",\"2651d3956a2fbb5bdc7adcac69e275693f608b19bbb48dfd848e25ad4ab9916c\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "2651d3956a2fbb5bdc7adcac69e275693f608b19bbb48dfd848e25ad4ab9916c"
-      ],
-      "value": true,
-      "expiresAt": 1798173524146
-    },
-    "[\"cityframe\",\"pub\",\"f1a593f7980e8749ff9263ff7a87139421e307ebdc2b8dcd62960fb60684caee\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "f1a593f7980e8749ff9263ff7a87139421e307ebdc2b8dcd62960fb60684caee"
-      ],
-      "value": true,
-      "expiresAt": 1798176431070
-    },
-    "[\"cityframe\",\"topic\",\"f1a593f7980e8749ff9263ff7a87139421e307ebdc2b8dcd62960fb60684caee\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "f1a593f7980e8749ff9263ff7a87139421e307ebdc2b8dcd62960fb60684caee"
-      ],
-      "value": {
-        "title": "Чингизхан, Нил, Весения и Лиса стали самыми необычными именами среди детей в Москве",
-        "desc": "Начальник управления ЗАГС столицы Уханева отметила, что младенцев также называли Роем и Гермесом",
-        "roots": [
-          "чингиз",
-          "весени",
-          "стали",
-          "самыми",
-          "необыч",
-          "именам",
-          "среди",
-          "детей",
-          "москве"
-        ],
-        "entities": [
-          "чингиз",
-          "весени",
-          "лиса",
-          "стали",
-          "самыми",
-          "необыч",
-          "именам",
-          "среди",
-          "детей",
-          "москве",
-          "началь",
-          "управл",
-          "загс",
-          "столиц",
-          "уханев",
-          "отмети",
-          "младен",
-          "называ",
-          "роем",
-          "гермес"
-        ]
-      },
-      "expiresAt": 1798176431071
-    },
-    "[\"cityframe\",\"texthash\",\"a363c2723a270925b4405d1ee2c257d3ce6efe999c3ce468c230a41b75acc62e\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "a363c2723a270925b4405d1ee2c257d3ce6efe999c3ce468c230a41b75acc62e"
-      ],
-      "value": true,
-      "expiresAt": 1798176431072
-    },
-    "[\"cityframe\",\"content\",\"3b69eb2519029a01467fbae7f64e6d36354823f3058bdcff45e1496c4650ea07\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "3b69eb2519029a01467fbae7f64e6d36354823f3058bdcff45e1496c4650ea07"
-      ],
-      "value": true,
-      "expiresAt": 1798176431073
+      "expiresAt": 1798708662726
     },
     "[\"cityframe\",\"posts_since_history\"]": {
       "key": [
         "cityframe",
         "posts_since_history"
       ],
-      "value": 2,
-      "expiresAt": 1798708230120
-    },
-    "[\"cityframe\",\"pub\",\"fe625388d15922684b2f463747cd0fff351e8f794376e4fd2816c4599a8b1ad7\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "fe625388d15922684b2f463747cd0fff351e8f794376e4fd2816c4599a8b1ad7"
-      ],
-      "value": true,
-      "expiresAt": 1798181649371
-    },
-    "[\"cityframe\",\"topic\",\"fe625388d15922684b2f463747cd0fff351e8f794376e4fd2816c4599a8b1ad7\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "fe625388d15922684b2f463747cd0fff351e8f794376e4fd2816c4599a8b1ad7"
-      ],
-      "value": {
-        "title": "🫪 Вагон РЖД на автомобильной дороге в Москве.",
-        "desc": "🫪 Вагон РЖД на автомобильной дороге в Москве. Видео: ollycka_manmanlai\nТак много вопросов и так мало ответов …",
-        "roots": [
-          "вагон",
-          "автомо",
-          "дороге",
-          "москве",
-          "вагон",
-          "автомо",
-          "дороге",
-          "москве",
-          "ollyck",
-          "manman",
-          "много",
-          "вопрос",
-          "ответо"
-        ],
-        "entities": [
-          "вагон",
-          "автомо",
-          "дороге",
-          "москве",
-          "ollyck",
-          "manman",
-          "много",
-          "вопрос",
-          "мало",
-          "ответо"
-        ]
-      },
-      "expiresAt": 1798181649372
-    },
-    "[\"cityframe\",\"texthash\",\"69a425e56be46026d5b146dbffb239c31558684f0234c2852a202dc75cdd88dd\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "69a425e56be46026d5b146dbffb239c31558684f0234c2852a202dc75cdd88dd"
-      ],
-      "value": true,
-      "expiresAt": 1798181649373
-    },
-    "[\"cityframe\",\"content\",\"ca10133f46ed7f312b2f692bc9884c97c0cee54f39b541fcc8a75dd1cf8749a4\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "ca10133f46ed7f312b2f692bc9884c97c0cee54f39b541fcc8a75dd1cf8749a4"
-      ],
-      "value": true,
-      "expiresAt": 1798181649374
-    },
-    "[\"cityframe\",\"pub\",\"b5e65a77c2b8c48780352e98c23a3400f97caeaa1bbe86228de149a0e4b82d58\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "b5e65a77c2b8c48780352e98c23a3400f97caeaa1bbe86228de149a0e4b82d58"
-      ],
-      "value": true,
-      "expiresAt": 1798182085813
-    },
-    "[\"cityframe\",\"topic\",\"b5e65a77c2b8c48780352e98c23a3400f97caeaa1bbe86228de149a0e4b82d58\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "b5e65a77c2b8c48780352e98c23a3400f97caeaa1bbe86228de149a0e4b82d58"
-      ],
-      "value": {
-        "title": "🥶 Морозы ударят в Москве после 5 января — температура опустится до -7°C.",
-        "desc": "🥶 Морозы ударят в Москве после 5 января — температура опустится до -7°C. Видео: alexandermir\nВремя утеплиться ещё есть!",
-        "roots": [
-          "морозы",
-          "ударят",
-          "москве",
-          "января",
-          "темпер",
-          "опусти",
-          "морозы",
-          "ударят",
-          "москве",
-          "января",
-          "темпер",
-          "опусти",
-          "alexan",
-          "время",
-          "утепли"
-        ],
-        "entities": [
-          "морозы",
-          "ударят",
-          "москве",
-          "января",
-          "темпер",
-          "опусти",
-          "alexan",
-          "время",
-          "утепли",
-          "есть"
-        ]
-      },
-      "expiresAt": 1798182085814
-    },
-    "[\"cityframe\",\"texthash\",\"0f55bf24518c1f0c0eab6ecf27c062f21e1f41fe7fa9ea3f5930f3c958f56e24\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "0f55bf24518c1f0c0eab6ecf27c062f21e1f41fe7fa9ea3f5930f3c958f56e24"
-      ],
-      "value": true,
-      "expiresAt": 1798182085815
-    },
-    "[\"cityframe\",\"content\",\"1798ab3fc18ea319bb219cb63b503e90ff79893356f3ea341afda64deec6eb77\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "1798ab3fc18ea319bb219cb63b503e90ff79893356f3ea341afda64deec6eb77"
-      ],
-      "value": true,
-      "expiresAt": 1798182085816
-    },
-    "[\"cityframe\",\"pub\",\"0612f3625b7db5ae3f902c18946c8bd6628841fb3c599014fe7f0f68863dfadc\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "0612f3625b7db5ae3f902c18946c8bd6628841fb3c599014fe7f0f68863dfadc"
-      ],
-      "value": true,
-      "expiresAt": 1798182623368
-    },
-    "[\"cityframe\",\"topic\",\"0612f3625b7db5ae3f902c18946c8bd6628841fb3c599014fe7f0f68863dfadc\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "0612f3625b7db5ae3f902c18946c8bd6628841fb3c599014fe7f0f68863dfadc"
-      ],
-      "value": {
-        "title": "🎄 Москвичам предложили план на все новогодние каникулы\nВ Okko собрали развлечения на любой вкус.",
-        "desc": "🎄 Москвичам предложили план на все новогодние каникулы\nВ Okko собрали развлечения на любой вкус. Собирайте друзей и близких, контента хватит на всех: премьера нового сезона «Манюня: детство Ба», сериалы «ФГУП „ЛУЧ“» и «Канские каникулы», мультфильмы и главные спортивные трансляции.\nВключайте Новый год в Okko!",
-        "roots": [
-          "москви",
-          "предло",
-          "нового",
-          "канику",
-          "собрал",
-          "развле",
-          "любой",
-          "москви",
-          "предло",
-          "нового",
-          "канику",
-          "собрал",
-          "развле",
-          "любой",
-          "собира",
-          "друзей",
-          "близки",
-          "контен",
-          "хватит",
-          "премье",
-          "нового",
-          "сезона",
-          "манюня",
-          "детств",
-          "сериал",
-          "кански",
-          "канику",
-          "мультф",
-          "главны",
-          "спорти",
-          "трансл",
-          "включа",
-          "новый"
-        ],
-        "entities": [
-          "москви",
-          "предло",
-          "план",
-          "нового",
-          "канику",
-          "okko",
-          "собрал",
-          "развле",
-          "любой",
-          "вкус",
-          "собира",
-          "друзей",
-          "близки",
-          "контен",
-          "хватит",
-          "всех",
-          "премье",
-          "сезона",
-          "манюня",
-          "детств",
-          "сериал",
-          "фгуп",
-          "кански",
-          "мультф",
-          "главны",
-          "спорти",
-          "трансл",
-          "включа",
-          "новый"
-        ]
-      },
-      "expiresAt": 1798182623369
-    },
-    "[\"cityframe\",\"texthash\",\"9633ffe070a938a995d07b487fcc4ee9a9a4865f3f944a620841f61331e162ea\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "9633ffe070a938a995d07b487fcc4ee9a9a4865f3f944a620841f61331e162ea"
-      ],
-      "value": true,
-      "expiresAt": 1798182623370
-    },
-    "[\"cityframe\",\"content\",\"72fa05ebb104966fdcc760e2816d2cad1ec0f186c00cc3862d98f7d6ebfa09fd\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "72fa05ebb104966fdcc760e2816d2cad1ec0f186c00cc3862d98f7d6ebfa09fd"
-      ],
-      "value": true,
-      "expiresAt": 1798182623371
-    },
-    "[\"cityframe\",\"pub\",\"25b1771a438681f5e4b4d5e3020e9715aace7a44a1a2f1dce6f6f1eb5fbfefe7\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "25b1771a438681f5e4b4d5e3020e9715aace7a44a1a2f1dce6f6f1eb5fbfefe7"
-      ],
-      "value": true,
-      "expiresAt": 1798183114688
-    },
-    "[\"cityframe\",\"topic\",\"25b1771a438681f5e4b4d5e3020e9715aace7a44a1a2f1dce6f6f1eb5fbfefe7\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "25b1771a438681f5e4b4d5e3020e9715aace7a44a1a2f1dce6f6f1eb5fbfefe7"
-      ],
-      "value": {
-        "title": "📦 Самое дешёвое жильё в Москве стоит 2,3 млн рублей — это комната площадью всего 6 квадратных метров недалеко от метро «Динамо».",
-        "desc": "📦 Самое дешёвое жильё в Москве стоит 2,3 млн рублей — это комната площадью всего 6 квадратных метров недалеко от метро «Динамо».\nКухни нет, а чтобы сходить в туалет, придётся спускаться с 11-го этажа на первый.",
-        "roots": [
-          "самое",
-          "москве",
-          "стоит",
-          "рублей",
-          "комнат",
-          "площад",
-          "всего",
-          "квадра",
-          "метров",
-          "недале",
-          "метро",
-          "динамо",
-          "самое",
-          "москве",
-          "стоит",
-          "рублей",
-          "комнат",
-          "площад",
-          "всего",
-          "квадра",
-          "метров",
-          "недале",
-          "метро",
-          "динамо",
-          "кухни",
-          "чтобы",
-          "сходит",
-          "туалет",
-          "спуска",
-          "этажа",
-          "первый"
-        ],
-        "entities": [
-          "самое",
-          "жиль",
-          "москве",
-          "стоит",
-          "рублей",
-          "комнат",
-          "площад",
-          "квадра",
-          "метров",
-          "недале",
-          "метро",
-          "динамо",
-          "кухни",
-          "чтобы",
-          "сходит",
-          "туалет",
-          "прид",
-          "спуска",
-          "этажа",
-          "первый",
-          "11"
-        ]
-      },
-      "expiresAt": 1798183114689
-    },
-    "[\"cityframe\",\"texthash\",\"d5b29c389043ed741ef01b005ed539bce3c649397e27fe9736f9a86067fd2b26\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "d5b29c389043ed741ef01b005ed539bce3c649397e27fe9736f9a86067fd2b26"
-      ],
-      "value": true,
-      "expiresAt": 1798183114690
-    },
-    "[\"cityframe\",\"content\",\"ed22a8c9a6721e02072aca2d8560bae440a00f6a9d3fae284c939d01fd8e1cc5\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "ed22a8c9a6721e02072aca2d8560bae440a00f6a9d3fae284c939d01fd8e1cc5"
-      ],
-      "value": true,
-      "expiresAt": 1798183114691
+      "value": 3,
+      "expiresAt": 1798708662723
     },
     "[\"cityframe\",\"history_backoff_until\"]": {
       "key": [
@@ -3637,164 +91,426 @@
       "value": 0,
       "expiresAt": 1798704404642
     },
-    "[\"cityframe\",\"pub\",\"0e91bbed35d5d673ba1b12e62175c7bacacc0117e3c67b3d5895b99476b3fb06\"]": {
+    "[\"cityframe\",\"last_media_type\"]": {
       "key": [
         "cityframe",
-        "pub",
-        "0e91bbed35d5d673ba1b12e62175c7bacacc0117e3c67b3d5895b99476b3fb06"
+        "last_media_type"
       ],
-      "value": true,
-      "expiresAt": 1798183517653
+      "value": "none",
+      "expiresAt": 1798708662723
     },
-    "[\"cityframe\",\"topic\",\"0e91bbed35d5d673ba1b12e62175c7bacacc0117e3c67b3d5895b99476b3fb06\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "0e91bbed35d5d673ba1b12e62175c7bacacc0117e3c67b3d5895b99476b3fb06"
-      ],
-      "value": {
-        "title": "Altaiaya Street 5, 7",
-        "desc": "Алтайская улица",
-        "roots": [
-          "altaia",
-          "street",
-          "алтайс",
-          "улица"
-        ],
-        "entities": [
-          "altaia",
-          "street",
-          "алтайс",
-          "улица"
-        ]
-      },
-      "expiresAt": 1798183517655
-    },
-    "[\"cityframe\",\"texthash\",\"1f98b05be4e9387bbce8ef6e6e07128958b553e1bbf05b94338f9f9ba088fbbc\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "1f98b05be4e9387bbce8ef6e6e07128958b553e1bbf05b94338f9f9ba088fbbc"
-      ],
-      "value": true,
-      "expiresAt": 1798183517655
-    },
-    "[\"cityframe\",\"content\",\"49ee628d5ae51a3d4d02db0b31ac63fe78cd1ba54695f602511a7daf742aad08\"]": {
+    "[\"cityframe\",\"content\",\"3b00dacc2b5cf327577cfa163ca20e99d99b3e3a7456fb8f3eddc340a2d0efa0\"]": {
       "key": [
         "cityframe",
         "content",
-        "49ee628d5ae51a3d4d02db0b31ac63fe78cd1ba54695f602511a7daf742aad08"
+        "3b00dacc2b5cf327577cfa163ca20e99d99b3e3a7456fb8f3eddc340a2d0efa0"
       ],
       "value": true,
-      "expiresAt": 1798183517656
+      "expiresAt": 1798189830124
     },
-    "[\"cityframe\",\"pub\",\"ad9a462a7b5bee6950e2001777bf6d7a0f5ae48b10c02c5a2524ec18fe9a09d9\"]": {
+    "[\"cityframe\",\"texthash\",\"bdf27bcb630fe1139abfcff0bdd6f9dffa41db42de3af71b56cc2fa17da85c59\"]": {
       "key": [
         "cityframe",
-        "pub",
-        "ad9a462a7b5bee6950e2001777bf6d7a0f5ae48b10c02c5a2524ec18fe9a09d9"
+        "texthash",
+        "bdf27bcb630fe1139abfcff0bdd6f9dffa41db42de3af71b56cc2fa17da85c59"
       ],
       "value": true,
-      "expiresAt": 1798184117309
+      "expiresAt": 1798189830123
     },
-    "[\"cityframe\",\"topic\",\"ad9a462a7b5bee6950e2001777bf6d7a0f5ae48b10c02c5a2524ec18fe9a09d9\"]": {
+    "[\"cityframe\",\"topic\",\"6ee8887815ba4cdd434d3ceebd77e1488630b325eb4dae7eed797a397aa3fe62\"]": {
       "key": [
         "cityframe",
         "topic",
-        "ad9a462a7b5bee6950e2001777bf6d7a0f5ae48b10c02c5a2524ec18fe9a09d9"
+        "6ee8887815ba4cdd434d3ceebd77e1488630b325eb4dae7eed797a397aa3fe62"
       ],
       "value": {
-        "title": "🛎️ в Москве возник острый дефицит гостиничных номеров на новогодние праздники.",
-        "desc": "🛎️ в Москве возник острый дефицит гостиничных номеров на новогодние праздники.\nТуристы уже почти разобрали номера в отелях категории «три звезды» и выше. Номерного фонда таких гостиниц хватит лишь на 20% туристов, приезжающих в столицу с ночёвкой.",
+        "title": "В столице назвали победителей и призеров метапредметной олимпиады для педагогов",
+        "desc": "Участники рассчитывали вероятность взаимной любви методом гадания на ромашке, искали связь между напильником и компьютерами и разбирались в принципе действия солнечной панели.",
         "roots": [
-          "москве",
-          "возник",
-          "острый",
-          "дефици",
-          "гостин",
-          "номеро",
-          "нового",
-          "праздн",
-          "москве",
-          "возник",
-          "острый",
-          "дефици",
-          "гостин",
-          "номеро",
-          "нового",
-          "праздн",
-          "турист",
-          "почти",
-          "разобр",
-          "номера",
-          "отелях",
-          "катего",
-          "звезды",
-          "номерн",
-          "фонда",
-          "таких",
-          "гостин",
-          "хватит",
-          "турист",
-          "приезж",
-          "столиц"
-        ],
-        "entities": [
-          "москве",
-          "возник",
-          "острый",
-          "дефици",
-          "гостин",
-          "номеро",
-          "нового",
-          "праздн",
-          "турист",
-          "почти",
-          "разобр",
-          "номера",
-          "отелях",
-          "катего",
-          "звезды",
-          "выше",
-          "номерн",
-          "фонда",
-          "таких",
-          "хватит",
-          "лишь",
-          "приезж",
           "столиц",
-          "вкой",
-          "20"
+          "назвал",
+          "победи",
+          "призер",
+          "метапр",
+          "олимпи",
+          "педаго",
+          "участн",
+          "рассчи",
+          "вероят",
+          "взаимн",
+          "любви",
+          "методо",
+          "гадани",
+          "ромашк",
+          "искали",
+          "связь",
+          "между",
+          "напиль",
+          "компью",
+          "разбир",
+          "принци",
+          "действ",
+          "солнеч",
+          "панели"
+        ],
+        "entities": [
+          "столиц",
+          "назвал",
+          "победи",
+          "призер",
+          "метапр",
+          "олимпи",
+          "педаго",
+          "участн",
+          "рассчи",
+          "вероят",
+          "взаимн",
+          "любви",
+          "методо",
+          "гадани",
+          "ромашк",
+          "искали",
+          "связь",
+          "между",
+          "напиль",
+          "компью",
+          "разбир",
+          "принци",
+          "действ",
+          "солнеч",
+          "панели"
         ]
       },
-      "expiresAt": 1798184117310
+      "expiresAt": 1798189830122
     },
-    "[\"cityframe\",\"texthash\",\"5e256d77251833d5bac0774e65a843b0b19669205446bc3ab10422af6313e171\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "5e256d77251833d5bac0774e65a843b0b19669205446bc3ab10422af6313e171"
-      ],
-      "value": true,
-      "expiresAt": 1798184117311
-    },
-    "[\"cityframe\",\"content\",\"a3b27890ca416a898392aab43d287735a2235ff99080f981c0e7fa8bfa1b09e5\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "a3b27890ca416a898392aab43d287735a2235ff99080f981c0e7fa8bfa1b09e5"
-      ],
-      "value": true,
-      "expiresAt": 1798184117312
-    },
-    "[\"cityframe\",\"pub\",\"ebe6044d1478f80fee99c5f6f0020df6a04a78a1ed0696c15d397fc8fe8706bf\"]": {
+    "[\"cityframe\",\"pub\",\"6ee8887815ba4cdd434d3ceebd77e1488630b325eb4dae7eed797a397aa3fe62\"]": {
       "key": [
         "cityframe",
         "pub",
-        "ebe6044d1478f80fee99c5f6f0020df6a04a78a1ed0696c15d397fc8fe8706bf"
+        "6ee8887815ba4cdd434d3ceebd77e1488630b325eb4dae7eed797a397aa3fe62"
       ],
       "value": true,
-      "expiresAt": 1798184566644
+      "expiresAt": 1798189830121
+    },
+    "[\"cityframe\",\"content\",\"9795b679d764ec44da86a61048aeb9c9ea9f10e5cdb476ed34c4a4d743c46872\"]": {
+      "key": [
+        "cityframe",
+        "content",
+        "9795b679d764ec44da86a61048aeb9c9ea9f10e5cdb476ed34c4a4d743c46872"
+      ],
+      "value": true,
+      "expiresAt": 1798186282395
+    },
+    "[\"cityframe\",\"texthash\",\"5df06afa355b50ea0771b345bdca5f6137d203c1701ae04efbac50d96da05295\"]": {
+      "key": [
+        "cityframe",
+        "texthash",
+        "5df06afa355b50ea0771b345bdca5f6137d203c1701ae04efbac50d96da05295"
+      ],
+      "value": true,
+      "expiresAt": 1798186282394
+    },
+    "[\"cityframe\",\"topic\",\"eeb006d6ff5ebab9d8a73645c71b77f2a986d88758fd528aaa1a84133d00d78d\"]": {
+      "key": [
+        "cityframe",
+        "topic",
+        "eeb006d6ff5ebab9d8a73645c71b77f2a986d88758fd528aaa1a84133d00d78d"
+      ],
+      "value": {
+        "title": "▶️ МЧС в перспективе планирует набрать в ряды противопожарной службы до 7 тыс.",
+        "desc": "▶️ МЧС в перспективе планирует набрать в ряды противопожарной службы до 7 тыс. военнослужащих срочной службы, сообщил в интервью ТАСС Куренков.\nВидео: МЧС России/ТАСС\n✔️ Подпишись на ТАСС в \"Максе\"",
+        "roots": [
+          "перспе",
+          "планир",
+          "набрат",
+          "против",
+          "службы",
+          "перспе",
+          "планир",
+          "набрат",
+          "против",
+          "службы",
+          "военно",
+          "срочно",
+          "службы",
+          "интерв",
+          "куренк",
+          "россии",
+          "подпиш",
+          "максе"
+        ],
+        "entities": [
+          "перспе",
+          "планир",
+          "набрат",
+          "ряды",
+          "против",
+          "службы",
+          "военно",
+          "срочно",
+          "интерв",
+          "тасс",
+          "куренк",
+          "россии",
+          "подпиш",
+          "максе"
+        ]
+      },
+      "expiresAt": 1798186282393
+    },
+    "[\"cityframe\",\"pub\",\"eeb006d6ff5ebab9d8a73645c71b77f2a986d88758fd528aaa1a84133d00d78d\"]": {
+      "key": [
+        "cityframe",
+        "pub",
+        "eeb006d6ff5ebab9d8a73645c71b77f2a986d88758fd528aaa1a84133d00d78d"
+      ],
+      "value": true,
+      "expiresAt": 1798186282391
+    },
+    "[\"cityframe\",\"content\",\"38a06ee1ac97a9f112402e8d88c34b21faf1dca0474e3f667f3247908e2744ff\"]": {
+      "key": [
+        "cityframe",
+        "content",
+        "38a06ee1ac97a9f112402e8d88c34b21faf1dca0474e3f667f3247908e2744ff"
+      ],
+      "value": true,
+      "expiresAt": 1798186004670
+    },
+    "[\"cityframe\",\"texthash\",\"d6e64e76203956aa4324723cbc6e0b23821fdfcacb821c44424486abdd9abb6f\"]": {
+      "key": [
+        "cityframe",
+        "texthash",
+        "d6e64e76203956aa4324723cbc6e0b23821fdfcacb821c44424486abdd9abb6f"
+      ],
+      "value": true,
+      "expiresAt": 1798186004669
+    },
+    "[\"cityframe\",\"topic\",\"32271457c55c37e058f5342ad68327ddd20b6cf0c48051dd1b6d646e684e5aed\"]": {
+      "key": [
+        "cityframe",
+        "topic",
+        "32271457c55c37e058f5342ad68327ddd20b6cf0c48051dd1b6d646e684e5aed"
+      ],
+      "value": {
+        "title": "Above the pond - panoramio",
+        "desc": "Above the pond",
+        "roots": [
+          "above",
+          "panora",
+          "above"
+        ],
+        "entities": [
+          "above",
+          "pond",
+          "panora"
+        ]
+      },
+      "expiresAt": 1798186004668
+    },
+    "[\"cityframe\",\"pub\",\"32271457c55c37e058f5342ad68327ddd20b6cf0c48051dd1b6d646e684e5aed\"]": {
+      "key": [
+        "cityframe",
+        "pub",
+        "32271457c55c37e058f5342ad68327ddd20b6cf0c48051dd1b6d646e684e5aed"
+      ],
+      "value": true,
+      "expiresAt": 1798186004667
+    },
+    "[\"cityframe\",\"texthash\",\"325c64583ad0fbc712b629c74f5c8a41c5de31b74bf24d874fa522cd5935550a\"]": {
+      "key": [
+        "cityframe",
+        "texthash",
+        "325c64583ad0fbc712b629c74f5c8a41c5de31b74bf24d874fa522cd5935550a"
+      ],
+      "value": true,
+      "expiresAt": 1798185593241
+    },
+    "[\"cityframe\",\"content\",\"082c4cf7228db09efd1097bf53245404405c22eb8dfce320234c4307a800c54d\"]": {
+      "key": [
+        "cityframe",
+        "content",
+        "082c4cf7228db09efd1097bf53245404405c22eb8dfce320234c4307a800c54d"
+      ],
+      "value": true,
+      "expiresAt": 1798185593241
+    },
+    "[\"cityframe\",\"topic\",\"a8acf992d467a9269176fe65e487bad972b35ea449d7757e179f565639bf81c7\"]": {
+      "key": [
+        "cityframe",
+        "topic",
+        "a8acf992d467a9269176fe65e487bad972b35ea449d7757e179f565639bf81c7"
+      ],
+      "value": {
+        "title": "📢 📢 📢 По факту пожара в центре Москвы возбуждено уголовное дело по признакам преступления, предусмотренного ст.",
+        "desc": "📢 📢 📢 По факту пожара в центре Москвы возбуждено уголовное дело по признакам преступления, предусмотренного ст. 238 УК РФ (оказание услуг, не отвечающих требованиям безопасности) После ликвидации возгорания следователи и криминалисты столичного СК приступят…",
+        "roots": [
+          "факту",
+          "пожара",
+          "центре",
+          "москвы",
+          "возбуж",
+          "уголов",
+          "призна",
+          "престу",
+          "предус",
+          "факту",
+          "пожара",
+          "центре",
+          "москвы",
+          "возбуж",
+          "уголов",
+          "призна",
+          "престу",
+          "предус",
+          "оказан",
+          "услуг",
+          "отвеча",
+          "требов",
+          "безопа",
+          "ликвид",
+          "возгор",
+          "следов",
+          "кримин",
+          "столич",
+          "присту"
+        ],
+        "entities": [
+          "факту",
+          "пожара",
+          "центре",
+          "москвы",
+          "возбуж",
+          "уголов",
+          "дело",
+          "призна",
+          "престу",
+          "предус",
+          "оказан",
+          "услуг",
+          "отвеча",
+          "требов",
+          "безопа",
+          "ликвид",
+          "возгор",
+          "следов",
+          "кримин",
+          "столич",
+          "присту",
+          "238"
+        ]
+      },
+      "expiresAt": 1798185593240
+    },
+    "[\"cityframe\",\"pub\",\"a8acf992d467a9269176fe65e487bad972b35ea449d7757e179f565639bf81c7\"]": {
+      "key": [
+        "cityframe",
+        "pub",
+        "a8acf992d467a9269176fe65e487bad972b35ea449d7757e179f565639bf81c7"
+      ],
+      "value": true,
+      "expiresAt": 1798185593239
+    },
+    "[\"cityframe\",\"content\",\"93b65eee19714fc9bf2f4f18fdff4c0b47058af08b912924b7fcc6ca2ce61a75\"]": {
+      "key": [
+        "cityframe",
+        "content",
+        "93b65eee19714fc9bf2f4f18fdff4c0b47058af08b912924b7fcc6ca2ce61a75"
+      ],
+      "value": true,
+      "expiresAt": 1798185064079
+    },
+    "[\"cityframe\",\"texthash\",\"fe29fb0f07f588c5d450a083afa195b3b8ddfad21eb3062a09aeeeef82b5f102\"]": {
+      "key": [
+        "cityframe",
+        "texthash",
+        "fe29fb0f07f588c5d450a083afa195b3b8ddfad21eb3062a09aeeeef82b5f102"
+      ],
+      "value": true,
+      "expiresAt": 1798185064078
+    },
+    "[\"cityframe\",\"topic\",\"f7340f1a61b4d1814d1d4182ad5b26f5bca2038247de1c179e8c2dcf459e75c3\"]": {
+      "key": [
+        "cityframe",
+        "topic",
+        "f7340f1a61b4d1814d1d4182ad5b26f5bca2038247de1c179e8c2dcf459e75c3"
+      ],
+      "value": {
+        "title": "🔥 Возгорание произошло рядом с отелем «Бородино» на Русаковской улице.",
+        "desc": "🔥 Возгорание произошло рядом с отелем «Бородино» на Русаковской улице.\nНа месте работают пожарные и скорая, сотрудники МЧС проверяют помещения. Информация о пострадавших уточняется.",
+        "roots": [
+          "возгор",
+          "произо",
+          "рядом",
+          "отелем",
+          "бороди",
+          "русако",
+          "улице",
+          "возгор",
+          "произо",
+          "рядом",
+          "отелем",
+          "бороди",
+          "русако",
+          "улице",
+          "месте",
+          "работа",
+          "пожарн",
+          "скорая",
+          "сотруд",
+          "провер",
+          "помеще",
+          "информ",
+          "постра",
+          "уточня"
+        ],
+        "entities": [
+          "возгор",
+          "произо",
+          "рядом",
+          "отелем",
+          "бороди",
+          "русако",
+          "улице",
+          "месте",
+          "работа",
+          "пожарн",
+          "скорая",
+          "сотруд",
+          "провер",
+          "помеще",
+          "информ",
+          "постра",
+          "уточня"
+        ]
+      },
+      "expiresAt": 1798185064077
+    },
+    "[\"cityframe\",\"pub\",\"f7340f1a61b4d1814d1d4182ad5b26f5bca2038247de1c179e8c2dcf459e75c3\"]": {
+      "key": [
+        "cityframe",
+        "pub",
+        "f7340f1a61b4d1814d1d4182ad5b26f5bca2038247de1c179e8c2dcf459e75c3"
+      ],
+      "value": true,
+      "expiresAt": 1798185064076
+    },
+    "[\"cityframe\",\"content\",\"a6076272c2a3162aecfedd926e7c83071f667f7ddc5158680a1f7aff8ef63d19\"]": {
+      "key": [
+        "cityframe",
+        "content",
+        "a6076272c2a3162aecfedd926e7c83071f667f7ddc5158680a1f7aff8ef63d19"
+      ],
+      "value": true,
+      "expiresAt": 1798184566647
+    },
+    "[\"cityframe\",\"texthash\",\"c8e2f463f312977be8d4fd1d901f16b35173e10b5e2830ca4ea2d5254a8885a5\"]": {
+      "key": [
+        "cityframe",
+        "texthash",
+        "c8e2f463f312977be8d4fd1d901f16b35173e10b5e2830ca4ea2d5254a8885a5"
+      ],
+      "value": true,
+      "expiresAt": 1798184566646
     },
     "[\"cityframe\",\"topic\",\"ebe6044d1478f80fee99c5f6f0020df6a04a78a1ed0696c15d397fc8fe8706bf\"]": {
       "key": [
@@ -3877,426 +593,487 @@
       },
       "expiresAt": 1798184566645
     },
-    "[\"cityframe\",\"texthash\",\"c8e2f463f312977be8d4fd1d901f16b35173e10b5e2830ca4ea2d5254a8885a5\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "c8e2f463f312977be8d4fd1d901f16b35173e10b5e2830ca4ea2d5254a8885a5"
-      ],
-      "value": true,
-      "expiresAt": 1798184566646
-    },
-    "[\"cityframe\",\"content\",\"a6076272c2a3162aecfedd926e7c83071f667f7ddc5158680a1f7aff8ef63d19\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "a6076272c2a3162aecfedd926e7c83071f667f7ddc5158680a1f7aff8ef63d19"
-      ],
-      "value": true,
-      "expiresAt": 1798184566647
-    },
-    "[\"cityframe\",\"pub\",\"f7340f1a61b4d1814d1d4182ad5b26f5bca2038247de1c179e8c2dcf459e75c3\"]": {
+    "[\"cityframe\",\"pub\",\"ebe6044d1478f80fee99c5f6f0020df6a04a78a1ed0696c15d397fc8fe8706bf\"]": {
       "key": [
         "cityframe",
         "pub",
-        "f7340f1a61b4d1814d1d4182ad5b26f5bca2038247de1c179e8c2dcf459e75c3"
+        "ebe6044d1478f80fee99c5f6f0020df6a04a78a1ed0696c15d397fc8fe8706bf"
       ],
       "value": true,
-      "expiresAt": 1798185064076
+      "expiresAt": 1798184566644
     },
-    "[\"cityframe\",\"topic\",\"f7340f1a61b4d1814d1d4182ad5b26f5bca2038247de1c179e8c2dcf459e75c3\"]": {
+    "[\"cityframe\",\"content\",\"a3b27890ca416a898392aab43d287735a2235ff99080f981c0e7fa8bfa1b09e5\"]": {
+      "key": [
+        "cityframe",
+        "content",
+        "a3b27890ca416a898392aab43d287735a2235ff99080f981c0e7fa8bfa1b09e5"
+      ],
+      "value": true,
+      "expiresAt": 1798184117312
+    },
+    "[\"cityframe\",\"texthash\",\"5e256d77251833d5bac0774e65a843b0b19669205446bc3ab10422af6313e171\"]": {
+      "key": [
+        "cityframe",
+        "texthash",
+        "5e256d77251833d5bac0774e65a843b0b19669205446bc3ab10422af6313e171"
+      ],
+      "value": true,
+      "expiresAt": 1798184117311
+    },
+    "[\"cityframe\",\"topic\",\"ad9a462a7b5bee6950e2001777bf6d7a0f5ae48b10c02c5a2524ec18fe9a09d9\"]": {
       "key": [
         "cityframe",
         "topic",
-        "f7340f1a61b4d1814d1d4182ad5b26f5bca2038247de1c179e8c2dcf459e75c3"
+        "ad9a462a7b5bee6950e2001777bf6d7a0f5ae48b10c02c5a2524ec18fe9a09d9"
       ],
       "value": {
-        "title": "🔥 Возгорание произошло рядом с отелем «Бородино» на Русаковской улице.",
-        "desc": "🔥 Возгорание произошло рядом с отелем «Бородино» на Русаковской улице.\nНа месте работают пожарные и скорая, сотрудники МЧС проверяют помещения. Информация о пострадавших уточняется.",
+        "title": "🛎️ в Москве возник острый дефицит гостиничных номеров на новогодние праздники.",
+        "desc": "🛎️ в Москве возник острый дефицит гостиничных номеров на новогодние праздники.\nТуристы уже почти разобрали номера в отелях категории «три звезды» и выше. Номерного фонда таких гостиниц хватит лишь на 20% туристов, приезжающих в столицу с ночёвкой.",
         "roots": [
-          "возгор",
-          "произо",
-          "рядом",
-          "отелем",
-          "бороди",
-          "русако",
-          "улице",
-          "возгор",
-          "произо",
-          "рядом",
-          "отелем",
-          "бороди",
-          "русако",
-          "улице",
-          "месте",
-          "работа",
-          "пожарн",
-          "скорая",
-          "сотруд",
-          "провер",
-          "помеще",
-          "информ",
-          "постра",
-          "уточня"
+          "москве",
+          "возник",
+          "острый",
+          "дефици",
+          "гостин",
+          "номеро",
+          "нового",
+          "праздн",
+          "москве",
+          "возник",
+          "острый",
+          "дефици",
+          "гостин",
+          "номеро",
+          "нового",
+          "праздн",
+          "турист",
+          "почти",
+          "разобр",
+          "номера",
+          "отелях",
+          "катего",
+          "звезды",
+          "номерн",
+          "фонда",
+          "таких",
+          "гостин",
+          "хватит",
+          "турист",
+          "приезж",
+          "столиц"
         ],
         "entities": [
-          "возгор",
-          "произо",
-          "рядом",
-          "отелем",
-          "бороди",
-          "русако",
-          "улице",
-          "месте",
-          "работа",
-          "пожарн",
-          "скорая",
-          "сотруд",
-          "провер",
-          "помеще",
-          "информ",
-          "постра",
-          "уточня"
-        ]
-      },
-      "expiresAt": 1798185064077
-    },
-    "[\"cityframe\",\"texthash\",\"fe29fb0f07f588c5d450a083afa195b3b8ddfad21eb3062a09aeeeef82b5f102\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "fe29fb0f07f588c5d450a083afa195b3b8ddfad21eb3062a09aeeeef82b5f102"
-      ],
-      "value": true,
-      "expiresAt": 1798185064078
-    },
-    "[\"cityframe\",\"content\",\"93b65eee19714fc9bf2f4f18fdff4c0b47058af08b912924b7fcc6ca2ce61a75\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "93b65eee19714fc9bf2f4f18fdff4c0b47058af08b912924b7fcc6ca2ce61a75"
-      ],
-      "value": true,
-      "expiresAt": 1798185064079
-    },
-    "[\"cityframe\",\"pub\",\"a8acf992d467a9269176fe65e487bad972b35ea449d7757e179f565639bf81c7\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "a8acf992d467a9269176fe65e487bad972b35ea449d7757e179f565639bf81c7"
-      ],
-      "value": true,
-      "expiresAt": 1798185593239
-    },
-    "[\"cityframe\",\"topic\",\"a8acf992d467a9269176fe65e487bad972b35ea449d7757e179f565639bf81c7\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "a8acf992d467a9269176fe65e487bad972b35ea449d7757e179f565639bf81c7"
-      ],
-      "value": {
-        "title": "📢 📢 📢 По факту пожара в центре Москвы возбуждено уголовное дело по признакам преступления, предусмотренного ст.",
-        "desc": "📢 📢 📢 По факту пожара в центре Москвы возбуждено уголовное дело по признакам преступления, предусмотренного ст. 238 УК РФ (оказание услуг, не отвечающих требованиям безопасности) После ликвидации возгорания следователи и криминалисты столичного СК приступят…",
-        "roots": [
-          "факту",
-          "пожара",
-          "центре",
-          "москвы",
-          "возбуж",
-          "уголов",
-          "призна",
-          "престу",
-          "предус",
-          "факту",
-          "пожара",
-          "центре",
-          "москвы",
-          "возбуж",
-          "уголов",
-          "призна",
-          "престу",
-          "предус",
-          "оказан",
-          "услуг",
-          "отвеча",
-          "требов",
-          "безопа",
-          "ликвид",
-          "возгор",
-          "следов",
-          "кримин",
-          "столич",
-          "присту"
-        ],
-        "entities": [
-          "факту",
-          "пожара",
-          "центре",
-          "москвы",
-          "возбуж",
-          "уголов",
-          "дело",
-          "призна",
-          "престу",
-          "предус",
-          "оказан",
-          "услуг",
-          "отвеча",
-          "требов",
-          "безопа",
-          "ликвид",
-          "возгор",
-          "следов",
-          "кримин",
-          "столич",
-          "присту",
-          "238"
-        ]
-      },
-      "expiresAt": 1798185593240
-    },
-    "[\"cityframe\",\"texthash\",\"325c64583ad0fbc712b629c74f5c8a41c5de31b74bf24d874fa522cd5935550a\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "325c64583ad0fbc712b629c74f5c8a41c5de31b74bf24d874fa522cd5935550a"
-      ],
-      "value": true,
-      "expiresAt": 1798185593241
-    },
-    "[\"cityframe\",\"content\",\"082c4cf7228db09efd1097bf53245404405c22eb8dfce320234c4307a800c54d\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "082c4cf7228db09efd1097bf53245404405c22eb8dfce320234c4307a800c54d"
-      ],
-      "value": true,
-      "expiresAt": 1798185593241
-    },
-    "[\"cityframe\",\"pub\",\"32271457c55c37e058f5342ad68327ddd20b6cf0c48051dd1b6d646e684e5aed\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "32271457c55c37e058f5342ad68327ddd20b6cf0c48051dd1b6d646e684e5aed"
-      ],
-      "value": true,
-      "expiresAt": 1798186004667
-    },
-    "[\"cityframe\",\"topic\",\"32271457c55c37e058f5342ad68327ddd20b6cf0c48051dd1b6d646e684e5aed\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "32271457c55c37e058f5342ad68327ddd20b6cf0c48051dd1b6d646e684e5aed"
-      ],
-      "value": {
-        "title": "Above the pond - panoramio",
-        "desc": "Above the pond",
-        "roots": [
-          "above",
-          "panora",
-          "above"
-        ],
-        "entities": [
-          "above",
-          "pond",
-          "panora"
-        ]
-      },
-      "expiresAt": 1798186004668
-    },
-    "[\"cityframe\",\"texthash\",\"d6e64e76203956aa4324723cbc6e0b23821fdfcacb821c44424486abdd9abb6f\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "d6e64e76203956aa4324723cbc6e0b23821fdfcacb821c44424486abdd9abb6f"
-      ],
-      "value": true,
-      "expiresAt": 1798186004669
-    },
-    "[\"cityframe\",\"content\",\"38a06ee1ac97a9f112402e8d88c34b21faf1dca0474e3f667f3247908e2744ff\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "38a06ee1ac97a9f112402e8d88c34b21faf1dca0474e3f667f3247908e2744ff"
-      ],
-      "value": true,
-      "expiresAt": 1798186004670
-    },
-    "[\"cityframe\",\"pub\",\"eeb006d6ff5ebab9d8a73645c71b77f2a986d88758fd528aaa1a84133d00d78d\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "eeb006d6ff5ebab9d8a73645c71b77f2a986d88758fd528aaa1a84133d00d78d"
-      ],
-      "value": true,
-      "expiresAt": 1798186282391
-    },
-    "[\"cityframe\",\"topic\",\"eeb006d6ff5ebab9d8a73645c71b77f2a986d88758fd528aaa1a84133d00d78d\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "eeb006d6ff5ebab9d8a73645c71b77f2a986d88758fd528aaa1a84133d00d78d"
-      ],
-      "value": {
-        "title": "▶️ МЧС в перспективе планирует набрать в ряды противопожарной службы до 7 тыс.",
-        "desc": "▶️ МЧС в перспективе планирует набрать в ряды противопожарной службы до 7 тыс. военнослужащих срочной службы, сообщил в интервью ТАСС Куренков.\nВидео: МЧС России/ТАСС\n✔️ Подпишись на ТАСС в \"Максе\"",
-        "roots": [
-          "перспе",
-          "планир",
-          "набрат",
-          "против",
-          "службы",
-          "перспе",
-          "планир",
-          "набрат",
-          "против",
-          "службы",
-          "военно",
-          "срочно",
-          "службы",
-          "интерв",
-          "куренк",
-          "россии",
-          "подпиш",
-          "максе"
-        ],
-        "entities": [
-          "перспе",
-          "планир",
-          "набрат",
-          "ряды",
-          "против",
-          "службы",
-          "военно",
-          "срочно",
-          "интерв",
-          "тасс",
-          "куренк",
-          "россии",
-          "подпиш",
-          "максе"
-        ]
-      },
-      "expiresAt": 1798186282393
-    },
-    "[\"cityframe\",\"texthash\",\"5df06afa355b50ea0771b345bdca5f6137d203c1701ae04efbac50d96da05295\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "5df06afa355b50ea0771b345bdca5f6137d203c1701ae04efbac50d96da05295"
-      ],
-      "value": true,
-      "expiresAt": 1798186282394
-    },
-    "[\"cityframe\",\"content\",\"9795b679d764ec44da86a61048aeb9c9ea9f10e5cdb476ed34c4a4d743c46872\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "9795b679d764ec44da86a61048aeb9c9ea9f10e5cdb476ed34c4a4d743c46872"
-      ],
-      "value": true,
-      "expiresAt": 1798186282395
-    },
-    "[\"cityframe\",\"last_media_type\"]": {
-      "key": [
-        "cityframe",
-        "last_media_type"
-      ],
-      "value": "image",
-      "expiresAt": 1798708230118
-    },
-    "[\"cityframe\",\"pub\",\"6ee8887815ba4cdd434d3ceebd77e1488630b325eb4dae7eed797a397aa3fe62\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "6ee8887815ba4cdd434d3ceebd77e1488630b325eb4dae7eed797a397aa3fe62"
-      ],
-      "value": true,
-      "expiresAt": 1798189830121
-    },
-    "[\"cityframe\",\"topic\",\"6ee8887815ba4cdd434d3ceebd77e1488630b325eb4dae7eed797a397aa3fe62\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "6ee8887815ba4cdd434d3ceebd77e1488630b325eb4dae7eed797a397aa3fe62"
-      ],
-      "value": {
-        "title": "В столице назвали победителей и призеров метапредметной олимпиады для педагогов",
-        "desc": "Участники рассчитывали вероятность взаимной любви методом гадания на ромашке, искали связь между напильником и компьютерами и разбирались в принципе действия солнечной панели.",
-        "roots": [
+          "москве",
+          "возник",
+          "острый",
+          "дефици",
+          "гостин",
+          "номеро",
+          "нового",
+          "праздн",
+          "турист",
+          "почти",
+          "разобр",
+          "номера",
+          "отелях",
+          "катего",
+          "звезды",
+          "выше",
+          "номерн",
+          "фонда",
+          "таких",
+          "хватит",
+          "лишь",
+          "приезж",
           "столиц",
-          "назвал",
-          "победи",
-          "призер",
-          "метапр",
-          "олимпи",
-          "педаго",
-          "участн",
-          "рассчи",
-          "вероят",
-          "взаимн",
-          "любви",
-          "методо",
-          "гадани",
-          "ромашк",
-          "искали",
-          "связь",
-          "между",
-          "напиль",
-          "компью",
-          "разбир",
-          "принци",
-          "действ",
-          "солнеч",
-          "панели"
-        ],
-        "entities": [
-          "столиц",
-          "назвал",
-          "победи",
-          "призер",
-          "метапр",
-          "олимпи",
-          "педаго",
-          "участн",
-          "рассчи",
-          "вероят",
-          "взаимн",
-          "любви",
-          "методо",
-          "гадани",
-          "ромашк",
-          "искали",
-          "связь",
-          "между",
-          "напиль",
-          "компью",
-          "разбир",
-          "принци",
-          "действ",
-          "солнеч",
-          "панели"
+          "вкой",
+          "20"
         ]
       },
-      "expiresAt": 1798189830122
+      "expiresAt": 1798184117310
     },
-    "[\"cityframe\",\"texthash\",\"bdf27bcb630fe1139abfcff0bdd6f9dffa41db42de3af71b56cc2fa17da85c59\"]": {
+    "[\"cityframe\",\"pub\",\"ad9a462a7b5bee6950e2001777bf6d7a0f5ae48b10c02c5a2524ec18fe9a09d9\"]": {
       "key": [
         "cityframe",
-        "texthash",
-        "bdf27bcb630fe1139abfcff0bdd6f9dffa41db42de3af71b56cc2fa17da85c59"
+        "pub",
+        "ad9a462a7b5bee6950e2001777bf6d7a0f5ae48b10c02c5a2524ec18fe9a09d9"
       ],
       "value": true,
-      "expiresAt": 1798189830123
+      "expiresAt": 1798184117309
     },
-    "[\"cityframe\",\"content\",\"3b00dacc2b5cf327577cfa163ca20e99d99b3e3a7456fb8f3eddc340a2d0efa0\"]": {
+    "[\"cityframe\",\"content\",\"49ee628d5ae51a3d4d02db0b31ac63fe78cd1ba54695f602511a7daf742aad08\"]": {
       "key": [
         "cityframe",
         "content",
-        "3b00dacc2b5cf327577cfa163ca20e99d99b3e3a7456fb8f3eddc340a2d0efa0"
+        "49ee628d5ae51a3d4d02db0b31ac63fe78cd1ba54695f602511a7daf742aad08"
       ],
       "value": true,
-      "expiresAt": 1798189830124
+      "expiresAt": 1798183517656
+    },
+    "[\"cityframe\",\"topic\",\"0e91bbed35d5d673ba1b12e62175c7bacacc0117e3c67b3d5895b99476b3fb06\"]": {
+      "key": [
+        "cityframe",
+        "topic",
+        "0e91bbed35d5d673ba1b12e62175c7bacacc0117e3c67b3d5895b99476b3fb06"
+      ],
+      "value": {
+        "title": "Altaiaya Street 5, 7",
+        "desc": "Алтайская улица",
+        "roots": [
+          "altaia",
+          "street",
+          "алтайс",
+          "улица"
+        ],
+        "entities": [
+          "altaia",
+          "street",
+          "алтайс",
+          "улица"
+        ]
+      },
+      "expiresAt": 1798183517655
+    },
+    "[\"cityframe\",\"texthash\",\"1f98b05be4e9387bbce8ef6e6e07128958b553e1bbf05b94338f9f9ba088fbbc\"]": {
+      "key": [
+        "cityframe",
+        "texthash",
+        "1f98b05be4e9387bbce8ef6e6e07128958b553e1bbf05b94338f9f9ba088fbbc"
+      ],
+      "value": true,
+      "expiresAt": 1798183517655
+    },
+    "[\"cityframe\",\"pub\",\"0e91bbed35d5d673ba1b12e62175c7bacacc0117e3c67b3d5895b99476b3fb06\"]": {
+      "key": [
+        "cityframe",
+        "pub",
+        "0e91bbed35d5d673ba1b12e62175c7bacacc0117e3c67b3d5895b99476b3fb06"
+      ],
+      "value": true,
+      "expiresAt": 1798183517653
+    },
+    "[\"cityframe\",\"content\",\"ed22a8c9a6721e02072aca2d8560bae440a00f6a9d3fae284c939d01fd8e1cc5\"]": {
+      "key": [
+        "cityframe",
+        "content",
+        "ed22a8c9a6721e02072aca2d8560bae440a00f6a9d3fae284c939d01fd8e1cc5"
+      ],
+      "value": true,
+      "expiresAt": 1798183114691
+    },
+    "[\"cityframe\",\"texthash\",\"d5b29c389043ed741ef01b005ed539bce3c649397e27fe9736f9a86067fd2b26\"]": {
+      "key": [
+        "cityframe",
+        "texthash",
+        "d5b29c389043ed741ef01b005ed539bce3c649397e27fe9736f9a86067fd2b26"
+      ],
+      "value": true,
+      "expiresAt": 1798183114690
+    },
+    "[\"cityframe\",\"topic\",\"25b1771a438681f5e4b4d5e3020e9715aace7a44a1a2f1dce6f6f1eb5fbfefe7\"]": {
+      "key": [
+        "cityframe",
+        "topic",
+        "25b1771a438681f5e4b4d5e3020e9715aace7a44a1a2f1dce6f6f1eb5fbfefe7"
+      ],
+      "value": {
+        "title": "📦 Самое дешёвое жильё в Москве стоит 2,3 млн рублей — это комната площадью всего 6 квадратных метров недалеко от метро «Динамо».",
+        "desc": "📦 Самое дешёвое жильё в Москве стоит 2,3 млн рублей — это комната площадью всего 6 квадратных метров недалеко от метро «Динамо».\nКухни нет, а чтобы сходить в туалет, придётся спускаться с 11-го этажа на первый.",
+        "roots": [
+          "самое",
+          "москве",
+          "стоит",
+          "рублей",
+          "комнат",
+          "площад",
+          "всего",
+          "квадра",
+          "метров",
+          "недале",
+          "метро",
+          "динамо",
+          "самое",
+          "москве",
+          "стоит",
+          "рублей",
+          "комнат",
+          "площад",
+          "всего",
+          "квадра",
+          "метров",
+          "недале",
+          "метро",
+          "динамо",
+          "кухни",
+          "чтобы",
+          "сходит",
+          "туалет",
+          "спуска",
+          "этажа",
+          "первый"
+        ],
+        "entities": [
+          "самое",
+          "жиль",
+          "москве",
+          "стоит",
+          "рублей",
+          "комнат",
+          "площад",
+          "квадра",
+          "метров",
+          "недале",
+          "метро",
+          "динамо",
+          "кухни",
+          "чтобы",
+          "сходит",
+          "туалет",
+          "прид",
+          "спуска",
+          "этажа",
+          "первый",
+          "11"
+        ]
+      },
+      "expiresAt": 1798183114689
+    },
+    "[\"cityframe\",\"pub\",\"25b1771a438681f5e4b4d5e3020e9715aace7a44a1a2f1dce6f6f1eb5fbfefe7\"]": {
+      "key": [
+        "cityframe",
+        "pub",
+        "25b1771a438681f5e4b4d5e3020e9715aace7a44a1a2f1dce6f6f1eb5fbfefe7"
+      ],
+      "value": true,
+      "expiresAt": 1798183114688
+    },
+    "[\"cityframe\",\"content\",\"72fa05ebb104966fdcc760e2816d2cad1ec0f186c00cc3862d98f7d6ebfa09fd\"]": {
+      "key": [
+        "cityframe",
+        "content",
+        "72fa05ebb104966fdcc760e2816d2cad1ec0f186c00cc3862d98f7d6ebfa09fd"
+      ],
+      "value": true,
+      "expiresAt": 1798182623371
+    },
+    "[\"cityframe\",\"texthash\",\"9633ffe070a938a995d07b487fcc4ee9a9a4865f3f944a620841f61331e162ea\"]": {
+      "key": [
+        "cityframe",
+        "texthash",
+        "9633ffe070a938a995d07b487fcc4ee9a9a4865f3f944a620841f61331e162ea"
+      ],
+      "value": true,
+      "expiresAt": 1798182623370
+    },
+    "[\"cityframe\",\"topic\",\"0612f3625b7db5ae3f902c18946c8bd6628841fb3c599014fe7f0f68863dfadc\"]": {
+      "key": [
+        "cityframe",
+        "topic",
+        "0612f3625b7db5ae3f902c18946c8bd6628841fb3c599014fe7f0f68863dfadc"
+      ],
+      "value": {
+        "title": "🎄 Москвичам предложили план на все новогодние каникулы\nВ Okko собрали развлечения на любой вкус.",
+        "desc": "🎄 Москвичам предложили план на все новогодние каникулы\nВ Okko собрали развлечения на любой вкус. Собирайте друзей и близких, контента хватит на всех: премьера нового сезона «Манюня: детство Ба», сериалы «ФГУП „ЛУЧ“» и «Канские каникулы», мультфильмы и главные спортивные трансляции.\nВключайте Новый год в Okko!",
+        "roots": [
+          "москви",
+          "предло",
+          "нового",
+          "канику",
+          "собрал",
+          "развле",
+          "любой",
+          "москви",
+          "предло",
+          "нового",
+          "канику",
+          "собрал",
+          "развле",
+          "любой",
+          "собира",
+          "друзей",
+          "близки",
+          "контен",
+          "хватит",
+          "премье",
+          "нового",
+          "сезона",
+          "манюня",
+          "детств",
+          "сериал",
+          "кански",
+          "канику",
+          "мультф",
+          "главны",
+          "спорти",
+          "трансл",
+          "включа",
+          "новый"
+        ],
+        "entities": [
+          "москви",
+          "предло",
+          "план",
+          "нового",
+          "канику",
+          "okko",
+          "собрал",
+          "развле",
+          "любой",
+          "вкус",
+          "собира",
+          "друзей",
+          "близки",
+          "контен",
+          "хватит",
+          "всех",
+          "премье",
+          "сезона",
+          "манюня",
+          "детств",
+          "сериал",
+          "фгуп",
+          "кански",
+          "мультф",
+          "главны",
+          "спорти",
+          "трансл",
+          "включа",
+          "новый"
+        ]
+      },
+      "expiresAt": 1798182623369
+    },
+    "[\"cityframe\",\"pub\",\"0612f3625b7db5ae3f902c18946c8bd6628841fb3c599014fe7f0f68863dfadc\"]": {
+      "key": [
+        "cityframe",
+        "pub",
+        "0612f3625b7db5ae3f902c18946c8bd6628841fb3c599014fe7f0f68863dfadc"
+      ],
+      "value": true,
+      "expiresAt": 1798182623368
+    },
+    "[\"cityframe\",\"content\",\"1798ab3fc18ea319bb219cb63b503e90ff79893356f3ea341afda64deec6eb77\"]": {
+      "key": [
+        "cityframe",
+        "content",
+        "1798ab3fc18ea319bb219cb63b503e90ff79893356f3ea341afda64deec6eb77"
+      ],
+      "value": true,
+      "expiresAt": 1798182085816
+    },
+    "[\"cityframe\",\"texthash\",\"0f55bf24518c1f0c0eab6ecf27c062f21e1f41fe7fa9ea3f5930f3c958f56e24\"]": {
+      "key": [
+        "cityframe",
+        "texthash",
+        "0f55bf24518c1f0c0eab6ecf27c062f21e1f41fe7fa9ea3f5930f3c958f56e24"
+      ],
+      "value": true,
+      "expiresAt": 1798182085815
+    },
+    "[\"cityframe\",\"topic\",\"b5e65a77c2b8c48780352e98c23a3400f97caeaa1bbe86228de149a0e4b82d58\"]": {
+      "key": [
+        "cityframe",
+        "topic",
+        "b5e65a77c2b8c48780352e98c23a3400f97caeaa1bbe86228de149a0e4b82d58"
+      ],
+      "value": {
+        "title": "🥶 Морозы ударят в Москве после 5 января — температура опустится до -7°C.",
+        "desc": "🥶 Морозы ударят в Москве после 5 января — температура опустится до -7°C. Видео: alexandermir\nВремя утеплиться ещё есть!",
+        "roots": [
+          "морозы",
+          "ударят",
+          "москве",
+          "января",
+          "темпер",
+          "опусти",
+          "морозы",
+          "ударят",
+          "москве",
+          "января",
+          "темпер",
+          "опусти",
+          "alexan",
+          "время",
+          "утепли"
+        ],
+        "entities": [
+          "морозы",
+          "ударят",
+          "москве",
+          "января",
+          "темпер",
+          "опусти",
+          "alexan",
+          "время",
+          "утепли",
+          "есть"
+        ]
+      },
+      "expiresAt": 1798182085814
+    },
+    "[\"cityframe\",\"pub\",\"c64a4f1ecef6e3108a0cfc72248a125c727ec3e1a58599ea5bf0a62f2259ebc2\"]": {
+      "key": [
+        "cityframe",
+        "pub",
+        "c64a4f1ecef6e3108a0cfc72248a125c727ec3e1a58599ea5bf0a62f2259ebc2"
+      ],
+      "value": true,
+      "expiresAt": 1798190262724
+    },
+    "[\"cityframe\",\"topic\",\"c64a4f1ecef6e3108a0cfc72248a125c727ec3e1a58599ea5bf0a62f2259ebc2\"]": {
+      "key": [
+        "cityframe",
+        "topic",
+        "c64a4f1ecef6e3108a0cfc72248a125c727ec3e1a58599ea5bf0a62f2259ebc2"
+      ],
+      "value": {
+        "title": "📣 В нескольких районах Москвы проверяют работу системы оповещения.",
+        "desc": "📣 В нескольких районах Москвы проверяют работу системы оповещения.",
+        "roots": [
+          "нескол",
+          "района",
+          "москвы",
+          "провер",
+          "работу",
+          "систем",
+          "оповещ",
+          "нескол",
+          "района",
+          "москвы",
+          "провер",
+          "работу",
+          "систем",
+          "оповещ"
+        ],
+        "entities": [
+          "нескол",
+          "района",
+          "москвы",
+          "провер",
+          "работу",
+          "систем",
+          "оповещ"
+        ]
+      },
+      "expiresAt": 1798190262724
+    },
+    "[\"cityframe\",\"texthash\",\"090a6ee20e96296a6fb276a627e0131ce6476543e778d90886f3922464381dfe\"]": {
+      "key": [
+        "cityframe",
+        "texthash",
+        "090a6ee20e96296a6fb276a627e0131ce6476543e778d90886f3922464381dfe"
+      ],
+      "value": true,
+      "expiresAt": 1798190262725
+    },
+    "[\"cityframe\",\"content\",\"073677ca1034894200fc9cc73d51c34e6302439590b5a755f22de508b2e14e06\"]": {
+      "key": [
+        "cityframe",
+        "content",
+        "073677ca1034894200fc9cc73d51c34e6302439590b5a755f22de508b2e14e06"
+      ],
+      "value": true,
+      "expiresAt": 1798190262725
     }
   }
 }
