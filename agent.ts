@@ -1995,6 +1995,152 @@ async function runMaxUploadTest(): Promise<void> {
     }
 }
 
+
+async function runMaxPostSmokeTest(): Promise<void> {
+    if (!MAX_BOT_TOKEN) throw new Error("MAX_BOT_TOKEN is missing; no MAX request was sent.");
+    if (!TARGET_CHAT_ID) throw new Error("TARGET_CHAT_ID is missing; no message was sent.");
+
+    console.log("=== MAX POST SMOKE TEST ===");
+    console.log("Отправляются только два явно помеченных тестовых сообщения: image и video.");
+    const [telegramItems, rssItems] = await Promise.all([fetchTelegramLiveFeed(), fetchRssFeeds()]);
+    const candidates = [...telegramItems, ...rssItems]
+        .filter((item: any) => item?.mediaUrl && (item.mediaType === "image" || item.mediaType === "video"))
+        .sort((a: any, b: any) => (b.postDate || 0) - (a.postDate || 0));
+
+    const results: any[] = [];
+    for (const type of ["image", "video"] as const) {
+        let selected: any = null;
+        let bytes: Uint8Array | null = null;
+        const seenUrls = new Set<string>();
+        let downloadAttempts = 0;
+
+        for (const candidate of candidates) {
+            if (candidate.mediaType !== type || seenUrls.has(candidate.mediaUrl)) continue;
+            seenUrls.add(candidate.mediaUrl);
+            if (downloadAttempts >= 8) break;
+            downloadAttempts++;
+            const downloaded = await downloadBuffer(candidate.mediaUrl, type === "video");
+            if (!downloaded) continue;
+            const detected = detectMediaMime(downloaded);
+            if (!detected || detected.kind !== type) continue;
+            selected = candidate;
+            bytes = downloaded;
+            break;
+        }
+
+        if (!selected || !bytes) {
+            results.push({ type, status: "FAIL", reason: "No downloadable valid media candidate found", downloadAttempts });
+            continue;
+        }
+
+        try {
+            const token = await uploadToMax(bytes, type);
+            const delays = [2000, 4000, 8000, 12000, 16000];
+            if (type === "video") await new Promise(resolve => setTimeout(resolve, 2000));
+
+            const label = type === "image" ? "фотографии" : "видео";
+            const body = {
+                text: `⚠️ <b>ТЕСТОВОЕ СООБЩЕНИЕ</b>\nПроверка отправки ${label} через MAX API. Это техническая публикация, не новость.`,
+                format: "html",
+                notify: true,
+                disable_link_preview: true,
+                attachments: [{ type, payload: { token } }]
+            };
+
+            let sent = false;
+            let messageId: string | null = null;
+            let lastError = "";
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                const response = await fetch(
+                    MAX_API + "/messages?chat_id=" + encodeURIComponent(TARGET_CHAT_ID),
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json", "Authorization": MAX_BOT_TOKEN },
+                        body: JSON.stringify(body),
+                        signal: AbortSignal.timeout(30000)
+                    }
+                );
+
+                if (response.ok) {
+                    let responseJson: any = {};
+                    try { responseJson = await response.json(); } catch {}
+                    messageId = responseJson?.message?.body?.mid || responseJson?.message?.mid || responseJson?.mid || null;
+                    sent = true;
+                    break;
+                }
+
+                lastError = await response.text();
+                let errorCode = "";
+                try {
+                    const errorJson = JSON.parse(lastError);
+                    errorCode = String(errorJson?.code || "");
+                    if (String(errorJson?.message || "").includes("errors.process.attachment.file.not.processed")) {
+                        errorCode = "attachment.not.ready";
+                    }
+                } catch {}
+
+                if (errorCode === "attachment.not.ready" && attempt < delays.length) {
+                    const delay = delays[attempt];
+                    console.warn(`⏳ MAX ещё обрабатывает ${type}. Повтор через ${delay / 1000}с.`);
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    continue;
+                }
+                throw new Error(`MAX /messages failed: HTTP ${response.status} ${lastError.slice(0, 250)}`);
+            }
+
+            if (!sent) throw new Error(`MAX /messages failed after retries: ${lastError.slice(0, 250)}`);
+            results.push({
+                type,
+                status: "PASS",
+                source: selected.sourceName || "unknown",
+                sourcePostUrl: selected.sourcePage || "",
+                mediaMime: detectMediaMime(bytes)?.mime || "unknown",
+                sizeBytes: bytes.byteLength,
+                uploadTokenReceived: Boolean(token),
+                messageAcceptedByMax: true,
+                messageId
+            });
+            console.log(`✅ MAX accepted test ${type} message; media token and message response received.`);
+        } catch (error: any) {
+            results.push({
+                type,
+                status: "FAIL",
+                source: selected.sourceName || "unknown",
+                sourcePostUrl: selected.sourcePage || "",
+                sizeBytes: bytes.byteLength,
+                reason: String(error?.message || error).slice(0, 350)
+            });
+            console.error(`MAX post test failed for ${type}: ${String(error?.message || error).slice(0, 350)}`);
+        }
+    }
+
+    const report = {
+        generatedAt: new Date().toISOString(),
+        mode: "max-post-smoke-test",
+        targetChatIdPresent: Boolean(TARGET_CHAT_ID),
+        testMessagesOnly: true,
+        publicationEnabled: true,
+        stateWritten: false,
+        results
+    };
+    await Deno.writeTextFile("max-post-test-report.json", JSON.stringify(report, null, 2) + "\n");
+    console.log(JSON.stringify(report, null, 2));
+    if (results.length !== 2 || results.some((result: any) => result.status !== "PASS")) {
+        throw new Error("One or more MAX test messages failed. Check max-post-test-report.json.");
+    }
+}
+
+
+if (Deno.env.get("MAX_POST_TEST_MODE") === "1") {
+    try {
+        await runMaxPostSmokeTest();
+        Deno.exit(0);
+    } catch (error) {
+        console.error("MAX POST SMOKE TEST FAILED:", error);
+        Deno.exit(1);
+    }
+}
+
 if (Deno.env.get("MEDIA_AUDIT_MODE") === "1") {
     try {
         await runMediaAudit();
