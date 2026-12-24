@@ -1746,6 +1746,36 @@ async function runMediaAudit(): Promise<void> {
         }
     }
 
+    // Video URLs are rarer in the newest posts, so sample up to five videos
+    // from the full discovered feed, not only from the first 30 selected posts.
+    const availableVideoCandidates = allItems.filter(item => item?.mediaUrl && item.mediaType === "video");
+    let selectedVideoCount = 0;
+    for (const candidate of availableVideoCandidates) {
+        if (selectedVideoCount >= 5) break;
+        if (uniqueTasks.has(candidate.mediaUrl)) continue;
+        uniqueTasks.set(candidate.mediaUrl, {
+            post: {
+                title: candidate.title || "",
+                sourceName: candidate.sourceName || "unknown",
+                sourceType: candidate.sourceType || "unknown",
+                sourcePage: candidate.sourcePage || ""
+            },
+            media: candidate,
+            references: [{
+                source: candidate.sourceName || "unknown",
+                title: candidate.title || "",
+                postUrl: candidate.sourcePage || ""
+            }]
+        });
+        selectedVideoCount++;
+    }
+
+    const availableMediaCounts = allItems.reduce((acc: Record<string, number>, item: any) => {
+        if (item?.mediaUrl && (item.mediaType === "image" || item.mediaType === "video")) {
+            acc[item.mediaType] = (acc[item.mediaType] || 0) + 1;
+        }
+        return acc;
+    }, {});
     const tasks = [...uniqueTasks.values()];
     const results: any[] = [];
     let cursor = 0;
@@ -1788,6 +1818,8 @@ async function runMediaAudit(): Promise<void> {
         discoveredNews: allItems.length,
         uniqueNewsChecked: posts.length,
         mediaCandidatesChecked: results.length,
+        availableMediaCandidates: availableMediaCounts,
+        selectedVideoCandidates: selectedVideoCount,
         passed: results.filter(r => r.status === "PASS").length,
         failed: results.filter(r => r.status === "FAIL").length,
         failureReasons: results.filter(r => r.status === "FAIL").reduce((acc: Record<string, number>, r: any) => {
