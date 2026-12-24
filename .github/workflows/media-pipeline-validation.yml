@@ -52,6 +52,7 @@ jobs:
           MAX_BOT_TOKEN: ${{ secrets.MAX_BOT_TOKEN }}
           MAX_UPLOAD_TEST_MODE: "1"
           MAX_UPLOAD_TEST_TYPES: "both"
+          DENO_TLS_CA_STORE: "system"
         run: deno run --allow-net --allow-env --allow-read --allow-write agent.ts
       - name: Upload test report
         if: always()
