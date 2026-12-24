@@ -1,7 +1,12 @@
 name: ГОРОД В КАДРЕ — публикация MAX
 
 on:
-  workflow_dispatch: # Убираем cron GitHub, так как будить будет cron-job.org
+  push:
+    branches: ["main"]
+    paths:
+      - "agent.ts"
+      - ".github/workflows/faktor-auto.yml"
+  workflow_dispatch: # Также запускается внешним cron-job.org
 
 concurrency:
   group: cityframe-auto
