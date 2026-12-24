@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v13.1 - LEGAL SAFE)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v13.3 - MSKINT + HISTORY)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -48,7 +48,14 @@ const NO_VIDEO_CHANNELS = new Set<string>([
     "360.ru", "m24", "mskagency", "vm.ru", "Вечерняя Москва"
 ]);
 
-const OFFICIAL_TG_CHANNELS = new Set<string>([
+const UNOFFICIAL_TG_CHANNELS = new Set<string>([
+    "moscowach", "moscow_life", "moscow_chp", "chp_moscow", "msk_life",
+    "moscow_news", "mosmetro", "mosgortrans", "transport_moscow",
+    "moscow_walks", "moscow_places", "moscow_afisha"
+]);
+
+const TG_LIVE_CHANNELS = [
+    // Официальные
     "government_rus", "news_kremlin", "kremlinpress",
     "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press",
     "genprocru", "rosgvardofficial",
@@ -56,16 +63,12 @@ const OFFICIAL_TG_CHANNELS = new Set<string>([
     "mintsifry", "minenergo_official", "minpromtorg_ru", "mcx_ru", "mintrudrf",
     "minstroyrf", "minzdrav_ru", "minobrnaukiofficial", "minsport_russia",
     "mincultrussia", "mintransrussia", "prirodovedenie_rus", "minvostok",
-    "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo"
-]);
-
-const UNOFFICIAL_TG_CHANNELS = new Set<string>([
+    "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo",
+    // Городские / виральные / ЧП в духе @mskint
     "moscowach", "moscow_life", "moscow_chp", "chp_moscow", "msk_life",
     "moscow_news", "mosmetro", "mosgortrans", "transport_moscow",
     "moscow_walks", "moscow_places", "moscow_afisha"
-]);
-
-const TG_LIVE_CHANNELS = [...OFFICIAL_TG_CHANNELS, ...UNOFFICIAL_TG_CHANNELS];
+];
 
 const NEWS_FEEDS = [
     { name: "mos.ru", url: "https://www.mos.ru/rss" },
@@ -114,10 +117,7 @@ const BANNED_ORG_DISCLAIMER = "⚠️ Упомянутая организаци�
 const FAKE_NEWS_TRIGGER_REGEX = /(?:фейк|вброс|фейков|неподтвержденн(?:ая|ой)\s+информац|слухи\s+о)/i;
 const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная новость является непроверенным вбросом или фейком!</b>";
 
-const LEGAL_DISCLAIMER_COPYRIGHT = "ℹ️ Медиафайлы используются в информационных целях (ст. 1274 ГК РФ). Права на фото и видео принадлежат их правообладателям.";
-const LEGAL_DISCLAIMER_WATERMARK = "ℹ️ На материале может присутствовать водяной знак или логотип исходного источника. Удаление водяных знаков не производилось.";
-
-const WATERMARK_RISK_REGEX = /(?:mash|shot|baza|readovka|рыбарь|112|осторожно\s*новости|военный\s*осведомитель|два\s*майора|оперативные\s*сводки|подслушано|честный\s*детектив|\bмк\b|\bкп\b)/i;
+const WATERMARK_RISK_REGEX = /(?:mash|shot|baza|readovka|рыбарь|112|осторожно\s*новости|военный\s*осведомитель|два\s*майора|оперативные\s*сводки|подслушано|честный\s*детектив)/i;
 
 const AD_HARD_REGEX = /(?:erid\s*[:=]?\s*[A-Za-z0-9_-]{6,}|ИНН\s*:?\s*\d{10,12}|ОГРН\s*:?\s*\d{13,15}|ООО\s+["«]|Реклама\s*[.:]|на\s+правах\s+рекламы|рекламодатель|партн[её]рск(?:ий|ая|ое)\s+материал)/i;
 
@@ -132,7 +132,7 @@ const AD_SOFT_PATTERNS: RegExp[] = [
     /(?:цена\s+от|только\s+сегодня|до\s+конца\s+месяца|подарок\s+при\s+заказе)/i
 ];
 
-const HISTORICAL_REGEX = /(?:архивн|ретро[- ]?кадр|ретро[- ]?фото|старинн|в\s+советск|советск(?:ое|ая|ий|ие)\s+время|в\s+прошлом\s+веке|много\s+лет\s+назад|\d+\s+лет\s+назад|в\s+(?:18|19)\d{2}\s+год|в\s+20[0-1]\d\s+год|истори[яи]\s+москв|историческ(?:ая|ий|ое)\s+(?:сводк|кадр|снимок|фото|справк|факт)|как\s+выглядел[ао]?\s+москв|тогда\s+и\s+сейчас|легендарн(?:ый|ая|ое)\s+(?:кадр|снимок|фото)|старое\s+(?:видео|фото|кадр)|архив)/i;
+const HISTORICAL_REGEX = /(?:ретро[- ]?кадр|ретро[- ]?фото|старинн(?:ый|ая|ое)\s+(?:кадр|снимок|фото|вид)|как\s+выглядел[ао]?\s+москв|тогда\s+и\s+сейчас|легендарн(?:ый|ая|ое)\s+(?:кадр|снимок|фото)|старое\s+(?:видео|фото|кадр)|кадр\s+из\s+прошлого|архивн(?:ый|ая|ое)\s+(?:кадр|снимок|фото|видео)|в\s+(?:18|19)\d{2}\s+год|много\s+лет\s+назад)/i;
 
 const BORING_TOPICS = [
     /(?:прямо\s+сейчас|в\s+эфире|смотрите\s+трансляци|включайте\s+стрим)/i,
@@ -154,6 +154,7 @@ const META_KEYS = new Set([
     '["cityframe","posts_since_history"]',
     '["cityframe","history_backoff_until"]',
     '["cityframe","last_post_time"]',
+    '["cityframe","last_media_type"]',
     '["cityframe","recent_descs"]',
     '["cityframe","recent_titles"]'
 ]);
@@ -302,11 +303,7 @@ function isAdvertisement(text: string): boolean {
 
 function isHistoricalContent(text: string): boolean {
     if (!text) return false;
-    if (HISTORICAL_REGEX.test(text)) return true;
-    const oldYears = text.match(/\b(?:1[89]\d{2}|20[0-1]\d)\b/g);
-    if (oldYears && oldYears.length > 0) return true;
-    if (/\b\d{2,}\s+лет\s+назад\b/i.test(text)) return true;
-    return false;
+    return HISTORICAL_REGEX.test(text);
 }
 
 function normalizeHistoricalText(text: string): string {
@@ -330,40 +327,6 @@ function extractMentionedHandles(text: string, exclude?: string): string[] {
         res.add(h);
     }
     return [...res];
-}
-
-function buildLegalDisclaimers(params: {
-    sourceText: string;
-    generatedText: string;
-    sourceName?: string;
-    sourcePage?: string;
-    credit?: string;
-    mediaAttached: boolean;
-    watermarkRisk?: boolean;
-}): string[] {
-    const combined = [
-        params.sourceText || "",
-        params.generatedText || "",
-        params.sourceName || "",
-        params.sourcePage || "",
-        params.credit || ""
-    ].join(" ");
-    const out: string[] = [];
-    const lower = combined.toLowerCase();
-
-    if (BANNED_ORGS_REGEX.test(combined)) out.push(BANNED_ORG_DISCLAIMER);
-
-    if (I_AGENTS_REGEX.test(combined) || /иноагент|иностранн(?:ый|ого|ым)\s+агент/i.test(lower)) {
-        out.push(I_AGENT_DISCLAIMER);
-    }
-
-    if (FAKE_NEWS_TRIGGER_REGEX.test(combined)) out.push(FAKE_NEWS_DISCLAIMER);
-
-    if (params.mediaAttached) {
-        out.push(LEGAL_DISCLAIMER_COPYRIGHT);
-        if (params.watermarkRisk) out.push(LEGAL_DISCLAIMER_WATERMARK);
-    }
-    return [...new Set(out)];
 }
 
 function getRoots(str: string): string[] {
@@ -695,9 +658,7 @@ async function fetchWikimediaItems(): Promise<any[]> {
                     category,
                     postKey,
                     postDate: Date.now() - items.length * 3600000,
-                    credit: `Фото: Wikimedia Commons / ${artist} (${license})`,
-                    watermarkRisk: false,
-                    mentionedHandles: []
+                    credit: `Фото: Wikimedia Commons / ${artist} (${license})`
                 });
             }
         } catch (e) {}
@@ -734,6 +695,9 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                     WATERMARK_RISK_REGEX.test(post) ||
                     mentionedHandles.length > 0
                 );
+                if (watermarkRisk) {
+                    console.log(`⚠️ Водяной знак/чужой источник в @${ch} — медиа не прикрепляем, только текст.`);
+                }
 
                 const firstSentence = sanitized.split(/(?<=[.!?])\s/)[0] || sanitized;
                 let truncatedTitle = firstSentence;
@@ -744,7 +708,6 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
 
                 let images: string[] = [];
                 let videos: string[] = [];
-
                 if (!watermarkRisk) {
                     images = [
                         ...post.matchAll(/<a[^>]+class="tgme_widget_message_photo_wrap[^"]*"[^>]+style="[^"]*background-image:\s*url\(['"]?([^'")]+)['"]?\)/gi),
@@ -753,10 +716,7 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                     if (!NO_VIDEO_CHANNELS.has(ch)) {
                         videos = [...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"'<>]+?\.mp4[^\s"'<>]*/g)].map(m => m[0]);
                     }
-                } else {
-                    console.log(`⚠️ Водяной знак/чужой источник в @${ch} — медиа не прикрепляем, только текст.`);
                 }
-
                 videos = [...new Set(videos)];
                 const mediaUrls: any[] = [];
                 const uniqueImages = [...new Set(images)];
@@ -769,16 +729,14 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                             title: truncatedTitle, desc: sanitized,
                             mediaUrl: media.mediaUrl, mediaType: media.mediaType,
                             sourceName: media.sourceName, sourceType: media.sourceType,
-                            sourcePage: media.sourcePage, postKey, postDate,
-                            watermarkRisk, mentionedHandles
+                            sourcePage: media.sourcePage, postKey, postDate
                         });
                     });
                 } else {
                     liveItems.push({
                         title: truncatedTitle, desc: sanitized,
                         mediaUrl: null, mediaType: "none",
-                        sourceName: ch, sourceType: "tg", sourcePage, postKey, postDate,
-                        watermarkRisk, mentionedHandles
+                        sourceName: ch, sourceType: "tg", sourcePage, postKey, postDate
                     });
                 }
             }
@@ -854,8 +812,7 @@ async function fetchRssFeeds(): Promise<any[]> {
                             title: title.slice(0, 100), desc,
                             mediaUrl: media.mediaUrl, mediaType: media.mediaType,
                             sourceName: feed.name, sourceType: "rss",
-                            sourcePage: link, postKey, postDate: pubDate,
-                            watermarkRisk, mentionedHandles
+                            sourcePage: link, postKey, postDate: pubDate
                         });
                     });
                 } else {
@@ -863,8 +820,7 @@ async function fetchRssFeeds(): Promise<any[]> {
                         title: title.slice(0, 100), desc,
                         mediaUrl: null, mediaType: "none",
                         sourceName: feed.name, sourceType: "rss",
-                        sourcePage: link, postKey, postDate: pubDate,
-                        watermarkRisk, mentionedHandles
+                        sourcePage: link, postKey, postDate: pubDate
                     });
                 }
             }
@@ -883,7 +839,6 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     const ordered = [...videos, ...imgs];
     for (const c of ordered) {
         if (!c.mediaUrl || isTrashUrl(c.mediaUrl)) continue;
-        if (c.watermarkRisk && c.mediaType === "video") continue;
         if (seen.has(c.mediaUrl)) continue;
         seen.add(c.mediaUrl);
         packet.push(c);
@@ -897,7 +852,7 @@ async function formatCityPost(title: string, desc: string, isHistorical = false)
         if (isAdvertisement(`${title} ${desc}`)) return { text: "", importance: 0, hashtag: "" };
 
         const histInstruction = isHistorical
-            ? `\nВНИМАНИЕ: ЭТО ИСТОРИЧЕСКАЯ СВОДКА / АРХИВ. Обязательно начни строго с «🏛️ История Москвы.», не используй «👀 Лайфстайл.» или «⚡️ Срочно.» и явно укажи, что это архив/историческая сводка.`
+            ? `\nВНИМАНИЕ: ЭТО ИСТОРИЧЕСКАЯ СВОДКА / АРХИВ. Обязательно начни строго с «🏛️ История Москвы.», не используй «👀 Лайфстайл.» или «⚡️ Срочно.».`
             : "";
 
         const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши живо, по-московски, как @mskint: коротко или длинно — сам решай по сути. Без канцелярита.
@@ -926,7 +881,7 @@ ${desc}
 1. Один пост = одна суть. Длина РАЗНАЯ: короткая молния (10-25 слов) для простых/срочных новостей, средне (40-80 слов) для важных, лайфстайл/истории (30-90 слов).
 2. НАЧНИ с рубрики + эмодзи: ⚡️ Срочно, ❗️ Важно, 🚨 ЧП, ☃️ Погода, 🚇 Транспорт, 🏗️ Город, 🏙️ Москва, 📈 Экономика, 🎭 Культура, 🏛️ История Москвы, 🧠 Наука, 🏥 Здоровье, 📋 Социалка, 🏠 Недвижимость, 👀 Лайфстайл. Если это архивный кадр/старое видео/историческая справка — ОБЯЗАТЕЛЬНО «🏛️ История Москвы.», а не «👀 Лайфстайл.».
 3. НИКАКИХ фраз: «не про Москву», «пропускаем», «не по теме», «свидетельствует о», «важны для истории», «стоит отметить», «таким образом».
-4. В срочных новостях и ЧП вопросов не добавляй. В лайфстайл/курьёзных постах можно добавить один короткий живой вопрос в конце (например: «А вы как думаете?», «У вас так же?»). В рекламных/промо-постах вопросов быть не должно.
+4. В срочных новостях и ЧП вопросов не добавляй. В лайфстайл/курьёзных постах можно добавить один короткий живой вопрос в конце (например: «А вы как думаете?», «У вас так же?»).
 5. importance — от 1 до 10. Городские — 4-6. Крупные — 7-8. ЧП — 8-9. Лайфстайл — 4-6.
 6. hashtag — 0 или 1 тег: #Москва, #Транспорт, #Погода, #ЧП, #Культура, #Город, #Лайфстайл, #ИсторияМосквы, #Общество. Если тег не нужен — оставь пустую строку.
 7. ЕСЛИ ИСХОДНИК — РЕКЛАМА, НАТИВНАЯ ИНТЕГРАЦИЯ, ПАРТНЁРСКИЙ МАТЕРИАЛ ИЛИ ПРОМО ТОВАРА/УСЛУГИ (рассрочка, замер, дизайн-проект, «под ключ», гарантия, цены, бренд в кавычках, призывы заказать/оставить заявку) — ВЕРНИ СТРОГО: {"text":"","importance":0,"hashtag":""}.
@@ -1010,11 +965,11 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
 
 ПРАВИЛА:
 1. Один факт — одна мысль. Длина РАЗНАЯ: коротко (10-20 слов) или длинно (60-100 слов) — по сути.
-2. НАЧНИ строго с «🏛️ История Москвы.». Потом — короткий заголовок (до 7 слов), потом — суть. Явно дай понять, что это историческая сводка/архив, а не сегодняшний кадр.
+2. НАЧНИ строго с «🏛️ История Москвы.». Потом — короткий заголовок (до 7 слов), потом — суть.
 3. НИКАКИХ фраз: «свидетельствует о», «важны для истории», «складывается из», «стоит отметить», «таким образом».
 4. НЕ добавляй вопросов и призывов — только факт.
 5. importance — от 1 до 10. Обычные места — 4-5. Известные — 6-7.
-6. hashtag — строго #ИсторияМосквы (можно оставить пустым, если не нужен, но рубрика обязательна).
+6. hashtag — строго #ИсторияМосквы.
 
 Верни ТОЛЬКО JSON:
 {"text":"🏛️ История Москвы. Заголовок. Суть.","importance":5,"hashtag":"#ИсторияМосквы"}`;
@@ -1141,7 +1096,7 @@ async function run(): Promise<boolean> {
     const mskDay = getMskDay();
     const isNight = mskHour >= 0 && mskHour < 7;
 
-    console.log(`=== ГОРОД В КАДРЕ v13.1: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
+    console.log(`=== ГОРОД В КАДРЕ v13.3: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
     if (isNight) console.log(`🌙 Ночной режим (МСК ${mskHour}:00) — только важное/ЧП/интересное.`);
 
     const cooldownMs = getCooldownMs();
@@ -1161,7 +1116,14 @@ async function run(): Promise<boolean> {
     const postCounter: number = (await kv.get(["cityframe", "post_counter"])).value || 0;
     const postsSinceHistory: number = (await kv.get(["cityframe", "posts_since_history"])).value ?? 0;
     const historyBackoffUntil: number = (await kv.get(["cityframe", "history_backoff_until"])).value ?? 0;
-    let nextIsHistory = postsSinceHistory >= 4 && Date.now() >= historyBackoffUntil;
+    const lastMediaType: string = (await kv.get(["cityframe", "last_media_type"])).value || "none";
+    const nextIsHistory = postsSinceHistory >= 4 && Date.now() >= historyBackoffUntil;
+
+    const mediaRoll = Math.random();
+    let preferMedia: "video" | "image" | "text";
+    if (mediaRoll < 0.08) preferMedia = "video";
+    else if (mediaRoll < 0.41) preferMedia = "image";
+    else preferMedia = "text";
 
     let candidates: any[] = [];
     let mediaPool: any[] = [];
@@ -1173,7 +1135,7 @@ async function run(): Promise<boolean> {
         mediaPool = candidates;
         isHistoryPost = true;
     } else {
-        console.log("📰 Режим: НОВОСТЬ");
+        console.log(`📰 Режим: НОВОСТЬ (roll медиа: ${preferMedia})`);
         const tgCandidates = await fetchTelegramLiveFeed();
         const rssCandidates = await fetchRssFeeds();
         console.log(`Кандидатов: TG ${tgCandidates.length}, RSS ${rssCandidates.length}`);
@@ -1193,19 +1155,29 @@ async function run(): Promise<boolean> {
             seenPostKeys.add(key);
             candidates.push(c);
         }
+        const cityTgNames = new Set(["moscowach", "moscow_life", "moscow_chp", "chp_moscow", "msk_life", "moscow_news"]);
         candidates.sort((a, b) => {
-            const aOfficial = OFFICIAL_TG_CHANNELS.has(a.sourceName) ? 4 : 0;
-            const bOfficial = OFFICIAL_TG_CHANNELS.has(b.sourceName) ? 4 : 0;
-            const aMediaScore = a.mediaType === "video" ? 2 : (a.mediaType === "image" ? 1 : 0);
-            const bMediaScore = b.mediaType === "video" ? 2 : (b.mediaType === "image" ? 1 : 0);
-            const aWatermarkPenalty = a.watermarkRisk ? -5 : 0;
-            const bWatermarkPenalty = b.watermarkRisk ? -5 : 0;
+            const prefScore = (c: any) => {
+                if (preferMedia === "video") return c.mediaType === "video" ? 6 : 0;
+                if (preferMedia === "image") return c.mediaType === "image" ? 6 : (c.mediaType === "video" ? -2 : 0);
+                return c.mediaType === "none" ? 4 : (c.mediaType === "video" ? -4 : -1);
+            };
+            const antiRepeat = (c: any) => {
+                if (lastMediaType === "video" && c.mediaType === "video") return -4;
+                if (lastMediaType === "image" && c.mediaType === "image") return -2;
+                if (lastMediaType === "none" && c.mediaType === "none") return -2;
+                return 0;
+            };
             const aMoscowBonus = MOSCOW_REGEX.test(`${a.title} ${a.desc}`) ? 3 : 0;
             const bMoscowBonus = MOSCOW_REGEX.test(`${b.title} ${b.desc}`) ? 3 : 0;
-            const aLifestyle = LIFESTYLE_REGEX.test(`${a.title} ${a.desc}`) ? 1 : 0;
-            const bLifestyle = LIFESTYLE_REGEX.test(`${b.title} ${b.desc}`) ? 1 : 0;
-            const aScore = aOfficial + aMediaScore + aWatermarkPenalty + aMoscowBonus + aLifestyle + (a.sourceType === "tg" ? 1 : 0);
-            const bScore = bOfficial + bMediaScore + bWatermarkPenalty + bMoscowBonus + bLifestyle + (b.sourceType === "tg" ? 1 : 0);
+            const aLifestyle = LIFESTYLE_REGEX.test(`${a.title} ${a.desc}`) ? 2 : 0;
+            const bLifestyle = LIFESTYLE_REGEX.test(`${b.title} ${b.desc}`) ? 2 : 0;
+            const aCityTg = cityTgNames.has(a.sourceName) ? 2 : 0;
+            const bCityTg = cityTgNames.has(b.sourceName) ? 2 : 0;
+            const aTg = a.sourceType === "tg" ? 1 : 0;
+            const bTg = b.sourceType === "tg" ? 1 : 0;
+            const aScore = prefScore(a) + antiRepeat(a) + aMoscowBonus + aLifestyle + aCityTg + aTg;
+            const bScore = prefScore(b) + antiRepeat(b) + bMoscowBonus + bLifestyle + bCityTg + bTg;
             if (aScore !== bScore) return bScore - aScore;
             return b.postDate - a.postDate;
         });
@@ -1257,7 +1229,10 @@ async function run(): Promise<boolean> {
             const historicalFlag = isHistoryPost || isHistoricalContent(fullText);
 
             console.log("\nОбзорка: " + item.title.slice(0, 80));
-            const mediaPacket = isHistoryPost ? [] : getMediaPacket(item, mediaPool);
+            let mediaPacket = isHistoryPost ? [] : getMediaPacket(item, mediaPool);
+            if (!isHistoryPost && preferMedia === "text") {
+                mediaPacket = [];
+            }
             const post = isHistoryPost
                 ? await formatHistoryPost(item.title, item.desc, item.wikiSummary || "")
                 : await formatCityPost(item.title, item.desc, historicalFlag);
@@ -1297,7 +1272,6 @@ async function run(): Promise<boolean> {
                 uploaded.push({ token, type: "image" });
             } else {
                 for (const media of mediaPacket) {
-                    if (media.watermarkRisk && media.mediaType === "video") continue;
                     let mediaBytes = await downloadBuffer(media.mediaUrl, media.mediaType === "video");
                     if (!mediaBytes) continue;
                     try {
@@ -1311,42 +1285,27 @@ async function run(): Promise<boolean> {
 
             let postHtml = post.text;
             postHtml += `\n\n📰 <b>ГОРОД В КАДРЕ</b>${post.hashtag ? ` | ${post.hashtag}` : ""}`;
-            if (historical) postHtml += `\n📜 <b>Историческая сводка</b> (архив)`;
+            if (historical) postHtml += `\n📜 Историческая сводка (архив)`;
+            if (isHistoryPost && item.credit) postHtml += `\n\n📷 ${escapeHtml(item.credit)}`;
 
-            const mediaAttached = uploaded.length > 0 || isHistoryPost;
-            if (isHistoryPost && item.credit) {
-                postHtml += `\n\n📷 ${escapeHtml(item.credit)}`;
-            } else if (mediaAttached && !isHistoryPost) {
-                const srcLabel = item.sourceType === "tg" ? `@${item.sourceName}` : item.sourceName;
-                const mediaIcon = uploaded.some(u => u.type === "video") ? "🎥" : "📷";
-                postHtml += `\n\n${mediaIcon} Источник медиа: ${escapeHtml(srcLabel)}`;
-                if (Array.isArray(item.mentionedHandles) && item.mentionedHandles.length > 0) {
-                    const extra = item.mentionedHandles.slice(0, 2).map(h => `@${h}`).join(", ");
-                    postHtml += ` (упомянут источник: ${escapeHtml(extra)})`;
-                }
+            const combinedForDisclaimers = [fullText, post.text, item.sourceName || "", item.sourcePage || "", item.credit || ""].join(" ");
+            const legalDisclaimers: string[] = [];
+            if (BANNED_ORGS_REGEX.test(combinedForDisclaimers)) legalDisclaimers.push(BANNED_ORG_DISCLAIMER);
+            if (I_AGENTS_REGEX.test(combinedForDisclaimers) || /иноагент|иностранн(?:ый|ого|ым)\s+агент/i.test(combinedForDisclaimers)) {
+                legalDisclaimers.push(I_AGENT_DISCLAIMER);
             }
-
-            const legalDisclaimers = buildLegalDisclaimers({
-                sourceText: fullText,
-                generatedText: post.text,
-                sourceName: item.sourceName,
-                sourcePage: item.sourcePage,
-                credit: item.credit,
-                mediaAttached,
-                watermarkRisk: Boolean(item.watermarkRisk)
-            });
-
-            for (const d of legalDisclaimers) {
-                if (!postHtml.includes(d)) {
-                    postHtml += `\n\n${d}`;
-                }
+            if (FAKE_NEWS_TRIGGER_REGEX.test(combinedForDisclaimers)) legalDisclaimers.push(FAKE_NEWS_DISCLAIMER);
+            for (const d of [...new Set(legalDisclaimers)]) {
+                if (!postHtml.includes(d)) postHtml += `\n\n${d}`;
             }
 
             const sent = await sendPostToMax(postHtml, uploaded);
             if (sent) {
                 console.log("🔥 ОПУБЛИКОВАНО: " + post.text.slice(0, 80));
                 published++;
+                const newMediaType = uploaded.some(u => u.type === "video") ? "video" : (uploaded.length > 0 ? "image" : "none");
                 await kv.set(["cityframe", "last_post_time"], Date.now(), { expireIn: META_TTL_MS });
+                await kv.set(["cityframe", "last_media_type"], newMediaType, { expireIn: META_TTL_MS });
                 await kv.set(["cityframe", "post_counter"], postCounter + 1, { expireIn: META_TTL_MS });
                 if (isHistoryPost) {
                     await kv.set(["cityframe", "posts_since_history"], 0, { expireIn: META_TTL_MS });
