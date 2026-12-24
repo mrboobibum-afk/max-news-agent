@@ -1638,6 +1638,108 @@ async function run(): Promise<boolean> {
     return false;
 }
 
+async function runMediaAudit(): Promise<void> {
+    const rawLimit = Number(Deno.env.get("MEDIA_AUDIT_LIMIT") || "10");
+    const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(10, Math.floor(rawLimit))) : 10;
+    console.log(`=== MEDIA AUDIT: лимит новостей ${limit} ===`);
+    console.log("Режим только чтения: MAX API, публикация и сохранение состояния отключены.");
+
+    const [telegramItems, rssItems] = await Promise.all([
+        fetchTelegramLiveFeed(),
+        fetchRssFeeds()
+    ]);
+    const allItems = [...telegramItems, ...rssItems];
+    const byPost = new Map<string, any>();
+    for (const item of allItems) {
+        if (!item?.postKey) continue;
+        const existing = byPost.get(item.postKey);
+        if (!existing || (!existing.mediaUrl && item.mediaUrl)) byPost.set(item.postKey, item);
+    }
+    const posts = [...byPost.values()].slice(0, limit);
+    const candidatesByPost = new Map<string, any[]>();
+    for (const item of allItems) {
+        if (!item?.postKey || !item?.mediaUrl) continue;
+        const list = candidatesByPost.get(item.postKey) || [];
+        list.push(item);
+        candidatesByPost.set(item.postKey, list);
+    }
+
+    const tasks: any[] = [];
+    for (const post of posts) {
+        const candidates = candidatesByPost.get(post.postKey) || [];
+        const imageCandidate = candidates.find(c => c.mediaType === "image");
+        const videoCandidate = candidates.find(c => c.mediaType === "video");
+        if (imageCandidate) tasks.push({ post, media: imageCandidate });
+        if (videoCandidate) tasks.push({ post, media: videoCandidate });
+    }
+
+    const results: any[] = [];
+    let cursor = 0;
+    const worker = async () => {
+        while (cursor < tasks.length) {
+            const task = tasks[cursor++];
+            const media = task.media;
+            console.log(`🔬 Проверка ${task.post.sourceName}: ${task.post.title}`);
+            const bytes = await downloadBuffer(media.mediaUrl, media.mediaType === "video");
+            const detected = bytes ? detectMediaMime(bytes) : null;
+            results.push({
+                source: media.sourceName || task.post.sourceName || "unknown",
+                sourceType: media.sourceType || task.post.sourceType || "unknown",
+                title: task.post.title || "",
+                postUrl: task.post.sourcePage || "",
+                mediaUrl: media.mediaUrl,
+                mediaType: media.mediaType,
+                status: bytes && detected ? "PASS" : "FAIL",
+                detectedMime: detected?.mime || null,
+                sizeBytes: bytes?.byteLength || 0,
+                check: "HTTP download + binary signature + size/type validation"
+            });
+        }
+    };
+    await Promise.all(Array.from({ length: Math.min(3, tasks.length) }, () => worker()));
+
+    const report = {
+        generatedAt: new Date().toISOString(),
+        mode: "read-only-media-audit",
+        publicationEnabled: false,
+        maxApiCalled: false,
+        stateWritten: false,
+        requestedNewsLimit: limit,
+        discoveredNews: allItems.length,
+        uniqueNewsChecked: posts.length,
+        mediaCandidatesChecked: results.length,
+        passed: results.filter(r => r.status === "PASS").length,
+        failed: results.filter(r => r.status === "FAIL").length,
+        newsWithoutMedia: posts.filter(p => !(candidatesByPost.get(p.postKey) || []).length).map(p => ({
+            source: p.sourceName || "unknown",
+            title: p.title || "",
+            postUrl: p.sourcePage || ""
+        })),
+        results
+    };
+    await Deno.writeTextFile("media-audit-report.json", JSON.stringify(report, null, 2) + "\n");
+    console.log("=== MEDIA AUDIT SUMMARY ===");
+    console.log(JSON.stringify({
+        discoveredNews: report.discoveredNews,
+        uniqueNewsChecked: report.uniqueNewsChecked,
+        mediaCandidatesChecked: report.mediaCandidatesChecked,
+        passed: report.passed,
+        failed: report.failed,
+        newsWithoutMedia: report.newsWithoutMedia.length
+    }, null, 2));
+    console.log("Отчёт сохранён: media-audit-report.json");
+}
+
+if (Deno.env.get("MEDIA_AUDIT_MODE") === "1") {
+    try {
+        await runMediaAudit();
+        Deno.exit(0);
+    } catch (error) {
+        console.error("MEDIA AUDIT FAILED:", error);
+        Deno.exit(1);
+    }
+}
+
 const startTime = Date.now();
 while (Date.now() - startTime < MAX_RUNTIME_MS) {
     let posted = false;
