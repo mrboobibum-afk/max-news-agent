@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v14.0 - LIVE MOSCOWACH)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v14.4 - MORE SOURCES, FASTER, LIVELIER)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -14,8 +14,8 @@ const CHEAPDEV_API_KEY = Deno.env.get("CHEAPDEV_API_KEY") ?? "";
 const CHEAPDEV_API_URL = "https://cheapdev.ru/v1/chat/completions";
 
 const MAX_RUNTIME_MS = 3.75 * 60 * 60 * 1000;
-const LOOP_SLEEP_MIN_MS = 3 * 60 * 1000;
-const LOOP_SLEEP_MAX_MS = 5 * 60 * 1000;
+const LOOP_SLEEP_MIN_MS = 2 * 60 * 1000;
+const LOOP_SLEEP_MAX_MS = 4 * 60 * 1000;
 
 const MAX_POST_AGE_MS = 24 * 60 * 60 * 1000;
 const MEDIA_PACKET_MAX = 10;
@@ -54,20 +54,30 @@ const NO_VIDEO_CHANNELS = new Set<string>([
 ]);
 
 const SAFE_TG_CHANNELS = new Set<string>([
-    "moscowach", "moscow_life", "msk_life", "moscow_news"
+    "moscowach", "moscow_life", "msk_life", "moscow_news",
+    "mosmetro", "mosgortrans", "transport_moscow",
+    "moscow_walks", "moscow_places", "moscow_afisha",
+    "moscow_chp", "chp_moscow", "moskvapark", "moskva_live",
+    "moscow_news_ru", "ria_moscow", "tass_moscow",
+    "mchs_moscow", "mosgortrans_ru", "transport_moscow_ru",
+    "mos_sobyanin", "mos_news", "dep_transport",
+    "mos_zdrav", "mos_kultura", "mos_obrazovanie",
+    "mos_stroy", "mos_zhkh", "mos_ekologiya", "mos_gorod"
 ]);
 
 const UNOFFICIAL_TG_CHANNELS = new Set<string>([
     "moscowach", "moscow_life", "moscow_chp", "chp_moscow", "msk_life",
     "moscow_news", "mosmetro", "mosgortrans", "transport_moscow",
-    "moscow_walks", "moscow_places", "moscow_afisha"
+    "moscow_walks", "moscow_places", "moscow_afisha",
+    "moskvapark", "moskva_live", "moscow_news_ru"
 ]);
 
 const FIRST_MEDIA_ONLY_CHANNELS = new Set<string>([
-    "moscowach"
+    "moscowach", "moscow_life", "msk_life"
 ]);
 
 const TG_LIVE_CHANNELS = [
+    // Официальные
     "government_rus", "news_kremlin", "kremlinpress",
     "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press",
     "genprocru", "rosgvardofficial",
@@ -76,9 +86,16 @@ const TG_LIVE_CHANNELS = [
     "minstroyrf", "minzdrav_ru", "minobrnaukiofficial", "minsport_russia",
     "mincultrussia", "mintransrussia", "prirodovedenie_rus", "minvostok",
     "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo",
+    // Городские / виральные / ЧП
     "moscowach", "moscow_life", "moscow_chp", "chp_moscow", "msk_life",
     "moscow_news", "mosmetro", "mosgortrans", "transport_moscow",
-    "moscow_walks", "moscow_places", "moscow_afisha"
+    "moscow_walks", "moscow_places", "moscow_afisha",
+    "moskvapark", "moskva_live", "moscow_news_ru",
+    "ria_moscow", "tass_moscow", "mchs_moscow",
+    "mosgortrans_ru", "transport_moscow_ru",
+    "mos_sobyanin", "mos_news", "dep_transport",
+    "mos_zdrav", "mos_kultura", "mos_obrazovanie",
+    "mos_stroy", "mos_zhkh", "mos_ekologiya", "mos_gorod"
 ];
 
 const NEWS_FEEDS = [
@@ -123,13 +140,9 @@ const MOSCOW_REGEX = /(?:москв|подмосковь|зеленоград|т
 
 const MOSCOW_ANCHOR_REGEX = /(?:в\s+москв|москв|кремл|собянин|мкад|метро|москвич|красная\s+площадь|москва-река|лефортов|внуково|шереметьево|домодедово|останкин|лужник|зарядь|горького\s+парк|сокольник|измайлов|вднх|центр\s+москвы)/i;
 
-const GEOPOLITICS_REGEX = /(?:нато|нato|рютте|украин|киев|путин|сво\b|спецоперац|запад\b|евросоюз|европейск|сша|вашингтон|белый\s+дом|трамп|байден|зеленск|переговор|санкци|геополитик|госдеп|минобороны\s+сша|британ|лондон|берлин|париж|макрон|шольц|таск|форбс|уиткофф|кушнер|дмитриев|лова\s+трап|лова\s+путин|кредит\s+киев)/i;
-
 const CHP_REGEX = /(?:пожар|возгорани|огонь|горит|взрыв|взорвал|обрушен|авар|чп|теракт|катастроф|крушен|дтп|столкновен|наезд|сбил|погиб|пострадал|жертв|травм|упал|рухнул|затоп|подтоплен|потоп|прорвало|труб|снегопад|метель|гололед|гололёд|ураган|шторм|гроза|мороз|жара|смог|дым|эвакуац|спасател|мчс|полици|скорая|розыск|пропал|утонул|отравил|укус|напад|стрельб|нож|драк|грабеж|краж|мошеннич|взлом|поджог|поджигател|нарушен|ограничен|перекрыт|закрыт|эвакуирован)/i;
 
 const LIFESTYLE_REGEX = /(?:курь[её]з|истори[яи]|находк|странн|необычн|исследован|уч[её]н|психолог|опрос|зумер|миллениал|жител[иь]|москвич|ресторан|кафе|парк|прогулк|выходн|кофе|еда|животн|собак|кошк|корги|метро|курьер|доставк|погод|снег|мороз|жар|дожд|гроза|голол[её]д|луна|кот|лис|птиц|зоопарк|снеговик|ёлка|елк|каток|новогодн)/i;
-
-const OFFICIAL_DRY_REGEX = /(?:госсовет|наградил|вручил|заседание|совещание|подписал\s+указ|принял\s+участие|рабочая\s+поездка|встретился\s+с|посетил|президент\s+россии|правительство\s+рф|мишустин|путин\s+провел)/i;
 
 const I_AGENTS_REGEX = /(?:медуза|meduza|deutsche\s+welle|\bdw\b|радио\s*свобода|svoboda|можем\s+объяснить|the\s*bell|thebell|insider|инсайдер|новая\s+газета|yurydud|дудь|\bsota\b|голос\s+америки|настоящее\s+время|радио\s+европа|холод\b|важные\s+истории|bellingcat|беллингкэт|reuters|фбк|фонд\s+борьбы\s+с\s+коррупцией|навальн|шлосберг|певчих|кара-?мурза|соболь|яшин|кац\b|волков\b|жданов\b)/i;
 const I_AGENT_DISCLAIMER = "⚠️ Упомянутое лицо или организация включены Минюстом России в реестр иностранных агентов.";
@@ -141,6 +154,8 @@ const FAKE_NEWS_TRIGGER_REGEX = /(?:фейк|вброс|фейков|непод�
 const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная новость является непроверенным вбросом или фейком!</b>";
 
 const WATERMARK_RISK_REGEX = /(?:mash|shot|baza|readovka|рыбарь|112|360\.ru|m24|москва\s*24|осторожно\s*новости|военный\s*осведомитель|два\s*майора|оперативные\s*сводки|подслушано|честный\s*детектив)/i;
+
+const URL_WATERMARK_RISK_REGEX = /(?:mash|shot|baza|readovka|112|360\.ru|m24|moskva24|t\.me\/(?:mash|shot|baza|readovka|ostorozhno|112))/i;
 
 const LOGO_EMBLEM_REGEX = /(?:logo|emblem|gerb|coat[_-]?of[_-]?arms|shield|badge|banner|watermark|логотип|эмблем|герб|символ)/i;
 
@@ -199,12 +214,12 @@ function getCooldownMs(): number {
     const h = getMskHour();
     const d = getMskDay();
     const isWeekend = d === 0 || d === 6;
-    let base = 5 * 60 * 1000;
-    if (h >= 0 && h < 7) base = 20 * 60 * 1000;
-    else if (h >= 7 && h < 10) base = 10 * 60 * 1000;
-    else if (h >= 10 && h < 19) base = 5 * 60 * 1000;
-    else if (h >= 19 && h < 23) base = 3 * 60 * 1000;
-    else base = 12 * 60 * 1000;
+    let base = 4 * 60 * 1000;
+    if (h >= 0 && h < 7) base = 15 * 60 * 1000;
+    else if (h >= 7 && h < 10) base = 8 * 60 * 1000;
+    else if (h >= 10 && h < 19) base = 4 * 60 * 1000;
+    else if (h >= 19 && h < 23) base = 2 * 60 * 1000;
+    else base = 10 * 60 * 1000;
     return isWeekend ? Math.round(base * 1.5) : base;
 }
 
@@ -370,6 +385,11 @@ function isLogoOrEmblemUrl(url: string): boolean {
     return LOGO_EMBLEM_REGEX.test(url);
 }
 
+function isUrlWatermarkRisk(url: string): boolean {
+    if (!url) return false;
+    return URL_WATERMARK_RISK_REGEX.test(url);
+}
+
 function getRoots(str: string): string[] {
     const stops = new Set(["россия", "москва", "сегодня", "вчера", "сообщили", "после", "видео", "новости", "словам", "данный", "момент", "стало", "известно", "заявил", "сообщил", "рассказал"]);
     return cleanText(str).toLowerCase().replace(/[^a-zа-я0-9]+/gi, " ").split(" ")
@@ -505,6 +525,7 @@ function isTrashUrl(url: string): boolean {
         low.includes("mockup")
     ) return true;
     if (isLogoOrEmblemUrl(url)) return true;
+    if (isUrlWatermarkRisk(url)) return true;
     return false;
 }
 
@@ -827,10 +848,7 @@ async function fetchRssFeeds(): Promise<any[]> {
 
                 const isMoscowFeed = ["mos.ru", "mos.ru/news", "m24", "mskagency", "Вечерняя Москва", "360.ru", "mosregtoday", "riamo", "govoritmoskva"].includes(feed.name);
                 const fullText = `${title} ${desc}`;
-                const hasGeo = GEOPOLITICS_REGEX.test(fullText);
-                const hasMoscowAnchor = MOSCOW_ANCHOR_REGEX.test(fullText);
-                if (hasGeo && !hasMoscowAnchor) continue;
-                if (!isMoscowFeed && !MOSCOW_REGEX.test(fullText) && !hasMoscowAnchor) continue;
+                if (!isMoscowFeed && !MOSCOW_REGEX.test(fullText) && !MOSCOW_ANCHOR_REGEX.test(fullText)) continue;
 
                 const postKey = `${feed.name.toLowerCase()}_${simpleHash(title + link)}`;
                 const skipVideo = NO_VIDEO_CHANNELS.has(feed.name) || NO_MEDIA_CHANNELS.has(feed.name);
@@ -906,32 +924,43 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     return packet;
 }
 
+function findCleanAlternativeMedia(item: any, candidates: any[]): any[] {
+    const itemText = `${item.title} ${item.desc}`;
+    const itemRoots = new Set(getRoots(itemText));
+    const alternatives: any[] = [];
+    for (const c of candidates) {
+        if (c === item) continue;
+        if (!c.mediaUrl || isTrashUrl(c.mediaUrl) || isLogoOrEmblemUrl(c.mediaUrl)) continue;
+        if (isUrlWatermarkRisk(c.mediaUrl)) continue;
+        const cText = `${c.title} ${c.desc}`;
+        const cRoots = getRoots(cText);
+        let overlap = 0;
+        for (const r of cRoots) if (itemRoots.has(r)) overlap++;
+        if (overlap >= 2) {
+            alternatives.push(c);
+        }
+    }
+    return alternatives.slice(0, MEDIA_PACKET_MAX);
+}
+
 async function formatCityPost(title: string, desc: string, isHistorical = false): Promise<{ text: string; importance: number; hashtag: string }> {
     try {
         if (isAdvertisement(`${title} ${desc}`)) return { text: "", importance: 0, hashtag: "" };
 
         const histInstruction = isHistorical
-            ? `\nВНИМАНИЕ: ЭТО ИСТОРИЧЕСКАЯ СВОДКА / АРХИВ. Обязательно начни строго с «🏛️ История Москвы.», не используй «👀 Лайфстайл.» или «⚡️ Срочно.».`
+            ? `\nВНИМАНИЕ: ЭТО ИСТОРИЧЕСКАЯ СВОДКА / АРХИВ. Обязательно начни строго с «🏛️ История Москвы.».`
             : "";
 
-        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы. Пиши живо, по-московски, как @mskint: коротко или длинно — сам решай по сути. Без канцелярита.
+        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы и России. Пиши живо, как @mskint: коротко, цепко, с настроением и лёгкой иронией. Без канцелярита.
 
-ГЛАВНАЯ ЗАДАЧА: сделать пост, который хочется дочитать. Первая строка — цепляющая (факт, цифра, интрига, деталь), а не «Собянин принял участие».
-Можно использовать HTML <b>жирный</b> для ключевых цифр/названий (MAX поддерживает). Абзацы по 1–2 предложения.
+ГЛАВНАЯ ЗАДАЧА: сделать пост, который хочется дочитать. Первая строка — крючок: цифра, факт, интрига или эмодзи-настроение (😱, 🤷♂️, 🙅♂️, ⚡️, 🔥, 😂, ❤️). Можно HTML <b>жирный</b> для ключевых цифр/названий. Абзацы по 1–2 предложения.
 
 ТЕМЫ (как у @mskint):
-- Городская инфраструктура: МЦД, метро, вокзалы, тоннели, мосты, парки, благоустройство.
-- Транспорт: ВСМ, электрички, аэропорты, пробки, перекрытия, новые маршруты.
-- ЖКХ: отопление, вода, ремонт, тарифы, аварии, отключения.
-- Погода: мороз, снегопад, гололёд, потепление, синоптики, аномалии.
-- ЧП и происшествия: пожары, ДТП, взрывы, обрушения, пострадавшие, погибшие, эвакуация.
-- Культура: выставки, фестивали, концерты, театры, музеи, праздники.
-- Лайфстайл и курьёзы: находки, странные истории, исследования, опросы, необычные люди, быт москвичей.
-- Здоровье: вирусы, эпидемии, симптомы, вакцинация, рекомендации врачей.
-- Социалка и законы: паспорта, льготы, ипотека, выплаты, запреты, если касаются москвичей.
-- Недвижимость: цены, новостройки, реновация, переселение, ПИК.
-- Наука и технологии: ИИ, разработки, открытия, если есть московская привязка.
-- Геополитика: только с московской привязкой (переговоры в Москве, Кремль, Собянин, ПВО над Москвой).
+- Городская инфраструктура, транспорт, ЖКХ, погода, ЧП.
+- Культура, лайфстайл, курьёзы, находки, животные.
+- Социалка, законы, недвижимость, здоровье.
+- Наука, технологии, гаджеты.
+- Федеральные и мировые инфоповоды, если они цепляют (как «Губка Боб», видеоигры, парковка за 370 тысяч).
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}.${histInstruction}
 
@@ -940,17 +969,19 @@ ${title}
 ${desc}
 
 ПРАВИЛА:
-1. Один пост = одна суть. Длина РАЗНАЯ: короткая молния (10-25 слов) для простых/срочных, средне (40-80 слов) для важных, лайфстайл/истории (30-90 слов).
-2. Рубрика + эмодзи — по желанию. Можно начать просто с эмодзи и факта, а рубрику вставить в середину или опустить. НО: для лайфстайла обязательно «👀 Лайфстайл», для истории — «🏛️ История Москвы.». Если это архивный кадр/старое видео — только «🏛️ История Москвы.».
-3. НИКАКИХ фраз: «не про Москву», «пропускаем», «не по теме», «свидетельствует о», «важны для истории», «стоит отметить», «таким образом», «подробности на сайте», «читайте на сайте», «узнайте больше».
-4. В срочных новостях и ЧП вопросов не добавляй. В лайфстайл/курьёзах можно добавить один короткий живой вопрос в конце.
-5. importance — от 1 до 10. Городские — 4-6. Крупные — 7-8. ЧП — 8-9. Лайфстайл — 4-6.
-6. Без хэштегов.
-7. ЕСЛИ ИСХОДНИК — РЕКЛАМА/ПАРТНЁРКА/ПРОМО — ВЕРНИ СТРОГО: {"text":"","importance":0,"hashtag":""}.
-8. ЕСЛИ В ИСХОДНИКЕ НЕТ КОНКРЕТИКИ (что именно обсуждали, какие решения, цифры, факты) — ВЕРНИ СТРОГО: {"text":"","importance":0,"hashtag":""}.
+1. Один пост = одна суть. Длина РАЗНАЯ: коротко (10-30 слов) или средне (40-90 слов).
+2. Начинай с эмодзи-настроения и факта, рубрику вставляй только по смыслу. Для лайфстайла/истории — «👀 Лайфстайл» / «🏛️ История Москвы.». Эмодзи-реакции приветствуются (😱 🤷♂️ 🙅♂️ ⚡️ 🔥 😂 ❤️).
+3. Живой тон: можно иронию, «а вы знали?», «как вам такое?» — но только в лайфстайле/курьёзах, не в ЧП.
+4. НИКАКИХ фраз: «не про Москву», «пропускаем», «не по теме», «свидетельствует о», «важны для истории», «стоит отметить», «таким образом», «подробности на сайте», «читайте на сайте», «узнайте больше».
+5. В срочных новостях и ЧП вопросов не добавляй. В лайфстайл/курьёзах можно один короткий живой вопрос в конце.
+6. importance — от 1 до 10.
+7. Без хэштегов.
+8. ЕСЛИ ИСХОДНИК — РЕКЛАМА/ПАРТНЁРКА/ПРОМО — ВЕРНИ СТРОГО: {"text":"","importance":0,"hashtag":""}.
+9. ЕСЛИ В ИСХОДНИКЕ НЕТ КОНКРЕТИКИ — ВЕРНИ СТРОГО: {"text":"","importance":0,"hashtag":""}.
+10. Если в исходнике медиа с водяным знаком, но есть альтернативный чистый источник — используй его.
 
 Верни ТОЛЬКО JSON:
-{"text":"⚡️ Срочно. Заголовок. Суть.","importance":5,"hashtag":""}`;
+{"text":"...","importance":5,"hashtag":""}`;
 
         const aiProviders = [
             { name: "CheapDev (DeepSeek V4.1 Flash)", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
@@ -970,7 +1001,7 @@ ${desc}
                         bodyPayload = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } };
                     } else {
                         headers["Authorization"] = `Bearer ${provider.key}`;
-                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.75 };
+                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.85 };
                     }
                     const r = await fetch(provider.url, { method: "POST", headers, body: JSON.stringify(bodyPayload), signal: AbortSignal.timeout(LLM_TIMEOUT_MS) });
                     if (r.ok) {
@@ -1004,12 +1035,12 @@ ${desc}
         if (isHistorical) {
             return { text: `🏛️ История Москвы. ${title}. ${desc}`, importance: 5, hashtag: "" };
         }
-        return { text: `⚡️ Срочно. ${title}. ${desc}`, importance: 5, hashtag: "" };
+        return { text: `${title}. ${desc}`, importance: 5, hashtag: "" };
     } catch (e) {
         if (isHistorical) {
             return { text: `🏛️ История Москвы. ${title}. ${desc}`, importance: 5, hashtag: "" };
         }
-        return { text: `⚡️ Срочно. ${title}. ${desc}`, importance: 5, hashtag: "" };
+        return { text: `${title}. ${desc}`, importance: 5, hashtag: "" };
     }
 }
 
@@ -1031,9 +1062,9 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
 2. НАЧНИ строго с «🏛️ История Москвы.». Потом — короткий цепляющий заголовок (до 7 слов), потом — суть.
 3. НИКАКИХ фраз: «свидетельствует о», «важны для истории», «складывается из», «стоит отметить», «таким образом».
 4. НЕ добавляй вопросов и призывов — только факт.
-5. importance — от 1 до 10. Обычные места — 4-5. Известные — 6-7.
+5. importance — от 1 до 10.
 6. Без хэштегов.
-7. Можно использовать HTML <b>жирный</b> для ключевых дат/названий.
+7. Можно HTML <b>жирный</b> для ключевых дат/названий.
 
 Верни ТОЛЬКО JSON:
 {"text":"🏛️ История Москвы. Заголовок. Суть.","importance":5,"hashtag":""}`;
@@ -1056,7 +1087,7 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
                         bodyPayload = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } };
                     } else {
                         headers["Authorization"] = `Bearer ${provider.key}`;
-                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.65 };
+                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.7 };
                     }
                     const r = await fetch(provider.url, { method: "POST", headers, body: JSON.stringify(bodyPayload), signal: AbortSignal.timeout(LLM_TIMEOUT_MS) });
                     if (r.ok) {
@@ -1155,10 +1186,9 @@ async function commitStateToGit() {
     } catch (e) { console.error("Ошибка коммита:", e); }
 }
 
-function getTopicKind(text: string): "lifestyle" | "chp" | "official" | "city" {
+function getTopicKind(text: string): "lifestyle" | "chp" | "city" {
     if (LIFESTYLE_REGEX.test(text)) return "lifestyle";
     if (CHP_REGEX.test(text)) return "chp";
-    if (OFFICIAL_DRY_REGEX.test(text)) return "official";
     return "city";
 }
 
@@ -1167,7 +1197,7 @@ async function run(): Promise<boolean> {
     const mskDay = getMskDay();
     const isNight = mskHour >= 0 && mskHour < 7;
 
-    console.log(`=== ГОРОД В КАДРЕ v14.0: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
+    console.log(`=== ГОРОД В КАДРЕ v14.4: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
     if (isNight) console.log(`🌙 Ночной режим (МСК ${mskHour}:00) — только важное/ЧП/интересное.`);
 
     const cooldownMs = getCooldownMs();
@@ -1245,10 +1275,9 @@ async function run(): Promise<boolean> {
                 let bonus = 0;
                 if (kind === "lifestyle") bonus += 8;
                 else if (kind === "chp") bonus += 5;
-                else if (kind === "official") bonus -= 8;
                 else bonus += 2;
-                if (lastTopicKind === "official" && kind !== "official") bonus += 5;
                 if (lastTopicKind === "lifestyle" && kind === "lifestyle") bonus -= 4;
+                if (lastTopicKind === "city" && kind !== "city") bonus += 2;
                 return bonus;
             };
             const aMoscowBonus = MOSCOW_REGEX.test(`${a.title} ${a.desc}`) ? 3 : 0;
@@ -1293,9 +1322,6 @@ async function run(): Promise<boolean> {
 
             const fullText = `${item.title} ${item.desc}`;
             if (isAdvertisement(fullText)) { console.log("❌ Реклама/нативная интеграция"); continue; }
-            if (!isHistoryPost && GEOPOLITICS_REGEX.test(fullText) && !MOSCOW_ANCHOR_REGEX.test(fullText)) {
-                continue;
-            }
 
             const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(item.title + item.desc)))).map(b => b.toString(16).padStart(2, "0")).join("");
             if ((await kv.get(["cityframe", "pub", hash])).value) continue;
@@ -1316,6 +1342,20 @@ async function run(): Promise<boolean> {
             if (!isHistoryPost && preferMedia === "text") {
                 mediaPacket = [];
             }
+
+            if (!isHistoryPost && mediaPacket.length > 0) {
+                const risky = mediaPacket.filter(m => isUrlWatermarkRisk(m.mediaUrl) || isLogoOrEmblemUrl(m.mediaUrl));
+                if (risky.length > 0) {
+                    const cleanAlt = findCleanAlternativeMedia(item, mediaPool);
+                    if (cleanAlt.length > 0) {
+                        console.log(`🔄 Найдена чистая альтернатива медиа (${cleanAlt.length})`);
+                        mediaPacket = cleanAlt;
+                    } else {
+                        mediaPacket = mediaPacket.filter(m => !isUrlWatermarkRisk(m.mediaUrl) && !isLogoOrEmblemUrl(m.mediaUrl));
+                    }
+                }
+            }
+
             const post = isHistoryPost
                 ? await formatHistoryPost(item.title, item.desc, item.wikiSummary || "")
                 : await formatCityPost(item.title, item.desc, historicalFlag);
@@ -1343,7 +1383,7 @@ async function run(): Promise<boolean> {
                 console.log("🎭 Культура без credit: берём только первое медиа");
             }
 
-            const isLifestylePost = !historical && (/^(?:👀|🕶️|😎)\s*Лайфстайл/i.test(post.text) || (LIFESTYLE_REGEX.test(fullText) && !isChp && !OFFICIAL_DRY_REGEX.test(fullText)));
+            const isLifestylePost = !historical && (/^(?:👀|🕶️|😎)\s*Лайфстайл/i.test(post.text) || LIFESTYLE_REGEX.test(fullText) && !isChp);
             if (isLifestylePost && mediaPacket.length === 0 && !isHistoryPost) {
                 console.log("❌ Лайфстайл без медиа — пропуск");
                 continue;
@@ -1451,7 +1491,7 @@ while (Date.now() - startTime < MAX_RUNTIME_MS) {
     let posted = false;
     try { posted = await run(); } catch (globalError) { console.error("🚨 ГЛОБАЛЬНАЯ ОШИБКА:", globalError); }
     if (posted) {
-        console.log(`\n😴 Ждём 3 минуты...`);
+        console.log(`\n😴 Ждём 2 минуты...`);
         await new Promise(r => setTimeout(r, LOOP_SLEEP_MIN_MS));
     } else {
         const sleepMs = LOOP_SLEEP_MIN_MS + Math.random() * (LOOP_SLEEP_MAX_MS - LOOP_SLEEP_MIN_MS);
