@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v13.3 - MSKINT + HISTORY)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v13.4 - FINAL MERGE)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -52,6 +52,10 @@ const UNOFFICIAL_TG_CHANNELS = new Set<string>([
     "moscowach", "moscow_life", "moscow_chp", "chp_moscow", "msk_life",
     "moscow_news", "mosmetro", "mosgortrans", "transport_moscow",
     "moscow_walks", "moscow_places", "moscow_afisha"
+]);
+
+const FIRST_MEDIA_ONLY_CHANNELS = new Set<string>([
+    // сюда можно вписать канал, где рядом с видео есть чужой знак/логотип
 ]);
 
 const TG_LIVE_CHANNELS = [
@@ -156,7 +160,8 @@ const META_KEYS = new Set([
     '["cityframe","last_post_time"]',
     '["cityframe","last_media_type"]',
     '["cityframe","recent_descs"]',
-    '["cityframe","recent_titles"]'
+    '["cityframe","recent_titles"]',
+    '["cityframe","commons_seen"]'
 ]);
 
 function getMskHour(): number {
@@ -327,6 +332,16 @@ function extractMentionedHandles(text: string, exclude?: string): string[] {
         res.add(h);
     }
     return [...res];
+}
+
+function normalizeCommonsTitle(title: string): string {
+    return title.toLowerCase()
+        .replace(/[_]/g, " ")
+        .replace(/[^a-zа-я0-9\s]/gi, " ")
+        .replace(/\s+/g, " ")
+        .replace(/\b(?:улица|ул|проспект|пр-т|переулок|пер|шоссе|ш|набережная|наб|станция|метро|мост|парк|площадь|пл)\b/gi, "")
+        .trim()
+        .slice(0, 80);
 }
 
 function getRoots(str: string): string[] {
@@ -616,6 +631,7 @@ function isTechnicalFilename(name: string): boolean {
 async function fetchWikimediaItems(): Promise<any[]> {
     const items: any[] = [];
     const seen = new Set<string>();
+    const seenCommons = new Set<string>(((await kv.get(["cityframe", "commons_seen"])).value as string[]) || []);
     for (const category of COMMONS_CATEGORIES) {
         try {
             const listUrl = `${COMMONS_API}?action=query&list=categorymembers&cmtitle=Category:${encodeURIComponent(category)}&cmtype=file&cmlimit=20&format=json`;
@@ -641,9 +657,12 @@ async function fetchWikimediaItems(): Promise<any[]> {
                 const artist = cleanText(extmeta.Artist?.value || "Wikimedia Commons");
                 const license = cleanText(extmeta.LicenseShortName?.value || "CC");
                 if (isGibberish(rawTitle) || !imageinfo.url) continue;
+                const normTitle = normalizeCommonsTitle(rawTitle);
                 const postKey = `commons_${category}_${simpleHash(imageinfo.url)}`;
                 if (seen.has(postKey)) continue;
+                if (seenCommons.has(normTitle)) continue;
                 seen.add(postKey);
+                seenCommons.add(normTitle);
                 let wikiSummary = "";
                 const cleanQuery = rawTitle.replace(/[_]/g, " ").replace(/\s+\d+$/, "").slice(0, 60);
                 if (cleanQuery.length > 4) wikiSummary = await fetchWikipediaSummary(cleanQuery);
@@ -657,12 +676,14 @@ async function fetchWikimediaItems(): Promise<any[]> {
                     sourceType: "commons",
                     category,
                     postKey,
+                    normTitle,
                     postDate: Date.now() - items.length * 3600000,
                     credit: `Фото: Wikimedia Commons / ${artist} (${license})`
                 });
             }
         } catch (e) {}
     }
+    await kv.set(["cityframe", "commons_seen"], [...seenCommons].slice(-500), { expireIn: META_TTL_MS });
     return items;
 }
 
@@ -715,6 +736,10 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                     ].map(m => m[1]).filter(u => !isTrashUrl(u) && !u.includes("avatar") && !u.includes("userpic"));
                     if (!NO_VIDEO_CHANNELS.has(ch)) {
                         videos = [...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"'<>]+?\.mp4[^\s"'<>]*/g)].map(m => m[0]);
+                    }
+                    if (FIRST_MEDIA_ONLY_CHANNELS.has(ch)) {
+                        images = images.slice(0, 1);
+                        videos = videos.slice(0, 1);
                     }
                 }
                 videos = [...new Set(videos)];
@@ -1096,7 +1121,7 @@ async function run(): Promise<boolean> {
     const mskDay = getMskDay();
     const isNight = mskHour >= 0 && mskHour < 7;
 
-    console.log(`=== ГОРОД В КАДРЕ v13.3: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
+    console.log(`=== ГОРОД В КАДРЕ v13.4: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
     if (isNight) console.log(`🌙 Ночной режим (МСК ${mskHour}:00) — только важное/ЧП/интересное.`);
 
     const cooldownMs = getCooldownMs();
@@ -1207,6 +1232,14 @@ async function run(): Promise<boolean> {
 
             if (isGibberish(item.title) || isGibberish(item.desc)) continue;
             if (BORING_TOPICS.some(r => r.test(`${item.title} ${item.desc}`))) continue;
+
+            if (isHistoryPost && item.normTitle) {
+                const seenCommons = new Set<string>(((await kv.get(["cityframe", "commons_seen"])).value as string[]) || []);
+                if (seenCommons.has(item.normTitle)) {
+                    console.log("❌ Викисклад: уже было (normTitle)");
+                    continue;
+                }
+            }
 
             const fullText = `${item.title} ${item.desc}`;
             if (isAdvertisement(fullText)) { console.log("❌ Реклама/нативная интеграция"); continue; }
