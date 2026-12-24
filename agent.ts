@@ -45,13 +45,10 @@ const CURRENT_YEAR = NOW.getFullYear();
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
-const NO_MEDIA_CHANNELS = new Set<string>([
-    "360.ru", "m24", "mskagency", "vm.ru", "Вечерняя Москва"
-]);
-
-const NO_VIDEO_CHANNELS = new Set<string>([
-    "360.ru", "m24", "mskagency", "vm.ru", "Вечерняя Москва"
-]);
+// Media is discovered from the individual article/post itself. Do not blanket-disable
+// official publishers: their original photos and videos are often the cleanest sources.
+const NO_MEDIA_CHANNELS = new Set<string>();
+const NO_VIDEO_CHANNELS = new Set<string>();
 
 const SAFE_TG_CHANNELS = new Set<string>([
     "moscowach", "moscow_life", "msk_life", "moscow_news",
@@ -529,45 +526,178 @@ function isTrashUrl(url: string): boolean {
     return false;
 }
 
+function detectMediaMime(bytes: Uint8Array): { mime: string; ext: string; kind: "image" | "video" } | null {
+    if (bytes.length >= 3 && bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF)
+        return { mime: "image/jpeg", ext: "jpg", kind: "image" };
+    if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47)
+        return { mime: "image/png", ext: "png", kind: "image" };
+    if (bytes.length >= 12 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+        bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50)
+        return { mime: "image/webp", ext: "webp", kind: "image" };
+    if (bytes.length >= 12 && String.fromCharCode(...bytes.subarray(4, 8)) === "ftyp")
+        return { mime: "video/mp4", ext: "mp4", kind: "video" };
+    if (bytes.length >= 4 && bytes[0] === 0x1A && bytes[1] === 0x45 && bytes[2] === 0xDF && bytes[3] === 0xA3)
+        return { mime: "video/webm", ext: "webm", kind: "video" };
+    return null;
+}
+
+function decodeMediaHtml(value: string): string {
+    return String(value || "")
+        .replace(/&amp;/gi, "&")
+        .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
+        .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+        .replace(/&quot;/gi, '"')
+        .replace(/&#39;|&apos;/gi, "'")
+        .replace(/&lt;/gi, "<")
+        .replace(/&gt;/gi, ">")
+        .trim();
+}
+
+function resolveMediaUrl(raw: string, pageUrl: string): string | null {
+    const value = decodeMediaHtml(raw).replace(/^['"]|['"]$/g, "").trim();
+    if (!value || /^(?:data:|blob:|javascript:|mailto:)/i.test(value)) return null;
+    try {
+        const u = new URL(value, pageUrl);
+        if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+        if (/\.(?:svg|ico)(?:$|[?#])/i.test(u.pathname)) return null;
+        if (isTrashUrl(u.href) || isLogoOrEmblemUrl(u.href)) return null;
+        return u.href;
+    } catch { return null; }
+}
+
+function extractArticleMedia(
+    html: string,
+    pageUrl: string,
+    sourceName: string,
+    postKey: string,
+    postDate: number
+): any[] {
+    const found: any[] = [];
+    const seen = new Set<string>();
+    const add = (raw: string, mediaType: "image" | "video", priority: number) => {
+        const url = resolveMediaUrl(raw, pageUrl);
+        if (!url || seen.has(url)) return;
+        // Never substitute a media item from another story. Every URL here was
+        // extracted from this exact article page.
+        seen.add(url);
+        found.push({
+            mediaUrl: url, mediaType, sourceName, sourceType: "article",
+            sourcePage: pageUrl, postKey, postDate, mediaPriority: priority
+        });
+    };
+
+    // Open Graph / Twitter metadata usually points to the publisher's article image.
+    for (const tag of html.matchAll(/<meta\b[^>]*>/gi)) {
+        const rawTag = tag[0];
+        const attr = (name: string) => rawTag.match(new RegExp("\\b" + name + "\\s*=\\s*['\"]([^'\"]+)['\"]", "i"))?.[1] || "";
+        const key = (attr("property") || attr("name") || attr("itemprop")).toLowerCase();
+        const value = attr("content");
+        if (!value) continue;
+        if (/^(?:og:image(?::url)?|twitter:image(?::src)?|image)$/i.test(key)) add(value, "image", 1);
+        if (/^(?:og:video(?::url)?|twitter:player:stream)$/i.test(key)) add(value, "video", 1);
+    }
+
+    // Structured article metadata (NewsArticle, Article, VideoObject, ImageObject).
+    const walk = (value: any, depth = 0) => {
+        if (depth > 8 || value == null) return;
+        if (Array.isArray(value)) { for (const item of value) walk(item, depth + 1); return; }
+        if (typeof value !== "object") return;
+        for (const [key, child] of Object.entries(value)) {
+            const k = key.toLowerCase();
+            if (typeof child === "string") {
+                if (["image", "contenturl", "thumbnailurl"].includes(k)) {
+                    const isVideo = /video/i.test(String(value["@type"] || ""));
+                    add(child, isVideo && k === "contenturl" ? "video" : "image", 2);
+                } else if (["embedurl"].includes(k) && /video/i.test(String(value["@type"] || ""))) {
+                    add(child, "video", 3);
+                }
+            } else walk(child, depth + 1);
+        }
+    };
+    for (const script of html.matchAll(/<script\b[^>]*type=['"]application\/ld\+json['"][^>]*>([\s\S]*?)<\/script>/gi)) {
+        try { walk(JSON.parse(decodeMediaHtml(script[1]))); } catch { /* malformed publisher JSON-LD */ }
+    }
+
+    // Direct image/video elements and lazy-loaded image attributes.
+    for (const match of html.matchAll(/<(?:img|source|video)\b[^>]*>/gi)) {
+        const tag = match[0];
+        const isVideo = /^<(?:source|video)\b/i.test(tag);
+        const attr = (name: string) => tag.match(new RegExp("\\b" + name + "\\s*=\\s*['\"]([^'\"]+)['\"]", "i"))?.[1] || "";
+        const classAndAlt = (attr("class") + " " + attr("alt") + " " + attr("title")).toLowerCase();
+        if (/(?:logo|avatar|icon|sprite|banner|placeholder|social|share)/i.test(classAndAlt)) continue;
+        const raw = attr("src") || attr("data-src") || attr("data-original") || attr("data-lazy-src");
+        if (raw) add(raw, isVideo ? "video" : "image", 4);
+        const srcset = attr("srcset") || attr("data-srcset");
+        if (srcset) {
+            const largest = srcset.split(",").map(x => x.trim().split(/\\s+/)[0]).filter(Boolean).pop();
+            if (largest) add(largest, "image", 5);
+        }
+    }
+
+    return found.sort((a, b) => a.mediaPriority - b.mediaPriority).slice(0, MEDIA_PACKET_MAX);
+}
+
 async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array | null> {
     if (!url || isTrashUrl(url)) return null;
-    let referer = "https://www.mos.ru/";
-    try { referer = new URL(url).origin; } catch(e) {}
-    const urlsToTry = isVideo
-        ? [url, `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`]
-        : [url, `https://wsrv.nl/?url=${encodeURIComponent(url)}`, `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`];
+    let referer = "";
+    try {
+        const parsed = new URL(url);
+        if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
+        referer = parsed.origin;
+    } catch { return null; }
+
+    const controller = new AbortController();
     const timeout = isVideo ? 300000 : DOWNLOAD_TIMEOUT_MS;
-    for (const candidateUrl of urlsToTry) {
-        try {
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), timeout);
-            const response = await fetch(candidateUrl, {
-                method: "GET",
-                headers: {
-                    "User-Agent": USER_AGENT,
-                    "Referer": referer,
-                    "Accept": isVideo ? "video/mp4,video/*;q=0.9,*/*;q=0.8" : "image/avif,image/webp,image/apng,image/*,*/*;q=0.8"
-                },
-                signal: controller.signal,
-            });
-            clearTimeout(timeoutId);
-            if (!response.ok) continue;
-            const contentType = (response.headers.get("content-type") || "").toLowerCase();
-            if (contentType.includes("text/html") || contentType.includes("application/json")) continue;
-            const buff = new Uint8Array(await response.arrayBuffer());
-            const head = new Uint8Array(buff.subarray(0, 4));
-            const isJpeg = head[0] === 0xFF && head[1] === 0xD8 && head[2] === 0xFF;
-            const isPng = head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4E && head[3] === 0x47;
-            const isWebp = head[0] === 0x52 && head[1] === 0x49 && head[2] === 0x46 && head[3] === 0x46;
-            if (!isVideo && !isJpeg && !isPng && !isWebp) continue;
-            const min = isVideo ? MIN_VIDEO_BYTES : MIN_IMAGE_BYTES;
-            const max = isVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
-            if (buff.byteLength < min || buff.byteLength > max) continue;
-            console.log(`✅ Скачано: ${Math.round(buff.byteLength / 1024)} КБ`);
-            return buff;
-        } catch (e: any) { continue; }
+    const timeoutId = setTimeout(() => controller.abort(), timeout);
+    try {
+        // Download the publisher's original URL only. Third-party image proxies can
+        // transform media, obscure provenance, or return a different asset.
+        const response = await fetch(url, {
+            method: "GET",
+            headers: {
+                "User-Agent": USER_AGENT,
+                "Referer": referer,
+                "Accept": isVideo ? "video/mp4,video/webm,video/*;q=0.8" : "image/jpeg,image/png,image/webp,*/*;q=0.5"
+            },
+            signal: controller.signal,
+            redirect: "follow"
+        });
+        if (!response.ok) {
+            console.warn(`⚠️ Медиа недоступно: HTTP ${response.status} (${new URL(url).hostname})`);
+            return null;
+        }
+        const contentType = (response.headers.get("content-type") || "").toLowerCase();
+        if (contentType.includes("text/html") || contentType.includes("application/json") ||
+            contentType.includes("application/xml") || contentType.includes("mpegurl")) return null;
+
+        const contentLength = Number(response.headers.get("content-length") || 0);
+        const max = isVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
+        if (contentLength > max) {
+            console.warn("⚠️ Медиа превышает допустимый размер.");
+            return null;
+        }
+
+        const buff = new Uint8Array(await response.arrayBuffer());
+        const min = isVideo ? MIN_VIDEO_BYTES : MIN_IMAGE_BYTES;
+        if (buff.byteLength < min || buff.byteLength > max) return null;
+
+        const detected = detectMediaMime(buff);
+        if (!detected || detected.kind !== (isVideo ? "video" : "image")) {
+            console.warn("⚠️ Файл не прошёл проверку сигнатуры медиа.");
+            return null;
+        }
+        if (contentType && !contentType.includes(detected.mime.split("/")[1]) &&
+            !(detected.mime === "video/mp4" && contentType.includes("octet-stream"))) {
+            console.warn(`⚠️ MIME не совпадает с содержимым: ${contentType} / ${detected.mime}`);
+        }
+        console.log(`✅ Проверен оригинал: ${detected.mime}, ${Math.round(buff.byteLength / 1024)} КБ`);
+        return buff;
+    } catch (e: any) {
+        console.warn(`⚠️ Ошибка скачивания медиа: ${e?.name || "network"}`);
+        return null;
+    } finally {
+        clearTimeout(timeoutId);
     }
-    return null;
 }
 
 async function resizeImageIfNeeded(bytes: Uint8Array): Promise<Uint8Array> {
@@ -880,9 +1010,30 @@ async function fetchRssFeeds(): Promise<any[]> {
                 let uniqueImages = [...new Set([enclosureImg, ...mediaImages, safeThumb, ...htmlImgs].filter(Boolean).filter(u => !isTrashUrl(u) && !isLogoOrEmblemUrl(u)))];
                 let uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos, ...htmlVideos].filter(Boolean).filter(u => !isTrashUrl(u) && !isLogoOrEmblemUrl(u)))];
 
+                // If the feed omits media, inspect the exact article page for its
+                // original Open Graph, JSON-LD, and direct media assets.
+                let articleMedia: any[] = [];
+                if (link && uniqueImages.length === 0 && uniqueVideos.length === 0 && !watermarkRisk) {
+                    try {
+                        const articleResponse = await fetch(link, {
+                            headers: { "User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml" },
+                            signal: AbortSignal.timeout(12000),
+                            redirect: "follow"
+                        });
+                        if (articleResponse.ok) {
+                            const articleHtml = (await articleResponse.text()).slice(0, 2_500_000);
+                            articleMedia = extractArticleMedia(articleHtml, articleResponse.url || link, feed.name, postKey, pubDate);
+                            console.log(`🔎 ${feed.name}: медиа со страницы статьи — ${articleMedia.length}`);
+                        }
+                    } catch (e) {
+                        console.log(`⚠️ Не удалось проверить страницу статьи: ${feed.name}`);
+                    }
+                }
+
                 const mediaUrls: any[] = [];
-                uniqueVideos.forEach(v => mediaUrls.push({ mediaUrl: v, mediaType: "video", sourceName: feed.name, sourceType: "rss", sourcePage: link }));
-                uniqueImages.forEach(i => mediaUrls.push({ mediaUrl: i, mediaType: "image", sourceName: feed.name, sourceType: "rss", sourcePage: link }));
+                uniqueVideos.forEach(v => mediaUrls.push({ mediaUrl: v, mediaType: "video", sourceName: feed.name, sourceType: "rss", sourcePage: link, postKey, postDate: pubDate }));
+                uniqueImages.forEach(i => mediaUrls.push({ mediaUrl: i, mediaType: "image", sourceName: feed.name, sourceType: "rss", sourcePage: link, postKey, postDate: pubDate }));
+                articleMedia.forEach(m => mediaUrls.push(m));
                 if (mediaUrls.length > 0) {
                     mediaUrls.forEach(media => {
                         items.push({
@@ -1123,16 +1274,29 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
 }
 
 async function uploadToMax(bytes: Uint8Array, type: "image" | "video"): Promise<string> {
-    const upInit = await fetch(`${MAX_API}/uploads?type=${type}`, { method: "POST", headers: { "Authorization": MAX_BOT_TOKEN } });
+    const detected = detectMediaMime(bytes);
+    if (!detected || detected.kind !== type) throw new Error("Media signature/type mismatch");
+    const upInit = await fetch(`${MAX_API}/uploads?type=${type}`, {
+        method: "POST",
+        headers: { "Authorization": MAX_BOT_TOKEN }
+    });
+    if (!upInit.ok) throw new Error(`MAX upload init failed: ${upInit.status} ${(await upInit.text()).slice(0, 200)}`);
     const initData = await upInit.json();
-    if (!initData.url) throw new Error("Upload URL error");
+    if (!initData?.url) throw new Error("Upload URL error");
     const form = new FormData();
-    form.append("data", new Blob([bytes], { type: type === "video" ? "video/mp4" : "image/jpeg" }), `file.${type === "video" ? "mp4" : "jpg"}`);
-    const res = await fetch(initData.url, { method: "POST", body: form, signal: AbortSignal.timeout(120000) });
-    const text = await res.text();
+    form.append("data", new Blob([bytes], { type: detected.mime }), `file.${detected.ext}`);
+    const res = await fetch(initData.url, {
+        method: "POST",
+        body: form,
+        signal: AbortSignal.timeout(120000)
+    });
+    const responseText = await res.text();
+    if (!res.ok) throw new Error(`MAX media upload failed: ${res.status} ${responseText.slice(0, 200)}`);
     let json: any = {};
-    try { json = JSON.parse(text); } catch {}
-    return initData.token || json?.token || json?.photos?.[0]?.token || json?.videos?.[0]?.token;
+    try { json = JSON.parse(responseText); } catch {}
+    const token = initData.token || json?.token || json?.photos?.[0]?.token || json?.videos?.[0]?.token;
+    if (!token) throw new Error("MAX upload returned no media token");
+    return token;
 }
 
 async function sendPostToMax(text: string, media: Array<{ token: string; type: "image" | "video" }>) {
@@ -1150,7 +1314,10 @@ async function sendPostToMax(text: string, media: Array<{ token: string; type: "
                 const errorBody = JSON.parse(errText);
                 errorCode = String(errorBody?.code ?? "");
                 if (errorCode && String(errorBody?.message ?? "").includes("errors.process.attachment.file.not.processed")) {
-                    continue;
+                    if (attempt < retryDelays.length) {
+                        await new Promise(resolve => setTimeout(resolve, retryDelays[attempt]));
+                        continue;
+                    }
                 }
             } catch {}
             if (errorCode === "attachment.not.ready" && attempt < retryDelays.length) {
@@ -1221,11 +1388,10 @@ async function run(): Promise<boolean> {
     const lastTopicKind: string = (await kv.get(["cityframe", "last_topic_kind"])).value || "city";
     const nextIsHistory = postsSinceHistory >= 4 && Date.now() >= historyBackoffUntil;
 
+    // Prefer a real attachment on every candidate that has one. This only
+    // affects ranking; it never suppresses media already found on the article.
     const mediaRoll = Math.random();
-    let preferMedia: "video" | "image" | "text";
-    if (mediaRoll < 0.08) preferMedia = "video";
-    else if (mediaRoll < 0.41) preferMedia = "image";
-    else preferMedia = "text";
+    const preferMedia: "video" | "image" = mediaRoll < 0.25 ? "video" : "image";
 
     let candidates: any[] = [];
     let mediaPool: any[] = [];
@@ -1260,9 +1426,8 @@ async function run(): Promise<boolean> {
         const cityTgNames = new Set(["moscowach", "moscow_life", "moscow_chp", "chp_moscow", "msk_life", "moscow_news"]);
         candidates.sort((a, b) => {
             const prefScore = (c: any) => {
-                if (preferMedia === "video") return c.mediaType === "video" ? 6 : 0;
-                if (preferMedia === "image") return c.mediaType === "image" ? 6 : (c.mediaType === "video" ? -2 : 0);
-                return c.mediaType === "none" ? 4 : (c.mediaType === "video" ? -4 : -1);
+                if (preferMedia === "video") return c.mediaType === "video" ? 6 : (c.mediaType === "image" ? 1 : 0);
+                return c.mediaType === "image" ? 6 : (c.mediaType === "video" ? 2 : 0);
             };
             const antiRepeatMedia = (c: any) => {
                 if (lastMediaType === "video" && c.mediaType === "video") return -4;
@@ -1339,21 +1504,16 @@ async function run(): Promise<boolean> {
 
             console.log("\nОбзорка: " + item.title.slice(0, 80));
             let mediaPacket = isHistoryPost ? [] : getMediaPacket(item, mediaPool);
-            if (!isHistoryPost && preferMedia === "text") {
-                mediaPacket = [];
-            }
 
+            // Strict provenance: use only files attached to this exact source post.
+            // If one URL is risky, discard it; do not borrow a loosely matching
+            // picture/video from a different article.
             if (!isHistoryPost && mediaPacket.length > 0) {
-                const risky = mediaPacket.filter(m => isUrlWatermarkRisk(m.mediaUrl) || isLogoOrEmblemUrl(m.mediaUrl));
-                if (risky.length > 0) {
-                    const cleanAlt = findCleanAlternativeMedia(item, mediaPool);
-                    if (cleanAlt.length > 0) {
-                        console.log(`🔄 Найдена чистая альтернатива медиа (${cleanAlt.length})`);
-                        mediaPacket = cleanAlt;
-                    } else {
-                        mediaPacket = mediaPacket.filter(m => !isUrlWatermarkRisk(m.mediaUrl) && !isLogoOrEmblemUrl(m.mediaUrl));
-                    }
-                }
+                mediaPacket = mediaPacket.filter(m =>
+                    !isTrashUrl(m.mediaUrl) &&
+                    !isLogoOrEmblemUrl(m.mediaUrl) &&
+                    !isUrlWatermarkRisk(m.mediaUrl)
+                );
             }
 
             const post = isHistoryPost
