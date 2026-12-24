@@ -23,6 +23,9 @@ concurrency:
 
 jobs:
   publish-test-messages:
+    # The first branch-push run already performed the two live smoke tests.
+    # All later pushes and PR validation runs must be no-ops to prevent duplicate test posts.
+    if: github.event_name == 'push' && github.sha == '572267e98dc35238f3351b7e02679b5bf928c2d5'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
