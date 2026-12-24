@@ -139,6 +139,9 @@ const MOSCOW_ANCHOR_REGEX = /(?:в\s+москв|москв|кремл|собян
 
 const CHP_REGEX = /(?:пожар|возгорани|огонь|горит|взрыв|взорвал|обрушен|авар|чп|теракт|катастроф|крушен|дтп|столкновен|наезд|сбил|погиб|пострадал|жертв|травм|упал|рухнул|затоп|подтоплен|потоп|прорвало|труб|снегопад|метель|гололед|гололёд|ураган|шторм|гроза|мороз|жара|смог|дым|эвакуац|спасател|мчс|полици|скорая|розыск|пропал|утонул|отравил|укус|напад|стрельб|нож|драк|грабеж|краж|мошеннич|взлом|поджог|поджигател|нарушен|ограничен|перекрыт|закрыт|эвакуирован)/i;
 
+const URGENT_REGEX = /(?:пожар|взрыв|обрушен|крупн(?:ая|ой|ую)\s+авари|массов(?:ое|ая)\s+(?:дтп|отравлен|эвакуац)|эвакуац|угроз[аыу]|перекрыт.{0,30}(?:метро|дорог|мост)|(?:метро|дорог|мост).{0,30}перекрыт|погиб|пострадал|чрезвычайное\s+происшествие|срочно)/i;
+const MILITARY_REGEX = /(?:сво|военн(?:ый|ая|ое|ые)|арм(?:ия|ии|ейск)|фронт|беспилотник|бпла|дрон|пво|ракет|обстрел|удар по|минобороны|вооруж[её]нн(?:ые|ых)\s+сил)/i;
+
 const LIFESTYLE_REGEX = /(?:курь[её]з|истори[яи]|находк|странн|необычн|исследован|уч[её]н|психолог|опрос|зумер|миллениал|жител[иь]|москвич|ресторан|кафе|парк|прогулк|выходн|кофе|еда|животн|собак|кошк|корги|метро|курьер|доставк|погод|снег|мороз|жар|дожд|гроза|голол[её]д|луна|кот|лис|птиц|зоопарк|снеговик|ёлка|елк|каток|новогодн)/i;
 
 const I_AGENTS_REGEX = /(?:медуза|meduza|deutsche\s+welle|\bdw\b|радио\s*свобода|svoboda|можем\s+объяснить|the\s*bell|thebell|insider|инсайдер|новая\s+газета|yurydud|дудь|\bsota\b|голос\s+америки|настоящее\s+время|радио\s+европа|холод\b|важные\s+истории|bellingcat|беллингкэт|reuters|фбк|фонд\s+борьбы\s+с\s+коррупцией|навальн|шлосберг|певчих|кара-?мурза|соболь|яшин|кац\b|волков\b|жданов\b)/i;
@@ -191,6 +194,10 @@ const META_KEYS = new Set([
     '["cityframe","history_backoff_until"]',
     '["cityframe","last_post_time"]',
     '["cityframe","next_post_at"]',
+    '["cityframe","posts_today"]',
+    '["cityframe","posts_day"]',
+    '["cityframe","military_posts_today"]',
+    '["cityframe","military_posts_day"]',
     '["cityframe","last_media_type"]',
     '["cityframe","last_topic_kind"]',
     '["cityframe","recent_descs"]',
@@ -206,6 +213,10 @@ function getMskHour(): number {
 function getMskDay(): number {
     const now = new Date();
     return new Date(now.getTime() + 3 * 60 * 60 * 1000).getUTCDay();
+}
+
+function getMskDateKey(): string {
+    return new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
 function getCooldownMs(): number {
@@ -1434,16 +1445,6 @@ async function run(): Promise<boolean> {
     console.log(`=== ГОРОД В КАДРЕ v14.4: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
     if (isNight) console.log(`🌙 Ночной режим (МСК ${mskHour}:00) — только важное/ЧП/интересное.`);
 
-    const nextPostAt = (await kv.get(["cityframe", "next_post_at"])).value || 0;
-    const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
-    // Backward compatibility with state created before next_post_at existed.
-    const cooldownUntil = nextPostAt || (lastPostTime ? lastPostTime + 12 * 60 * 1000 : 0);
-    if (Date.now() < cooldownUntil) {
-        const waitMin = Math.max(1, Math.ceil((cooldownUntil - Date.now()) / 60000));
-        console.log(`⏳ Следующая обычная публикация через ~${waitMin} мин.`);
-        return false;
-    }
-
     try { const stat = await kv.cleanup(); console.log(`Очистка state: оставлено ${stat.kept}`); } catch (e) {}
 
     const postCounter: number = (await kv.get(["cityframe", "post_counter"])).value || 0;
@@ -1544,6 +1545,35 @@ async function run(): Promise<boolean> {
         });
     }
 
+    const todayKey = getMskDateKey();
+    const storedPostsDay = (await kv.get(["cityframe", "posts_day"])).value || "";
+    const postsToday = storedPostsDay === todayKey ? Number((await kv.get(["cityframe", "posts_today"])).value || 0) : 0;
+    const storedMilitaryDay = (await kv.get(["cityframe", "military_posts_day"])).value || "";
+    const militaryPostsToday = storedMilitaryDay === todayKey ? Number((await kv.get(["cityframe", "military_posts_today"])).value || 0) : 0;
+
+    const isFreshUrgent = (item: any) =>
+        URGENT_REGEX.test(`${item.title || ""} ${item.desc || ""}`) &&
+        Date.now() - (item.postDate || 0) <= 90 * 60 * 1000;
+    // Keep urgent items at the top without disturbing the normal editorial ranking.
+    candidates.sort((a, b) => Number(isFreshUrgent(b)) - Number(isFreshUrgent(a)));
+
+    const nextPostAt = (await kv.get(["cityframe", "next_post_at"])).value || 0;
+    const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
+    const cooldownUntil = nextPostAt || (lastPostTime ? lastPostTime + 12 * 60 * 1000 : 0);
+    const cooldownActive = Date.now() < cooldownUntil;
+    const hasUrgentCandidate = candidates.some(isFreshUrgent);
+
+    if (cooldownActive && !hasUrgentCandidate) {
+        const waitMin = Math.max(1, Math.ceil((cooldownUntil - Date.now()) / 60000));
+        console.log(`⏳ Следующая обычная публикация через ~${waitMin} мин.`);
+        return false;
+    }
+    if (postsToday >= 40 && !hasUrgentCandidate) {
+        console.log("🛑 Дневной лимит обычных публикаций достигнут: 40.");
+        return false;
+    }
+    console.log(`📊 Сегодня: ${postsToday}/40 обычных публикаций; военная тематика: ${militaryPostsToday}/10.`);
+
     console.log(`Кандидатов: ${candidates.length}`);
     if (candidates.length === 0) {
         console.log("❌ Кандидатов нет.");
@@ -1584,6 +1614,14 @@ async function run(): Promise<boolean> {
             if (isSimilarFound) continue;
 
             const isChp = CHP_REGEX.test(fullText);
+            const isUrgent = isFreshUrgent(item);
+            const isMilitary = MILITARY_REGEX.test(fullText);
+            if (cooldownActive && !isUrgent) continue;
+            if (postsToday >= 40 && !isUrgent) continue;
+            if (isMilitary && militaryPostsToday >= 10) {
+                console.log("⛔ Дневной лимит военной тематики достигнут: 10.");
+                continue;
+            }
             const historicalFlag = isHistoryPost || isHistoricalContent(fullText);
 
             console.log("\nОбзорка: " + item.title.slice(0, 80));
@@ -1696,6 +1734,18 @@ async function run(): Promise<boolean> {
                 await kv.set(["cityframe", "last_media_type"], newMediaType, { expireIn: META_TTL_MS });
                 await kv.set(["cityframe", "last_topic_kind"], newTopicKind, { expireIn: META_TTL_MS });
                 await kv.set(["cityframe", "post_counter"], postCounter + 1, { expireIn: META_TTL_MS });
+                if (!isUrgent) {
+                    const nextPostsToday = postsToday + 1;
+                    await kv.set(["cityframe", "posts_day"], todayKey, { expireIn: META_TTL_MS });
+                    await kv.set(["cityframe", "posts_today"], nextPostsToday, { expireIn: META_TTL_MS });
+                } else {
+                    console.log("🚨 Срочная публикация: вне обычного дневного лимита.");
+                }
+                if (isMilitary) {
+                    const nextMilitaryPostsToday = militaryPostsToday + 1;
+                    await kv.set(["cityframe", "military_posts_day"], todayKey, { expireIn: META_TTL_MS });
+                    await kv.set(["cityframe", "military_posts_today"], nextMilitaryPostsToday, { expireIn: META_TTL_MS });
+                }
                 if (isHistoryPost) {
                     await kv.set(["cityframe", "posts_since_history"], 0, { expireIn: META_TTL_MS });
                     await kv.set(["cityframe", "history_backoff_until"], 0, { expireIn: META_TTL_MS });
