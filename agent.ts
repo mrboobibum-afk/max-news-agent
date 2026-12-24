@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v13.9 - LIVE, NO HARD FILTERS)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v14.0 - LIVE MOSCOWACH)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -51,6 +51,10 @@ const NO_MEDIA_CHANNELS = new Set<string>([
 
 const NO_VIDEO_CHANNELS = new Set<string>([
     "360.ru", "m24", "mskagency", "vm.ru", "Вечерняя Москва"
+]);
+
+const SAFE_TG_CHANNELS = new Set<string>([
+    "moscowach", "moscow_life", "msk_life", "moscow_news"
 ]);
 
 const UNOFFICIAL_TG_CHANNELS = new Set<string>([
@@ -738,8 +742,9 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                 if (isAdvertisement(sanitized)) continue;
                 if (LOGO_EMBLEM_REGEX.test(sanitized) && /(?:логотип|эмблем|герб)/i.test(sanitized)) continue;
 
+                const isSafe = SAFE_TG_CHANNELS.has(ch);
                 const isUnofficial = UNOFFICIAL_TG_CHANNELS.has(ch);
-                const watermarkRisk = isUnofficial && (
+                const watermarkRisk = !isSafe && isUnofficial && (
                     WATERMARK_RISK_REGEX.test(textRaw) ||
                     WATERMARK_RISK_REGEX.test(post)
                 );
@@ -1162,7 +1167,7 @@ async function run(): Promise<boolean> {
     const mskDay = getMskDay();
     const isNight = mskHour >= 0 && mskHour < 7;
 
-    console.log(`=== ГОРОД В КАДРЕ v13.9: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
+    console.log(`=== ГОРОД В КАДРЕ v14.0: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
     if (isNight) console.log(`🌙 Ночной режим (МСК ${mskHour}:00) — только важное/ЧП/интересное.`);
 
     const cooldownMs = getCooldownMs();
