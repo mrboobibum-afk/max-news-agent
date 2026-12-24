@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v13.6 - CLEAN MEDIA, LIFESTYLE+MEDIA, DEDUP)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v13.7 - CLEAN MEDIA + EMBLEM FILTER)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -44,7 +44,6 @@ const CURRENT_YEAR = NOW.getFullYear();
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
-// Каналы/фиды, откуда медиа не берём (только текст) из-за водяных знаков/логотипов
 const NO_MEDIA_CHANNELS = new Set<string>([
     "360.ru", "m24", "mskagency", "vm.ru", "Вечерняя Москва"
 ]);
@@ -60,11 +59,10 @@ const UNOFFICIAL_TG_CHANNELS = new Set<string>([
 ]);
 
 const FIRST_MEDIA_ONLY_CHANNELS = new Set<string>([
-    // сюда можно вписать канал, где рядом с видео есть чужой знак/логотип
+    // при необходимости сюда можно вписать конкретные каналы
 ]);
 
 const TG_LIVE_CHANNELS = [
-    // Официальные
     "government_rus", "news_kremlin", "kremlinpress",
     "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press",
     "genprocru", "rosgvardofficial",
@@ -73,7 +71,6 @@ const TG_LIVE_CHANNELS = [
     "minstroyrf", "minzdrav_ru", "minobrnaukiofficial", "minsport_russia",
     "mincultrussia", "mintransrussia", "prirodovedenie_rus", "minvostok",
     "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo",
-    // Городские / виральные / ЧП в духе @mskint
     "moscowach", "moscow_life", "moscow_chp", "chp_moscow", "msk_life",
     "moscow_news", "mosmetro", "mosgortrans", "transport_moscow",
     "moscow_walks", "moscow_places", "moscow_afisha"
@@ -127,6 +124,8 @@ const FAKE_NEWS_TRIGGER_REGEX = /(?:фейк|вброс|фейков|непод�
 const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная новость является непроверенным вбросом или фейком!</b>";
 
 const WATERMARK_RISK_REGEX = /(?:mash|shot|baza|readovka|рыбарь|112|360\.ru|m24|москва\s*24|осторожно\s*новости|военный\s*осведомитель|два\s*майора|оперативные\s*сводки|подслушано|честный\s*детектив)/i;
+
+const LOGO_EMBLEM_REGEX = /(?:logo|emblem|gerb|coat[_-]?of[_-]?arms|shield|badge|banner|watermark|логотип|эмблем|герб|символ)/i;
 
 const AD_HARD_REGEX = /(?:erid\s*[:=]?\s*[A-Za-z0-9_-]{6,}|ИНН\s*:?\s*\d{10,12}|ОГРН\s*:?\s*\d{13,15}|ООО\s+["«]|Реклама\s*[.:]|на\s+правах\s+рекламы|рекламодатель|партн[её]рск(?:ий|ая|ое)\s+материал)/i;
 
@@ -349,11 +348,16 @@ function normalizeCommonsTitle(title: string): string {
         .slice(0, 80);
 }
 
+function isLogoOrEmblemUrl(url: string): boolean {
+    if (!url) return false;
+    return LOGO_EMBLEM_REGEX.test(url);
+}
+
 function getRoots(str: string): string[] {
     const stops = new Set(["россия", "москва", "сегодня", "вчера", "сообщили", "после", "видео", "новости", "словам", "данный", "момент", "стало", "известно", "заявил", "сообщил", "рассказал"]);
     return cleanText(str).toLowerCase().replace(/[^a-zа-я0-9]+/gi, " ").split(" ")
         .filter(w => w.length >= 5 && !stops.has(w))
-        .map(w => w.slice(0, 5)); // усиленная нормализация: 5 символов
+        .map(w => w.slice(0, 5));
 }
 
 function getWordSet(text: string): Set<string> {
@@ -413,7 +417,7 @@ async function isSemanticDuplicate(title: string, desc?: string): Promise<boolea
         let numMatches = 0;
         for (const n of newNums) for (const pn of pastNums) if (pn.startsWith(n) || n.startsWith(pn)) { numMatches++; break; }
         if (nameMatches >= 2 && numMatches >= 1) return true;
-        if (nameMatches >= 2) return true; // 2 уникальных имени/названия ловят перефразированные повторы
+        if (nameMatches >= 2) return true;
     }
     return false;
 }
@@ -432,7 +436,7 @@ async function isDuplicate(title: string, desc?: string): Promise<boolean> {
         const set = new Set(item.roots || []);
         let tm = 0;
         for (const r of titleRoots) if (set.has(r)) tm++;
-        if (tm >= 2) return true; // снижено до 2 совпадений корней в заголовке
+        if (tm >= 2) return true;
         let fm = 0;
         for (const r of allRoots) if (set.has(r)) fm++;
         if (fm >= 4 && titleRoots.length > 0) return true;
@@ -483,6 +487,7 @@ function isTrashUrl(url: string): boolean {
         low.includes("google.com") || low.includes("data:image") || low.includes("base64,") ||
         low.includes("mockup")
     ) return true;
+    if (isLogoOrEmblemUrl(url)) return true;
     return false;
 }
 
@@ -654,6 +659,7 @@ async function fetchWikimediaItems(): Promise<any[]> {
                 const extmeta = imageinfo.extmetadata || {};
                 const rawTitle = cleanText(page.title?.replace(/^File:/, "").replace(/\.[a-z]+$/i, "") || category);
                 if (isTechnicalFilename(rawTitle)) continue;
+                if (isLogoOrEmblemUrl(thumbUrl) || LOGO_EMBLEM_REGEX.test(rawTitle)) continue;
                 const description = cleanText(extmeta.ImageDescription?.value || "");
                 const artist = cleanText(extmeta.Artist?.value || "Wikimedia Commons");
                 const license = cleanText(extmeta.LicenseShortName?.value || "CC");
@@ -709,6 +715,7 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                 if (BORING_TOPICS.some(r => r.test(textRaw))) continue;
                 const sanitized = cleanText(textRaw);
                 if (isAdvertisement(sanitized)) continue;
+                if (LOGO_EMBLEM_REGEX.test(sanitized) && /(?:логотип|эмблем|герб)/i.test(sanitized)) continue;
 
                 const mentionedHandles = extractMentionedHandles(textRaw + " " + post, ch);
                 const isUnofficial = UNOFFICIAL_TG_CHANNELS.has(ch);
@@ -734,9 +741,9 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                     images = [
                         ...post.matchAll(/<a[^>]+class="tgme_widget_message_photo_wrap[^"]*"[^>]+style="[^"]*background-image:\s*url\(['"]?([^'")]+)['"]?\)/gi),
                         ...post.matchAll(/<img[^>]+src="([^"]+)"/gi)
-                    ].map(m => m[1]).filter(u => !isTrashUrl(u) && !u.includes("avatar") && !u.includes("userpic"));
+                    ].map(m => m[1]).filter(u => !isTrashUrl(u) && !isLogoOrEmblemUrl(u) && !u.includes("avatar") && !u.includes("userpic"));
                     if (!NO_VIDEO_CHANNELS.has(ch)) {
-                        videos = [...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"'<>]+?\.mp4[^\s"'<>]*/g)].map(m => m[0]);
+                        videos = [...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"'<>]+?\.mp4[^\s"'<>]*/g)].map(m => m[0]).filter(u => !isLogoOrEmblemUrl(u));
                     }
                     if (FIRST_MEDIA_ONLY_CHANNELS.has(ch)) {
                         images = images.slice(0, 1);
@@ -792,6 +799,7 @@ async function fetchRssFeeds(): Promise<any[]> {
                 if (isAdvertisement(`${title} ${desc}`) || AD_HARD_REGEX.test(raw)) continue;
                 if (BORING_TOPICS.some(r => r.test(`${title} ${desc}`))) continue;
                 if (!title || desc.length < 30) continue;
+                if (LOGO_EMBLEM_REGEX.test(desc) && /(?:логотип|эмблем|герб)/i.test(desc)) continue;
 
                 const isMoscowFeed = ["mos.ru", "mos.ru/news", "m24", "mskagency", "Вечерняя Москва", "360.ru", "mosregtoday", "riamo", "govoritmoskva"].includes(feed.name);
                 const fullText = `${title} ${desc}`;
@@ -804,7 +812,6 @@ async function fetchRssFeeds(): Promise<any[]> {
                 const skipVideo = NO_VIDEO_CHANNELS.has(feed.name) || NO_MEDIA_CHANNELS.has(feed.name);
                 const skipAllMedia = NO_MEDIA_CHANNELS.has(feed.name);
                 const watermarkRisk = WATERMARK_RISK_REGEX.test(fullText) || WATERMARK_RISK_REGEX.test(descHtml);
-                const mentionedHandles = extractMentionedHandles(fullText);
 
                 const htmlVideos = (skipVideo || watermarkRisk) ? [] : extractVideoFromHtml(descHtml);
                 const htmlImgs = (skipAllMedia || watermarkRisk) ? [] : extractImgFromHtml(descHtml);
@@ -817,18 +824,19 @@ async function fetchRssFeeds(): Promise<any[]> {
                     const url = m[1].match(/url=["']([^"']+)["']/i)?.[1] || "";
                     const type = m[1].match(/type=["']([^"']+)["']/i)?.[1] || "";
                     return { url, type };
-                }).filter(x => x.url && !isTrashUrl(x.url));
+                }).filter(x => x.url && !isTrashUrl(x.url) && !isLogoOrEmblemUrl(x.url));
 
                 const mediaImages = (skipAllMedia || watermarkRisk) ? [] : parsedMediaContents
                     .filter(x => x.type.startsWith("image/") || /\.(?:jpe?g|png|webp|gif)(?:\?|#|$)/i.test(x.url)).map(x => x.url);
                 const mediaVideos = (skipVideo || watermarkRisk) ? [] : parsedMediaContents
                     .filter(x => x.type.startsWith("video/") || /\.(?:mp4|m3u8|mov)(?:\?|#|$)/i.test(x.url)).map(x => x.url);
-                const enclosureImg = (!skipAllMedia && !watermarkRisk && enclosureType.startsWith("image/")) ? enclosureUrl : null;
-                const enclosureVideo = (!skipVideo && !watermarkRisk && enclosureType.startsWith("video/")) ? enclosureUrl : null;
+                const enclosureImg = (!skipAllMedia && !watermarkRisk && enclosureType.startsWith("image/") && !isLogoOrEmblemUrl(enclosureUrl)) ? enclosureUrl : null;
+                const enclosureVideo = (!skipVideo && !watermarkRisk && enclosureType.startsWith("video/") && !isLogoOrEmblemUrl(enclosureUrl)) ? enclosureUrl : null;
                 const mediaThumbnail = (!skipAllMedia && !watermarkRisk) ? raw.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i)?.[1] : null;
+                const safeThumb = mediaThumbnail && !isLogoOrEmblemUrl(mediaThumbnail) ? mediaThumbnail : null;
 
-                let uniqueImages = [...new Set([enclosureImg, ...mediaImages, mediaThumbnail, ...htmlImgs].filter(Boolean).filter(u => !isTrashUrl(u)))];
-                let uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos, ...htmlVideos].filter(Boolean).filter(u => !isTrashUrl(u)))];
+                let uniqueImages = [...new Set([enclosureImg, ...mediaImages, safeThumb, ...htmlImgs].filter(Boolean).filter(u => !isTrashUrl(u) && !isLogoOrEmblemUrl(u)))];
+                let uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos, ...htmlVideos].filter(Boolean).filter(u => !isTrashUrl(u) && !isLogoOrEmblemUrl(u)))];
 
                 const mediaUrls: any[] = [];
                 uniqueVideos.forEach(v => mediaUrls.push({ mediaUrl: v, mediaType: "video", sourceName: feed.name, sourceType: "rss", sourcePage: link }));
@@ -865,7 +873,7 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     const imgs = samePost.filter(c => c.mediaType === "image");
     const ordered = [...videos, ...imgs];
     for (const c of ordered) {
-        if (!c.mediaUrl || isTrashUrl(c.mediaUrl)) continue;
+        if (!c.mediaUrl || isTrashUrl(c.mediaUrl) || isLogoOrEmblemUrl(c.mediaUrl)) continue;
         if (seen.has(c.mediaUrl)) continue;
         seen.add(c.mediaUrl);
         packet.push(c);
@@ -1123,7 +1131,7 @@ async function run(): Promise<boolean> {
     const mskDay = getMskDay();
     const isNight = mskHour >= 0 && mskHour < 7;
 
-    console.log(`=== ГОРОД В КАДРЕ v13.6: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
+    console.log(`=== ГОРОД В КАДРЕ v13.7: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
     if (isNight) console.log(`🌙 Ночной режим (МСК ${mskHour}:00) — только важное/ЧП/интересное.`);
 
     const cooldownMs = getCooldownMs();
@@ -1286,6 +1294,12 @@ async function run(): Promise<boolean> {
             if (isNight && !isChp && post.importance < 6) {
                 console.log("🌙 Ночью пропуск: не ЧП и importance < 6");
                 continue;
+            }
+
+            const isCulturePost = /^(?:🎭|🎨|🎬|🎼)\s*Культура/i.test(post.text) || /#Культура/i.test(post.hashtag);
+            if (isCulturePost && mediaPacket.length > 1 && !item.credit) {
+                mediaPacket = mediaPacket.slice(0, 1);
+                console.log("🎭 Культура без credit: берём только первое медиа");
             }
 
             const isLifestylePost = !historical && (/^(?:👀|🕶️|😎)\s*Лайфстайл/i.test(post.text) || /#Лайфстайл/i.test(post.hashtag) || (LIFESTYLE_REGEX.test(fullText) && !isChp));
