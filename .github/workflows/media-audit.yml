@@ -1,0 +1,48 @@
+name: Media audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      news_limit:
+        description: "Максимум новостей для проверки (1–10)"
+        required: true
+        default: "30"
+        type: choice
+        options:
+          - "10"
+          - "20"
+          - "30"
+  pull_request:
+    paths:
+      - "agent.ts"
+      - ".github/workflows/media-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  media-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Deno
+        uses: denoland/setup-deno@v1
+        with:
+          deno-version: v1.x
+      - name: Type-check
+        run: deno check agent.ts
+      - name: Run read-only media audit
+        env:
+          MEDIA_AUDIT_MODE: "1"
+          MEDIA_AUDIT_LIMIT: ${{ inputs.news_limit || '30' }}
+        run: deno run --allow-net --allow-env --allow-read --allow-write agent.ts
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: media-audit-report
+          path: media-audit-report.json
+          if-no-files-found: warn
+          retention-days: 7

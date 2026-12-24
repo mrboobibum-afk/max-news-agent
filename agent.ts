@@ -19,7 +19,7 @@ const LOOP_SLEEP_MAX_MS = 4 * 60 * 1000;
 
 const MAX_POST_AGE_MS = 24 * 60 * 60 * 1000;
 const MEDIA_PACKET_MAX = 10;
-const MIN_IMPORTANCE = 2;
+const MIN_IMPORTANCE = 6;
 const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
 const META_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const COMMONS_REPEAT_DAYS = 14;
@@ -45,13 +45,10 @@ const CURRENT_YEAR = NOW.getFullYear();
 
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
-const NO_MEDIA_CHANNELS = new Set<string>([
-    "360.ru", "m24", "mskagency", "vm.ru", "Вечерняя Москва"
-]);
-
-const NO_VIDEO_CHANNELS = new Set<string>([
-    "360.ru", "m24", "mskagency", "vm.ru", "Вечерняя Москва"
-]);
+// Media is discovered from the individual article/post itself. Do not blanket-disable
+// official publishers: their original photos and videos are often the cleanest sources.
+const NO_MEDIA_CHANNELS = new Set<string>();
+const NO_VIDEO_CHANNELS = new Set<string>();
 
 const SAFE_TG_CHANNELS = new Set<string>([
     "moscowach", "moscow_life", "msk_life", "moscow_news",
@@ -142,6 +139,9 @@ const MOSCOW_ANCHOR_REGEX = /(?:в\s+москв|москв|кремл|собян
 
 const CHP_REGEX = /(?:пожар|возгорани|огонь|горит|взрыв|взорвал|обрушен|авар|чп|теракт|катастроф|крушен|дтп|столкновен|наезд|сбил|погиб|пострадал|жертв|травм|упал|рухнул|затоп|подтоплен|потоп|прорвало|труб|снегопад|метель|гололед|гололёд|ураган|шторм|гроза|мороз|жара|смог|дым|эвакуац|спасател|мчс|полици|скорая|розыск|пропал|утонул|отравил|укус|напад|стрельб|нож|драк|грабеж|краж|мошеннич|взлом|поджог|поджигател|нарушен|ограничен|перекрыт|закрыт|эвакуирован)/i;
 
+const URGENT_REGEX = /(?:пожар|взрыв|обрушен|крупн(?:ая|ой|ую)\s+авари|массов(?:ое|ая)\s+(?:дтп|отравлен|эвакуац)|эвакуац|угроз[аыу]|перекрыт.{0,30}(?:метро|дорог|мост)|(?:метро|дорог|мост).{0,30}перекрыт|погиб|пострадал|чрезвычайное\s+происшествие|срочно)/i;
+const MILITARY_REGEX = /(?:\bсво\b|специальн(?:ая|ой)\s+военн|военн(?:ый|ая|ое|ые)|арм(?:ия|ии|ейск)|фронт|беспилотник|бпла|дрон|пво|ракет|обстрел|удар по|минобороны|вооруж[её]нн(?:ые|ых)\s+сил)/i;
+
 const LIFESTYLE_REGEX = /(?:курь[её]з|истори[яи]|находк|странн|необычн|исследован|уч[её]н|психолог|опрос|зумер|миллениал|жител[иь]|москвич|ресторан|кафе|парк|прогулк|выходн|кофе|еда|животн|собак|кошк|корги|метро|курьер|доставк|погод|снег|мороз|жар|дожд|гроза|голол[её]д|луна|кот|лис|птиц|зоопарк|снеговик|ёлка|елк|каток|новогодн)/i;
 
 const I_AGENTS_REGEX = /(?:медуза|meduza|deutsche\s+welle|\bdw\b|радио\s*свобода|svoboda|можем\s+объяснить|the\s*bell|thebell|insider|инсайдер|новая\s+газета|yurydud|дудь|\bsota\b|голос\s+америки|настоящее\s+время|радио\s+европа|холод\b|важные\s+истории|bellingcat|беллингкэт|reuters|фбк|фонд\s+борьбы\s+с\s+коррупцией|навальн|шлосберг|певчих|кара-?мурза|соболь|яшин|кац\b|волков\b|жданов\b)/i;
@@ -193,6 +193,11 @@ const META_KEYS = new Set([
     '["cityframe","posts_since_history"]',
     '["cityframe","history_backoff_until"]',
     '["cityframe","last_post_time"]',
+    '["cityframe","next_post_at"]',
+    '["cityframe","posts_today"]',
+    '["cityframe","posts_day"]',
+    '["cityframe","military_posts_today"]',
+    '["cityframe","military_posts_day"]',
     '["cityframe","last_media_type"]',
     '["cityframe","last_topic_kind"]',
     '["cityframe","recent_descs"]',
@@ -210,17 +215,16 @@ function getMskDay(): number {
     return new Date(now.getTime() + 3 * 60 * 60 * 1000).getUTCDay();
 }
 
+function getMskDateKey(): string {
+    return new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
 function getCooldownMs(): number {
     const h = getMskHour();
-    const d = getMskDay();
-    const isWeekend = d === 0 || d === 6;
-    let base = 4 * 60 * 1000;
-    if (h >= 0 && h < 7) base = 15 * 60 * 1000;
-    else if (h >= 7 && h < 10) base = 8 * 60 * 1000;
-    else if (h >= 10 && h < 19) base = 4 * 60 * 1000;
-    else if (h >= 19 && h < 23) base = 2 * 60 * 1000;
-    else base = 10 * 60 * 1000;
-    return isWeekend ? Math.round(base * 1.5) : base;
+    // Ordinary publishing cadence: 12–20 minutes; a little slower overnight.
+    const minMinutes = h >= 0 && h < 7 ? 15 : 12;
+    const maxMinutes = 20;
+    return Math.round((minMinutes + Math.random() * (maxMinutes - minMinutes)) * 60000);
 }
 
 class FileKV {
@@ -390,6 +394,51 @@ function isUrlWatermarkRisk(url: string): boolean {
     return URL_WATERMARK_RISK_REGEX.test(url);
 }
 
+function isNonEditorialMediaUrl(url: string): boolean {
+    return /(?:qrcode|qr[-_]?code|barcode|invite|invitation|share[-_]?qr|avatar|userpic|profile[-_]?photo|site[-_]?logo|sprite|favicon|banner[-_]?ad)/i.test(url);
+}
+
+// Reject QR/service graphics using image pixels, not just filenames.
+async function isQrCodeImage(bytes: Uint8Array): Promise<boolean> {
+    try {
+        const image = await Image.decode(bytes);
+        if (image.width < 120 || image.height < 120) return false;
+        image.resize(192, 192);
+        const dark = (x: number, y: number): boolean => {
+            const rgba = image.getRGBAAt(x, y);
+            return (0.299 * rgba[0] + 0.587 * rgba[1] + 0.114 * rgba[2]) < 128;
+        };
+        const hasFinderPair = (horizontal: boolean): boolean => {
+            for (let line = 8; line < 184; line += 3) {
+                const runs: Array<{ dark: boolean; length: number }> = [];
+                let current = dark(horizontal ? 0 : line, horizontal ? line : 0);
+                let length = 0;
+                for (let pos = 0; pos < 192; pos++) {
+                    const value = dark(horizontal ? pos : line, horizontal ? line : pos);
+                    if (value === current) length++;
+                    else { runs.push({ dark: current, length }); current = value; length = 1; }
+                }
+                runs.push({ dark: current, length });
+                let matches = 0;
+                for (let i = 0; i <= runs.length - 5; i++) {
+                    const r = runs.slice(i, i + 5);
+                    if (!r[0].dark || r[1].dark || !r[2].dark || r[3].dark || !r[4].dark) continue;
+                    const unit = (r[0].length + r[1].length + r[3].length + r[4].length) / 4;
+                    if (unit < 2 || r[2].length < unit * 2.2 || r[2].length > unit * 4.2) continue;
+                    if (r.some((part, index) => index !== 2 && (part.length < unit * 0.45 || part.length > unit * 1.8))) continue;
+                    matches++;
+                    i += 4;
+                }
+                if (matches >= 2) return true;
+            }
+            return false;
+        };
+        return hasFinderPair(true) && hasFinderPair(false);
+    } catch {
+        return false;
+    }
+}
+
 function getRoots(str: string): string[] {
     const stops = new Set(["россия", "москва", "сегодня", "вчера", "сообщили", "после", "видео", "новости", "словам", "данный", "момент", "стало", "известно", "заявил", "сообщил", "рассказал"]);
     return cleanText(str).toLowerCase().replace(/[^a-zа-я0-9]+/gi, " ").split(" ")
@@ -507,7 +556,15 @@ function simpleHash(str: string): string {
 }
 
 function isTrashUrl(url: string): boolean {
-    const low = url.toLowerCase();
+    // Signed CDN query strings are random access tokens; never classify media
+    // by incidental words inside those tokens. Apply URL filters to host/path.
+    let low = url.toLowerCase();
+    try {
+        const parsed = new URL(url);
+        low = `${parsed.hostname}${parsed.pathname}`.toLowerCase();
+    } catch {
+        // Keep the raw value so malformed URLs remain subject to rejection.
+    }
     if (/(?:meme|funny|joke|humor|прикол|смешн|anekdot|анекдот)/i.test(low)) return true;
     if (
         low.includes("gerb") || low.includes("coat_of_arms") || low.includes("coat-of-arms") ||
@@ -529,45 +586,196 @@ function isTrashUrl(url: string): boolean {
     return false;
 }
 
+function detectMediaMime(bytes: Uint8Array): { mime: string; ext: string; kind: "image" | "video" } | null {
+    if (bytes.length >= 3 && bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF)
+        return { mime: "image/jpeg", ext: "jpg", kind: "image" };
+    if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47)
+        return { mime: "image/png", ext: "png", kind: "image" };
+    if (bytes.length >= 12 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+        bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50)
+        return { mime: "image/webp", ext: "webp", kind: "image" };
+    if (bytes.length >= 12 && String.fromCharCode(...bytes.subarray(4, 8)) === "ftyp")
+        return { mime: "video/mp4", ext: "mp4", kind: "video" };
+    if (bytes.length >= 4 && bytes[0] === 0x1A && bytes[1] === 0x45 && bytes[2] === 0xDF && bytes[3] === 0xA3)
+        return { mime: "video/webm", ext: "webm", kind: "video" };
+    return null;
+}
+
+function decodeMediaHtml(value: string): string {
+    return String(value || "")
+        .replace(/&amp;/gi, "&")
+        .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
+        .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+        .replace(/&quot;/gi, '"')
+        .replace(/&#39;|&apos;/gi, "'")
+        .replace(/&lt;/gi, "<")
+        .replace(/&gt;/gi, ">")
+        .trim();
+}
+
+function resolveMediaUrl(raw: string, pageUrl: string): string | null {
+    const value = decodeMediaHtml(raw).replace(/^['"]|['"]$/g, "").trim();
+    if (!value || /^(?:data:|blob:|javascript:|mailto:)/i.test(value)) return null;
+    try {
+        const u = new URL(value, pageUrl);
+        if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+        if (/\.(?:svg|ico)(?:$|[?#])/i.test(u.pathname)) return null;
+        if (isTrashUrl(u.href) || isLogoOrEmblemUrl(u.href) || isNonEditorialMediaUrl(u.href)) return null;
+        return u.href;
+    } catch { return null; }
+}
+
+function extractArticleMedia(
+    html: string,
+    pageUrl: string,
+    sourceName: string,
+    postKey: string,
+    postDate: number
+): any[] {
+    const found: any[] = [];
+    const seen = new Set<string>();
+    const add = (raw: string, mediaType: "image" | "video", priority: number) => {
+        const url = resolveMediaUrl(raw, pageUrl);
+        if (!url || seen.has(url)) return;
+        // Never substitute a media item from another story. Every URL here was
+        // extracted from this exact article page.
+        seen.add(url);
+        found.push({
+            mediaUrl: url, mediaType, sourceName, sourceType: "article",
+            sourcePage: pageUrl, postKey, postDate, mediaPriority: priority
+        });
+    };
+
+    // Open Graph / Twitter metadata usually points to the publisher's article image.
+    for (const tag of html.matchAll(/<meta\b[^>]*>/gi)) {
+        const rawTag = tag[0];
+        const attr = (name: string) => rawTag.match(new RegExp("\\b" + name + "\\s*=\\s*['\"]([^'\"]+)['\"]", "i"))?.[1] || "";
+        const key = (attr("property") || attr("name") || attr("itemprop")).toLowerCase();
+        const value = attr("content");
+        if (!value) continue;
+        if (/^(?:og:image(?::url)?|twitter:image(?::src)?|image)$/i.test(key)) add(value, "image", 1);
+        if (/^(?:og:video(?::url)?|twitter:player:stream)$/i.test(key)) add(value, "video", 1);
+    }
+
+    // Structured article metadata (NewsArticle, Article, VideoObject, ImageObject).
+    const walk = (value: any, depth = 0) => {
+        if (depth > 8 || value == null) return;
+        if (Array.isArray(value)) { for (const item of value) walk(item, depth + 1); return; }
+        if (typeof value !== "object") return;
+        for (const [key, child] of Object.entries(value)) {
+            const k = key.toLowerCase();
+            if (typeof child === "string") {
+                if (["image", "contenturl", "thumbnailurl"].includes(k)) {
+                    const isVideo = /video/i.test(String(value["@type"] || ""));
+                    add(child, isVideo && k === "contenturl" ? "video" : "image", 2);
+                }
+            } else if (typeof child === "object") {
+                // ImageObject commonly nests its URL one level below "image".
+                if (key.toLowerCase() === "image" && child && typeof child === "object") {
+                    const imageUrl = (child as any).url || (child as any).contentUrl;
+                    if (typeof imageUrl === "string") add(imageUrl, "image", 2);
+                }
+                walk(child, depth + 1);
+            }
+        }
+    };
+    for (const script of html.matchAll(/<script\b[^>]*type=['"]application\/ld\+json['"][^>]*>([\s\S]*?)<\/script>/gi)) {
+        try { walk(JSON.parse(decodeMediaHtml(script[1]))); } catch { /* malformed publisher JSON-LD */ }
+    }
+
+    // Direct image/video elements and lazy-loaded image attributes.
+    for (const match of html.matchAll(/<(?:img|source|video)\b[^>]*>/gi)) {
+        const tag = match[0];
+        const isVideoTag = /^<video\b/i.test(tag);
+        const isSourceTag = /^<source\b/i.test(tag);
+        const attr = (name: string) => tag.match(new RegExp("\\b" + name + "\\s*=\\s*['\"]([^'\"]+)['\"]", "i"))?.[1] || "";
+        const classAndAlt = (attr("class") + " " + attr("alt") + " " + attr("title")).toLowerCase();
+        if (/(?:logo|avatar|icon|sprite|banner|placeholder|social|share|qr|barcode|advert|promo)/i.test(classAndAlt)) continue;
+        const raw = attr("src") || attr("data-src") || attr("data-original") || attr("data-lazy-src");
+        const mediaType = attr("type").toLowerCase();
+        if (raw) {
+            if (isVideoTag || (isSourceTag && (mediaType.startsWith("video/") || /\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(raw)))) {
+                add(raw, "video", 4);
+            } else if (!isSourceTag || mediaType.startsWith("image/") || /\.(?:jpe?g|png|webp|gif)(?:[?#]|$)/i.test(raw)) {
+                add(raw, "image", 4);
+            }
+        }
+        const srcset = attr("srcset") || attr("data-srcset");
+        if (srcset) {
+            const largest = srcset.split(",").map(x => x.trim().split(/\s+/)[0]).filter(Boolean).pop();
+            if (largest) add(largest, "image", 5);
+        }
+    }
+
+    return found.sort((a, b) => a.mediaPriority - b.mediaPriority).slice(0, MEDIA_PACKET_MAX);
+}
+
 async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array | null> {
     if (!url || isTrashUrl(url)) return null;
-    let referer = "https://www.mos.ru/";
-    try { referer = new URL(url).origin; } catch(e) {}
-    const urlsToTry = isVideo
-        ? [url, `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`]
-        : [url, `https://wsrv.nl/?url=${encodeURIComponent(url)}`, `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`];
-    const timeout = isVideo ? 300000 : DOWNLOAD_TIMEOUT_MS;
-    for (const candidateUrl of urlsToTry) {
-        try {
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), timeout);
-            const response = await fetch(candidateUrl, {
-                method: "GET",
-                headers: {
-                    "User-Agent": USER_AGENT,
-                    "Referer": referer,
-                    "Accept": isVideo ? "video/mp4,video/*;q=0.9,*/*;q=0.8" : "image/avif,image/webp,image/apng,image/*,*/*;q=0.8"
-                },
-                signal: controller.signal,
-            });
-            clearTimeout(timeoutId);
-            if (!response.ok) continue;
-            const contentType = (response.headers.get("content-type") || "").toLowerCase();
-            if (contentType.includes("text/html") || contentType.includes("application/json")) continue;
-            const buff = new Uint8Array(await response.arrayBuffer());
-            const head = new Uint8Array(buff.subarray(0, 4));
-            const isJpeg = head[0] === 0xFF && head[1] === 0xD8 && head[2] === 0xFF;
-            const isPng = head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4E && head[3] === 0x47;
-            const isWebp = head[0] === 0x52 && head[1] === 0x49 && head[2] === 0x46 && head[3] === 0x46;
-            if (!isVideo && !isJpeg && !isPng && !isWebp) continue;
-            const min = isVideo ? MIN_VIDEO_BYTES : MIN_IMAGE_BYTES;
-            const max = isVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
-            if (buff.byteLength < min || buff.byteLength > max) continue;
-            console.log(`✅ Скачано: ${Math.round(buff.byteLength / 1024)} КБ`);
-            return buff;
-        } catch (e: any) { continue; }
+    let referer = "";
+    try {
+        const parsed = new URL(url);
+        if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
+        referer = parsed.origin;
+    } catch { return null; }
+
+    const controller = new AbortController();
+    const auditMode = Deno.env.get("MEDIA_AUDIT_MODE") === "1";
+    const timeout = auditMode ? (isVideo ? 60000 : 45000) : (isVideo ? 300000 : DOWNLOAD_TIMEOUT_MS);
+    const timeoutId = setTimeout(() => controller.abort(), timeout);
+    try {
+        // Download the publisher's original URL only. Third-party image proxies can
+        // transform media, obscure provenance, or return a different asset.
+        const response = await fetch(url, {
+            method: "GET",
+            headers: {
+                "User-Agent": USER_AGENT,
+                "Referer": referer,
+                "Accept": isVideo ? "video/mp4,video/webm,video/*;q=0.8" : "image/jpeg,image/png,image/webp,*/*;q=0.5"
+            },
+            signal: controller.signal,
+            redirect: "follow"
+        });
+        if (!response.ok) {
+            console.warn(`⚠️ Медиа недоступно: HTTP ${response.status} (${new URL(url).hostname})`);
+            return null;
+        }
+        const contentType = (response.headers.get("content-type") || "").toLowerCase();
+        if (contentType.includes("text/html") || contentType.includes("application/json") ||
+            contentType.includes("application/xml") || contentType.includes("mpegurl")) return null;
+
+        const contentLength = Number(response.headers.get("content-length") || 0);
+        const max = isVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
+        if (contentLength > max) {
+            console.warn("⚠️ Медиа превышает допустимый размер.");
+            return null;
+        }
+
+        const buff = new Uint8Array(await response.arrayBuffer());
+        const min = isVideo ? MIN_VIDEO_BYTES : MIN_IMAGE_BYTES;
+        if (buff.byteLength < min || buff.byteLength > max) return null;
+
+        const detected = detectMediaMime(buff);
+        if (!detected || detected.kind !== (isVideo ? "video" : "image")) {
+            console.warn("⚠️ Файл не прошёл проверку сигнатуры медиа.");
+            return null;
+        }
+        if (contentType && !contentType.includes(detected.mime.split("/")[1]) &&
+            !(detected.mime === "video/mp4" && contentType.includes("octet-stream"))) {
+            console.warn(`⚠️ MIME не совпадает с содержимым: ${contentType} / ${detected.mime}`);
+        }
+        if (detected.kind === "image" && await isQrCodeImage(buff)) {
+            console.warn("⏭️ QR-код/служебное изображение отклонено; вложение не отправляется.");
+            return null;
+        }
+        console.log(`✅ Проверен оригинал: ${detected.mime}, ${Math.round(buff.byteLength / 1024)} КБ`);
+        return buff;
+    } catch (e: any) {
+        console.warn(`⚠️ Ошибка скачивания медиа: ${e?.name || "network"}`);
+        return null;
+    } finally {
+        clearTimeout(timeoutId);
     }
-    return null;
 }
 
 async function resizeImageIfNeeded(bytes: Uint8Array): Promise<Uint8Array> {
@@ -622,20 +830,27 @@ function truncateBySentence(text: string, maxWords: number): string {
 
 function extractVideoFromHtml(html: string): string[] {
     const urls: string[] = [];
-    const videoSrc = [...html.matchAll(/<video[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]);
-    const sourceSrc = [...html.matchAll(/<source[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]);
-    const iframeSrc = [...html.matchAll(/<iframe[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]);
-    for (const u of [...videoSrc, ...sourceSrc, ...iframeSrc]) {
-        if (u && !isTrashUrl(u)) urls.push(u);
+    // Only direct video elements or explicitly typed video sources.
+    // Generic iframe embeds can point to unrelated players, ads, or previews.
+    for (const match of html.matchAll(/<(?:video|source)\b[^>]*>/gi)) {
+        const tag = match[0];
+        const src = tag.match(/\bsrc=["']([^"']+)["']/i)?.[1] || "";
+        const type = tag.match(/\btype=["']([^"']+)["']/i)?.[1]?.toLowerCase() || "";
+        if (!src || isTrashUrl(src) || isNonEditorialMediaUrl(src)) continue;
+        if (type.startsWith("video/") || /\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(src)) urls.push(src);
     }
     return [...new Set(urls)];
 }
 
 function extractImgFromHtml(html: string): string[] {
     const urls: string[] = [];
-    const matches = html.matchAll(/<img[^>]+src=["']([^"']+)["']/gi);
-    for (const m of matches) {
-        if (m[1] && !isTrashUrl(m[1])) urls.push(m[1]);
+    for (const match of html.matchAll(/<img\b[^>]*>/gi)) {
+        const tag = match[0];
+        const src = tag.match(/\bsrc=["']([^"']+)["']/i)?.[1] || "";
+        const meta = [tag.match(/\bclass=["']([^"']+)["']/i)?.[1] || "", tag.match(/\balt=["']([^"']+)["']/i)?.[1] || "", tag.match(/\btitle=["']([^"']+)["']/i)?.[1] || ""].join(" ").toLowerCase();
+        if (!src || isTrashUrl(src) || isNonEditorialMediaUrl(src)) continue;
+        if (/(?:logo|avatar|icon|sprite|favicon|qr|barcode|banner|placeholder|social|share|advert|promo)/i.test(meta)) continue;
+        urls.push(src);
     }
     return [...new Set(urls)];
 }
@@ -783,10 +998,11 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                 let images: string[] = [];
                 let videos: string[] = [];
                 if (!watermarkRisk && !NO_MEDIA_CHANNELS.has(ch)) {
-                    images = [
-                        ...post.matchAll(/<a[^>]+class="tgme_widget_message_photo_wrap[^"]*"[^>]+style="[^"]*background-image:\s*url\(['"]?([^'")]+)['"]?\)/gi),
-                        ...post.matchAll(/<img[^>]+src="([^"]+)"/gi)
-                    ].map(m => m[1]).filter(u => !isTrashUrl(u) && !isLogoOrEmblemUrl(u) && !u.includes("avatar") && !u.includes("userpic"));
+                    // Telegram's explicit photo wrapper is the post attachment.
+                    // Generic <img> tags also include avatars and interface images.
+                    images = [...post.matchAll(/<a[^>]+class="tgme_widget_message_photo_wrap[^"]*"[^>]+style="[^"]*background-image:\s*url\(['"]?([^'")]+)['"]?\)/gi)]
+                        .map(m => m[1])
+                        .filter(u => !isTrashUrl(u) && !isLogoOrEmblemUrl(u) && !isNonEditorialMediaUrl(u));
                     if (!NO_VIDEO_CHANNELS.has(ch)) {
                         videos = [...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"'<>]+?\.mp4[^\s"'<>]*/g)].map(m => m[0]).filter(u => !isLogoOrEmblemUrl(u));
                     }
@@ -877,12 +1093,37 @@ async function fetchRssFeeds(): Promise<any[]> {
                 const mediaThumbnail = (!skipAllMedia && !watermarkRisk) ? raw.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i)?.[1] : null;
                 const safeThumb = mediaThumbnail && !isLogoOrEmblemUrl(mediaThumbnail) ? mediaThumbnail : null;
 
-                let uniqueImages = [...new Set([enclosureImg, ...mediaImages, safeThumb, ...htmlImgs].filter(Boolean).filter(u => !isTrashUrl(u) && !isLogoOrEmblemUrl(u)))];
-                let uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos, ...htmlVideos].filter(Boolean).filter(u => !isTrashUrl(u) && !isLogoOrEmblemUrl(u)))];
+                let uniqueImages = [...new Set([enclosureImg, ...mediaImages, safeThumb, ...htmlImgs]
+                    .filter((u): u is string => typeof u === "string" && !!u)
+                    .filter(u => !isTrashUrl(u) && !isLogoOrEmblemUrl(u)))];
+                let uniqueVideos = [...new Set([enclosureVideo, ...mediaVideos, ...htmlVideos]
+                    .filter((u): u is string => typeof u === "string" && !!u)
+                    .filter(u => !isTrashUrl(u) && !isLogoOrEmblemUrl(u)))];
+
+                // If the feed omits media, inspect the exact article page for its
+                // original Open Graph, JSON-LD, and direct media assets.
+                let articleMedia: any[] = [];
+                if (link && uniqueImages.length === 0 && uniqueVideos.length === 0 && !watermarkRisk) {
+                    try {
+                        const articleResponse = await fetch(link, {
+                            headers: { "User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml" },
+                            signal: AbortSignal.timeout(12000),
+                            redirect: "follow"
+                        });
+                        if (articleResponse.ok) {
+                            const articleHtml = (await articleResponse.text()).slice(0, 2_500_000);
+                            articleMedia = extractArticleMedia(articleHtml, articleResponse.url || link, feed.name, postKey, pubDate);
+                            console.log(`🔎 ${feed.name}: медиа со страницы статьи — ${articleMedia.length}`);
+                        }
+                    } catch (e) {
+                        console.log(`⚠️ Не удалось проверить страницу статьи: ${feed.name}`);
+                    }
+                }
 
                 const mediaUrls: any[] = [];
-                uniqueVideos.forEach(v => mediaUrls.push({ mediaUrl: v, mediaType: "video", sourceName: feed.name, sourceType: "rss", sourcePage: link }));
-                uniqueImages.forEach(i => mediaUrls.push({ mediaUrl: i, mediaType: "image", sourceName: feed.name, sourceType: "rss", sourcePage: link }));
+                uniqueVideos.forEach(v => mediaUrls.push({ mediaUrl: v, mediaType: "video", sourceName: feed.name, sourceType: "rss", sourcePage: link, postKey, postDate: pubDate }));
+                uniqueImages.forEach(i => mediaUrls.push({ mediaUrl: i, mediaType: "image", sourceName: feed.name, sourceType: "rss", sourcePage: link, postKey, postDate: pubDate }));
+                articleMedia.forEach(m => mediaUrls.push(m));
                 if (mediaUrls.length > 0) {
                     mediaUrls.forEach(media => {
                         items.push({
@@ -906,14 +1147,22 @@ async function fetchRssFeeds(): Promise<any[]> {
     return items;
 }
 
-function getMediaPacket(item: any, candidates: any[]): any[] {
+function getMediaPacket(item: any, candidates: any[], preferredType: "image" | "video" = "video"): any[] {
     const packet: any[] = [];
     const seen = new Set<string>();
     if (!item.postKey) return [];
-    const samePost = candidates.filter(c => c.postKey === item.postKey);
+    // Require both the stable post key and the exact originating page.
+    // This prevents a media candidate from another source/post being borrowed
+    // even if two feeds happen to produce the same key.
+    const samePost = candidates.filter(c =>
+        c.postKey === item.postKey &&
+        !!item.sourcePage &&
+        !!c.sourcePage &&
+        c.sourcePage === item.sourcePage
+    ).sort((a, b) => (a.mediaPriority ?? 99) - (b.mediaPriority ?? 99));
     const videos = samePost.filter(c => c.mediaType === "video");
     const imgs = samePost.filter(c => c.mediaType === "image");
-    const ordered = [...videos, ...imgs];
+    const ordered = preferredType === "video" ? [...videos, ...imgs] : [...imgs, ...videos];
     for (const c of ordered) {
         if (!c.mediaUrl || isTrashUrl(c.mediaUrl) || isLogoOrEmblemUrl(c.mediaUrl)) continue;
         if (seen.has(c.mediaUrl)) continue;
@@ -924,25 +1173,6 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     return packet;
 }
 
-function findCleanAlternativeMedia(item: any, candidates: any[]): any[] {
-    const itemText = `${item.title} ${item.desc}`;
-    const itemRoots = new Set(getRoots(itemText));
-    const alternatives: any[] = [];
-    for (const c of candidates) {
-        if (c === item) continue;
-        if (!c.mediaUrl || isTrashUrl(c.mediaUrl) || isLogoOrEmblemUrl(c.mediaUrl)) continue;
-        if (isUrlWatermarkRisk(c.mediaUrl)) continue;
-        const cText = `${c.title} ${c.desc}`;
-        const cRoots = getRoots(cText);
-        let overlap = 0;
-        for (const r of cRoots) if (itemRoots.has(r)) overlap++;
-        if (overlap >= 2) {
-            alternatives.push(c);
-        }
-    }
-    return alternatives.slice(0, MEDIA_PACKET_MAX);
-}
-
 async function formatCityPost(title: string, desc: string, isHistorical = false): Promise<{ text: string; importance: number; hashtag: string }> {
     try {
         if (isAdvertisement(`${title} ${desc}`)) return { text: "", importance: 0, hashtag: "" };
@@ -951,16 +1181,18 @@ async function formatCityPost(title: string, desc: string, isHistorical = false)
             ? `\nВНИМАНИЕ: ЭТО ИСТОРИЧЕСКАЯ СВОДКА / АРХИВ. Обязательно начни строго с «🏛️ История Москвы.».`
             : "";
 
-        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы и России. Пиши живо, как @mskint: коротко, цепко, с настроением и лёгкой иронией. Без канцелярита.
+        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы и России. Ориентир по ритму и подаче — @mskint, но не копируй его тексты и не перепечатывай его посты.
 
-ГЛАВНАЯ ЗАДАЧА: сделать пост, который хочется дочитать. Первая строка — крючок: цифра, факт, интрига или эмодзи-настроение (😱, 🤷♂️, 🙅♂️, ⚡️, 🔥, 😂, ❤️). Можно HTML <b>жирный</b> для ключевых цифр/названий. Абзацы по 1–2 предложения.
+ГЛАВНАЯ ЗАДАЧА: делать живую городскую ленту с характером, а не пересказывать RSS. Первая строка — конкретный крючок: необычный факт, цифра, событие, контраст или короткая эмоциональная реакция. Один-два уместных эмодзи, без эмодзи-спама. Можно HTML <b>жирный</b> для важной цифры или названия. Абзацы короткие.
 
-ТЕМЫ (как у @mskint):
-- Городская инфраструктура, транспорт, ЖКХ, погода, ЧП.
-- Культура, лайфстайл, курьёзы, находки, животные.
-- Социалка, законы, недвижимость, здоровье.
-- Наука, технологии, гаджеты.
-- Федеральные и мировые инфоповоды, если они цепляют (как «Губка Боб», видеоигры, парковка за 370 тысяч).
+РЕДАКЦИОННЫЕ ТЕМЫ:
+- Городская жизнь: транспорт, улицы, дворы, ЖКХ, стройки, необычные места и изменения.
+- Необычные городские истории, находки, животные, люди, курьёзы и вирусные видео.
+- Культура, события, выставки, прогулки, еда и городские открытия.
+- Практичная повседневность: погода, здоровье, цены, жильё, работа, сервисы и полезные изменения правил.
+- Наука, технологии, гаджеты и неожиданные факты для широкой аудитории.
+- Федеральные и мировые темы — только если они действительно цепляют широкую аудиторию; не превращай канал в политическую сводку.
+- Чередуй городские новости, полезные факты, человеческие истории, лёгкие курьёзы и действительно важные события.
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}.${histInstruction}
 
@@ -969,19 +1201,19 @@ ${title}
 ${desc}
 
 ПРАВИЛА:
-1. Один пост = одна суть. Длина РАЗНАЯ: коротко (10-30 слов) или средне (40-90 слов).
-2. Начинай с эмодзи-настроения и факта, рубрику вставляй только по смыслу. Для лайфстайла/истории — «👀 Лайфстайл» / «🏛️ История Москвы.». Эмодзи-реакции приветствуются (😱 🤷♂️ 🙅♂️ ⚡️ 🔥 😂 ❤️).
-3. Живой тон: можно иронию, «а вы знали?», «как вам такое?» — но только в лайфстайле/курьёзах, не в ЧП.
-4. НИКАКИХ фраз: «не про Москву», «пропускаем», «не по теме», «свидетельствует о», «важны для истории», «стоит отметить», «таким образом», «подробности на сайте», «читайте на сайте», «узнайте больше».
-5. В срочных новостях и ЧП вопросов не добавляй. В лайфстайл/курьёзах можно один короткий живой вопрос в конце.
-6. importance — от 1 до 10.
-7. Без хэштегов.
-8. ЕСЛИ ИСХОДНИК — РЕКЛАМА/ПАРТНЁРКА/ПРОМО — ВЕРНИ СТРОГО: {"text":"","importance":0,"hashtag":""}.
-9. ЕСЛИ В ИСХОДНИКЕ НЕТ КОНКРЕТИКИ — ВЕРНИ СТРОГО: {"text":"","importance":0,"hashtag":""}.
-10. Если в исходнике медиа с водяным знаком, но есть альтернативный чистый источник — используй его.
+1. Один пост = одна мысль. Короткий формат — 10–30 слов; средний — 40–90 слов. Не растягивай простую новость.
+2. Начинай сразу с сути и сильной детали. Эмодзи ставь только если усиливает настроение; не добавляй постоянные рубрики к каждой новости.
+3. Живой тон и лёгкая ирония допустимы в лайфстайле и курьёзах. В ЧП и важных новостях — спокойно и точно.
+4. Не выдумывай факты, цифры, цитаты, последствия, географию и детали, которых нет в исходнике. Если информации недостаточно — верни пустой текст.
+5. Не используй канцелярит и фразы: «свидетельствует о», «важны для истории», «стоит отметить», «таким образом», «подробности на сайте», «читайте на сайте», «узнайте больше».
+6. Не добавляй шаблонное «по данным ТАСС» или название источника в начале. Источник указывай только если без него теряется важный контекст.
+7. В срочных новостях и ЧП вопросов не добавляй. В лайфстайле и курьёзах можно один короткий вопрос.
+8. importance — редакционная оценка от 1 до 10: 9–10 — срочно/очень значимо; 7–8 — сильная и интересная новость; 6 — годная публикация при наличии конкретики; 1–5 — не публиковать.
+9. Без хэштегов и без обязательной подписи канала.
+10. Если исходник — реклама, партнёрка или промо, верни пустой текст и importance 0.
 
 Верни ТОЛЬКО JSON:
-{"text":"...","importance":5,"hashtag":""}`;
+{"text":"...","importance":7,"hashtag":""}`;
 
         const aiProviders = [
             { name: "CheapDev (DeepSeek V4.1 Flash)", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
@@ -1001,7 +1233,7 @@ ${desc}
                         bodyPayload = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } };
                     } else {
                         headers["Authorization"] = `Bearer ${provider.key}`;
-                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.85 };
+                        bodyPayload = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.65 };
                     }
                     const r = await fetch(provider.url, { method: "POST", headers, body: JSON.stringify(bodyPayload), signal: AbortSignal.timeout(LLM_TIMEOUT_MS) });
                     if (r.ok) {
@@ -1123,16 +1355,32 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
 }
 
 async function uploadToMax(bytes: Uint8Array, type: "image" | "video"): Promise<string> {
-    const upInit = await fetch(`${MAX_API}/uploads?type=${type}`, { method: "POST", headers: { "Authorization": MAX_BOT_TOKEN } });
+    const detected = detectMediaMime(bytes);
+    if (!detected || detected.kind !== type) throw new Error("Media signature/type mismatch");
+    const upInit = await fetch(`${MAX_API}/uploads?type=${type}`, {
+        method: "POST",
+        headers: { "Authorization": MAX_BOT_TOKEN }
+    });
+    if (!upInit.ok) throw new Error(`MAX upload init failed: ${upInit.status} ${(await upInit.text()).slice(0, 200)}`);
     const initData = await upInit.json();
-    if (!initData.url) throw new Error("Upload URL error");
+    if (!initData?.url) throw new Error("Upload URL error");
     const form = new FormData();
-    form.append("data", new Blob([bytes], { type: type === "video" ? "video/mp4" : "image/jpeg" }), `file.${type === "video" ? "mp4" : "jpg"}`);
-    const res = await fetch(initData.url, { method: "POST", body: form, signal: AbortSignal.timeout(120000) });
-    const text = await res.text();
+    form.append("data", new Blob([bytes], { type: detected.mime }), `file.${detected.ext}`);
+    const res = await fetch(initData.url, {
+        method: "POST",
+        body: form,
+        signal: AbortSignal.timeout(120000)
+    });
+    const responseText = await res.text();
+    if (!res.ok) throw new Error(`MAX media upload failed: ${res.status} ${responseText.slice(0, 200)}`);
     let json: any = {};
-    try { json = JSON.parse(text); } catch {}
-    return initData.token || json?.token || json?.photos?.[0]?.token || json?.videos?.[0]?.token;
+    try { json = JSON.parse(responseText); } catch {}
+    const photoTokens = json?.photos && typeof json.photos === "object" ? Object.values(json.photos) as any[] : [];
+    const token = initData.token || json?.token || json?.photos?.photoIds?.token ||
+        photoTokens.find((item: any) => item?.token)?.token ||
+        json?.videos?.[0]?.token || json?.video?.token;
+    if (!token) throw new Error("MAX upload returned no media token");
+    return token;
 }
 
 async function sendPostToMax(text: string, media: Array<{ token: string; type: "image" | "video" }>) {
@@ -1150,7 +1398,10 @@ async function sendPostToMax(text: string, media: Array<{ token: string; type: "
                 const errorBody = JSON.parse(errText);
                 errorCode = String(errorBody?.code ?? "");
                 if (errorCode && String(errorBody?.message ?? "").includes("errors.process.attachment.file.not.processed")) {
-                    continue;
+                    if (attempt < retryDelays.length) {
+                        await new Promise(resolve => setTimeout(resolve, retryDelays[attempt]));
+                        continue;
+                    }
                 }
             } catch {}
             if (errorCode === "attachment.not.ready" && attempt < retryDelays.length) {
@@ -1200,18 +1451,6 @@ async function run(): Promise<boolean> {
     console.log(`=== ГОРОД В КАДРЕ v14.4: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
     if (isNight) console.log(`🌙 Ночной режим (МСК ${mskHour}:00) — только важное/ЧП/интересное.`);
 
-    const cooldownMs = getCooldownMs();
-    const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
-    const timeSinceLastPost = Date.now() - lastPostTime;
-    const isCooldownActive = timeSinceLastPost < cooldownMs;
-    if (isCooldownActive) {
-        const waitMin = Math.max(1, Math.round((cooldownMs - timeSinceLastPost) / 60000));
-        console.log(`⏳ Замок активен. Ждём ~${waitMin} мин.`);
-        if (timeSinceLastPost + 90000 < cooldownMs) {
-            return false;
-        }
-    }
-
     try { const stat = await kv.cleanup(); console.log(`Очистка state: оставлено ${stat.kept}`); } catch (e) {}
 
     const postCounter: number = (await kv.get(["cityframe", "post_counter"])).value || 0;
@@ -1221,11 +1460,10 @@ async function run(): Promise<boolean> {
     const lastTopicKind: string = (await kv.get(["cityframe", "last_topic_kind"])).value || "city";
     const nextIsHistory = postsSinceHistory >= 4 && Date.now() >= historyBackoffUntil;
 
+    // Prefer a real attachment on every candidate that has one. This only
+    // affects ranking; it never suppresses media already found on the article.
     const mediaRoll = Math.random();
-    let preferMedia: "video" | "image" | "text";
-    if (mediaRoll < 0.08) preferMedia = "video";
-    else if (mediaRoll < 0.41) preferMedia = "image";
-    else preferMedia = "text";
+    const preferMedia: "video" | "image" = mediaRoll < 0.25 ? "video" : "image";
 
     let candidates: any[] = [];
     let mediaPool: any[] = [];
@@ -1249,9 +1487,28 @@ async function run(): Promise<boolean> {
             if (i < tgCandidates.length) mixedCandidates.push(tgCandidates[i]);
             if (i < rssCandidates.length) mixedCandidates.push(rssCandidates[i]);
         }
-        mediaPool = mixedCandidates;
+
+        // A publisher may expose the same Telegram CDN photo on many adjacent
+        // posts (for example, a channel header/preview reused by the page parser).
+        // Keep the newest post's reference and prevent that URL from being attached
+        // to unrelated later candidates. Text-only candidates remain eligible.
+        mixedCandidates.sort((a, b) => (b.postDate || 0) - (a.postDate || 0));
+        const seenMediaUrls = new Set<string>();
+        const mediaCandidates: any[] = [];
+        for (const candidate of mixedCandidates) {
+            if (candidate.mediaUrl) {
+                if (seenMediaUrls.has(candidate.mediaUrl)) {
+                    console.log(`⏭️ Повторное медиа пропущено: ${candidate.sourceName || "unknown"} / ${candidate.postKey || "unknown"}`);
+                    continue;
+                }
+                seenMediaUrls.add(candidate.mediaUrl);
+            }
+            mediaCandidates.push(candidate);
+        }
+        mediaPool = mediaCandidates;
+
         const seenPostKeys = new Set<string>();
-        for (const c of mixedCandidates) {
+        for (const c of mediaCandidates) {
             const key = c.postKey || c.title;
             if (seenPostKeys.has(key)) continue;
             seenPostKeys.add(key);
@@ -1260,9 +1517,8 @@ async function run(): Promise<boolean> {
         const cityTgNames = new Set(["moscowach", "moscow_life", "moscow_chp", "chp_moscow", "msk_life", "moscow_news"]);
         candidates.sort((a, b) => {
             const prefScore = (c: any) => {
-                if (preferMedia === "video") return c.mediaType === "video" ? 6 : 0;
-                if (preferMedia === "image") return c.mediaType === "image" ? 6 : (c.mediaType === "video" ? -2 : 0);
-                return c.mediaType === "none" ? 4 : (c.mediaType === "video" ? -4 : -1);
+                if (preferMedia === "video") return c.mediaType === "video" ? 6 : (c.mediaType === "image" ? 1 : 0);
+                return c.mediaType === "image" ? 6 : (c.mediaType === "video" ? 2 : 0);
             };
             const antiRepeatMedia = (c: any) => {
                 if (lastMediaType === "video" && c.mediaType === "video") return -4;
@@ -1294,6 +1550,35 @@ async function run(): Promise<boolean> {
             return b.postDate - a.postDate;
         });
     }
+
+    const todayKey = getMskDateKey();
+    const storedPostsDay = (await kv.get(["cityframe", "posts_day"])).value || "";
+    const postsToday = storedPostsDay === todayKey ? Number((await kv.get(["cityframe", "posts_today"])).value || 0) : 0;
+    const storedMilitaryDay = (await kv.get(["cityframe", "military_posts_day"])).value || "";
+    const militaryPostsToday = storedMilitaryDay === todayKey ? Number((await kv.get(["cityframe", "military_posts_today"])).value || 0) : 0;
+
+    const isFreshUrgent = (item: any) =>
+        URGENT_REGEX.test(`${item.title || ""} ${item.desc || ""}`) &&
+        Date.now() - (item.postDate || 0) <= 90 * 60 * 1000;
+    // Keep urgent items at the top without disturbing the normal editorial ranking.
+    candidates.sort((a, b) => Number(isFreshUrgent(b)) - Number(isFreshUrgent(a)));
+
+    const nextPostAt = (await kv.get(["cityframe", "next_post_at"])).value || 0;
+    const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
+    const cooldownUntil = nextPostAt || (lastPostTime ? lastPostTime + 12 * 60 * 1000 : 0);
+    const cooldownActive = Date.now() < cooldownUntil;
+    const hasUrgentCandidate = candidates.some(isFreshUrgent);
+
+    if (cooldownActive && !hasUrgentCandidate) {
+        const waitMin = Math.max(1, Math.ceil((cooldownUntil - Date.now()) / 60000));
+        console.log(`⏳ Следующая обычная публикация через ~${waitMin} мин.`);
+        return false;
+    }
+    if (postsToday >= 40 && !hasUrgentCandidate) {
+        console.log("🛑 Дневной лимит обычных публикаций достигнут: 40.");
+        return false;
+    }
+    console.log(`📊 Сегодня: ${postsToday}/40 обычных публикаций; военная тематика: ${militaryPostsToday}/10.`);
 
     console.log(`Кандидатов: ${candidates.length}`);
     if (candidates.length === 0) {
@@ -1335,25 +1620,28 @@ async function run(): Promise<boolean> {
             if (isSimilarFound) continue;
 
             const isChp = CHP_REGEX.test(fullText);
+            const isUrgent = isFreshUrgent(item);
+            const isMilitary = MILITARY_REGEX.test(fullText);
+            if (cooldownActive && !isUrgent) continue;
+            if (postsToday >= 40 && !isUrgent) continue;
+            if (isMilitary && militaryPostsToday >= 10) {
+                console.log("⛔ Дневной лимит военной тематики достигнут: 10.");
+                continue;
+            }
             const historicalFlag = isHistoryPost || isHistoricalContent(fullText);
 
             console.log("\nОбзорка: " + item.title.slice(0, 80));
-            let mediaPacket = isHistoryPost ? [] : getMediaPacket(item, mediaPool);
-            if (!isHistoryPost && preferMedia === "text") {
-                mediaPacket = [];
-            }
+            let mediaPacket = isHistoryPost ? [] : getMediaPacket(item, mediaPool, preferMedia);
 
+            // Strict provenance: use only files attached to this exact source post.
+            // If one URL is risky, discard it; do not borrow a loosely matching
+            // picture/video from a different article.
             if (!isHistoryPost && mediaPacket.length > 0) {
-                const risky = mediaPacket.filter(m => isUrlWatermarkRisk(m.mediaUrl) || isLogoOrEmblemUrl(m.mediaUrl));
-                if (risky.length > 0) {
-                    const cleanAlt = findCleanAlternativeMedia(item, mediaPool);
-                    if (cleanAlt.length > 0) {
-                        console.log(`🔄 Найдена чистая альтернатива медиа (${cleanAlt.length})`);
-                        mediaPacket = cleanAlt;
-                    } else {
-                        mediaPacket = mediaPacket.filter(m => !isUrlWatermarkRisk(m.mediaUrl) && !isLogoOrEmblemUrl(m.mediaUrl));
-                    }
-                }
+                mediaPacket = mediaPacket.filter(m =>
+                    !isTrashUrl(m.mediaUrl) &&
+                    !isLogoOrEmblemUrl(m.mediaUrl) &&
+                    !isUrlWatermarkRisk(m.mediaUrl)
+                );
             }
 
             const post = isHistoryPost
@@ -1424,7 +1712,7 @@ async function run(): Promise<boolean> {
             }
 
             let postHtml = post.text;
-            postHtml += `\n\n📰 <b>ГОРОД В КАДРЕ</b>`;
+            // No forced channel footer: keep the feed native and uncluttered.
             if (historical) postHtml += `\n📜 Историческая сводка (архив)`;
             if (isHistoryPost && item.credit) postHtml += `\n\n📷 ${escapeHtml(item.credit)}`;
 
@@ -1446,9 +1734,24 @@ async function run(): Promise<boolean> {
                 const newMediaType = uploaded.some(u => u.type === "video") ? "video" : (uploaded.length > 0 ? "image" : "none");
                 const newTopicKind = getTopicKind(fullText);
                 await kv.set(["cityframe", "last_post_time"], Date.now(), { expireIn: META_TTL_MS });
+                const nextCooldownMs = getCooldownMs();
+                await kv.set(["cityframe", "next_post_at"], Date.now() + nextCooldownMs, { expireIn: META_TTL_MS });
+                console.log(`⏱️ Следующий обычный пост не раньше чем через ${Math.round(nextCooldownMs / 60000)} мин.`);
                 await kv.set(["cityframe", "last_media_type"], newMediaType, { expireIn: META_TTL_MS });
                 await kv.set(["cityframe", "last_topic_kind"], newTopicKind, { expireIn: META_TTL_MS });
                 await kv.set(["cityframe", "post_counter"], postCounter + 1, { expireIn: META_TTL_MS });
+                if (!isUrgent) {
+                    const nextPostsToday = postsToday + 1;
+                    await kv.set(["cityframe", "posts_day"], todayKey, { expireIn: META_TTL_MS });
+                    await kv.set(["cityframe", "posts_today"], nextPostsToday, { expireIn: META_TTL_MS });
+                } else {
+                    console.log("🚨 Срочная публикация: вне обычного дневного лимита.");
+                }
+                if (isMilitary) {
+                    const nextMilitaryPostsToday = militaryPostsToday + 1;
+                    await kv.set(["cityframe", "military_posts_day"], todayKey, { expireIn: META_TTL_MS });
+                    await kv.set(["cityframe", "military_posts_today"], nextMilitaryPostsToday, { expireIn: META_TTL_MS });
+                }
                 if (isHistoryPost) {
                     await kv.set(["cityframe", "posts_since_history"], 0, { expireIn: META_TTL_MS });
                     await kv.set(["cityframe", "history_backoff_until"], 0, { expireIn: META_TTL_MS });
@@ -1484,6 +1787,363 @@ async function run(): Promise<boolean> {
 
     console.log(`\nИтого: опубликовано ${published}`);
     return false;
+}
+
+async function downloadBufferForAudit(url: string, isVideo: boolean): Promise<{ bytes: Uint8Array | null; reason: string; httpStatus: number | null; contentType: string; finalUrl: string }> {
+    if (!url || isTrashUrl(url)) return { bytes: null, reason: "rejected_url", httpStatus: null, contentType: "", finalUrl: "" };
+    let referer = "";
+    try {
+        const parsed = new URL(url);
+        if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return { bytes: null, reason: "unsupported_protocol", httpStatus: null, contentType: "", finalUrl: "" };
+        referer = parsed.origin;
+    } catch {
+        return { bytes: null, reason: "invalid_url", httpStatus: null, contentType: "", finalUrl: "" };
+    }
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), isVideo ? 60000 : 30000);
+    try {
+        const response = await fetch(url, {
+            method: "GET",
+            headers: {
+                "User-Agent": USER_AGENT,
+                "Referer": referer,
+                "Accept": isVideo ? "video/mp4,video/webm,video/*;q=0.8" : "image/jpeg,image/png,image/webp,*/*;q=0.5"
+            },
+            signal: controller.signal,
+            redirect: "follow"
+        });
+        const contentType = (response.headers.get("content-type") || "").toLowerCase();
+        const finalUrl = response.url || url;
+        if (!response.ok) return { bytes: null, reason: "http_" + response.status, httpStatus: response.status, contentType, finalUrl };
+        if (contentType.includes("text/html") || contentType.includes("application/json") ||
+            contentType.includes("application/xml") || contentType.includes("mpegurl")) {
+            return { bytes: null, reason: "non_media_content_type", httpStatus: response.status, contentType, finalUrl };
+        }
+        const contentLength = Number(response.headers.get("content-length") || 0);
+        const max = isVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
+        if (contentLength > max) return { bytes: null, reason: "content_length_over_limit", httpStatus: response.status, contentType, finalUrl };
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        const min = isVideo ? MIN_VIDEO_BYTES : MIN_IMAGE_BYTES;
+        if (bytes.byteLength < min) return { bytes: null, reason: "file_too_small", httpStatus: response.status, contentType, finalUrl };
+        if (bytes.byteLength > max) return { bytes: null, reason: "file_too_large", httpStatus: response.status, contentType, finalUrl };
+        const detected = detectMediaMime(bytes);
+        if (!detected) return { bytes: null, reason: "unknown_file_signature", httpStatus: response.status, contentType, finalUrl };
+        if (detected.kind !== (isVideo ? "video" : "image")) {
+            return { bytes: null, reason: "media_type_mismatch_" + detected.kind, httpStatus: response.status, contentType, finalUrl };
+        }
+        if (!isVideo && await isQrCodeImage(bytes)) {
+            return { bytes: null, reason: "qr_code_or_service_graphic", httpStatus: response.status, contentType, finalUrl };
+        }
+        return { bytes, reason: "ok", httpStatus: response.status, contentType, finalUrl };
+    } catch (error: any) {
+        const reason = error?.name === "AbortError" ? "timeout" : "network_" + (error?.name || "error");
+        return { bytes: null, reason, httpStatus: null, contentType: "", finalUrl: "" };
+    } finally {
+        clearTimeout(timeoutId);
+    }
+}
+
+async function runMediaAudit(): Promise<void> {
+    const rawLimit = Number(Deno.env.get("MEDIA_AUDIT_LIMIT") || "30");
+    const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(30, Math.floor(rawLimit))) : 30;
+    console.log(`=== MEDIA AUDIT: лимит новостей ${limit} ===`);
+    console.log("Режим только чтения: MAX API, публикация и сохранение состояния отключены.");
+
+    const [telegramItems, rssItems] = await Promise.all([
+        fetchTelegramLiveFeed(),
+        fetchRssFeeds()
+    ]);
+    const allItems = [...telegramItems, ...rssItems];
+    const byPost = new Map<string, any>();
+    for (const item of allItems) {
+        if (!item?.postKey) continue;
+        const existing = byPost.get(item.postKey);
+        if (!existing || (!existing.mediaUrl && item.mediaUrl)) byPost.set(item.postKey, item);
+    }
+
+    const allPosts = [...byPost.values()];
+    const rssPosts = allPosts.filter(p => p.sourceType === "rss");
+    const telegramPosts = allPosts.filter(p => p.sourceType === "tg");
+    const posts: any[] = [];
+    while (posts.length < limit && (rssPosts.length || telegramPosts.length)) {
+        if (rssPosts.length && posts.length < limit) posts.push(rssPosts.shift());
+        if (telegramPosts.length && posts.length < limit) posts.push(telegramPosts.shift());
+    }
+
+    // Mirror the production runtime's URL de-duplication so the audit can
+    // distinguish raw feed repeats (which may be channel logos/previews) from
+    // media assignments that would actually reach candidate selection.
+    const runtimeOrderedItems = [...allItems].sort((a, b) => (b.postDate || 0) - (a.postDate || 0));
+    const runtimeSeenMediaUrls = new Set<string>();
+    const runtimeEligibleMediaAssignments: any[] = [];
+    const runtimeDuplicateMediaUrlsSuppressed: any[] = [];
+    for (const item of runtimeOrderedItems) {
+        if (!item?.mediaUrl) continue;
+        if (runtimeSeenMediaUrls.has(item.mediaUrl)) {
+            runtimeDuplicateMediaUrlsSuppressed.push({
+                mediaUrl: item.mediaUrl,
+                source: item.sourceName || "unknown",
+                postUrl: item.sourcePage || "",
+                title: item.title || ""
+            });
+            continue;
+        }
+        runtimeSeenMediaUrls.add(item.mediaUrl);
+        runtimeEligibleMediaAssignments.push({
+            mediaUrl: item.mediaUrl,
+            mediaType: item.mediaType || "unknown",
+            source: item.sourceName || "unknown",
+            postUrl: item.sourcePage || ""
+        });
+    }
+    const runtimeAssignmentUrlCounts = runtimeEligibleMediaAssignments.reduce((acc: Record<string, number>, item: any) => {
+        acc[item.mediaUrl] = (acc[item.mediaUrl] || 0) + 1;
+        return acc;
+    }, {});
+    const runtimeDuplicateEligibleAssignments = Object.entries(runtimeAssignmentUrlCounts)
+        .filter(([, count]) => count > 1)
+        .map(([mediaUrl, count]) => ({ mediaUrl, count }));
+
+    const candidatesByPost = new Map<string, any[]>();
+    for (const item of allItems) {
+        if (!item?.postKey || !item?.mediaUrl) continue;
+        const list = candidatesByPost.get(item.postKey) || [];
+        list.push(item);
+        candidatesByPost.set(item.postKey, list);
+    }
+
+    const uniqueTasks = new Map<string, any>();
+    const duplicateReferences: any[] = [];
+    for (const post of posts) {
+        const candidates = candidatesByPost.get(post.postKey) || [];
+        for (const mediaType of ["image", "video"]) {
+            const candidate = candidates.find(c => c.mediaType === mediaType);
+            if (!candidate?.mediaUrl) continue;
+            const existing = uniqueTasks.get(candidate.mediaUrl);
+            if (existing) {
+                existing.references.push({ source: post.sourceName || "unknown", title: post.title || "", postUrl: post.sourcePage || "" });
+                duplicateReferences.push({ mediaUrl: candidate.mediaUrl, repeatedFor: post.sourcePage || "" });
+                continue;
+            }
+            uniqueTasks.set(candidate.mediaUrl, {
+                post,
+                media: candidate,
+                references: [{ source: post.sourceName || "unknown", title: post.title || "", postUrl: post.sourcePage || "" }]
+            });
+        }
+    }
+
+    // Video URLs are rarer in the newest posts, so sample up to five videos
+    // from the full discovered feed, not only from the first 30 selected posts.
+    const availableVideoCandidates = allItems.filter(item => item?.mediaUrl && item.mediaType === "video");
+    let selectedVideoCount = 0;
+    for (const candidate of availableVideoCandidates) {
+        if (selectedVideoCount >= 5) break;
+        if (uniqueTasks.has(candidate.mediaUrl)) continue;
+        uniqueTasks.set(candidate.mediaUrl, {
+            post: {
+                title: candidate.title || "",
+                sourceName: candidate.sourceName || "unknown",
+                sourceType: candidate.sourceType || "unknown",
+                sourcePage: candidate.sourcePage || ""
+            },
+            media: candidate,
+            references: [{
+                source: candidate.sourceName || "unknown",
+                title: candidate.title || "",
+                postUrl: candidate.sourcePage || ""
+            }]
+        });
+        selectedVideoCount++;
+    }
+
+    const availableMediaCounts = allItems.reduce((acc: Record<string, number>, item: any) => {
+        if (item?.mediaUrl && (item.mediaType === "image" || item.mediaType === "video")) {
+            acc[item.mediaType] = (acc[item.mediaType] || 0) + 1;
+        }
+        return acc;
+    }, {});
+    const tasks = [...uniqueTasks.values()];
+    const results: any[] = [];
+    let cursor = 0;
+    const worker = async () => {
+        while (cursor < tasks.length) {
+            const task = tasks[cursor++];
+            const media = task.media;
+            const isVideo = media.mediaType === "video";
+            console.log(`🔬 Проверка ${task.post.sourceName}: ${task.post.title}`);
+            const checked = await downloadBufferForAudit(media.mediaUrl, isVideo);
+            const detected = checked.bytes ? detectMediaMime(checked.bytes) : null;
+            results.push({
+                source: media.sourceName || task.post.sourceName || "unknown",
+                sourceType: media.sourceType || task.post.sourceType || "unknown",
+                title: task.post.title || "",
+                postUrl: task.post.sourcePage || "",
+                mediaUrl: media.mediaUrl,
+                mediaType: media.mediaType,
+                status: checked.bytes && detected ? "PASS" : "FAIL",
+                failureReason: checked.bytes ? null : checked.reason,
+                httpStatus: checked.httpStatus,
+                responseContentType: checked.contentType,
+                finalUrl: checked.finalUrl,
+                detectedMime: detected?.mime || null,
+                sizeBytes: checked.bytes?.byteLength || 0,
+                references: task.references,
+                check: "HTTP response + binary signature + size/type validation"
+            });
+        }
+    };
+    await Promise.all(Array.from({ length: Math.min(3, tasks.length) }, () => worker()));
+
+    const report = {
+        generatedAt: new Date().toISOString(),
+        mode: "read-only-media-audit",
+        publicationEnabled: false,
+        maxApiCalled: false,
+        stateWritten: false,
+        requestedNewsLimit: limit,
+        discoveredNews: allItems.length,
+        uniqueNewsChecked: posts.length,
+        mediaCandidatesChecked: results.length,
+        availableMediaCandidates: availableMediaCounts,
+        selectedVideoCandidates: selectedVideoCount,
+        passed: results.filter(r => r.status === "PASS").length,
+        failed: results.filter(r => r.status === "FAIL").length,
+        failureReasons: results.filter(r => r.status === "FAIL").reduce((acc: Record<string, number>, r: any) => {
+            acc[r.failureReason || "unknown"] = (acc[r.failureReason || "unknown"] || 0) + 1;
+            return acc;
+        }, {}),
+        duplicateMediaReferences: duplicateReferences,
+        runtimeEligibleMediaCount: runtimeEligibleMediaAssignments.length,
+        runtimeDuplicateMediaUrlsSuppressed: runtimeDuplicateMediaUrlsSuppressed,
+        runtimeDuplicateEligibleAssignments,
+        newsWithoutMedia: posts.filter(p => !(candidatesByPost.get(p.postKey) || []).length).map(p => ({
+            source: p.sourceName || "unknown",
+            sourceType: p.sourceType || "unknown",
+            title: p.title || "",
+            postUrl: p.sourcePage || ""
+        })),
+        sources: [...new Set(posts.map(p => p.sourceName || "unknown"))],
+        results
+    };
+    await Deno.writeTextFile("media-audit-report.json", JSON.stringify(report, null, 2) + "\n");
+    console.log("=== MEDIA AUDIT SUMMARY ===");
+    console.log(JSON.stringify({
+        discoveredNews: report.discoveredNews,
+        uniqueNewsChecked: report.uniqueNewsChecked,
+        mediaCandidatesChecked: report.mediaCandidatesChecked,
+        passed: report.passed,
+        failed: report.failed,
+        failureReasons: report.failureReasons,
+        duplicateMediaReferences: report.duplicateMediaReferences.length,
+        newsWithoutMedia: report.newsWithoutMedia.length,
+        sourcesChecked: [...new Set(posts.map(p => p.sourceType))]
+    }, null, 2));
+    console.log("Отчёт сохранён: media-audit-report.json");
+}
+
+async function runMaxUploadTest(): Promise<void> {
+    if (!MAX_BOT_TOKEN) throw new Error("MAX_BOT_TOKEN secret is missing; no upload request was sent.");
+
+    const requested = (Deno.env.get("MAX_UPLOAD_TEST_TYPES") || "both").toLowerCase();
+    const types: Array<"image" | "video"> = requested === "both"
+        ? ["image", "video"]
+        : requested.split(",").filter((value): value is "image" | "video" => value === "image" || value === "video");
+    if (!types.length) throw new Error("MAX_UPLOAD_TEST_TYPES must be image, video, or both.");
+
+    console.log("=== MAX UPLOAD-ONLY TEST ===");
+    console.log("Тест загружает медиа в MAX и получает token. Публикация сообщений отключена.");
+    const [telegramItems, rssItems] = await Promise.all([fetchTelegramLiveFeed(), fetchRssFeeds()]);
+    const candidates = [...telegramItems, ...rssItems]
+        .filter((item: any) => item?.mediaUrl && (item.mediaType === "image" || item.mediaType === "video"))
+        .sort((a: any, b: any) => (b.postDate || 0) - (a.postDate || 0));
+
+    const results: any[] = [];
+    for (const type of types) {
+        let selected: any = null;
+        let bytes: Uint8Array | null = null;
+        const seenUrls = new Set<string>();
+        let downloadAttempts = 0;
+        for (const candidate of candidates) {
+            if (candidate.mediaType !== type || seenUrls.has(candidate.mediaUrl)) continue;
+            seenUrls.add(candidate.mediaUrl);
+            if (downloadAttempts >= 8) break;
+            downloadAttempts++;
+            const downloaded = await downloadBuffer(candidate.mediaUrl, type === "video");
+            if (!downloaded) continue;
+            const detected = detectMediaMime(downloaded);
+            if (!detected || detected.kind !== type) continue;
+            selected = candidate;
+            bytes = downloaded;
+            break;
+        }
+
+        if (!selected || !bytes) {
+            results.push({ type, status: "FAIL", reason: "No downloadable valid media candidate found", downloadAttempts });
+            continue;
+        }
+
+        // Intentionally call only POST /uploads and the returned upload URL.
+        // Never call sendPostToMax, /messages, or commitStateToGit from this mode.
+        try {
+            const token = await uploadToMax(bytes, type);
+            results.push({
+                type,
+                status: "PASS",
+                source: selected.sourceName || "unknown",
+                postUrl: selected.sourcePage || "",
+                title: selected.title || "",
+                sizeBytes: bytes.byteLength,
+                mime: detectMediaMime(bytes)?.mime || "unknown",
+                tokenReceived: Boolean(token)
+            });
+            console.log(`✅ MAX upload succeeded: ${type}, ${bytes.byteLength} bytes; token received (value hidden).`);
+        } catch (error: any) {
+            results.push({
+                type,
+                status: "FAIL",
+                source: selected.sourceName || "unknown",
+                postUrl: selected.sourcePage || "",
+                sizeBytes: bytes.byteLength,
+                reason: String(error?.message || error).slice(0, 300)
+            });
+            console.error(`MAX upload failed for ${type}: ${String(error?.message || error).slice(0, 300)}`);
+        }
+    }
+
+    const report = {
+        generatedAt: new Date().toISOString(),
+        mode: "max-upload-only",
+        publicationEnabled: false,
+        messagesEndpointCalled: false,
+        stateWritten: false,
+        results
+    };
+    await Deno.writeTextFile("max-upload-test-report.json", JSON.stringify(report, null, 2) + "\n");
+    console.log(JSON.stringify(report, null, 2));
+    if (results.some((result: any) => result.status !== "PASS")) {
+        throw new Error("One or more MAX upload-only tests failed. No messages were published.");
+    }
+}
+
+if (Deno.env.get("MEDIA_AUDIT_MODE") === "1") {
+    try {
+        await runMediaAudit();
+        Deno.exit(0);
+    } catch (error) {
+        console.error("MEDIA AUDIT FAILED:", error);
+        Deno.exit(1);
+    }
+}
+
+if (Deno.env.get("MAX_UPLOAD_TEST_MODE") === "1") {
+    try {
+        await runMaxUploadTest();
+        Deno.exit(0);
+    } catch (error) {
+        console.error("MAX UPLOAD-ONLY TEST FAILED:", error);
+        Deno.exit(1);
+    }
 }
 
 const startTime = Date.now();

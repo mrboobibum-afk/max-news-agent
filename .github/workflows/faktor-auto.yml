@@ -1,10 +1,15 @@
-name: FAKTOR Auto
+name: ГОРОД В КАДРЕ — публикация MAX
 
 on:
-  workflow_dispatch: # Убираем cron GitHub, так как будить будет cron-job.org
+  push:
+    branches: ["main"]
+    paths:
+      - "agent.ts"
+      - ".github/workflows/faktor-auto.yml"
+  workflow_dispatch: # Также запускается внешним cron-job.org
 
 concurrency:
-  group: faktor-auto
+  group: cityframe-auto
   cancel-in-progress: true # 🚀 Убиваем старый процесс, если cron-job.org дернет новый
 
 jobs:
@@ -23,14 +28,35 @@ jobs:
         with:
           deno-version: v1.x
 
-      - name: Run FAKTOR (Long Loop)
+      - name: Verify required MAX secrets
+        env:
+          MAX_BOT_TOKEN: ${{ secrets.MAX_BOT_TOKEN }}
+          TARGET_CHAT_ID: ${{ secrets.TARGET_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "${MAX_BOT_TOKEN}" || { echo "MAX_BOT_TOKEN is missing"; exit 1; }
+          test -n "${TARGET_CHAT_ID}" || { echo "TARGET_CHAT_ID is missing"; exit 1; }
+          echo "Required MAX secrets are present."
+
+      - name: Install official MAX TLS trust certificates
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt -o /tmp/russian_trusted_root_ca_pem.crt
+          curl --fail --location --silent --show-error https://gu-st.ru/content/lending/russian_trusted_sub_ca_pem.crt -o /tmp/russian_trusted_sub_ca_pem.crt
+          openssl x509 -in /tmp/russian_trusted_root_ca_pem.crt -noout -subject -issuer
+          openssl x509 -in /tmp/russian_trusted_sub_ca_pem.crt -noout -subject -issuer
+          cat /tmp/russian_trusted_root_ca_pem.crt /tmp/russian_trusted_sub_ca_pem.crt > /tmp/max-trusted-ca.pem
+          echo "DENO_CERT=/tmp/max-trusted-ca.pem" >> "$GITHUB_ENV"
+          echo "DENO_TLS_CA_STORE=system,mozilla" >> "$GITHUB_ENV"
+
+      - name: Run ГОРОД В КАДРЕ (Long Loop)
         env:
           MAX_BOT_TOKEN: ${{ secrets.MAX_BOT_TOKEN }}
           TARGET_CHAT_ID: ${{ secrets.TARGET_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANYMODEL_API_KEY: ${{ secrets.ANYMODEL_API_KEY }}
-          CHEAPDEV_API_KEY: ${{ secrets.CHEAPDEV_API_KEY }} # 🚀 ДОБАВЛЕНА ЭТА СТРОКА
-        run: deno run -A --unsafely-ignore-certificate-errors=platform-api2.max.ru agent.ts
+          CHEAPDEV_API_KEY: ${{ secrets.CHEAPDEV_API_KEY }}
+        run: deno run -A agent.ts
 
       - name: Commit final state
         if: always()
@@ -38,6 +64,6 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git pull --rebase origin main || echo "Pull failed"
-          git add .factor-state.json || echo "No state file"
+          git add .cityframe-state.json || echo "No state file"
           git commit -m "Update state [skip ci]" || echo "No changes"
           git push || echo "Push failed"
