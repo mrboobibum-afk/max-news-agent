@@ -1287,7 +1287,10 @@ async function uploadToMax(bytes: Uint8Array, type: "image" | "video"): Promise<
     if (!res.ok) throw new Error(`MAX media upload failed: ${res.status} ${responseText.slice(0, 200)}`);
     let json: any = {};
     try { json = JSON.parse(responseText); } catch {}
-    const token = initData.token || json?.token || json?.photos?.[0]?.token || json?.videos?.[0]?.token;
+    const photoTokens = json?.photos && typeof json.photos === "object" ? Object.values(json.photos) as any[] : [];
+    const token = initData.token || json?.token || json?.photos?.photoIds?.token ||
+        photoTokens.find((item: any) => item?.token)?.token ||
+        json?.videos?.[0]?.token || json?.video?.token;
     if (!token) throw new Error("MAX upload returned no media token");
     return token;
 }
@@ -1908,12 +1911,94 @@ async function runMediaAudit(): Promise<void> {
     console.log("Отчёт сохранён: media-audit-report.json");
 }
 
+async function runMaxUploadTest(): Promise<void> {
+    if (!MAX_BOT_TOKEN) throw new Error("MAX_BOT_TOKEN secret is missing; no upload request was sent.");
+
+    const requested = (Deno.env.get("MAX_UPLOAD_TEST_TYPES") || "both").toLowerCase();
+    const types: Array<"image" | "video"> = requested === "both"
+        ? ["image", "video"]
+        : requested.split(",").filter((value): value is "image" | "video" => value === "image" || value === "video");
+    if (!types.length) throw new Error("MAX_UPLOAD_TEST_TYPES must be image, video, or both.");
+
+    console.log("=== MAX UPLOAD-ONLY TEST ===");
+    console.log("Тест загружает медиа в MAX и получает token. Публикация сообщений отключена.");
+    const [telegramItems, rssItems] = await Promise.all([fetchTelegramLiveFeed(), fetchRssFeeds()]);
+    const candidates = [...telegramItems, ...rssItems]
+        .filter((item: any) => item?.mediaUrl && (item.mediaType === "image" || item.mediaType === "video"))
+        .sort((a: any, b: any) => (b.postDate || 0) - (a.postDate || 0));
+
+    const results: any[] = [];
+    for (const type of types) {
+        let selected: any = null;
+        let bytes: Uint8Array | null = null;
+        const seenUrls = new Set<string>();
+        let downloadAttempts = 0;
+        for (const candidate of candidates) {
+            if (candidate.mediaType !== type || seenUrls.has(candidate.mediaUrl)) continue;
+            seenUrls.add(candidate.mediaUrl);
+            if (downloadAttempts >= 8) break;
+            downloadAttempts++;
+            const downloaded = await downloadBuffer(candidate.mediaUrl, type === "video");
+            if (!downloaded) continue;
+            const detected = detectMediaMime(downloaded);
+            if (!detected || detected.kind !== type) continue;
+            selected = candidate;
+            bytes = downloaded;
+            break;
+        }
+
+        if (!selected || !bytes) {
+            results.push({ type, status: "FAIL", reason: "No downloadable valid media candidate found", downloadAttempts });
+            continue;
+        }
+
+        // Intentionally call only POST /uploads and the returned upload URL.
+        // Never call sendPostToMax, /messages, or commitStateToGit from this mode.
+        const token = await uploadToMax(bytes, type);
+        results.push({
+            type,
+            status: "PASS",
+            source: selected.sourceName || "unknown",
+            postUrl: selected.sourcePage || "",
+            title: selected.title || "",
+            sizeBytes: bytes.byteLength,
+            mime: detectMediaMime(bytes)?.mime || "unknown",
+            tokenReceived: Boolean(token)
+        });
+        console.log(`✅ MAX upload succeeded: ${type}, ${bytes.byteLength} bytes; token received (value hidden).`);
+    }
+
+    const report = {
+        generatedAt: new Date().toISOString(),
+        mode: "max-upload-only",
+        publicationEnabled: false,
+        messagesEndpointCalled: false,
+        stateWritten: false,
+        results
+    };
+    await Deno.writeTextFile("max-upload-test-report.json", JSON.stringify(report, null, 2) + "\\n");
+    console.log(JSON.stringify(report, null, 2));
+    if (results.some((result: any) => result.status !== "PASS")) {
+        throw new Error("One or more MAX upload-only tests failed. No messages were published.");
+    }
+}
+
 if (Deno.env.get("MEDIA_AUDIT_MODE") === "1") {
     try {
         await runMediaAudit();
         Deno.exit(0);
     } catch (error) {
         console.error("MEDIA AUDIT FAILED:", error);
+        Deno.exit(1);
+    }
+}
+
+if (Deno.env.get("MAX_UPLOAD_TEST_MODE") === "1") {
+    try {
+        await runMaxUploadTest();
+        Deno.exit(0);
+    } catch (error) {
+        console.error("MAX UPLOAD-ONLY TEST FAILED:", error);
         Deno.exit(1);
     }
 }
