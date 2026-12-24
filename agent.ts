@@ -1976,7 +1976,7 @@ async function runMaxUploadTest(): Promise<void> {
         stateWritten: false,
         results
     };
-    await Deno.writeTextFile("max-upload-test-report.json", JSON.stringify(report, null, 2) + "\\n");
+    await Deno.writeTextFile("max-upload-test-report.json", JSON.stringify(report, null, 2) + "\n");
     console.log(JSON.stringify(report, null, 2));
     if (results.some((result: any) => result.status !== "PASS")) {
         throw new Error("One or more MAX upload-only tests failed. No messages were published.");
