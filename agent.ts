@@ -642,7 +642,8 @@ function extractArticleMedia(
         seen.add(url);
         found.push({
             mediaUrl: url, mediaType, sourceName, sourceType: "article",
-            sourcePage: pageUrl, postKey, postDate, mediaPriority: priority
+            sourcePage: pageUrl, postKey, postDate, mediaPriority: priority,
+            mediaOrigin: priority <= 2 ? "article-primary" : "article-page"
         });
     };
 
@@ -776,6 +777,58 @@ async function downloadBuffer(url: string, isVideo = false): Promise<Uint8Array 
     } finally {
         clearTimeout(timeoutId);
     }
+}
+
+// Lightweight perceptual hash: detects identical/near-identical photos even
+// when publishers expose resized copies under different URLs. No model/API tokens.
+async function getImagePerceptualHash(bytes: Uint8Array): Promise<bigint | null> {
+    try {
+        const image = await Image.decode(bytes);
+        image.resize(9, 8);
+        const luminance: number[] = [];
+        for (let y = 0; y < 8; y++) {
+            for (let x = 0; x < 9; x++) {
+                const rgba = image.getRGBAAt(x, y);
+                luminance.push(0.299 * rgba[0] + 0.587 * rgba[1] + 0.114 * rgba[2]);
+            }
+        }
+        let hash = 0n;
+        let bit = 0n;
+        for (let y = 0; y < 8; y++) {
+            for (let x = 0; x < 8; x++) {
+                if (luminance[y * 9 + x] > luminance[y * 9 + x + 1]) hash |= 1n << bit;
+                bit++;
+            }
+        }
+        return hash;
+    } catch {
+        return null;
+    }
+}
+
+function arePerceptualHashesSimilar(a: bigint, b: bigint, maxDistance = 5): boolean {
+    let value = a ^ b;
+    let distance = 0;
+    while (value) {
+        distance++;
+        value &= value - 1n;
+        if (distance > maxDistance) return false;
+    }
+    return true;
+}
+
+function maxMediaForImportance(importance: number, sourceType: string): number {
+    // Regular feed posts stay visually concise. Strong breaking/event stories
+    // can retain a real Telegram album instead of losing useful context.
+    if (sourceType === "tg") {
+        if (importance >= 9) return 7;
+        if (importance >= 8) return 5;
+        if (importance >= 7) return 3;
+        return 1;
+    }
+    if (importance >= 9) return 3;
+    if (importance >= 8) return 2;
+    return 1;
 }
 
 async function resizeImageIfNeeded(bytes: Uint8Array): Promise<Uint8Array> {
@@ -1130,7 +1183,9 @@ async function fetchRssFeeds(): Promise<any[]> {
                             title: title.slice(0, 100), desc,
                             mediaUrl: media.mediaUrl, mediaType: media.mediaType,
                             sourceName: feed.name, sourceType: "rss",
-                            sourcePage: link, postKey, postDate: pubDate
+                            sourcePage: link, postKey, postDate: pubDate,
+                            mediaPriority: media.mediaPriority ?? 99,
+                            mediaOrigin: media.mediaOrigin || "feed-attachment"
                         });
                     });
                 } else {
@@ -1160,8 +1215,15 @@ function getMediaPacket(item: any, candidates: any[], preferredType: "image" | "
         !!c.sourcePage &&
         c.sourcePage === item.sourcePage
     ).sort((a, b) => (a.mediaPriority ?? 99) - (b.mediaPriority ?? 99));
-    const videos = samePost.filter(c => c.mediaType === "video");
-    const imgs = samePost.filter(c => c.mediaType === "image");
+    // RSS article-page scraping can see unrelated gallery tiles, recommendations
+    // and author/event photos. Keep one primary image from the article metadata.
+    // Telegram post albums, by contrast, are explicit attachments to that exact post.
+    const sourceType = item.sourceType || samePost[0]?.sourceType || "";
+    const eligible = sourceType === "rss"
+        ? samePost.filter(c => c.mediaOrigin !== "article-page").slice(0, 5)
+        : samePost;
+    const videos = eligible.filter(c => c.mediaType === "video");
+    const imgs = eligible.filter(c => c.mediaType === "image");
     const ordered = preferredType === "video" ? [...videos, ...imgs] : [...imgs, ...videos];
     for (const c of ordered) {
         if (!c.mediaUrl || isTrashUrl(c.mediaUrl) || isLogoOrEmblemUrl(c.mediaUrl)) continue;
@@ -1695,15 +1757,33 @@ async function run(): Promise<boolean> {
                 if (!token) { console.log("❌ uploadToMax вернул null (история)."); continue; }
                 uploaded.push({ token, type: "image" });
             } else {
+                const mediaLimit = maxMediaForImportance(post.importance, item.sourceType || "");
+                const imageHashes: bigint[] = [];
+                const uploadedUrls = new Set<string>();
                 for (const media of mediaPacket) {
+                    if (uploaded.length >= mediaLimit) break;
+                    if (uploadedUrls.has(media.mediaUrl)) continue;
+                    uploadedUrls.add(media.mediaUrl);
                     let mediaBytes = await downloadBuffer(media.mediaUrl, media.mediaType === "video");
                     if (!mediaBytes) continue;
+
+                    if (media.mediaType === "image") {
+                        const perceptualHash = await getImagePerceptualHash(mediaBytes);
+                        if (perceptualHash !== null && imageHashes.some(hash => arePerceptualHashesSimilar(hash, perceptualHash))) {
+                            console.log("⏭️ Визуальный дубль фотографии пропущен.");
+                            continue;
+                        }
+                        if (perceptualHash !== null) imageHashes.push(perceptualHash);
+                    }
+
                     try {
                         const token = await uploadToMax(mediaBytes, media.mediaType);
                         if (token) uploaded.push({ token, type: media.mediaType });
-                    } catch (e) {}
-                    if (uploaded.length >= MEDIA_PACKET_MAX) break;
+                    } catch (e) {
+                        console.warn("⚠️ Не удалось загрузить вложение; пропускаем файл.");
+                    }
                 }
+                console.log(`📷 Медиа отобрано: ${uploaded.length}/${mediaLimit} (рейтинг ${post.importance}, источник ${item.sourceType || "unknown"}).`);
                 if (isLifestylePost && uploaded.length === 0) {
                     console.log("❌ Лайфстайл: медиа не скачалось — пропуск");
                     continue;
