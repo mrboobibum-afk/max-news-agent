@@ -8,9 +8,13 @@ on:
       - ".github/workflows/faktor-auto.yml"
   workflow_dispatch: # Также запускается внешним cron-job.org
 
+permissions:
+  actions: write
+  contents: write
+
 concurrency:
   group: cityframe-auto
-  cancel-in-progress: true # 🚀 Убиваем старый процесс, если cron-job.org дернет новый
+  cancel-in-progress: true # Основная защита: новый запуск вытесняет старый
 
 jobs:
   run-faktor:
@@ -22,6 +26,35 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Cancel older production runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CURRENT_RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          runs_url="${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/workflows/faktor-auto.yml/runs?status=in_progress&per_page=100"
+          runs="$(curl --fail --silent --show-error --location \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "${runs_url}")"
+          current_created_at="$(jq -r --arg id "${CURRENT_RUN_ID}" \
+            '.workflow_runs[] | select((.id | tostring) == $id) | .created_at' <<< "${runs}")"
+          if [[ -z "${current_created_at}" || "${current_created_at}" == "null" ]]; then
+            echo "Could not determine current run creation time; concurrency protection remains active."
+            exit 0
+          fi
+          while IFS= read -r old_run_id; do
+            [[ -z "${old_run_id}" ]] && continue
+            echo "Cancelling older production run ${old_run_id}; current run is ${CURRENT_RUN_ID}."
+            curl --fail --silent --show-error --location -X POST \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/runs/${old_run_id}/cancel" \
+              || echo "Warning: run ${old_run_id} could not be cancelled (it may have already stopped)."
+          done < <(jq -r --arg id "${CURRENT_RUN_ID}" --arg created "${current_created_at}" \
+            '.workflow_runs[] | select((.id | tostring) != $id and .created_at < $created) | .id' <<< "${runs}")
+          echo "Older-run cleanup completed."
 
       - name: Setup Deno
         uses: denoland/setup-deno@v1
