@@ -1053,7 +1053,7 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
     return liveItems;
 }
 
-async function fetchRssFeeds(): Promise<any[]> {
+async function fetchRssFeeds(persistCache = true): Promise<any[]> {
     const items: any[] = [];
     const now = Date.now();
     type ArticlePageCacheEntry = { checkedAt: number; expiresAt: number; status: "ok" | "empty" | "failed"; media: Array<{ mediaUrl: string; mediaType: "image" | "video"; mediaPriority?: number; mediaOrigin?: string }> };
@@ -1239,8 +1239,10 @@ async function fetchRssFeeds(): Promise<any[]> {
         .sort((a, b) => b[1].checkedAt - a[1].checkedAt)
         .slice(0, ARTICLE_PAGE_CACHE_MAX);
     const compactCache = Object.fromEntries(cacheEntries);
-    await kv.set(["cityframe", "article_page_cache"], compactCache, { expireIn: META_TTL_MS });
-    console.log(`🧾 Кэш страниц статей: запросов ${articlePageFetches}, попаданий/совпадений ${articlePageCacheHits}, ошибок ${articlePageFailures}, сохранено ${cacheEntries.length} URL.`);
+    if (persistCache) {
+        await kv.set(["cityframe", "article_page_cache"], compactCache, { expireIn: META_TTL_MS });
+    }
+    console.log(`🧾 Кэш страниц статей: запросов ${articlePageFetches}, попаданий/совпадений ${articlePageCacheHits}, ошибок ${articlePageFailures}, ${persistCache ? "сохранено" : "доступно"} ${cacheEntries.length} URL.`);
     return items;
 }
 
@@ -2023,7 +2025,7 @@ async function runMediaAudit(): Promise<void> {
 
     const [telegramItems, rssItems] = await Promise.all([
         fetchTelegramLiveFeed(),
-        fetchRssFeeds()
+        fetchRssFeeds(false)
     ]);
     const allItems = [...telegramItems, ...rssItems];
     const byPost = new Map<string, any>();
@@ -2225,7 +2227,7 @@ async function runMaxUploadTest(): Promise<void> {
 
     console.log("=== MAX UPLOAD-ONLY TEST ===");
     console.log("Тест загружает медиа в MAX и получает token. Публикация сообщений отключена.");
-    const [telegramItems, rssItems] = await Promise.all([fetchTelegramLiveFeed(), fetchRssFeeds()]);
+    const [telegramItems, rssItems] = await Promise.all([fetchTelegramLiveFeed(), fetchRssFeeds(false)]);
     const candidates = [...telegramItems, ...rssItems]
         .filter((item: any) => item?.mediaUrl && (item.mediaType === "image" || item.mediaType === "video"))
         .sort((a: any, b: any) => (b.postDate || 0) - (a.postDate || 0));
