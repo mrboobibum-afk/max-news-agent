@@ -1,6 +1,12 @@
 name: Media pipeline validation
 
 on:
+  push:
+    branches:
+      - "media-pipeline-original-sources"
+    paths:
+      - "agent.ts"
+      - ".github/workflows/media-pipeline-validation.yml"
   pull_request:
     paths:
       - "agent.ts"
