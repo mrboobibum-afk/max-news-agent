@@ -6,11 +6,12 @@ on:
       news_limit:
         description: "Максимум новостей для проверки (1–10)"
         required: true
-        default: "10"
+        default: "30"
         type: choice
         options:
-          - "5"
           - "10"
+          - "20"
+          - "30"
   pull_request:
     paths:
       - "agent.ts"
@@ -35,7 +36,7 @@ jobs:
       - name: Run read-only media audit
         env:
           MEDIA_AUDIT_MODE: "1"
-          MEDIA_AUDIT_LIMIT: ${{ inputs.news_limit || '10' }}
+          MEDIA_AUDIT_LIMIT: ${{ inputs.news_limit || '30' }}
         run: deno run --allow-net --allow-env --allow-read --allow-write agent.ts
       - name: Upload audit report
         if: always()
