@@ -605,7 +605,7 @@ function resolveMediaUrl(raw: string, pageUrl: string): string | null {
         const u = new URL(value, pageUrl);
         if (u.protocol !== "https:" && u.protocol !== "http:") return null;
         if (/\.(?:svg|ico)(?:$|[?#])/i.test(u.pathname)) return null;
-        if (isTrashUrl(u.href) || isLogoOrEmblemUrl(u.href)) return null;
+        if (isTrashUrl(u.href) || isLogoOrEmblemUrl(u.href) || isNonEditorialMediaUrl(u.href)) return null;
         return u.href;
     } catch { return null; }
 }
@@ -1136,7 +1136,15 @@ function getMediaPacket(item: any, candidates: any[], preferredType: "image" | "
     const packet: any[] = [];
     const seen = new Set<string>();
     if (!item.postKey) return [];
-    const samePost = candidates.filter(c => c.postKey === item.postKey);
+    // Require both the stable post key and the exact originating page.
+    // This prevents a media candidate from another source/post being borrowed
+    // even if two feeds happen to produce the same key.
+    const samePost = candidates.filter(c =>
+        c.postKey === item.postKey &&
+        !!item.sourcePage &&
+        !!c.sourcePage &&
+        c.sourcePage === item.sourcePage
+    ).sort((a, b) => (a.mediaPriority ?? 99) - (b.mediaPriority ?? 99));
     const videos = samePost.filter(c => c.mediaType === "video");
     const imgs = samePost.filter(c => c.mediaType === "image");
     const ordered = preferredType === "video" ? [...videos, ...imgs] : [...imgs, ...videos];
