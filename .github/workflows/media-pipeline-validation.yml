@@ -1,0 +1,22 @@
+name: Media pipeline validation
+
+on:
+  pull_request:
+    paths:
+      - "agent.ts"
+      - ".github/workflows/media-pipeline-validation.yml"
+  workflow_dispatch:
+
+jobs:
+  deno-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Deno
+        uses: denoland/setup-deno@v1
+        with:
+          deno-version: v1.x
+      - name: Type-check agent
+        run: deno check agent.ts
