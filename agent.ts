@@ -653,7 +653,7 @@ function extractArticleMedia(
                 if (["image", "contenturl", "thumbnailurl"].includes(k)) {
                     const isVideo = /video/i.test(String(value["@type"] || ""));
                     add(child, isVideo && k === "contenturl" ? "video" : "image", 2);
-
+                }
             } else if (typeof child === "object") {
                 // ImageObject commonly nests its URL one level below "image".
                 if (key.toLowerCase() === "image" && child && typeof child === "object") {
