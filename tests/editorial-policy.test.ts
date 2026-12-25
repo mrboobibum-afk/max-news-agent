@@ -202,13 +202,13 @@ Deno.test("agent evaluates news before applying the publication cadence", async 
     assertStringIncludes(source, "Историческая рубрика добавлена как дополнительный выбор");
 });
 
-Deno.test("AI shortlist can evaluate a single available candidate", async () => {
+Deno.test("editorial shortlist samples a broad pool and retains a local fallback", async () => {
     const source = await Deno.readTextFile(new URL("../agent.ts", import.meta.url));
     assertStringIncludes(source, "if (shortlist.length === 0) return [];");
-    assertStringIncludes(source, "items.slice(0, 40)");
+    assertStringIncludes(source, "selectEditorialCandidateIndexes(items, 60)");
     assertStringIncludes(source, "sourceName: String(item.sourceName || \"неизвестный источник\")");
     assertStringIncludes(source, "ритуальные церемонии");
-    assertStringIncludes(source, "без редакционного допуска публикация запрещена");
+    assertStringIncludes(source, "ограниченный локальный отбор");
 });
 
 
