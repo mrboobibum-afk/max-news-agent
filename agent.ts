@@ -1376,19 +1376,24 @@ ${voiceGuide ? "СТИЛЬ ПОДАЧИ ДЛЯ ЭТОГО ТИПА НОВОСТ�
             }
             return {
                 text: textStr,
-                importance: Math.max(2, Math.min(10, Number(llmResult.importance) || 5)),
+                importance: Math.max(isHistorical ? 6 : 2, Math.min(10, Number.isFinite(imp) ? imp : 6)),
                 hashtag: ""
             };
         }
-        if (isHistorical) {
-            return { text: `🏛️ История Москвы. ${title}. ${desc}`, importance: 5, hashtag: "" };
+        const safeTitle = cleanText(title).trim();
+        const safeDesc = cleanText(desc).trim();
+        if (!safeTitle || !safeDesc || isAdvertisement(safeTitle + " " + safeDesc)) {
+            return { text: "", importance: 0, hashtag: "" };
         }
-        return { text: `${title}. ${desc}`, importance: 5, hashtag: "" };
+        const fallbackEmoji = isHistorical ? "🏛️" : (/(?:пожар|авари|погиб|пострадал|взрыв)/i.test(safeTitle + " " + safeDesc) ? "🚨" : "👀");
+        console.warn("⚠️ Генераторы текста недоступны: использована безопасная резервная публикация без новых фактов.");
+        return { text: fallbackEmoji + " <b>" + escapeHtml(safeTitle) + "</b>\n\n" + escapeHtml(safeDesc.slice(0, 650)), importance: 6, hashtag: "" };
     } catch (e) {
-        if (isHistorical) {
-            return { text: `🏛️ История Москвы. ${title}. ${desc}`, importance: 5, hashtag: "" };
-        }
-        return { text: `${title}. ${desc}`, importance: 5, hashtag: "" };
+        const safeTitle = cleanText(title).trim();
+        const safeDesc = cleanText(desc).trim();
+        if (!safeTitle || !safeDesc || isAdvertisement(safeTitle + " " + safeDesc)) return { text: "", importance: 0, hashtag: "" };
+        const fallbackEmoji = isHistorical ? "🏛️" : "👀";
+        return { text: fallbackEmoji + " <b>" + escapeHtml(safeTitle) + "</b>\n\n" + escapeHtml(safeDesc.slice(0, 650)), importance: 6, hashtag: "" };
     }
 }
 
@@ -1415,7 +1420,7 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
 7. Можно HTML <b>жирный</b> для ключевых дат/названий.
 
 Верни ТОЛЬКО JSON:
-{"text":"🏛️ История Москвы. Заголовок. Суть.","importance":5,"hashtag":""}`;
+{"text":"🏛️ История Москвы. Заголовок. Суть.","importance":6,"hashtag":""}`;
 
         const aiProviders = [
             { name: "CheapDev (DeepSeek V4.1 Flash)", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
@@ -1460,13 +1465,19 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
             textStr = normalizeHistoricalText(textStr);
             return {
                 text: textStr,
-                importance: Math.max(2, Math.min(10, Number(llmResult.importance) || 5)),
+                importance: Math.max(6, Math.min(10, Number.isFinite(imp) ? imp : 6)),
                 hashtag: ""
             };
         }
-        return { text: `🏛️ История Москвы. ${title}. ${desc}`, importance: 5, hashtag: "" };
+        const safeTitle = cleanText(title).trim();
+        const safeDesc = cleanText(desc).trim();
+        if (!safeTitle || !safeDesc || isAdvertisement(safeTitle + " " + safeDesc)) return { text: "", importance: 0, hashtag: "" };
+        return { text: "🏛️ <b>" + escapeHtml(safeTitle) + "</b>\n\n" + escapeHtml(safeDesc.slice(0, 650)), importance: 6, hashtag: "" };
     } catch (e) {
-        return { text: `🏛️ История Москвы. ${title}. ${desc}`, importance: 5, hashtag: "" };
+        const safeTitle = cleanText(title).trim();
+        const safeDesc = cleanText(desc).trim();
+        if (!safeTitle || !safeDesc || isAdvertisement(safeTitle + " " + safeDesc)) return { text: "", importance: 0, hashtag: "" };
+        return { text: "🏛️ <b>" + escapeHtml(safeTitle) + "</b>\n\n" + escapeHtml(safeDesc.slice(0, 650)), importance: 6, hashtag: "" };
     }
 }
 
