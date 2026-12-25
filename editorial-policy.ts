@@ -67,7 +67,8 @@ function findNamedEntity(text: string, aliases: readonly string[]): string {
 
 function displayLegalEntity(alias: string): string {
     if (/^[a-zа-я]{2,4}$/i.test(alias)) return alias.toLocaleUpperCase("ru-RU");
-    return alias.replace(/(^|\s)\S/g, value => value.toLocaleUpperCase("ru-RU"));
+    return alias.charAt(0).toLocaleUpperCase("ru-RU") + alias.slice(1);
+
 }
 
 export function getLegalDisclaimersForText(text: string): string[] {
