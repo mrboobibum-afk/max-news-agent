@@ -4,6 +4,11 @@ import {
     shouldBypassCooldown,
     getEffectiveCooldownUntil,
     getMediaPacketLimit,
+    getLegalDisclaimersForText,
+    isPublisherBrandedMedia,
+    canAddMediaType,
+    hasStrongCommonsTitleMatch,
+    isAllowedCommonsLicense,
     isDuplicateVisualHash,
     isFreshUrgent,
     isPublishableImportance,
@@ -195,7 +200,9 @@ Deno.test("agent evaluates news before applying the publication cadence", async 
 Deno.test("AI shortlist can evaluate a single available candidate", async () => {
     const source = await Deno.readTextFile(new URL("../agent.ts", import.meta.url));
     assertStringIncludes(source, "if (shortlist.length === 0) return [];");
-    assertStringIncludes(source, "items.slice(0, 25)");
+    assertStringIncludes(source, "items.slice(0, 40)");
+    assertStringIncludes(source, "sourceName: String(item.sourceName || \"неизвестный источник\")");
+    assertStringIncludes(source, "ритуальные церемонии");
     assertStringIncludes(source, "без редакционного допуска публикация запрещена");
 });
 
@@ -206,4 +213,53 @@ Deno.test("legacy long cooldowns are capped by the new cadence after deployment"
     assertEquals(getEffectiveCooldownUntil(last + 30 * 60_000, last), last + 30 * 60_000);
     assertEquals(getEffectiveCooldownUntil(0, last), last + 45 * 60_000);
     assertEquals(getEffectiveCooldownUntil(last + 120 * 60_000, 0), last + 120 * 60_000);
+});
+
+
+Deno.test("legal labels require a named entity and explicit legal status in the story", () => {
+    assertEquals(getLegalDisclaimersForText("Крымский мост временно не пропускает автомобили."), []);
+    assertEquals(getLegalDisclaimersForText("Интерфакс сообщил о перекрытии моста."), []);
+    assertEquals(getLegalDisclaimersForText("Фото предоставлено Reuters. В тексте нет юридического статуса."), []);
+    assertEquals(getLegalDisclaimersForText("Медуза сообщила о событии."), []);
+    assertEquals(getLegalDisclaimersForText("В статье говорится об иностранном агенте без названия."), []);
+    const foreignAgentLabels = getLegalDisclaimersForText("Издание «Медуза» включено в реестр иностранных агентов.");
+    assertEquals(foreignAgentLabels.length, 1);
+    assertStringIncludes(foreignAgentLabels[0], "Медуза");
+    assertEquals(getLegalDisclaimersForText("Исламское государство упомянуто в сообщении."), []);
+    const bannedLabels = getLegalDisclaimersForText("Исламское государство признано террористической организацией, его деятельность запрещена.");
+    assertEquals(bannedLabels.length, 1);
+    assertStringIncludes(bannedLabels[0], "Исламское государство");
+    assertEquals(getLegalDisclaimersForText("Упоминается некая террористическая организация."), []);
+});
+
+Deno.test("publisher card filter rejects OG/feed cards but allows original body photos", () => {
+    assert(isPublisherBrandedMedia("Интерфакс", "https://static.interfax.ru/images/card.jpg", 1));
+    assert(isPublisherBrandedMedia("Interfax News", "https://cdn.example.org/card.jpg"));
+    assert(isPublisherBrandedMedia("other source", "https://cdn.rbc.ru/images/card.jpg", 2));
+    assertFalse(isPublisherBrandedMedia("Интерфакс", "https://cdn.example.org/article-photo.jpg", 4));
+    assertFalse(isPublisherBrandedMedia("independent city media", "https://cdn.example.org/photo.jpg", 4));
+});
+
+Deno.test("one post cannot attach two images or two videos", () => {
+    assert(canAddMediaType("image", []));
+    assertFalse(canAddMediaType("image", ["image"]));
+    assert(canAddMediaType("video", ["image"]));
+    assertFalse(canAddMediaType("video", ["video"]));
+    assertFalse(canAddMediaType("audio", []));
+});
+
+Deno.test("Commons image fallback requires a strong headline match", () => {
+    assertFalse(hasStrongCommonsTitleMatch("150 тысяч человек в России на крайней стадии игровой зависимости", "Green leather armchair in an empty living room"));
+    assertFalse(hasStrongCommonsTitleMatch("Крымский мост временно не пускает автомобили", "Generic sea landscape"));
+    assert(hasStrongCommonsTitleMatch("Актёр Николай Маликов умер в 78 лет", "Николай Маликов actor portrait"));
+});
+
+
+Deno.test("Commons licensing accepts only public domain and reusable CC BY licenses", () => {
+    assert(isAllowedCommonsLicense("CC0"));
+    assert(isAllowedCommonsLicense("Public domain"));
+    assert(isAllowedCommonsLicense("CC BY 4.0"));
+    assert(isAllowedCommonsLicense("CC BY-SA 3.0"));
+    assertFalse(isAllowedCommonsLicense("CC BY-NC 4.0"));
+    assertFalse(isAllowedCommonsLicense("All rights reserved"));
 });
