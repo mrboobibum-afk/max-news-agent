@@ -8,9 +8,7 @@ import {
     getCooldownMsForHour,
     getMediaPacketLimit,
     isFreshUrgent,
-    isPublishableImportance,
-    OFFICIAL_MEDIA_ONLY_CHANNELS,
-    URGENT_REGEX
+    isPublishableImportance
 } from "./editorial-policy.ts";
 
 const MAX_API = "https://platform-api2.max.ru";
