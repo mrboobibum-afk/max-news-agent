@@ -2,6 +2,7 @@ import {
     EDITORIAL_STYLE_GUIDE,
     getCooldownMsForHour,
     getMediaPacketLimit,
+    isDuplicateVisualHash,
     isFreshUrgent,
     isPublishableImportance,
     OFFICIAL_MEDIA_ONLY_CHANNELS,
@@ -16,9 +17,18 @@ Deno.test("official government sources are limited to one media item", () => {
     assertEquals(getMediaPacketLimit("rosatominfo", 10), 1);
 });
 
-Deno.test("non-official sources retain the configured media packet limit", () => {
-    assertEquals(getMediaPacketLimit("moscowach", 10), 10);
-    assertEquals(getMediaPacketLimit("independent_city_media", 6), 6);
+Deno.test("non-official sources are capped at three distinct media items", () => {
+    assertEquals(getMediaPacketLimit("moscowach"), 3);
+    assertEquals(getMediaPacketLimit("moscowach", 10), 3);
+    assertEquals(getMediaPacketLimit("independent_city_media", 2), 2);
+    assertEquals(getMediaPacketLimit("independent_city_media", 6), 3);
+});
+
+Deno.test("perceptual image hashes suppress exact and near-duplicate frames", () => {
+    assert(isDuplicateVisualHash("0000000000000000", ["0000000000000000"]));
+    assert(isDuplicateVisualHash("0000000000000007", ["0000000000000000"], 3));
+    assertFalse(isDuplicateVisualHash("00000000000000ff", ["0000000000000000"], 3));
+    assertFalse(isDuplicateVisualHash("not-a-hash", ["0000000000000000"]));
 });
 
 Deno.test("urgent detector accepts concrete emergencies", () => {
@@ -91,6 +101,9 @@ Deno.test("agent prompt actually injects the tested editorial guide", async () =
     assertStringIncludes(source, "${EDITORIAL_STYLE_GUIDE}");
     assertMatch(source, /importance < MIN_IMPORTANCE|isPublishableImportance\(/);
     assertStringIncludes(source, "getMediaPacketLimit(sourceName, MEDIA_PACKET_MAX)");
+    assertStringIncludes(source, "getImageDifferenceHash(mediaBytes)");
+    assertStringIncludes(source, "Повторяющиеся медиа пропущены");
+    assertStringIncludes(source, "Чередуй подачу, не используй один шаблон подряд");
     assertStringIncludes(source, "isFreshUrgent(item, Date.now())");
 });
 

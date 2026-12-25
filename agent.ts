@@ -7,6 +7,7 @@ import {
     EDITORIAL_STYLE_GUIDE,
     getCooldownMsForHour,
     getMediaPacketLimit,
+    isDuplicateVisualHash,
     isFreshUrgent,
     isPublishableImportance
 } from "./editorial-policy.ts";
@@ -27,7 +28,7 @@ const COOLDOWN_RECHECK_MAX_MS = 15 * 60 * 1000;
 let suggestedLoopSleepMs = 0;
 
 const MAX_POST_AGE_MS = 24 * 60 * 60 * 1000;
-const MEDIA_PACKET_MAX = 10;
+const MEDIA_PACKET_MAX = 3; // One strong visual by default; up to two more only when genuinely distinct.
 const MIN_IMPORTANCE = 6;
 // MAX benchmark: @mskint averages about 9 posts/day, with busier days reaching 11–19.
 // Keep a flexible cap for strong news days; cadence is controlled by the cooldown below.
@@ -1209,6 +1210,26 @@ async function searchCommonsImageForStory(item: any): Promise<any | null> {
     return null;
 }
 
+async function getImageDifferenceHash(bytes: Uint8Array): Promise<string | null> {
+    try {
+        const image = await Image.decode(bytes);
+        image.resize(9, 8);
+        let hash = 0n;
+        for (let y = 0; y < 8; y++) {
+            for (let x = 0; x < 8; x++) {
+                const left = image.getRGBAAt(x, y);
+                const right = image.getRGBAAt(x + 1, y);
+                const leftLuma = 0.299 * left[0] + 0.587 * left[1] + 0.114 * left[2];
+                const rightLuma = 0.299 * right[0] + 0.587 * right[1] + 0.114 * right[2];
+                hash = (hash << 1n) | (leftLuma > rightLuma ? 1n : 0n);
+            }
+        }
+        return hash.toString(16).padStart(16, "0");
+    } catch {
+        return null;
+    }
+}
+
 function getMediaPacket(item: any, candidates: any[], preferredType: "image" | "video" = "video"): any[] {
     const packet: any[] = [];
     const seen = new Set<string>();
@@ -1266,17 +1287,28 @@ ${EDITORIAL_STYLE_GUIDE}
 ${title}
 ${desc}
 
-ПРАВИЛА:
-1. Один пост = одна мысль. Короткий формат — 10–30 слов; средний — 40–90 слов. Не растягивай простую новость.
-2. Начинай сразу с сути и сильной детали. Эмодзи ставь только если усиливает настроение; не добавляй постоянные рубрики к каждой новости.
-3. Живой тон и лёгкая ирония допустимы в лайфстайле и курьёзах. В ЧП и важных новостях — спокойно и точно.
-4. Не выдумывай факты, цифры, цитаты, последствия, географию и детали, которых нет в исходнике. Если информации недостаточно — верни пустой текст.
-5. Не используй канцелярит и фразы: «свидетельствует о», «важны для истории», «стоит отметить», «таким образом», «подробности на сайте», «читайте на сайте», «узнайте больше».
-6. Не добавляй шаблонное «по данным ТАСС» или название источника в начале. Источник указывай только если без него теряется важный контекст.
-7. В срочных новостях и ЧП вопросов не добавляй. В лайфстайле и курьёзах можно один короткий вопрос.
-8. importance — редакционная оценка от 1 до 10: 9–10 — срочно/очень значимо; 7–8 — сильная и интересная новость; 6 — годная публикация при наличии конкретики; 1–5 — не публиковать.
-9. Без хэштегов и без обязательной подписи канала.
-10. Если исходник — реклама, партнёрка или промо, верни пустой текст и importance 0.
+ПРАВИЛА РЕДАКЦИОННОЙ ПОДАЧИ:
+1. Один пост = одна мысль. Короткая новость — 10–30 слов; обычная — 40–90 слов. Не раздувай текст ради объёма.
+2. Делай публикацию визуально удобной для чтения с телефона: 1–3 коротких абзаца, естественные переносы строк, без стены текста.
+3. Чередуй подачу, не используй один шаблон подряд:
+   • короткая новость: сильная первая строка и одно ёмкое предложение;
+   • новость с акцентом: первая строка с главным фактом, затем короткое пояснение;
+   • полезная новость: выдели конкретное изменение и кому оно важно;
+   • человеческая история или курьёз: живой заход, затем суть без искусственной драматизации;
+   • история места: интересная деталь из прошлого и короткая связь с сегодняшним днём.
+4. Можно выделить заголовочную строку или ключевую цифру через <b>. Не выделяй жирным весь текст. <i> используй редко и только для короткого пояснения. Только поддерживаемые HTML-теги: <b> и <i>.
+5. Используй 0–2 тематических эмодзи. Не ставь эмодзи автоматически в начало каждого абзаца. Не добавляй постоянные рубрики, подписи и декоративные разделители.
+6. Допускается короткая редакционная связка, которая делает новость понятнее: «Почему это важно», «Что известно», «А вот что интересно». Используй её только когда она добавляет реальную пользу; не превращай в обязательные заголовки.
+7. Канал должен звучать как живая городская редакция: замечать детали, объяснять человеческие последствия, иногда быть лёгким и ироничным. Не писать безликие сводки и не изображать эмоции там, где их быть не должно.
+8. Для ЧП, трагедий и официальных решений — спокойно, ясно и без шуток. Для лайфстайла, животных, необычных мест и городских наблюдений — свободнее и живее.
+9. Не выдумывай факты, цифры, цитаты, последствия, географию и детали, которых нет в исходнике. Не добавляй мнение редакции как установленный факт. Если информации недостаточно — верни пустой текст.
+10. Не используй канцелярит и фразы: «свидетельствует о», «важны для истории», «стоит отметить», «таким образом», «подробности на сайте», «читайте на сайте», «узнайте больше».
+11. Не добавляй шаблонное «по данным ТАСС» или название источника в начале. Источник указывай только если без него теряется важный контекст.
+12. В срочных новостях и ЧП вопросов не добавляй. В лайфстайле и курьёзах можно один короткий естественный вопрос, если он действительно вовлекает.
+13. importance — редакционная оценка от 1 до 10: 9–10 — срочно/очень значимо; 7–8 — сильная и интересная новость; 6 — годная публикация при наличии конкретики; 1–5 — не публиковать.
+14. Без хэштегов и без обязательной подписи канала.
+15. Если исходник — реклама, партнёрка или промо, верни пустой текст и importance 0.
+16. Не копируй формулировки и ритм предыдущих публикаций. Сохраняй разнообразие: чередуй короткие и средние тексты, разные типы первых строк и плотность подачи.
 
 Верни ТОЛЬКО JSON:
 {"text":"...","importance":7,"hashtag":""}`;
@@ -1844,14 +1876,40 @@ async function run(): Promise<boolean> {
                 if (!token) { console.log("❌ uploadToMax вернул null (история)."); continue; }
                 uploaded.push({ token, type: "image" });
             } else {
+                const seenContentHashes = new Set<string>();
+                const seenVisualHashes: string[] = [];
+                let duplicateMediaSkipped = 0;
                 for (const media of mediaPacket) {
-                    let mediaBytes = await downloadBuffer(media.mediaUrl, media.mediaType === "video");
+                    const mediaBytes = await downloadBuffer(media.mediaUrl, media.mediaType === "video");
                     if (!mediaBytes) continue;
+
+                    // Different CDN URLs can still contain the same file. Compare the
+                    // actual bytes, then use a perceptual image hash for resized/re-encoded copies.
+                    const digest = await crypto.subtle.digest("SHA-256", mediaBytes);
+                    const contentHash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+                    if (seenContentHashes.has(contentHash)) {
+                        duplicateMediaSkipped++;
+                        continue;
+                    }
+
+                    if (media.mediaType === "image") {
+                        const visualHash = await getImageDifferenceHash(mediaBytes);
+                        if (visualHash && isDuplicateVisualHash(visualHash, seenVisualHashes, 6)) {
+                            duplicateMediaSkipped++;
+                            continue;
+                        }
+                        if (visualHash) seenVisualHashes.push(visualHash);
+                    }
+
+                    seenContentHashes.add(contentHash);
                     try {
                         const token = await uploadToMax(mediaBytes, media.mediaType);
                         if (token) uploaded.push({ token, type: media.mediaType });
                     } catch (e) {}
                     if (uploaded.length >= MEDIA_PACKET_MAX) break;
+                }
+                if (duplicateMediaSkipped > 0) {
+                    console.log(`🧹 Повторяющиеся медиа пропущены: ${duplicateMediaSkipped}; оставлено ${uploaded.length} уникальных вложений.`);
                 }
                 if (isLifestylePost && uploaded.length === 0) {
                     console.log("❌ Лайфстайл: медиа не скачалось — пропуск");
