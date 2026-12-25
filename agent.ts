@@ -14,6 +14,7 @@ import {
     isPublisherBrandedMedia,
     canAddMediaType,
     hasStrongCommonsTitleMatch,
+    isAllowedCommonsLicense,
     isDuplicateVisualHash,
     normalizeEditorialSelection,
     isFreshUrgent,
