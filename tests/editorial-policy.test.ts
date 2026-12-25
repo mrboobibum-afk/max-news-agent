@@ -5,6 +5,7 @@ import {
     isDuplicateVisualHash,
     isFreshUrgent,
     isPublishableImportance,
+    isEditorialScorePublishable,
     normalizeEditorialSelection,
     getEditorialVoiceGuide,
     OFFICIAL_MEDIA_ONLY_CHANNELS,
@@ -156,4 +157,15 @@ Deno.test("agent persists a 30-day editorial memory and injects story follow-ups
     assertStringIncludes(source, "storyRelation");
     assertStringIncludes(source, "item.editorialFollowup");
     assertStringIncludes(source, "getEditorialVoiceGuide");
+});
+
+
+Deno.test("AI editorial score is a real publication gate", () => {
+    assert(isEditorialScorePublishable(72));
+    assert(isEditorialScorePublishable(100));
+    assertFalse(isEditorialScorePublishable(71));
+    assertFalse(isEditorialScorePublishable(60));
+    assert(isEditorialScorePublishable(60, true));
+    assertFalse(isEditorialScorePublishable(59, true));
+    assertFalse(isEditorialScorePublishable(101, true));
 });
