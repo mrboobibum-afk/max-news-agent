@@ -81,6 +81,20 @@ const FIRST_MEDIA_ONLY_CHANNELS = new Set<string>([
     "moscowach", "moscow_life", "msk_life"
 ]);
 
+// Official government and agency Telegram sources: attach at most one media
+// item to each published post. This avoids repeated gallery frames and
+// near-identical official photo variants overwhelming the MAX post.
+const OFFICIAL_MEDIA_ONLY_CHANNELS = new Set<string>([
+    "government_rus", "news_kremlin", "kremlinpress",
+    "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press",
+    "genprocru", "rosgvardofficial",
+    "duma_gov_ru", "sovfedofficial", "centralbank_russia", "minfin", "minec_russia",
+    "mintsifry", "minenergo_official", "minpromtorg_ru", "mcx_ru", "mintrudrf",
+    "minstroyrf", "minzdrav_ru", "minobrnaukiofficial", "minsport_russia",
+    "mincultrussia", "mintransrussia", "prirodovedenie_rus", "minvostok",
+    "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo"
+]);
+
 const TG_LIVE_CHANNELS = [
     // Официальные
     "government_rus", "news_kremlin", "kremlinpress",
@@ -1173,12 +1187,14 @@ function getMediaPacket(item: any, candidates: any[], preferredType: "image" | "
     const videos = samePost.filter(c => c.mediaType === "video");
     const imgs = samePost.filter(c => c.mediaType === "image");
     const ordered = preferredType === "video" ? [...videos, ...imgs] : [...imgs, ...videos];
+    const sourceName = String(item.sourceName || "");
+    const packetLimit = OFFICIAL_MEDIA_ONLY_CHANNELS.has(sourceName) ? 1 : MEDIA_PACKET_MAX;
     for (const c of ordered) {
         if (!c.mediaUrl || isTrashUrl(c.mediaUrl) || isLogoOrEmblemUrl(c.mediaUrl)) continue;
         if (seen.has(c.mediaUrl)) continue;
         seen.add(c.mediaUrl);
         packet.push(c);
-        if (packet.length >= MEDIA_PACKET_MAX) break;
+        if (packet.length >= packetLimit) break;
     }
     return packet;
 }
