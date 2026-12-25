@@ -273,6 +273,7 @@ export function selectEditorialCandidateIndexes(items: Array<Record<string, unkn
 
 export function buildFallbackEditorialSelection(items: Array<Record<string, unknown>>, limit = 8, now = Date.now()): EditorialSelection[] {
     if (!Array.isArray(items)) return [];
+    type LocalEditorialSelection = Omit<EditorialSelection, "storyRelation"> & { storyRelation: "new" };
     const ranked = items.map((item, candidateId) => {
         const title = String(item?.title || "");
         const desc = String(item?.desc || "");
@@ -315,7 +316,7 @@ export function buildFallbackEditorialSelection(items: Array<Record<string, unkn
             : bucket === "urgent" ? "Коротко сообщить подтверждённое событие, место и последствия."
             : "Выделить самый конкретный и значимый факт.";
         return { candidateId, score, topic: pair[0], angle, format: pair[1], storyRelation: "new" as const, relatedStoryId: "" };
-    }).filter((item): item is EditorialSelection => Boolean(item) && item.score >= 72);
+    }).filter((item): item is LocalEditorialSelection => item !== null && item.score >= 72);
     return ranked.sort((a, b) => b.score - a.score).slice(0, Math.max(1, Math.min(20, limit)));
 }
 
