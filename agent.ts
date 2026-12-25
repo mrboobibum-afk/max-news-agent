@@ -3,6 +3,15 @@
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
+import {
+    EDITORIAL_STYLE_GUIDE,
+    getCooldownMsForHour,
+    getMediaPacketLimit,
+    isFreshUrgent,
+    isPublishableImportance,
+    OFFICIAL_MEDIA_ONLY_CHANNELS,
+    URGENT_REGEX
+} from "./editorial-policy.ts";
 
 const MAX_API = "https://platform-api2.max.ru";
 const MAX_BOT_TOKEN = Deno.env.get("MAX_BOT_TOKEN") ?? "";
@@ -81,19 +90,7 @@ const FIRST_MEDIA_ONLY_CHANNELS = new Set<string>([
     "moscowach", "moscow_life", "msk_life"
 ]);
 
-// Official government and agency Telegram sources: attach at most one media
-// item to each published post. This avoids repeated gallery frames and
-// near-identical official photo variants overwhelming the MAX post.
-const OFFICIAL_MEDIA_ONLY_CHANNELS = new Set<string>([
-    "government_rus", "news_kremlin", "kremlinpress",
-    "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press",
-    "genprocru", "rosgvardofficial",
-    "duma_gov_ru", "sovfedofficial", "centralbank_russia", "minfin", "minec_russia",
-    "mintsifry", "minenergo_official", "minpromtorg_ru", "mcx_ru", "mintrudrf",
-    "minstroyrf", "minzdrav_ru", "minobrnaukiofficial", "minsport_russia",
-    "mincultrussia", "mintransrussia", "prirodovedenie_rus", "minvostok",
-    "rostecnews", "rosatominfo", "rzdtg", "GazpromNews", "rosneftinfo"
-]);
+
 
 const TG_LIVE_CHANNELS = [
     // Официальные
@@ -161,9 +158,7 @@ const MOSCOW_ANCHOR_REGEX = /(?:в\s+москв|москв|кремл|собян
 
 const CHP_REGEX = /(?:пожар|возгорани|огонь|горит|взрыв|взорвал|обрушен|авар|чп|теракт|катастроф|крушен|дтп|столкновен|наезд|сбил|погиб|пострадал|жертв|травм|упал|рухнул|затоп|подтоплен|потоп|прорвало|труб|снегопад|метель|гололед|гололёд|ураган|шторм|гроза|мороз|жара|смог|дым|эвакуац|спасател|мчс|полици|скорая|розыск|пропал|утонул|отравил|укус|напад|стрельб|нож|драк|грабеж|краж|мошеннич|взлом|поджог|поджигател|нарушен|ограничен|перекрыт|закрыт|эвакуирован)/i;
 
-// Generic wording such as “угроза MERS” is not breaking news.
-// Urgent bypass is reserved for concrete incidents and immediate public-safety actions.
-const URGENT_REGEX = /(?:пожар|взрыв|обрушен|крупн(?:ая|ой|ую)\s+авари|массов(?:ое|ая)\s+(?:дтп|отравлен|эвакуац)|эвакуац|угроз[аыу].{0,35}(?:населен|жител|эвакуац|территор|взрыв|пожар|напад|теракт)|перекрыт.{0,30}(?:метро|дорог|мост)|(?:метро|дорог|мост).{0,30}перекрыт|погиб|пострадал|чрезвычайное\s+происшествие|срочно)/i;
+
 const MILITARY_REGEX = /(?:\bсво\b|специальн(?:ая|ой)\s+военн|военн(?:ый|ая|ое|ые)|арм(?:ия|ии|ейск)|фронт|беспилотник|бпла|дрон|пво|ракет|обстрел|удар по|минобороны|вооруж[её]нн(?:ые|ых)\s+сил)/i;
 
 const LIFESTYLE_REGEX = /(?:курь[её]з|истори[яи]|находк|странн|необычн|исследован|уч[её]н|психолог|опрос|зумер|миллениал|жител[иь]|москвич|ресторан|кафе|парк|прогулк|выходн|кофе|еда|животн|собак|кошк|корги|метро|курьер|доставк|погод|снег|мороз|жар|дожд|гроза|голол[её]д|луна|кот|лис|птиц|зоопарк|снеговик|ёлка|елк|каток|новогодн)/i;
@@ -244,13 +239,7 @@ function getMskDateKey(): string {
 }
 
 function getCooldownMs(): number {
-    const h = getMskHour();
-    // One post roughly every 55–100 minutes; slightly denser in the evening
-    // peak observed for @mskint on MAX (21:00–23:00 Moscow time).
-    const eveningPeak = h >= 18 && h <= 23;
-    const minMinutes = eveningPeak ? 55 : 70;
-    const maxMinutes = eveningPeak ? 80 : 100;
-    return Math.round((minMinutes + Math.random() * (maxMinutes - minMinutes)) * 60000);
+    return getCooldownMsForHour(getMskHour());
 }
 
 class FileKV {
@@ -1190,7 +1179,7 @@ function getMediaPacket(item: any, candidates: any[], preferredType: "image" | "
     const imgs = samePost.filter(c => c.mediaType === "image");
     const ordered = preferredType === "video" ? [...videos, ...imgs] : [...imgs, ...videos];
     const sourceName = String(item.sourceName || "");
-    const packetLimit = OFFICIAL_MEDIA_ONLY_CHANNELS.has(sourceName) ? 1 : MEDIA_PACKET_MAX;
+    const packetLimit = getMediaPacketLimit(sourceName, MEDIA_PACKET_MAX);
     for (const c of ordered) {
         if (!c.mediaUrl || isTrashUrl(c.mediaUrl) || isLogoOrEmblemUrl(c.mediaUrl)) continue;
         if (seen.has(c.mediaUrl)) continue;
@@ -1212,6 +1201,8 @@ async function formatCityPost(title: string, desc: string, isHistorical = false)
         const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы и России. Ориентир по ритму и подаче — @mskint, но не копируй его тексты и не перепечатывай его посты.
 
 ГЛАВНАЯ ЗАДАЧА: делать живую городскую ленту с характером, а не пересказывать RSS. Первая строка — конкретный крючок: необычный факт, цифра, событие, контраст или короткая эмоциональная реакция. Один-два уместных эмодзи, без эмодзи-спама. Можно HTML <b>жирный</b> для важной цифры или названия. Абзацы короткие.
+
+${EDITORIAL_STYLE_GUIDE}
 
 РЕДАКЦИОННЫЕ ТЕМЫ:
 - Городская жизнь: транспорт, улицы, дворы, ЖКХ, стройки, необычные места и изменения.
@@ -1650,17 +1641,15 @@ async function run(): Promise<boolean> {
     const storedMilitaryDay = (await kv.get(["cityframe", "military_posts_day"])).value || "";
     const militaryPostsToday = storedMilitaryDay === todayKey ? Number((await kv.get(["cityframe", "military_posts_today"])).value || 0) : 0;
 
-    const isFreshUrgent = (item: any) =>
-        URGENT_REGEX.test(`${item.title || ""} ${item.desc || ""}`) &&
-        Date.now() - (item.postDate || 0) <= 90 * 60 * 1000;
+    const isFreshUrgentCandidate = (item: any) => isFreshUrgent(item, Date.now());
     // Keep urgent items at the top without disturbing the normal editorial ranking.
-    candidates.sort((a, b) => Number(isFreshUrgent(b)) - Number(isFreshUrgent(a)));
+    candidates.sort((a, b) => Number(isFreshUrgentCandidate(b)) - Number(isFreshUrgentCandidate(a)));
 
     const nextPostAt = (await kv.get(["cityframe", "next_post_at"])).value || 0;
     const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
     const cooldownUntil = nextPostAt || (lastPostTime ? lastPostTime + 55 * 60 * 1000 : 0);
     const cooldownActive = Date.now() < cooldownUntil;
-    const hasUrgentCandidate = candidates.some(isFreshUrgent);
+    const hasUrgentCandidate = candidates.some(isFreshUrgentCandidate);
     const scheduleHour = getMskHour();
     const inRegularWindow = scheduleHour >= REGULAR_POSTING_START_HOUR && scheduleHour < REGULAR_POSTING_END_HOUR;
 
@@ -1755,7 +1744,7 @@ async function run(): Promise<boolean> {
             if (isAdvertisement(post.text)) { console.log("❌ Реклама в сгенерированном тексте"); continue; }
             if (/^(?:не\s+про\s+москву|пропускаем|не\s+по\s+теме|не\s+подходит)/i.test(post.text.trim())) { console.log("❌ Служебный/мусорный текст."); continue; }
             if (/подробности\s+на\s+сайте|читайте\s+на\s+сайте|узнайте\s+больше/i.test(post.text)) { console.log("❌ Отсылка на сайт без сути."); continue; }
-            if (post.importance < MIN_IMPORTANCE) { console.log("❌ importance < MIN_IMPORTANCE"); continue; }
+            if (!isPublishableImportance(post.importance, MIN_IMPORTANCE)) { console.log("❌ importance < MIN_IMPORTANCE"); continue; }
 
             const historical = isHistoryPost || historicalFlag || /^(?:🏛️|🏛|📜)\s*Истори/i.test(post.text.trim()) || /История\s+Москвы/i.test(post.text);
             if (historical) {
