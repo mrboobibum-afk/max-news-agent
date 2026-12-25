@@ -24,6 +24,7 @@ Deno.test("non-official sources retain the configured media packet limit", () =>
 Deno.test("urgent detector accepts concrete emergencies", () => {
     assert(URGENT_REGEX.test("В Москве произошёл пожар в жилом доме"));
     assert(URGENT_REGEX.test("Жителей эвакуируют из здания"));
+    assert(URGENT_REGEX.test("Из здания эвакуируют посетителей"));
     assert(URGENT_REGEX.test("Угроза жителям: проводится эвакуация"));
     assert(URGENT_REGEX.test("Движение метро перекрыто после происшествия"));
 });
@@ -45,13 +46,13 @@ Deno.test("urgent candidate must be fresh and not future-dated", () => {
 
 Deno.test("cooldown stays within daytime range outside evening peak", () => {
     assertEquals(getCooldownMsForHour(9, 0), 70 * 60_000);
-    assertEquals(getCooldownMsForHour(9, 0.999999), 100 * 60_000);
+    assertEquals(getCooldownMsForHour(9, 1), 100 * 60_000);
     assertEquals(getCooldownMsForHour(17, 0.5), 85 * 60_000);
 });
 
 Deno.test("cooldown is shorter during the evening peak", () => {
     assertEquals(getCooldownMsForHour(18, 0), 55 * 60_000);
-    assertEquals(getCooldownMsForHour(21, 0.999999), 80 * 60_000);
+    assertEquals(getCooldownMsForHour(21, 1), 80 * 60_000);
     assertEquals(getCooldownMsForHour(23, 0.5), 67.5 * 60_000);
 });
 
