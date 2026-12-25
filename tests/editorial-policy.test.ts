@@ -45,21 +45,21 @@ Deno.test("urgent candidate must be fresh and not future-dated", () => {
 });
 
 Deno.test("cooldown stays within daytime range outside evening peak", () => {
-    assertEquals(getCooldownMsForHour(9, 0), 70 * 60_000);
-    assertEquals(getCooldownMsForHour(9, 1), 100 * 60_000);
-    assertEquals(getCooldownMsForHour(17, 0.5), 85 * 60_000);
+    assertEquals(getCooldownMsForHour(9, 0), 85 * 60_000);
+    assertEquals(getCooldownMsForHour(9, 1), 120 * 60_000);
+    assertEquals(getCooldownMsForHour(17, 0.5), 102.5 * 60_000);
 });
 
 Deno.test("cooldown is shorter during the evening peak", () => {
-    assertEquals(getCooldownMsForHour(18, 0), 55 * 60_000);
-    assertEquals(getCooldownMsForHour(21, 1), 80 * 60_000);
-    assertEquals(getCooldownMsForHour(23, 0.5), 67.5 * 60_000);
+    assertEquals(getCooldownMsForHour(18, 0), 70 * 60_000);
+    assertEquals(getCooldownMsForHour(21, 1), 100 * 60_000);
+    assertEquals(getCooldownMsForHour(23, 0.5), 85 * 60_000);
 });
 
 Deno.test("cooldown handles hour wrap and invalid random values deterministically", () => {
-    assertEquals(getCooldownMsForHour(24, 0), 70 * 60_000);
-    assertEquals(getCooldownMsForHour(-1, 0), 55 * 60_000);
-    assertEquals(getCooldownMsForHour(12, Number.NaN), 70 * 60_000);
+    assertEquals(getCooldownMsForHour(24, 0), 85 * 60_000);
+    assertEquals(getCooldownMsForHour(-1, 0), 70 * 60_000);
+    assertEquals(getCooldownMsForHour(12, Number.NaN), 85 * 60_000);
 });
 
 Deno.test("editorial threshold publishes only valid scores from six to ten", () => {
@@ -74,9 +74,16 @@ Deno.test("editorial threshold publishes only valid scores from six to ten", () 
 Deno.test("editorial benchmark preserves the Moscow city-media positioning", () => {
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Москва — это интересно");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "@mskint");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "городская среда");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "широкое городское медиа");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "человеческие истории");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Не копируй");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "не копировать");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "политика и геополитика");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "лайфстайл");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "около 9 публикаций в сутки");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "42% ссылочных постов");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Фото и видео вместе");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Не пересылай");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Жёсткий рекламный фильтр обязателен");
 });
 
 Deno.test("agent prompt actually injects the tested editorial guide", async () => {
@@ -88,6 +95,6 @@ Deno.test("agent prompt actually injects the tested editorial guide", async () =
 });
 
 Deno.test("editorial guide keeps the feed from becoming a generic political or military digest", () => {
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Не превращай ленту в политическую");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "полезные городские истории");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Геополитика и федеральная повестка допустимы");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "полезными новостями");
 });

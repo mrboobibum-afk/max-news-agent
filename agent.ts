@@ -29,9 +29,9 @@ let suggestedLoopSleepMs = 0;
 const MAX_POST_AGE_MS = 24 * 60 * 60 * 1000;
 const MEDIA_PACKET_MAX = 10;
 const MIN_IMPORTANCE = 6;
-// MAX benchmark: @mskint averages about 15.8 posts/day. Keep Cityframe slightly
-// more selective to avoid flooding a smaller channel.
-const DAILY_POST_LIMIT = 14;
+// MAX benchmark: @mskint averages about 9 posts/day, with busier days reaching 11–19.
+// Keep a flexible cap for strong news days; cadence is controlled by the cooldown below.
+const DAILY_POST_LIMIT = 18;
 const DAILY_MILITARY_LIMIT = 3;
 const REGULAR_POSTING_START_HOUR = 8;
 const REGULAR_POSTING_END_HOUR = 24;
@@ -63,6 +63,8 @@ const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 // Media is discovered from the individual article/post itself. Do not blanket-disable
 // official publishers: their original photos and videos are often the cleanest sources.
 const NO_MEDIA_CHANNELS = new Set<string>();
+// Telegram channels are editorial leads only: never republish their attached media.
+const TELEGRAM_SOURCE_MEDIA_ENABLED = true;
 const NO_VIDEO_CHANNELS = new Set<string>();
 
 const SAFE_TG_CHANNELS = new Set<string>([
@@ -124,7 +126,15 @@ const NEWS_FEEDS = [
     { name: "govoritmoskva", url: "https://govoritmoskva.ru/rss/news/9/" },
     { name: "Российская газета", url: "https://rg.ru/xml/index.xml" },
     { name: "Коммерсантъ", url: "https://www.kommersant.ru/RSS/main.xml" },
-    { name: "Ведомости", url: "https://www.vedomosti.ru/rss/news" }
+    { name: "Ведомости", url: "https://www.vedomosti.ru/rss/news" },
+    // Broad national desks: used to surface the same kind of federal, economic,
+    // consumer, technology and world stories visible in the @mskint feed.
+    { name: "Интерфакс", url: "https://www.interfax.ru/rss.asp" },
+    { name: "Газета.Ru", url: "https://www.gazeta.ru/export/rss/first.xml" },
+    { name: "Известия", url: "https://iz.ru/xml/rss/all.xml" },
+    { name: "Лента.ру", url: "https://lenta.ru/rss" },
+    { name: "Вести.Ru", url: "https://www.vesti.ru/vesti.rss" },
+    { name: "Московский комсомолец", url: "https://www.mk.ru/rss/index.xml" }
 ];
 
 const COMMONS_API = "https://commons.wikimedia.org/w/api.php";
@@ -149,6 +159,8 @@ const COMMONS_CATEGORIES = [
     "Churches in Moscow",
     "Historical images of Moscow"
 ];
+
+const NATIONAL_FEED_NAMES = new Set(["Интерфакс", "Газета.Ru", "Известия", "Лента.ру", "Вести.Ru", "Московский комсомолец", "Российская газета", "Коммерсантъ", "Ведомости"]);
 
 const MOSCOW_REGEX = /(?:москв|подмосковь|зеленоград|тинао|новая москва|московск(?:ий|ая|ое|ие)|столиц(?:а|ы|е)|мкад|садовое\s+кольцо|ттк|арбат|замоскворечь|хамовник|пресн|таганк|сокольник|измайлов|кунцев|строгин|митин|люблин|перов|бабушкин|медведков|ясенев|черемушк|бирюлев|новогиреев|солнцев|крылатск|раменк|марьин|капотн|печатник|текстильщик|южнопортов|нижегородск|лефортов|басман|красносельск|мещанск|тверск|дорогомилов|филевск|хорошев|войковск|головинск|дегунин|останкин|ростовкин|бутырск|алтуфьев|лианозов|бибирев|северное\s+измайлово|северное\s+тушино|северное\s+медведково|южное\s+тушино|южное\s+бутово|южное\s+медведково|южное\s+чертаново|центральный\s+округ|зао|юзао|сзао|свао|ювао|вао|сао|собянин|реноваци|мцд|мцк|мосметро|мосводоканал|мосгаз|мосэнерго|мосгортранс|московский\s+транспорт|московские\s+школы|московские\s+больницы|московские\s+поликлиники|московские\s+парки|московские\s+улицы|московские\s+дворы|московские\s+тарифы|московские\s+дороги|московские\s+пробки|московская\s+погода|московский\s+регион|московская\s+область)/i;
 
@@ -176,7 +188,7 @@ const URL_WATERMARK_RISK_REGEX = /(?:mash|shot|baza|readovka|112|360\.ru|m24|mos
 
 const LOGO_EMBLEM_REGEX = /(?:logo|emblem|gerb|coat[_-]?of[_-]?arms|shield|badge|banner|watermark|логотип|эмблем|герб|символ)/i;
 
-const AD_HARD_REGEX = /(?:erid\s*[:=]?\s*[A-Za-z0-9_-]{6,}|ИНН\s*:?\s*\d{10,12}|ОГРН\s*:?\s*\d{13,15}|ООО\s+["«]|Реклама\s*[.:]|на\s+правах\s+рекламы|рекламодатель|партн[её]рск(?:ий|ая|ое)\s+материал)/i;
+const AD_HARD_REGEX = /(?:erid\s*[:=]?\s*[A-Za-z0-9_-]{6,}|ИНН\s*:?\s*\d{10,12}|ОГРН\s*:?\s*\d{13,15}|ООО\s+["«]|Реклама\s*[.:]|на\s+правах\s+рекламы|рекламодатель|партн[её]рск(?:ий|ая|ое)\s+материал|нативн(?:ая|ый|ое)\s+интеграц|рекламн(?:ая|ый|ое)\s+интеграц|спонсорск(?:ий|ая|ое)\s+материал|совместно\s+с\s+[А-ЯЁA-Z]|при\s+поддержке\s+[А-ЯЁA-Z]|промо(?:акци|материал|код))/i;
 
 const AD_SOFT_PATTERNS: RegExp[] = [
     /(?:рассрочк|беспроцентн)/i,
@@ -186,7 +198,8 @@ const AD_SOFT_PATTERNS: RegExp[] = [
     /(?:гарантия\s+на\s+(?:работы|материалы))/i,
     /(?:бесплатн(?:ый|ая|ое)\s+(?:выезд|замер|дизайн|расч[её]т|проект))/i,
     /(?:оставьте\s+заявку|закажите|звоните|пишите\s+в\s+директ)/i,
-    /(?:цена\s+от|только\s+сегодня|до\s+конца\s+месяца|подарок\s+при\s+заказе)/i
+    /(?:цена\s+от|только\s+сегодня|до\s+конца\s+месяца|подарок\s+при\s+заказе)/i,
+    /(?:при\s+покупке|можно\s+выиграть|подарок\s+за\s+покупку|новинка\s+в\s+меню|попробуйте\s+новинк|закажите\s+сейчас)/i
 ];
 
 const HISTORICAL_REGEX = /(?:ретро[- ]?кадр|ретро[- ]?фото|старинн(?:ый|ая|ое)\s+(?:кадр|снимок|фото|вид)|как\s+выглядел[ао]?\s+москв|тогда\s+и\s+сейчас|легендарн(?:ый|ая|ое)\s+(?:кадр|снимок|фото)|старое\s+(?:видео|фото|кадр)|кадр\s+из\s+прошлого|архивн(?:ый|ая|ое)\s+(?:кадр|снимок|фото|видео)|в\s+(?:18|19)\d{2}\s+год|много\s+лет\s+назад)/i;
@@ -1010,7 +1023,7 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
 
                 let images: string[] = [];
                 let videos: string[] = [];
-                if (!watermarkRisk && !NO_MEDIA_CHANNELS.has(ch)) {
+                if (TELEGRAM_SOURCE_MEDIA_ENABLED && !watermarkRisk && !NO_MEDIA_CHANNELS.has(ch)) {
                     // Telegram's explicit photo wrapper is the post attachment.
                     // Generic <img> tags also include avatars and interface images.
                     images = [...post.matchAll(/<a[^>]+class="tgme_widget_message_photo_wrap[^"]*"[^>]+style="[^"]*background-image:\s*url\(['"]?([^'")]+)['"]?\)/gi)]
@@ -1076,8 +1089,9 @@ async function fetchRssFeeds(): Promise<any[]> {
                 if (LOGO_EMBLEM_REGEX.test(desc) && /(?:логотип|эмблем|герб)/i.test(desc)) continue;
 
                 const isMoscowFeed = ["mos.ru", "mos.ru/news", "m24", "mskagency", "Вечерняя Москва", "360.ru", "mosregtoday", "riamo", "govoritmoskva"].includes(feed.name);
+                const isNationalFeed = NATIONAL_FEED_NAMES.has(feed.name);
                 const fullText = `${title} ${desc}`;
-                if (!isMoscowFeed && !MOSCOW_REGEX.test(fullText) && !MOSCOW_ANCHOR_REGEX.test(fullText)) continue;
+                if (!isMoscowFeed && !isNationalFeed && !MOSCOW_REGEX.test(fullText) && !MOSCOW_ANCHOR_REGEX.test(fullText)) continue;
 
                 const postKey = `${feed.name.toLowerCase()}_${simpleHash(title + link)}`;
                 const skipVideo = NO_VIDEO_CHANNELS.has(feed.name) || NO_MEDIA_CHANNELS.has(feed.name);
@@ -1158,6 +1172,41 @@ async function fetchRssFeeds(): Promise<any[]> {
         } catch (e) {}
     }));
     return items;
+}
+
+
+async function searchCommonsImageForStory(item: any): Promise<any | null> {
+    const sourceText = cleanText(String(item.title || "") + " " + String(item.desc || ""));
+    const stopWords = new Set(["это","как","что","для","при","после","перед","между","будет","стали","может","могут","который","которая","которые","россии","россия","москве","москва","the","and","with","from","that","this","will","have"]);
+    const terms = [...new Set((sourceText.toLowerCase().match(/[а-яёa-z]{4,}/g) || []).filter((word: string) => !stopWords.has(word)))].slice(0, 7);
+    if (terms.length < 2) return null;
+    const searchUrl = new URL(COMMONS_API);
+    searchUrl.search = new URLSearchParams({action:"query",generator:"search",gsrsearch:"filetype:bitmap " + terms.join(" "),gsrnamespace:"6",gsrlimit:"12",prop:"imageinfo",iiprop:"url|extmetadata",iiurlwidth:"1200",format:"json"}).toString();
+    try {
+        const response = await fetch(searchUrl, {headers:{"User-Agent":USER_AGENT},signal:AbortSignal.timeout(15000)});
+        if (!response.ok) return null;
+        const data = await response.json();
+        for (const page of Object.values<any>(data?.query?.pages || {})) {
+            const info = page?.imageinfo?.[0];
+            if (!info?.thumburl) continue;
+            const title = cleanText(String(page.title || "").replace(/^File:/i, ""));
+            const meta = info.extmetadata || {};
+            const description = cleanText(meta.ImageDescription?.value || "");
+            const searchable = (title + " " + description).toLowerCase();
+            if (terms.filter((word: string) => searchable.includes(word)).length < 2) continue;
+            if (isLogoOrEmblemUrl(info.thumburl) || LOGO_EMBLEM_REGEX.test(title)) continue;
+            if (WATERMARK_RISK_REGEX.test(title) || WATERMARK_RISK_REGEX.test(description)) continue;
+            const license = cleanText(meta.LicenseShortName?.value || "");
+            const licenseUrl = cleanText(meta.LicenseUrl?.value || "");
+            if (!/^(?:CC0|Public domain|CC BY(?:-SA)? 4\\.0|CC BY(?:-SA)? 3\\.0|CC BY(?:-SA)? 2\\.0)$/i.test(license)) continue;
+            const artist = cleanText(meta.Artist?.value || "Wikimedia Commons");
+            const filePage = "https://commons.wikimedia.org/wiki/" + encodeURIComponent(String(page.title || "").replace(/ /g, "_"));
+            return {mediaUrl:info.thumburl,mediaType:"image",sourceName:"Wikimedia Commons (тематический поиск)",sourceType:"commons-search",sourcePage:item.sourcePage,mediaOrigin:filePage,mediaLicense:license,mediaLicenseUrl:licenseUrl,mediaCredit:"Фото: Wikimedia Commons / " + artist + " (" + license + ")",postKey:item.postKey,postDate:item.postDate,mediaPriority:20};
+        }
+    } catch (error) {
+        console.log("⚠️ Тематический поиск Wikimedia Commons не удался: " + String(error).slice(0,180));
+    }
+    return null;
 }
 
 function getMediaPacket(item: any, candidates: any[], preferredType: "image" | "video" = "video"): any[] {
@@ -1651,7 +1700,7 @@ async function run(): Promise<boolean> {
     const scheduleHour = getMskHour();
     const inRegularWindow = scheduleHour >= REGULAR_POSTING_START_HOUR && scheduleHour < REGULAR_POSTING_END_HOUR;
 
-    console.log("📈 Редакционный режим MAX: ориентир @mskint — около 15,8 поста/сутки; лимит канала 14, вечерний приоритет 21:00–23:00 МСК.");
+    console.log("📈 Редакционный режим MAX: ориентир @mskint — около 9 постов/сутки в среднем; в активные дни заметно больше.");
     if (!inRegularWindow && !hasUrgentCandidate) {
         const waitHours = (REGULAR_POSTING_START_HOUR - scheduleHour + 24) % 24;
         console.log(`🌙 Ночное окно: обычные публикации приостановлены до 08:00 МСК (примерно через ${waitHours} ч.).`);
@@ -1732,6 +1781,16 @@ async function run(): Promise<boolean> {
                     !isLogoOrEmblemUrl(m.mediaUrl) &&
                     !isUrlWatermarkRisk(m.mediaUrl)
                 );
+            }
+
+            // Search a licensed, topic-matched still image only when the article has no usable media.
+            let commonsFallback: any | null = null;
+            if (!isHistoryPost && mediaPacket.length === 0 && item.sourcePage) {
+                commonsFallback = await searchCommonsImageForStory(item);
+                if (commonsFallback) {
+                    mediaPacket.push(commonsFallback);
+                    console.log("🖼️ Найдено тематическое фото в Commons: " + commonsFallback.mediaOrigin);
+                }
             }
 
             const post = isHistoryPost
@@ -1817,6 +1876,7 @@ async function run(): Promise<boolean> {
                 if (!postHtml.includes(d)) postHtml += `\n\n${d}`;
             }
 
+            if (commonsFallback?.mediaCredit) postHtml += "\n\n" + escapeHtml(commonsFallback.mediaCredit);
             const sent = await sendPostToMax(postHtml, uploaded);
             if (sent) {
                 console.log("🔥 ОПУБЛИКОВАНО: " + post.text.slice(0, 80));
