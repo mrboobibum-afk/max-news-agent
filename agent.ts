@@ -64,7 +64,7 @@ const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 // official publishers: their original photos and videos are often the cleanest sources.
 const NO_MEDIA_CHANNELS = new Set<string>();
 // Telegram channels are editorial leads only: never republish their attached media.
-const TELEGRAM_SOURCE_MEDIA_ENABLED = false;
+const TELEGRAM_SOURCE_MEDIA_ENABLED = true;
 const NO_VIDEO_CHANNELS = new Set<string>();
 
 const SAFE_TG_CHANNELS = new Set<string>([
