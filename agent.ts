@@ -1669,8 +1669,8 @@ ${JSON.stringify(shortlist)}
 {"ranked":[{"candidateId":0,"score":91,"topic":"люди","angle":"Необычная деталь истории и почему она важна читателю","format":"человеческая история","storyRelation":"new","relatedStoryId":""}]}`;
 
     const providers = [
-        { name: "CheapDev DeepSeek Flash", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
         { name: "CheapDev DeepSeek Pro", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4-pro", type: "openai" },
+        { name: "CheapDev DeepSeek Flash", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
         { name: "AnyModel Nemotron", url: "https://anymodel.org/v1/chat/completions", key: ANYMODEL_API_KEY, model: "nvidia/llama-3.1-nemotron-70b-instruct", type: "openai" },
         { name: "Gemini Flash", url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", key: GEMINI_API_KEY, model: "gemini-2.5-flash", type: "google" }
     ];
