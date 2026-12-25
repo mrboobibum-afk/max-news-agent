@@ -80,7 +80,7 @@ Deno.test("editorial benchmark preserves the Moscow city-media positioning", () 
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "политика и геополитика");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "лайфстайл");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "10–14");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "не пересылай");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Не пересылай");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Жёсткий рекламный фильтр обязателен");
 });
 
