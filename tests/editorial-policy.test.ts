@@ -15,6 +15,7 @@ import {
     isEditorialScorePublishable,
     normalizeEditorialSelection,
     getEditorialVoiceGuide,
+    isGenericEvergreenAdvice,
     OFFICIAL_MEDIA_ONLY_CHANNELS,
     URGENT_REGEX
 } from "../editorial-policy.ts";
@@ -262,4 +263,21 @@ Deno.test("Commons licensing accepts only public domain and reusable CC BY licen
     assert(isAllowedCommonsLicense("CC BY-SA 3.0"));
     assertFalse(isAllowedCommonsLicense("CC BY-NC 4.0"));
     assertFalse(isAllowedCommonsLicense("All rights reserved"));
+});
+
+
+Deno.test("editorial voice guide selects the four distinct post formats", () => {
+    assertStringIncludes(getEditorialVoiceGuide("происшествие", "срочная новость"), "ФОРМАТ 1");
+    assertStringIncludes(getEditorialVoiceGuide("люди", "необычная история"), "ФОРМАТ 2");
+    assertStringIncludes(getEditorialVoiceGuide("сервис", "полезная информация"), "ФОРМАТ 3");
+    assertStringIncludes(getEditorialVoiceGuide("город", "городская жизнь"), "ФОРМАТ 4");
+});
+
+Deno.test("generic evergreen advice is rejected unless there is a concrete news hook", () => {
+    assert(isGenericEvergreenAdvice("Отоларинголог советует не тянуть с визитом к врачу при заложенности ушей."));
+    assert(isGenericEvergreenAdvice("Врач объяснил, какие симптомы нельзя игнорировать."));
+    assertFalse(isGenericEvergreenAdvice("В Москве выявили вспышку кори, врачи предупреждают о симптомах."));
+    assertFalse(isGenericEvergreenAdvice("Опубликовано новое исследование, которое выявило ранее неизвестный фактор риска."));
+    assertFalse(isGenericEvergreenAdvice("В России ввели новые правила оказания медицинской помощи."));
+    assertFalse(isGenericEvergreenAdvice("Врач рассказал о необычном случае массового отравления в школе."));
 });
