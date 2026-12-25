@@ -1794,41 +1794,9 @@ async function run(): Promise<boolean> {
             seenPostKeys.add(key);
             candidates.push(c);
         }
-        const cityTgNames = new Set(["moscowach", "moscow_life", "moscow_chp", "chp_moscow", "msk_life", "moscow_news"]);
-        candidates.sort((a, b) => {
-            const prefScore = (c: any) => {
-                if (preferMedia === "video") return c.mediaType === "video" ? 6 : (c.mediaType === "image" ? 1 : 0);
-                return c.mediaType === "image" ? 6 : (c.mediaType === "video" ? 2 : 0);
-            };
-            const antiRepeatMedia = (c: any) => {
-                if (lastMediaType === "video" && c.mediaType === "video") return -4;
-                if (lastMediaType === "image" && c.mediaType === "image") return -2;
-                if (lastMediaType === "none" && c.mediaType === "none") return -2;
-                return 0;
-            };
-            const topicBonus = (c: any) => {
-                const kind = getTopicKind(`${c.title} ${c.desc}`);
-                let bonus = 0;
-                if (kind === "lifestyle") bonus += 8;
-                else if (kind === "chp") bonus += 5;
-                else bonus += 2;
-                if (lastTopicKind === "lifestyle" && kind === "lifestyle") bonus -= 4;
-                if (lastTopicKind === "city" && kind !== "city") bonus += 2;
-                return bonus;
-            };
-            const aMoscowBonus = MOSCOW_REGEX.test(`${a.title} ${a.desc}`) ? 3 : 0;
-            const bMoscowBonus = MOSCOW_REGEX.test(`${b.title} ${b.desc}`) ? 3 : 0;
-            const aLifestyle = LIFESTYLE_REGEX.test(`${a.title} ${a.desc}`) ? 2 : 0;
-            const bLifestyle = LIFESTYLE_REGEX.test(`${b.title} ${b.desc}`) ? 2 : 0;
-            const aCityTg = cityTgNames.has(a.sourceName) ? 3 : 0;
-            const bCityTg = cityTgNames.has(b.sourceName) ? 3 : 0;
-            const aTg = a.sourceType === "tg" ? 1 : 0;
-            const bTg = b.sourceType === "tg" ? 1 : 0;
-            const aScore = prefScore(a) + antiRepeatMedia(a) + topicBonus(a) + aMoscowBonus + aLifestyle + aCityTg + aTg;
-            const bScore = prefScore(b) + antiRepeatMedia(b) + topicBonus(b) + bMoscowBonus + bLifestyle + bCityTg + bTg;
-            if (aScore !== bScore) return bScore - aScore;
-            return b.postDate - a.postDate;
-        });
+        // Order the input batch by freshness only. Media preference and topic bonuses
+        // must not hide a potentially important story before the AI editor sees it.
+        candidates.sort((a, b) => (b.postDate || 0) - (a.postDate || 0));
 
         // Historical material is supplementary: news feeds are always checked first.
         if (historySlotDue) {
@@ -1980,7 +1948,10 @@ async function run(): Promise<boolean> {
             const isChp = CHP_REGEX.test(fullText);
             const isUrgent = isFreshUrgent(item);
             const isMilitary = MILITARY_REGEX.test(fullText);
-            if (cooldownActive && !isUrgent) continue;
+            const itemScore = Number(item.editorialScore || 0);
+            const itemBypassesCooldown = shouldBypassCooldown(itemScore, isUrgent);
+            if (!inRegularWindow && !isUrgent && itemScore < 92) continue;
+            if (cooldownActive && !itemBypassesCooldown) continue;
             if (postsToday >= DAILY_POST_LIMIT && !isUrgent) continue;
             if (isMilitary && militaryPostsToday >= DAILY_MILITARY_LIMIT) {
                 console.log(`⛔ Дневной лимит военной тематики достигнут: ${DAILY_MILITARY_LIMIT}.`);

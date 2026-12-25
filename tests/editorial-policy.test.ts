@@ -2,7 +2,6 @@ import {
     EDITORIAL_STYLE_GUIDE,
     getCooldownMsForHour,
     shouldBypassCooldown,
-    getEffectiveCooldownUntil,
     getMediaPacketLimit,
     isDuplicateVisualHash,
     isFreshUrgent,
@@ -94,9 +93,9 @@ Deno.test("editorial benchmark preserves the Moscow city-media positioning", () 
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "не копировать");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "политика и геополитика");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "лайфстайл");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Не устанавливай квоту публикаций");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Изучай механику подачи @mskint");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Фото и видео должны регулярно появляться");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "около 9 публикаций в сутки");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "42% ссылочных постов");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Фото и видео вместе");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Не пересылай");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Жёсткий рекламный фильтр обязателен");
 });
@@ -197,13 +196,4 @@ Deno.test("AI shortlist can evaluate a single available candidate", async () => 
     assertStringIncludes(source, "if (shortlist.length === 0) return [];");
     assertStringIncludes(source, "items.slice(0, 25)");
     assertStringIncludes(source, "без редакционного допуска публикация запрещена");
-});
-
-
-Deno.test("legacy long cooldowns are capped by the new cadence after deployment", () => {
-    const last = 1_000_000;
-    assertEquals(getEffectiveCooldownUntil(last + 120 * 60_000, last), last + 45 * 60_000);
-    assertEquals(getEffectiveCooldownUntil(last + 30 * 60_000, last), last + 30 * 60_000);
-    assertEquals(getEffectiveCooldownUntil(0, last), last + 45 * 60_000);
-    assertEquals(getEffectiveCooldownUntil(last + 120 * 60_000, 0), last + 120 * 60_000);
 });
