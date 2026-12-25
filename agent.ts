@@ -1821,6 +1821,9 @@ async function run(): Promise<boolean> {
                 await kv.set(["cityframe", "last_post_time"], Date.now(), { expireIn: META_TTL_MS });
                 const nextCooldownMs = getCooldownMs();
                 await kv.set(["cityframe", "next_post_at"], Date.now() + nextCooldownMs, { expireIn: META_TTL_MS });
+                // Keep the long-running process asleep for the same cooldown.
+                // Do not wake after two minutes and rely only on persisted state.
+                suggestedLoopSleepMs = nextCooldownMs;
                 console.log(`⏱️ Следующий обычный пост не раньше чем через ${Math.round(nextCooldownMs / 60000)} мин.`);
                 await kv.set(["cityframe", "last_media_type"], newMediaType, { expireIn: META_TTL_MS });
                 await kv.set(["cityframe", "last_topic_kind"], newTopicKind, { expireIn: META_TTL_MS });
@@ -2236,8 +2239,10 @@ while (Date.now() - startTime < MAX_RUNTIME_MS) {
     let posted = false;
     try { posted = await run(); } catch (globalError) { console.error("🚨 ГЛОБАЛЬНАЯ ОШИБКА:", globalError); }
     if (posted) {
-        console.log(`\n😴 Ждём 2 минуты...`);
-        await new Promise(r => setTimeout(r, LOOP_SLEEP_MIN_MS));
+        const sleepMs = suggestedLoopSleepMs > 0 ? suggestedLoopSleepMs : LOOP_SLEEP_MIN_MS;
+        suggestedLoopSleepMs = 0;
+        console.log(`\n😴 После публикации ждём не менее ${Math.max(1, Math.round(sleepMs / 60000))} мин. до следующей проверки.`);
+        await new Promise(r => setTimeout(r, sleepMs));
     } else {
         const sleepMs = suggestedLoopSleepMs > 0
             ? suggestedLoopSleepMs
