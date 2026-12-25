@@ -35,6 +35,86 @@ export const EDITORIAL_STYLE_GUIDE = `
 - Медиа должно быть чистым от водяных знаков, логотипов чужих каналов, наложенных подписей и рекламных плашек. Не обещай юридическую чистоту файла только по отсутствию водяного знака: источник и условия использования также имеют значение.
 `.trim();
 
+
+const I_AGENT_ENTITY_ALIASES = [
+    "медуза", "meduza", "deutsche welle", "радио свобода", "svoboda",
+    "можем объяснить", "the bell", "thebell", "новая газета", "yurydud",
+    "дудь", "sota", "голос америки", "настоящее время", "холод",
+    "важные истории", "bellingcat", "беллингкэт", "фонд борьбы с коррупцией",
+    "фбк", "алексей навальный", "леонид волков", "иван жданов",
+    "любовь соболь", "владимир кара-мурза", "илья яшин", "мария певчих",
+    "максим кац"
+] as const;
+
+const BANNED_ORG_ENTITY_ALIASES = [
+    "исламское государство", "игил", "игиш", "аль каида",
+    "джебхат ан нусра", "джабхат ан нусра", "хайят тахрир аш шам",
+    "правый сектор", "батальон азов", "полк азов", "уна унсо",
+    "свобода россии", "легион свобода россии", "русский добровольческий корпус",
+    "фонд борьбы с коррупцией", "фбк", "штабы навального"
+] as const;
+
+const I_AGENT_STATUS_REGEX = /(?:внес[её]н[аоы]?|включ[её]н[аоы]?|признан[аоы]?) .{0,90}(?:в реестр иностранных агентов|в реестр иноагентов|иностранным агентом)/i;
+const BANNED_STATUS_REGEX = /(?:признан[аоы]? .{0,80}(?:экстремистск|террористическ)|деятельность .{0,80}запрещен|включ[её]н[аоы]? .{0,80}(?:перечень|список) террористическ)/i;
+
+function containsNamedEntity(text: string, aliases: readonly string[]): boolean {
+    const normalizedText = ` ${String(text || "").toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9]+/g, " ").trim()} `;
+    return aliases.some(alias => {
+        const normalizedAlias = alias.toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9]+/g, " ").trim();
+        return normalizedAlias.length > 0 && normalizedText.includes(` ${normalizedAlias} `);
+    });
+}
+
+export function getLegalDisclaimersForText(text: string): string[] {
+    const value = String(text || "");
+    const disclaimers: string[] = [];
+    if (containsNamedEntity(value, BANNED_ORG_ENTITY_ALIASES) && BANNED_STATUS_REGEX.test(value)) {
+        disclaimers.push("⚠️ Упомянутая организация признана экстремистской или террористической; её деятельность запрещена на территории РФ.");
+    }
+    if (containsNamedEntity(value, I_AGENT_ENTITY_ALIASES) && I_AGENT_STATUS_REGEX.test(value)) {
+        disclaimers.push("⚠️ Упомянутое лицо или организация включены Минюстом России в реестр иностранных агентов.");
+    }
+    return disclaimers;
+}
+
+const PUBLISHER_NAMES = [
+    "интерфакс", "interfax", "российская газета", "коммерсант", "ведомости",
+    "газета.ru", "известия", "лента.ру", "вести.ru", "московский комсомолец", "рбк", "тасс"
+];
+const PUBLISHER_DOMAINS = [
+    "interfax.ru", "rg.ru", "kommersant.ru", "vedomosti.ru", "gazeta.ru",
+    "iz.ru", "lenta.ru", "vesti.ru", "mk.ru", "rbc.ru", "tass.ru"
+];
+
+export function isPublisherBrandedMedia(sourceName: string, mediaUrl: string, mediaPriority?: number): boolean {
+    const name = String(sourceName || "").toLowerCase().trim();
+    let host = "";
+    try { host = new URL(mediaUrl).hostname.toLowerCase().replace(/^www\\./, ""); } catch { return false; }
+    const publisherSource = PUBLISHER_NAMES.some(value => name.includes(value));
+    const publisherHost = PUBLISHER_DOMAINS.some(domain => host === domain || host.endsWith("." + domain));
+    // Open Graph/feed previews are usually publisher cards; direct article-body photos are allowed.
+    return (publisherSource || publisherHost) && !(Number(mediaPriority) >= 4);
+}
+
+export function canAddMediaType(mediaType: unknown, selectedTypes: string[]): boolean {
+    const type = String(mediaType || "");
+    return (type === "image" || type === "video") && !selectedTypes.includes(type);
+}
+
+export function hasStrongCommonsTitleMatch(storyTitle: string, imageTitle: string): boolean {
+    const stopWords = new Set([
+        "это","как","что","для","при","после","перед","между","будет","стали","может","могут",
+        "который","которая","которые","россии","россия","москве","москва","человек","людей",
+        "тысяч","миллион","стадии","крайней","игровой","зависимости","сообщили","умер",
+        "скончался","сегодня","вчера","года","год","лет","the","and","with","from"
+    ]);
+    const terms = [...new Set(String(storyTitle || "").toLowerCase().replace(/ё/g, "е").match(/[а-яa-z]{4,}/g) || [])]
+        .filter(word => !stopWords.has(word));
+    if (terms.length < 2) return false;
+    const candidate = String(imageTitle || "").toLowerCase().replace(/ё/g, "е").replace(/[^а-яa-z0-9]+/g, " ");
+    return terms.filter(word => candidate.includes(word)).length >= 2;
+}
+
 export function getCooldownMsForHour(hour: number, random = Math.random()): number {
     const normalizedHour = ((Math.trunc(hour) % 24) + 24) % 24;
     const eveningPeak = normalizedHour >= 18 && normalizedHour <= 23;
