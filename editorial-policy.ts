@@ -89,7 +89,7 @@ const PUBLISHER_DOMAINS = [
 export function isPublisherBrandedMedia(sourceName: string, mediaUrl: string, mediaPriority?: number): boolean {
     const name = String(sourceName || "").toLowerCase().trim();
     let host = "";
-    try { host = new URL(mediaUrl).hostname.toLowerCase().replace(/^www\\./, ""); } catch { return false; }
+    try { host = new URL(mediaUrl).hostname.toLowerCase().replace(/^www\./, ""); } catch { return false; }
     const publisherSource = PUBLISHER_NAMES.some(value => name.includes(value));
     const publisherHost = PUBLISHER_DOMAINS.some(domain => host === domain || host.endsWith("." + domain));
     // Open Graph/feed previews are usually publisher cards; direct article-body photos are allowed.

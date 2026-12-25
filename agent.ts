@@ -1158,6 +1158,7 @@ async function fetchRssFeeds(): Promise<any[]> {
                         items.push({
                             title: title.slice(0, 100), desc,
                             mediaUrl: media.mediaUrl, mediaType: media.mediaType,
+                            mediaPriority: media.mediaPriority,
                             sourceName: feed.name, sourceType: "rss",
                             sourcePage: link, postKey, postDate: pubDate
                         });

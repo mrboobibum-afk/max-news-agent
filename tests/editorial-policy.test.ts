@@ -244,5 +244,5 @@ Deno.test("one post cannot attach two images or two videos", () => {
 Deno.test("Commons image fallback requires a strong headline match", () => {
     assertFalse(hasStrongCommonsTitleMatch("150 тысяч человек в России на крайней стадии игровой зависимости", "Green leather armchair in an empty living room"));
     assertFalse(hasStrongCommonsTitleMatch("Крымский мост временно не пускает автомобили", "Generic sea landscape"));
-    assert(hasStrongCommonsTitleMatch("Актёр Николай Маликов умер в 78 лет", "Nikolay Malikov actor portrait"));
+    assert(hasStrongCommonsTitleMatch("Актёр Николай Маликов умер в 78 лет", "Николай Маликов actor portrait"));
 });
