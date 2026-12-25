@@ -97,7 +97,7 @@ export function isPublisherBrandedMedia(sourceName: string, mediaUrl: string, me
 }
 
 export function isAllowedCommonsLicense(license: string): boolean {
-    return /^(?:CC0|Public domain|CC BY(?:-SA)? 4\\.0|CC BY(?:-SA)? 3\\.0|CC BY(?:-SA)? 2\\.0)$/i.test(String(license || "").trim());
+    return /^(?:CC0|Public domain|CC BY(?:-SA)? 4\.0|CC BY(?:-SA)? 3\.0|CC BY(?:-SA)? 2\.0)$/i.test(String(license || "").trim());
 }
 
 export function canAddMediaType(mediaType: unknown, selectedTypes: string[]): boolean {
