@@ -1,0 +1,93 @@
+import {
+    EDITORIAL_STYLE_GUIDE,
+    getCooldownMsForHour,
+    getMediaPacketLimit,
+    isFreshUrgent,
+    isPublishableImportance,
+    OFFICIAL_MEDIA_ONLY_CHANNELS,
+    URGENT_REGEX
+} from "../editorial-policy.ts";
+import { assert, assertEquals, assertFalse, assertMatch, assertNotMatch, assertStringIncludes } from "https://deno.land/std@0.224.0/assert/mod.ts";
+
+Deno.test("official government sources are limited to one media item", () => {
+    assert(OFFICIAL_MEDIA_ONLY_CHANNELS.size >= 30);
+    assertEquals(getMediaPacketLimit("government_rus", 10), 1);
+    assertEquals(getMediaPacketLimit("mchs_official", 10), 1);
+    assertEquals(getMediaPacketLimit("rosatominfo", 10), 1);
+});
+
+Deno.test("non-official sources retain the configured media packet limit", () => {
+    assertEquals(getMediaPacketLimit("moscowach", 10), 10);
+    assertEquals(getMediaPacketLimit("independent_city_media", 6), 6);
+});
+
+Deno.test("urgent detector accepts concrete emergencies", () => {
+    assert(URGENT_REGEX.test("В Москве произошёл пожар в жилом доме"));
+    assert(URGENT_REGEX.test("Жителей эвакуируют из здания"));
+    assert(URGENT_REGEX.test("Из здания эвакуируют посетителей"));
+    assert(URGENT_REGEX.test("Угроза жителям: проводится эвакуация"));
+    assert(URGENT_REGEX.test("Движение метро перекрыто после происшествия"));
+});
+
+Deno.test("urgent detector rejects abstract or medical wording", () => {
+    assertFalse(URGENT_REGEX.test("Ключевая угроза MERS — высокая патогенность"));
+    assertFalse(URGENT_REGEX.test("Эксперты обсудили угрозу новых вирусов"));
+    assertFalse(URGENT_REGEX.test("Угроза рынку из-за роста цен"));
+});
+
+Deno.test("urgent candidate must be fresh and not future-dated", () => {
+    const now = 2_000_000;
+    assert(isFreshUrgent({ title: "Пожар в центре", postDate: now - 60_000 }, now));
+    assert(isFreshUrgent({ title: "Пожар в центре", postDate: now - 90 * 60_000 }, now));
+    assertFalse(isFreshUrgent({ title: "Пожар в центре", postDate: now - 90 * 60_000 - 1 }, now));
+    assertFalse(isFreshUrgent({ title: "Пожар в центре", postDate: now + 1_000 }, now));
+    assertFalse(isFreshUrgent({ title: "Плановое заседание", postDate: now }, now));
+});
+
+Deno.test("cooldown stays within daytime range outside evening peak", () => {
+    assertEquals(getCooldownMsForHour(9, 0), 70 * 60_000);
+    assertEquals(getCooldownMsForHour(9, 1), 100 * 60_000);
+    assertEquals(getCooldownMsForHour(17, 0.5), 85 * 60_000);
+});
+
+Deno.test("cooldown is shorter during the evening peak", () => {
+    assertEquals(getCooldownMsForHour(18, 0), 55 * 60_000);
+    assertEquals(getCooldownMsForHour(21, 1), 80 * 60_000);
+    assertEquals(getCooldownMsForHour(23, 0.5), 67.5 * 60_000);
+});
+
+Deno.test("cooldown handles hour wrap and invalid random values deterministically", () => {
+    assertEquals(getCooldownMsForHour(24, 0), 70 * 60_000);
+    assertEquals(getCooldownMsForHour(-1, 0), 55 * 60_000);
+    assertEquals(getCooldownMsForHour(12, Number.NaN), 70 * 60_000);
+});
+
+Deno.test("editorial threshold publishes only valid scores from six to ten", () => {
+    for (const score of [6, 7, 8, 9, 10, "7"]) {
+        assert(isPublishableImportance(score));
+    }
+    for (const score of [0, 1, 5, 5.99, 11, Number.NaN, "invalid", null]) {
+        assertFalse(isPublishableImportance(score));
+    }
+});
+
+Deno.test("editorial benchmark preserves the Moscow city-media positioning", () => {
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Москва — это интересно");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "@mskint");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "городская среда");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "человеческие истории");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Не копируй");
+});
+
+Deno.test("agent prompt actually injects the tested editorial guide", async () => {
+    const source = await Deno.readTextFile(new URL("../agent.ts", import.meta.url));
+    assertStringIncludes(source, "${EDITORIAL_STYLE_GUIDE}");
+    assertMatch(source, /importance < MIN_IMPORTANCE|isPublishableImportance\(/);
+    assertStringIncludes(source, "getMediaPacketLimit(sourceName, MEDIA_PACKET_MAX)");
+    assertStringIncludes(source, "isFreshUrgent(item, Date.now())");
+});
+
+Deno.test("editorial guide keeps the feed from becoming a generic political or military digest", () => {
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Не превращай ленту в политическую");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "полезные городские истории");
+});
