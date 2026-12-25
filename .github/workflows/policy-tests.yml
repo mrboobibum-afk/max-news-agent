@@ -1,0 +1,34 @@
+name: Cityframe policy tests
+
+on:
+  pull_request:
+    paths:
+      - "agent.ts"
+      - "editorial-policy.ts"
+      - "tests/**"
+      - ".github/workflows/policy-tests.yml"
+  push:
+    branches: ["main"]
+    paths:
+      - "agent.ts"
+      - "editorial-policy.ts"
+      - "tests/**"
+      - ".github/workflows/policy-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  policy-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Deno
+        uses: denoland/setup-deno@v1
+        with:
+          deno-version: v1.x
+      - name: Type-check production agent and policy tests
+        run: deno check agent.ts editorial-policy.ts tests/editorial-policy.test.ts
+      - name: Run editorial and publishing policy tests
+        run: deno test --allow-read=agent.ts tests/editorial-policy.test.ts
