@@ -83,6 +83,14 @@ export function isPublishableImportance(value: unknown, minimum = 6): boolean {
     return Number.isFinite(importance) && importance >= minimum && importance <= 10;
 }
 
+// The editorial shortlist is a real veto, not a cosmetic ranking.
+// Fresh emergencies may pass at a lower score; routine items need a stronger signal.
+export function isEditorialScorePublishable(value: unknown, urgent = false): boolean {
+    const score = Number(value);
+    const minimum = urgent ? 60 : 72;
+    return Number.isFinite(score) && score >= minimum && score <= 100;
+}
+
 export interface EditorialSelection {
     candidateId: number;
     score: number;

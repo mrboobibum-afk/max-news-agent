@@ -11,6 +11,7 @@ import {
     isDuplicateVisualHash,
     normalizeEditorialSelection,
     isFreshUrgent,
+    isEditorialScorePublishable,
     isPublishableImportance
 } from "./editorial-policy.ts";
 
@@ -55,7 +56,7 @@ const MIN_VIDEO_BYTES = 50 * 1024;
 const MAX_VIDEO_BYTES = 100 * 1024 * 1024;
 
 const DOWNLOAD_TIMEOUT_MS = 300000;
-const LLM_TIMEOUT_MS = 40000;
+const LLM_TIMEOUT_MS = 60000;
 
 const NOW = new Date();
 const TODAY_STR = NOW.toLocaleDateString('ru-RU', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -1296,17 +1297,17 @@ ${voiceGuide ? "СТИЛЬ ПОДАЧИ ДЛЯ ЭТОГО ТИПА НОВОСТ�
 Используй этот угол как редакционную подсказку, но не добавляй факты, которых нет в исходнике.
 
 ПРАВИЛА РЕДАКЦИОННОЙ ПОДАЧИ:
-1. Один пост = одна мысль. Короткая новость — 10–30 слов; обычная — 40–90 слов. Не раздувай текст ради объёма.
+1. Не своди каждую публикацию к двум предложениям. Обычная новость — ориентир 35–70 слов; совсем короткий формат используй только если исходник содержит один простой факт. Каждый абзац должен добавлять новую подтверждённую деталь, контекст или последствие. Если исходник бедный и раскрыть тему нечем — верни пустой текст, не заполняй объём общими фразами.
 2. Делай публикацию визуально удобной для чтения с телефона: 1–3 коротких абзаца, естественные переносы строк, без стены текста.
 3. Чередуй подачу, не используй один шаблон подряд:
-   • короткая новость: сильная первая строка и одно ёмкое предложение;
-   • новость с акцентом: первая строка с главным фактом, затем короткое пояснение;
+   • короткая новость: только для одного простого факта — сильная первая строка и 20–35 содержательных слов;
+   • новость с акцентом: 35–70 слов, первая строка с конкретным крючком, затем контекст и человеческое значение;
    • полезная новость: выдели конкретное изменение и кому оно важно;
    • человеческая история или курьёз: живой заход, затем суть без искусственной драматизации;
    • история места: интересная деталь из прошлого и короткая связь с сегодняшним днём.
 4. Можно выделить заголовочную строку или ключевую цифру через <b>. Не выделяй жирным весь текст. <i> используй редко и только для короткого пояснения. Только поддерживаемые HTML-теги: <b> и <i>.
 5. Используй 0–2 тематических эмодзи. Не ставь эмодзи автоматически в начало каждого абзаца. Не добавляй постоянные рубрики, подписи и декоративные разделители.
-6. Допускается короткая редакционная связка, которая делает новость понятнее: «Почему это важно», «Что известно», «А вот что интересно». Используй её только когда она добавляет реальную пользу; не превращай в обязательные заголовки.
+6. Не заканчивай публикацию пустым советом или очевидной моралью. Запрещены общие хвосты вроде «стоит учитывать это при выборе маршрута», «это напоминает о важности», «счёт идёт не на месяцы, а на дни», если исходник не содержит конкретного практического действия или вывода.
 7. Канал должен звучать как живая городская редакция: замечать детали, объяснять человеческие последствия, иногда быть лёгким и ироничным. Не писать безликие сводки и не изображать эмоции там, где их быть не должно.
 8. Для ЧП, трагедий и официальных решений — спокойно, ясно и без шуток. Для лайфстайла, животных, необычных мест и городских наблюдений — свободнее и живее.
 9. Не выдумывай факты, цифры, цитаты, последствия, географию и детали, которых нет в исходнике. Не добавляй мнение редакции как установленный факт. Если информации недостаточно — верни пустой текст.
@@ -1322,8 +1323,8 @@ ${voiceGuide ? "СТИЛЬ ПОДАЧИ ДЛЯ ЭТОГО ТИПА НОВОСТ�
 {"text":"...","importance":7,"hashtag":""}`;
 
         const aiProviders = [
-            { name: "CheapDev (DeepSeek V4.1 Flash)", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
             { name: "CheapDev (DeepSeek V4 Pro)", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4-pro", type: "openai" },
+            { name: "CheapDev (DeepSeek V4.1 Flash)", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
             { name: "AnyModel (Nemotron)", url: "https://anymodel.org/v1/chat/completions", key: ANYMODEL_API_KEY, model: "nvidia/llama-3.1-nemotron-70b-instruct", type: "openai" },
             { name: "Официальный Gemini", url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", key: GEMINI_API_KEY, model: "gemini-2.5-flash", type: "google" }
         ];
@@ -1897,6 +1898,11 @@ async function run(): Promise<boolean> {
         for (const decision of editorialRanked) {
             const item = original[decision.candidateId];
             if (!item) continue;
+            const urgentForThreshold = isFreshUrgent(item, Date.now());
+            if (!isEditorialScorePublishable(decision.score, urgentForThreshold)) {
+                console.log(`⏭️ AI-редактор отклонил ${item.title.slice(0, 90)}: ${decision.score}/100 ниже редакционного порога.`);
+                continue;
+            }
             const linkedStory = decision.storyRelation === "followup"
                 ? editorialMemory.find(story => story.id === decision.relatedStoryId)
                 : null;
@@ -1908,8 +1914,13 @@ async function run(): Promise<boolean> {
             item.editorialScore = decision.score;
             selected.push(item);
         }
-        const selectedKeys = new Set(selected.map(item => item.postKey || item.title));
-        candidates = [...selected, ...original.filter(item => !selectedKeys.has(item.postKey || item.title))];
+        if (selected.length === 0) {
+            console.log("🛑 AI-редактор не выбрал ни одной новости выше порога. Публикацию пропускаем, отклонённые кандидаты не возвращаем.");
+            return false;
+        }
+        // The AI shortlist is authoritative: rejected candidates must never leak back into the publishing queue.
+        candidates = selected;
+        console.log(`🧠 Редакционный допуск: ${selected.length} из ${editorialRanked.length} кандидатов прошли порог качества.`);
     }
 
     for (const item of candidates.slice(0, 15)) {
@@ -1974,11 +1985,20 @@ async function run(): Promise<boolean> {
                 }
             }
 
+            const voiceGuide = getEditorialVoiceGuide(item.editorialTopic || getTopicKind(fullText), item.editorialFormat || "");
+            if (item.editorialBrief) {
+                console.log(`🧭 Редакторский угол (${item.editorialScore ?? "fallback"}/100): ${item.editorialBrief.slice(0, 260)}`);
+                console.log(`🎙️ Голос редакции: ${voiceGuide}`);
+            }
             const post = isHistoryPost
                 ? await formatHistoryPost(item.title, item.desc, item.wikiSummary || "")
-                : await formatCityPost(item.title, item.desc, historicalFlag, item.editorialBrief || "", getEditorialVoiceGuide(item.editorialTopic || getTopicKind(fullText), item.editorialFormat || ""));
+                : await formatCityPost(item.title, item.desc, historicalFlag, item.editorialBrief || "", voiceGuide);
 
             if (!post.text || post.text.length < 10) { console.log("❌ Пустой пост."); continue; }
+            if (/(?:стоит учитывать это при выборе маршрута|это напоминает о важности|сч[её]т ид[её]т не на месяцы, а на дни)/i.test(post.text)) {
+                console.log("❌ Отклонён шаблонный вывод без новой информации.");
+                continue;
+            }
             if (isAdvertisement(post.text)) { console.log("❌ Реклама в сгенерированном тексте"); continue; }
             if (/^(?:не\s+про\s+москву|пропускаем|не\s+по\s+теме|не\s+подходит)/i.test(post.text.trim())) { console.log("❌ Служебный/мусорный текст."); continue; }
             if (/подробности\s+на\s+сайте|читайте\s+на\s+сайте|узнайте\s+больше/i.test(post.text)) { console.log("❌ Отсылка на сайт без сути."); continue; }
