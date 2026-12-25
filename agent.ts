@@ -8,6 +8,7 @@ import {
     getCooldownMsForHour,
     getMediaPacketLimit,
     isDuplicateVisualHash,
+    normalizeEditorialSelection,
     isFreshUrgent,
     isPublishableImportance
 } from "./editorial-policy.ts";
@@ -1258,7 +1259,7 @@ function getMediaPacket(item: any, candidates: any[], preferredType: "image" | "
     return packet;
 }
 
-async function formatCityPost(title: string, desc: string, isHistorical = false): Promise<{ text: string; importance: number; hashtag: string }> {
+async function formatCityPost(title: string, desc: string, isHistorical = false, editorialBrief = ""): Promise<{ text: string; importance: number; hashtag: string }> {
     try {
         if (isAdvertisement(`${title} ${desc}`)) return { text: "", importance: 0, hashtag: "" };
 
@@ -1286,6 +1287,10 @@ ${EDITORIAL_STYLE_GUIDE}
 ИСХОДНАЯ НОВОСТЬ:
 ${title}
 ${desc}
+
+РЕШЕНИЕ AI-РЕДАКТОРА ПО ЭТОЙ НОВОСТИ:
+${editorialBrief || "Самостоятельно выбери самый интересный и честный угол подачи по исходным фактам."}
+Используй этот угол как редакционную подсказку, но не добавляй факты, которых нет в исходнике.
 
 ПРАВИЛА РЕДАКЦИОННОЙ ПОДАЧИ:
 1. Один пост = одна мысль. Короткая новость — 10–30 слов; обычная — 40–90 слов. Не раздувай текст ради объёма.
@@ -1598,6 +1603,104 @@ function getTopicKind(text: string): "lifestyle" | "chp" | "city" {
     return "city";
 }
 
+
+async function rankCandidatesWithAI(
+    items: any[],
+    recentTitles: string[],
+    recentDescs: string[],
+    lastTopicKind: string
+): Promise<Array<{ candidateId: number; score: number; topic: string; angle: string; format: string }>> {
+    const shortlist = items.slice(0, 15).map((item, candidateId) => ({
+        candidateId,
+        title: String(item.title || "").slice(0, 180),
+        summary: String(item.desc || "").slice(0, 650),
+        ageMinutes: Math.max(0, Math.round((Date.now() - Number(item.postDate || Date.now())) / 60000)),
+        sourceType: String(item.sourceType || "unknown"),
+        mediaType: String(item.mediaType || "none")
+    }));
+    if (shortlist.length < 2) return [];
+
+    const prompt = `Ты — выпускающий редактор живого городского медиа «ГОРОД В КАДРЕ». Ты не переписываешь новости, а выбираешь, что редакции действительно стоит опубликовать следующим.
+
+ОРИЕНТИР: широкий, живой и разнообразный поток канала «Москва — это интересно» (@mskint), без копирования его постов.
+Текущая тематическая категория последней публикации: ${lastTopicKind}.
+Последние заголовки канала (не повторяй темы и формулировки):
+${recentTitles.slice(0, 10).join("\\n") || "нет данных"}
+Последние описания (для выявления повторов):
+${recentDescs.slice(0, 6).map(value => value.slice(0, 180)).join("\\n") || "нет данных"}
+
+Оцени каждый кандидат по шкале 0–100 с учётом:
+- реального интереса широкой аудитории и силы повода;
+- свежести и своевременности;
+- пользы, человеческого интереса, необычности или обсуждаемости;
+- московского контекста, если он естественно присутствует;
+- качества и конкретности фактов;
+- наличия подходящего фото/видео, но не ставь медиа выше содержания;
+- разнообразия ленты и отсутствия повторов последних публикаций.
+
+Отсекай пресс-релизы без общественной ценности, рекламные материалы, перепечатки без новой информации, слабые слухи и тексты, из которых нельзя понять, что произошло.
+Не делай политические и происшественные темы автоматически приоритетными. Чередуй город, людей, полезное, культуру, технологии, необычные истории, погоду и значимые федеральные события.
+Если факт недостаточно подтверждён, снижай оценку. Не додумывай.
+
+Верни до 8 лучших кандидатов, отсортированных по score. Для каждого укажи короткую редакционную мысль — что именно заинтересует читателя и под каким углом раскрыть материал. Не выбирай кандидата только потому, что он первый или самый свежий.
+
+КАНДИДАТЫ:
+${JSON.stringify(shortlist)}
+
+Верни только JSON:
+{"ranked":[{"candidateId":0,"score":91,"topic":"люди","angle":"Необычная деталь истории и почему она важна читателю","format":"человеческая история"}]}`;
+
+    const providers = [
+        { name: "CheapDev DeepSeek Flash", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
+        { name: "CheapDev DeepSeek Pro", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4-pro", type: "openai" },
+        { name: "AnyModel Nemotron", url: "https://anymodel.org/v1/chat/completions", key: ANYMODEL_API_KEY, model: "nvidia/llama-3.1-nemotron-70b-instruct", type: "openai" },
+        { name: "Gemini Flash", url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", key: GEMINI_API_KEY, model: "gemini-2.5-flash", type: "google" }
+    ];
+
+    for (const provider of providers) {
+        if (!provider.key) continue;
+        try {
+            const headers: Record<string, string> = { "Content-Type": "application/json" };
+            let body: any;
+            if (provider.type === "google") {
+                body = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", temperature: 0.25 } };
+            } else {
+                headers.Authorization = `Bearer ${provider.key}`;
+                body = { model: provider.model, messages: [{ role: "user", content: prompt }], temperature: 0.25, response_format: { type: "json_object" } };
+            }
+            const response = await fetch(provider.url, {
+                method: "POST", headers, body: JSON.stringify(body),
+                signal: AbortSignal.timeout(LLM_TIMEOUT_MS)
+            });
+            if (!response.ok) {
+                console.warn(`⚠️ AI-редактор ${provider.name}: HTTP ${response.status}; пробуем резервную модель.`);
+                continue;
+            }
+            const data = await response.json();
+            let raw = provider.type === "google"
+                ? data?.candidates?.[0]?.content?.parts?.[0]?.text ?? ""
+                : data?.choices?.[0]?.message?.content ?? "";
+            raw = String(raw).replace(/```json/gi, "").replace(/```/g, "").trim();
+            const match = raw.match(/\{[\s\S]*\}/);
+            if (!match) continue;
+            const parsed = JSON.parse(match[0]);
+            const ranked = normalizeEditorialSelection(parsed?.ranked, shortlist.length);
+            if (ranked.length) {
+                console.log(`🧠 AI-редактор ${provider.name}: оценил ${shortlist.length} кандидатов, отобрал ${ranked.length}.`);
+                for (const item of ranked.slice(0, 5)) {
+                    const candidate = shortlist[item.candidateId];
+                    console.log(`   ${item.score}/100 · ${item.topic || "тема"} · ${candidate.title.slice(0, 100)}`);
+                }
+                return ranked;
+            }
+        } catch (error: any) {
+            console.warn(`⚠️ AI-редактор недоступен у ${provider.name}: ${String(error?.message || error).slice(0, 180)}`);
+        }
+    }
+    console.warn("⚠️ AI-редактор не вернул валидный shortlist; используется резервная сортировка.");
+    return [];
+}
+
 async function run(): Promise<boolean> {
     const mskHour = getMskHour();
     const mskDay = getMskDay();
@@ -1767,6 +1870,22 @@ async function run(): Promise<boolean> {
     const recentDescs: string[] = (await kv.get(["cityframe", "recent_descs"])).value || [];
     const recentTitles: string[] = (await kv.get(["cityframe", "recent_titles"])).value || [];
 
+    // A real editorial desk evaluates a batch, not just the first source in the feed.
+    const editorialRanked = await rankCandidatesWithAI(candidates, recentTitles, recentDescs, lastTopicKind);
+    if (editorialRanked.length) {
+        const original = candidates.slice();
+        const selected: any[] = [];
+        for (const decision of editorialRanked) {
+            const item = original[decision.candidateId];
+            if (!item) continue;
+            item.editorialBrief = `Категория: ${decision.topic || "не указана"}. Формат: ${decision.format || "по ситуации"}. Редакционный угол: ${decision.angle}`;
+            item.editorialScore = decision.score;
+            selected.push(item);
+        }
+        const selectedKeys = new Set(selected.map(item => item.postKey || item.title));
+        candidates = [...selected, ...original.filter(item => !selectedKeys.has(item.postKey || item.title))];
+    }
+
     for (const item of candidates.slice(0, 15)) {
         try {
             const cycleKey = item.postKey || item.title;
@@ -1827,7 +1946,7 @@ async function run(): Promise<boolean> {
 
             const post = isHistoryPost
                 ? await formatHistoryPost(item.title, item.desc, item.wikiSummary || "")
-                : await formatCityPost(item.title, item.desc, historicalFlag);
+                : await formatCityPost(item.title, item.desc, historicalFlag, item.editorialBrief || "");
 
             if (!post.text || post.text.length < 10) { console.log("❌ Пустой пост."); continue; }
             if (isAdvertisement(post.text)) { console.log("❌ Реклама в сгенерированном тексте"); continue; }

@@ -5,6 +5,7 @@ import {
     isDuplicateVisualHash,
     isFreshUrgent,
     isPublishableImportance,
+    normalizeEditorialSelection,
     OFFICIAL_MEDIA_ONLY_CHANNELS,
     URGENT_REGEX
 } from "../editorial-policy.ts";
@@ -110,4 +111,19 @@ Deno.test("agent prompt actually injects the tested editorial guide", async () =
 Deno.test("editorial guide keeps the feed from becoming a generic political or military digest", () => {
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Геополитика и федеральная повестка допустимы");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "полезными новостями");
+});
+
+
+Deno.test("AI editorial shortlist validates candidate IDs and sorts by score", () => {
+    const result = normalizeEditorialSelection([
+        { candidateId: 1, score: 82, topic: "город", angle: "Что изменится для жителей", format: "короткая" },
+        { candidateId: 0, score: 95, topic: "люди", angle: "Необычная человеческая история", format: "история" },
+        { candidateId: 1, score: 99, topic: "дубль", angle: "Повтор ID не должен пройти", format: "новость" },
+        { candidateId: 9, score: 100, angle: "Несуществующий кандидат" },
+        { candidateId: 2, score: 120, angle: "Недопустимый балл" },
+        { candidateId: 3, score: 70, angle: "" }
+    ], 3);
+    assertEquals(result.map(item => item.candidateId), [0, 1]);
+    assertEquals(result[0].score, 95);
+    assertEquals(normalizeEditorialSelection("invalid", 3), []);
 });

@@ -82,3 +82,32 @@ export function isPublishableImportance(value: unknown, minimum = 6): boolean {
     const importance = Number(value);
     return Number.isFinite(importance) && importance >= minimum && importance <= 10;
 }
+
+export interface EditorialSelection {
+    candidateId: number;
+    score: number;
+    topic: string;
+    angle: string;
+    format: string;
+}
+
+export function normalizeEditorialSelection(value: unknown, candidateCount: number): EditorialSelection[] {
+    if (!Array.isArray(value) || !Number.isInteger(candidateCount) || candidateCount < 1) return [];
+    const seen = new Set<number>();
+    const normalized: EditorialSelection[] = [];
+    for (const raw of value) {
+        if (!raw || typeof raw !== "object") continue;
+        const item = raw as Record<string, unknown>;
+        const candidateId = Number(item.candidateId);
+        const score = Number(item.score);
+        if (!Number.isInteger(candidateId) || candidateId < 0 || candidateId >= candidateCount || seen.has(candidateId)) continue;
+        if (!Number.isFinite(score) || score < 0 || score > 100) continue;
+        const topic = String(item.topic || "").trim().slice(0, 40);
+        const angle = String(item.angle || "").trim().slice(0, 240);
+        const format = String(item.format || "").trim().slice(0, 40);
+        if (!angle) continue;
+        seen.add(candidateId);
+        normalized.push({ candidateId, score, topic, angle, format });
+    }
+    return normalized.sort((a, b) => b.score - a.score);
+}
