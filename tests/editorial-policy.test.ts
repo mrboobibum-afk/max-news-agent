@@ -9,6 +9,7 @@ import {
     canAddMediaType,
     hasStrongCommonsTitleMatch,
     isAllowedCommonsLicense,
+    isGenericEvergreenAdvice,
     isDuplicateVisualHash,
     isFreshUrgent,
     isPublishableImportance,
@@ -262,4 +263,14 @@ Deno.test("Commons licensing accepts only public domain and reusable CC BY licen
     assert(isAllowedCommonsLicense("CC BY-SA 3.0"));
     assertFalse(isAllowedCommonsLicense("CC BY-NC 4.0"));
     assertFalse(isAllowedCommonsLicense("All rights reserved"));
+});
+
+
+Deno.test("generic evergreen expert advice is rejected without a concrete news hook", () => {
+    assert(isGenericEvergreenAdvice("Отоларинголог советует не тянуть с визитом к врачу при заложенности ушей."));
+    assert(isGenericEvergreenAdvice("Врач объяснил, какие симптомы нельзя игнорировать."));
+    assertFalse(isGenericEvergreenAdvice("В Москве выявили вспышку кори, врачи предупреждают о симптомах."));
+    assertFalse(isGenericEvergreenAdvice("Опубликовано новое исследование, которое выявило ранее неизвестный фактор риска."));
+    assertFalse(isGenericEvergreenAdvice("В России ввели новые правила оказания медицинской помощи."));
+    assertFalse(isGenericEvergreenAdvice("Врач рассказал о необычном случае массового отравления в школе."));
 });

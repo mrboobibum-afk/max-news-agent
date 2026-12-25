@@ -105,6 +105,15 @@ export function isPublisherBrandedMedia(sourceName: string, mediaUrl: string): b
     return publisherSource || publisherHost;
 }
 
+
+const GENERIC_ADVICE_REGEX = /(?:врач|доктор|отоларинголог|кардиолог|невролог|специалист|эксперт).{0,100}(?:совету(?:ет|ют)|рекоменду(?:ет|ют)|предупрежда(?:ет|ют)|рассказал|объяснил)|(?:первые признаки|симптомы.{0,80}(?:требуют|могут|нужно|важно)|что делать при|не игнорируйте|не тяните|обратиться к врачу|может быть сигналом|важно обратиться к специалисту)/i;
+const CONCRETE_NEWS_HOOK_REGEX = /(?:вспышк|эпидеми|заражени|массов(?:ое|ый|ая) отравлен|госпитализир|пострадавш|летальн|исследовани[ея].{0,80}(?:опублик|выявил|доказал|установил)|нов(?:ый|ая|ое) препарат|одобрил[аи]? .{0,60}(?:вакцин|препарат|лекарств)|вводят карантин|ввели запрет|новые правила|изменил[аи]? правила|статистик[аеи].{0,60}(?:рост|сниз|увелич|сократ)|москв|подмосковь|в россии.{0,60}(?:введ|запрет|начал|обнаруж))/i;
+
+export function isGenericEvergreenAdvice(text: string): boolean {
+    const value = String(text || "");
+    return GENERIC_ADVICE_REGEX.test(value) && !CONCRETE_NEWS_HOOK_REGEX.test(value);
+}
+
 export function isAllowedCommonsLicense(license: string): boolean {
     return /^(?:CC0|Public domain|CC BY(?:-SA)? 4\.0|CC BY(?:-SA)? 3\.0|CC BY(?:-SA)? 2\.0)$/i.test(String(license || "").trim());
 }

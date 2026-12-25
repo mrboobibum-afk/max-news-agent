@@ -15,6 +15,7 @@ import {
     canAddMediaType,
     hasStrongCommonsTitleMatch,
     isAllowedCommonsLicense,
+    isGenericEvergreenAdvice,
     isDuplicateVisualHash,
     normalizeEditorialSelection,
     isFreshUrgent,
@@ -1668,6 +1669,8 @@ ${JSON.stringify(editorialMemory.slice(0, 20).map(story => ({
 - ниже 72: не публиковать.
 
 СИЛЬНО СНИЖАЙ ОЦЕНКУ:
+- общие советы врачей и экспертов, evergreen-статьи о симптомах, привычках и профилактике без нового события, исследования, решения, статистики или конкретного общественного последствия;
+- экспертные предупреждения в духе «не тяните», «обратитесь к специалисту», «это может быть сигналом» без нового факта и ясного повода для новости;
 - ритуальные церемонии, возложения цветов, совещания и формальные отчёты без необычной детали или нового общественно значимого факта;
 - обычные статистические сводки без сравнения, динамики или понятного последствия;
 - неконкретные сообщения «стало известно», «напоминает о важности», «может повлиять» без фактов;
@@ -1888,6 +1891,11 @@ async function run(): Promise<boolean> {
             const item = original[decision.candidateId];
             if (!item) continue;
             const urgentForThreshold = isFreshUrgent(item, Date.now());
+            const editorialText = `${item.title || ""} ${item.desc || ""}`;
+            if (isGenericEvergreenAdvice(editorialText)) {
+                console.log(`⏭️ AI-редактор отклонил общий совет без новостного повода: ${String(item.title || "").slice(0, 100)}`);
+                continue;
+            }
             if (!isEditorialScorePublishable(decision.score, urgentForThreshold)) {
                 console.log(`⏭️ AI-редактор отклонил ${item.title.slice(0, 90)}: ${decision.score}/100 ниже редакционного порога.`);
                 continue;
@@ -1988,7 +1996,7 @@ async function run(): Promise<boolean> {
                     !isTrashUrl(m.mediaUrl) &&
                     !isLogoOrEmblemUrl(m.mediaUrl) &&
                     !isUrlWatermarkRisk(m.mediaUrl) &&
-                    !isPublisherBrandedMedia(m.sourceName || item.sourceName || "", m.mediaUrl)
+                    !isPublisherBrandedMedia(m.sourceName || item.sourceName || "", m.mediaUrl, m.mediaPriority)
                 );
                 if (mediaPacket.length < originalMediaCount) {
                     console.log(`🧹 Убрано брендированное медиа издателя (${originalMediaCount - mediaPacket.length}); оригинальные фотографии из тела статьи остаются допустимыми.`);
