@@ -200,7 +200,9 @@ Deno.test("agent evaluates news before applying the publication cadence", async 
 Deno.test("AI shortlist can evaluate a single available candidate", async () => {
     const source = await Deno.readTextFile(new URL("../agent.ts", import.meta.url));
     assertStringIncludes(source, "if (shortlist.length === 0) return [];");
-    assertStringIncludes(source, "items.slice(0, 25)");
+    assertStringIncludes(source, "items.slice(0, 40)");
+    assertStringIncludes(source, "sourceName: String(item.sourceName || \"неизвестный источник\")");
+    assertStringIncludes(source, "ритуальные церемонии");
     assertStringIncludes(source, "без редакционного допуска публикация запрещена");
 });
 
