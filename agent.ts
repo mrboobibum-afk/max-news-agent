@@ -27,14 +27,12 @@ const CHEAPDEV_API_URL = "https://cheapdev.ru/v1/chat/completions";
 const MAX_RUNTIME_MS = 3.75 * 60 * 60 * 1000;
 const LOOP_SLEEP_MIN_MS = 2 * 60 * 1000;
 const LOOP_SLEEP_MAX_MS = 4 * 60 * 1000;
-const COOLDOWN_RECHECK_MAX_MS = 15 * 60 * 1000;
 let suggestedLoopSleepMs = 0;
 
 const MAX_POST_AGE_MS = 24 * 60 * 60 * 1000;
 const MEDIA_PACKET_MAX = 3; // One strong visual by default; up to two more only when genuinely distinct.
 const MIN_IMPORTANCE = 6;
-// MAX benchmark: @mskint averages about 9 posts/day, with busier days reaching 11–19.
-// Keep a flexible cap for strong news days; cadence is controlled by the cooldown below.
+// Safety ceiling, not a daily target. Real cadence follows the strength of the news agenda.
 const DAILY_POST_LIMIT = 18;
 const DAILY_MILITARY_LIMIT = 3;
 const REGULAR_POSTING_START_HOUR = 8;
@@ -1831,7 +1829,7 @@ async function run(): Promise<boolean> {
         });
 
         // Historical material is supplementary: news feeds are always checked first.
-        if (historySlotDue) {
+        if (historySlotDue && candidates.length < 25) {
             const historicalItems = await fetchWikimediaItems();
             const additions = historicalItems.slice(0, Math.max(0, 25 - candidates.length)).map((item: any) => ({
                 ...item,
@@ -1860,7 +1858,6 @@ async function run(): Promise<boolean> {
     const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
     const cooldownUntil = nextPostAt || (lastPostTime ? lastPostTime + 55 * 60 * 1000 : 0);
     const cooldownActive = Date.now() < cooldownUntil;
-    const hasUrgentCandidate = candidates.some(isFreshUrgentCandidate);
     const scheduleHour = getMskHour();
     const inRegularWindow = scheduleHour >= REGULAR_POSTING_START_HOUR && scheduleHour < REGULAR_POSTING_END_HOUR;
 
@@ -1875,8 +1872,8 @@ async function run(): Promise<boolean> {
     console.log(`Кандидатов: ${candidates.length}`);
     if (candidates.length === 0) {
         console.log("❌ Кандидатов нет.");
-        if (isHistoryPost) {
-            console.log("⏸️ История не удалась (0 кандидатов) — бэкофф 30 мин.");
+        if (historySlotDue) {
+            console.log("⏸️ Историческая рубрика не нашла кандидатов — бэкофф 30 мин.");
             await kv.set(["cityframe", "history_backoff_until"], Date.now() + 30 * 60 * 1000, { expireIn: META_TTL_MS });
             await commitStateToGit();
         }
