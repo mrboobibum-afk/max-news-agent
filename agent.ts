@@ -126,7 +126,15 @@ const NEWS_FEEDS = [
     { name: "govoritmoskva", url: "https://govoritmoskva.ru/rss/news/9/" },
     { name: "Российская газета", url: "https://rg.ru/xml/index.xml" },
     { name: "Коммерсантъ", url: "https://www.kommersant.ru/RSS/main.xml" },
-    { name: "Ведомости", url: "https://www.vedomosti.ru/rss/news" }
+    { name: "Ведомости", url: "https://www.vedomosti.ru/rss/news" },
+    // Broad national desks: used to surface the same kind of federal, economic,
+    // consumer, technology and world stories visible in the @mskint feed.
+    { name: "Интерфакс", url: "https://www.interfax.ru/rss.asp" },
+    { name: "Газета.Ru", url: "https://www.gazeta.ru/export/rss/first.xml" },
+    { name: "Известия", url: "https://iz.ru/xml/rss/all.xml" },
+    { name: "Лента.ру", url: "https://lenta.ru/rss" },
+    { name: "Вести.Ru", url: "https://www.vesti.ru/vesti.rss" },
+    { name: "Московский комсомолец", url: "https://www.mk.ru/rss/index.xml" }
 ];
 
 const COMMONS_API = "https://commons.wikimedia.org/w/api.php";
@@ -151,6 +159,8 @@ const COMMONS_CATEGORIES = [
     "Churches in Moscow",
     "Historical images of Moscow"
 ];
+
+const NATIONAL_FEED_NAMES = new Set(["Интерфакс", "Газета.Ru", "Известия", "Лента.ру", "Вести.Ru", "Московский комсомолец", "Российская газета", "Коммерсантъ", "Ведомости"]);
 
 const MOSCOW_REGEX = /(?:москв|подмосковь|зеленоград|тинао|новая москва|московск(?:ий|ая|ое|ие)|столиц(?:а|ы|е)|мкад|садовое\s+кольцо|ттк|арбат|замоскворечь|хамовник|пресн|таганк|сокольник|измайлов|кунцев|строгин|митин|люблин|перов|бабушкин|медведков|ясенев|черемушк|бирюлев|новогиреев|солнцев|крылатск|раменк|марьин|капотн|печатник|текстильщик|южнопортов|нижегородск|лефортов|басман|красносельск|мещанск|тверск|дорогомилов|филевск|хорошев|войковск|головинск|дегунин|останкин|ростовкин|бутырск|алтуфьев|лианозов|бибирев|северное\s+измайлово|северное\s+тушино|северное\s+медведково|южное\s+тушино|южное\s+бутово|южное\s+медведково|южное\s+чертаново|центральный\s+округ|зао|юзао|сзао|свао|ювао|вао|сао|собянин|реноваци|мцд|мцк|мосметро|мосводоканал|мосгаз|мосэнерго|мосгортранс|московский\s+транспорт|московские\s+школы|московские\s+больницы|московские\s+поликлиники|московские\s+парки|московские\s+улицы|московские\s+дворы|московские\s+тарифы|московские\s+дороги|московские\s+пробки|московская\s+погода|московский\s+регион|московская\s+область)/i;
 
@@ -1079,8 +1089,9 @@ async function fetchRssFeeds(): Promise<any[]> {
                 if (LOGO_EMBLEM_REGEX.test(desc) && /(?:логотип|эмблем|герб)/i.test(desc)) continue;
 
                 const isMoscowFeed = ["mos.ru", "mos.ru/news", "m24", "mskagency", "Вечерняя Москва", "360.ru", "mosregtoday", "riamo", "govoritmoskva"].includes(feed.name);
+                const isNationalFeed = NATIONAL_FEED_NAMES.has(feed.name);
                 const fullText = `${title} ${desc}`;
-                if (!isMoscowFeed && !MOSCOW_REGEX.test(fullText) && !MOSCOW_ANCHOR_REGEX.test(fullText)) continue;
+                if (!isMoscowFeed && !isNationalFeed && !MOSCOW_REGEX.test(fullText) && !MOSCOW_ANCHOR_REGEX.test(fullText)) continue;
 
                 const postKey = `${feed.name.toLowerCase()}_${simpleHash(title + link)}`;
                 const skipVideo = NO_VIDEO_CHANNELS.has(feed.name) || NO_MEDIA_CHANNELS.has(feed.name);
