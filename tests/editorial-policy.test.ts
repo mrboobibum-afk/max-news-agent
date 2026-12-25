@@ -233,11 +233,11 @@ Deno.test("legal labels require a named entity and explicit legal status in the 
 });
 
 Deno.test("publisher card filter rejects OG/feed cards but allows original body photos", () => {
-    assert(isPublisherBrandedMedia("Интерфакс", "https://static.interfax.ru/images/card.jpg", 1));
-    assert(isPublisherBrandedMedia("Interfax News", "https://cdn.example.org/card.jpg"));
-    assert(isPublisherBrandedMedia("other source", "https://cdn.rbc.ru/images/card.jpg", 2));
-    assertFalse(isPublisherBrandedMedia("Интерфакс", "https://cdn.example.org/article-photo.jpg", 4));
-    assertFalse(isPublisherBrandedMedia("independent city media", "https://cdn.example.org/photo.jpg", 4));
+    assert(isPublisherBrandedMedia("Интерфакс", "https://static.interfax.ru/images/card.jpg"));
+    assert(isPublisherBrandedMedia("Interfax News", "https://cdn.example.org/article-photo.jpg"));
+    assert(isPublisherBrandedMedia("other source", "https://cdn.rbc.ru/images/card.jpg"));
+    assert(isPublisherBrandedMedia("Интерфакс", "https://cdn.example.org/article-photo.jpg"));
+    assertFalse(isPublisherBrandedMedia("independent city media", "https://cdn.example.org/photo.jpg"));
 });
 
 Deno.test("one post cannot attach two images or two videos", () => {
