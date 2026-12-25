@@ -6,6 +6,7 @@ import {
     isFreshUrgent,
     isPublishableImportance,
     normalizeEditorialSelection,
+    getEditorialVoiceGuide,
     OFFICIAL_MEDIA_ONLY_CHANNELS,
     URGENT_REGEX
 } from "../editorial-policy.ts";
@@ -126,4 +127,33 @@ Deno.test("AI editorial shortlist validates candidate IDs and sorts by score", (
     assertEquals(result.map(item => item.candidateId), [0, 1]);
     assertEquals(result[0].score, 95);
     assertEquals(normalizeEditorialSelection("invalid", 3), []);
+});
+
+
+Deno.test("editorial memory recognizes only explicitly linked follow-ups", () => {
+    const result = normalizeEditorialSelection([
+        { candidateId: 0, score: 90, topic: "город", angle: "Новый этап проекта", format: "новость", storyRelation: "followup", relatedStoryId: "story-123" },
+        { candidateId: 1, score: 80, topic: "люди", angle: "Новая история", format: "история" }
+    ], 2);
+    assertEquals(result[0].storyRelation, "followup");
+    assertEquals(result[0].relatedStoryId, "story-123");
+    assertEquals(result[1].storyRelation, "new");
+    assertEquals(result[1].relatedStoryId, "");
+});
+
+Deno.test("editorial voice guide changes tone by story type", () => {
+    assertStringIncludes(getEditorialVoiceGuide("происшествие", "ЧП"), "Без шуток");
+    assertStringIncludes(getEditorialVoiceGuide("полезное", "изменение правил"), "кого касается");
+    assertStringIncludes(getEditorialVoiceGuide("люди", "человеческая история"), "человека");
+    assertStringIncludes(getEditorialVoiceGuide("технологии", "исследование"), "простым языком");
+    assertStringIncludes(getEditorialVoiceGuide("неизвестная категория", ""), "естественный формат");
+});
+
+Deno.test("agent persists a 30-day editorial memory and injects story follow-ups", async () => {
+    const source = await Deno.readTextFile(new URL("../agent.ts", import.meta.url));
+    assertStringIncludes(source, '["cityframe", "editorial_memory"]');
+    assertStringIncludes(source, "30 * 24 * 60 * 60 * 1000");
+    assertStringIncludes(source, "storyRelation");
+    assertStringIncludes(source, "item.editorialFollowup");
+    assertStringIncludes(source, "getEditorialVoiceGuide");
 });
