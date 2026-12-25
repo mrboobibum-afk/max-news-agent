@@ -17,6 +17,8 @@ import {
     isAllowedCommonsLicense,
     isDuplicateVisualHash,
     normalizeEditorialSelection,
+    selectEditorialCandidateIndexes,
+    buildFallbackEditorialSelection,
     isFreshUrgent,
     isGenericEvergreenAdvice,
     isEditorialScorePublishable,
@@ -76,7 +78,7 @@ const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 // official publishers: their original photos and videos are often the cleanest sources.
 const NO_MEDIA_CHANNELS = new Set<string>();
 // Telegram channels are editorial leads only: never republish their attached media.
-const TELEGRAM_SOURCE_MEDIA_ENABLED = true;
+const TELEGRAM_SOURCE_MEDIA_ENABLED = false; // Telegram posts are leads only; reuse article, owned or licensed media instead.
 const NO_VIDEO_CHANNELS = new Set<string>();
 
 const SAFE_TG_CHANNELS = new Set<string>([
@@ -1273,9 +1275,9 @@ async function formatCityPost(title: string, desc: string, isHistorical = false,
             ? `\nВНИМАНИЕ: ЭТО ИСТОРИЧЕСКАЯ СВОДКА / АРХИВ. Обязательно начни строго с «🏛️ История Москвы.».`
             : "";
 
-        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы и России. Ориентир по ритму и подаче — @mskint, но не копируй его тексты и не перепечатывай его посты.
+        const prompt = `Ты — редактор живого городского медиа «ГОРОД В КАДРЕ». Это не газетная сводка и не автоматический пересказ источника. У текста должен быть человеческий голос: наблюдательный, любопытный, понятный, иногда с лёгкой иронией. Пиши так, будто редактор нашёл интересную историю и рассказывает её читателю, а не переписывает ленту агентства.
 
-ГЛАВНАЯ ЗАДАЧА: делать живую, легко читаемую ленту с собственным почерком. Первая строка — полноценный заголовок-крючок, который сразу передаёт самое интересное. Начинай её с одного подходящего тематического эмодзи. Обычно используй 2–4 эмодзи на весь пост: один в заголовке и ещё 1–3 только там, где они помогают выделить важную деталь или смену смыслового блока. Для короткой срочной заметки достаточно одного. Не ставь эмодзи механически в каждое предложение. Заголовок можно выделить HTML <b>; абзацы разделяй пустой строкой.
+Не начинай все публикации одинаково. Не обязателен эмодзи в заголовке; если он нужен — только один уместный. Заголовок может быть коротким наблюдением, контрастом, неожиданной деталью или конкретным фактом. Не используй кликбейт и не обещай того, чего нет в материале. Абзацы разделяй пустой строкой.
 
 ${EDITORIAL_STYLE_GUIDE}
 
@@ -1302,14 +1304,19 @@ ${voiceGuide ? "СТИЛЬ ПОДАЧИ ДЛЯ ЭТОГО ТИПА НОВОСТ�
 ПРАВИЛА РЕДАКЦИОННОЙ ПОДАЧИ:
 1. Длина зависит от силы и фактуры новости: короткая заметка — 20–40 содержательных слов; обычная — 40–80; развёрнутая история — до 110 слов, только если в исходнике достаточно фактов. Не раздувай текст общими словами.
 2. Структура для телефона: отдельная первая строка-заголовок; затем 1–3 коротких абзаца, разделённых пустой строкой. Каждый абзац раскрывает отдельную мысль: что случилось, важная деталь/контекст, последствия или практический смысл. Не дроби одно предложение на несколько строк ради декора.
-3. Выбери один из ЧЕТЫРЁХ редакционных форматов, который лучше всего подходит истории, и меняй их естественно:
-   ФОРМАТ 1 — «СРОЧНАЯ НОВОСТЬ»: начни с 🚨 или другого уместного сигнала. В первой строке — событие и место/масштаб, если известны. Далее только подтверждённые обстоятельства, последствия и действия служб. 1–2 компактных абзаца, без шуток, вопросов и драматизации.
-   ФОРМАТ 2 — «НЕОБЫЧНАЯ ИСТОРИЯ»: начни с 😮, 😂, 🐾 или другого подходящего эмодзи и самой неожиданной детали. Затем коротко объясни, что произошло и почему это примечательно. Допустима лёгкая ирония, но не высмеивай людей и не выдумывай эмоции. 2–3 абзаца.
-   ФОРМАТ 3 — «ПОЛЕЗНАЯ ИНФОРМАЦИЯ»: начни с ⚠️, 💡, 🧾 или тематического эмодзи. Сразу назови изменение/проблему, затем объясни, кого это касается, когда действует и что конкретно меняется — только если эти сведения есть в исходнике. Не превращай новость в инструкцию и не добавляй непрошеных советов.
-   ФОРМАТ 4 — «ГОРОДСКАЯ ЖИЗНЬ И ВИЗУАЛЬНАЯ ИСТОРИЯ»: начни с 👀, 🏙️, 🌆, 📸 или другого подходящего эмодзи. Передай интересную деталь места, городской сцены, сезонного явления или повседневной жизни. Текст может быть коротким и атмосферным, но не рекламным; фото/видео должно соответствовать описанию.
+3. Выбери естественную конструкцию, подходящую именно этой истории. Чередуй:
+   - короткая заметка: один сильный факт и одна строка контекста;
+   - мини-история: необычная деталь → что произошло → чем закончилось;
+   - человеческая история: человек или группа людей в центре, без выдуманных чувств;
+   - городское наблюдение: конкретная сцена, место или деталь, которую читатель мог не замечать;
+   - полезное изменение: что меняется, кого касается и с какого момента;
+   - простое объяснение: что произошло и почему это важно обычному человеку;
+   - культурная/досуговая находка: что интересного и в чём особенность;
+   - срочное сообщение: подтверждённые факты и последствия без шуток.
+   Не называй формат в самом посте и не вставляй декоративные рубрики. Не делай каждый текст из трёх абзацев: иногда достаточно двух предложений, иногда нужна полноценная история.
 4. Заголовок должен быть самостоятельным и конкретным, а не просто пересказом источника. По возможности используй <b> только для заголовочной строки или ключевой цифры. Не выделяй жирным весь текст. Допустимы только поддерживаемые HTML-теги <b> и <i>.
-5. Обычно используй 2–4 тематических эмодзи на публикацию: один в заголовке и ещё 1–3 внутри текста, если они действительно помогают ориентироваться. Для коротких новостей достаточно одного. Не ставь эмодзи в каждый абзац автоматически и не используй одинаковую комбинацию в соседних публикациях.
-6. Не добавляй постоянную подпись «ГОРОД В КАДРЕ», название рубрики, хэштеги или декоративные разделители. Название канала уже видно в интерфейсе.
+5. Эмодзи — необязательный инструмент, а не обязательный шаблон. Не ставь их в каждый абзац и не используй одинаковые комбинации подряд.
+6. Не добавляй название канала, название рубрики, хэштеги или декоративные разделители в тело сообщения. Отправляемый текст начинается сразу с заголовка или первой фразы.
 7. Не заканчивай публикацию пустым советом или очевидной моралью. Запрещены общие хвосты вроде «стоит учитывать это при выборе маршрута», «это напоминает о важности», «счёт идёт не на месяцы, а на дни», если исходник не содержит конкретного практического действия или вывода.
 8. Канал должен звучать как живая редакция: замечать детали, объяснять человеческие последствия, иногда быть лёгким и ироничным. Не писать безликие сводки и не изображать эмоции там, где их быть не должно.
 9. Для ЧП, трагедий и официальных решений — спокойно, ясно и без шуток. Для лайфстайла, животных, необычных мест и городских наблюдений — свободнее и живее.
@@ -1369,19 +1376,24 @@ ${voiceGuide ? "СТИЛЬ ПОДАЧИ ДЛЯ ЭТОГО ТИПА НОВОСТ�
             }
             return {
                 text: textStr,
-                importance: Math.max(2, Math.min(10, Number(llmResult.importance) || 5)),
+                importance: Math.max(isHistorical ? 6 : 2, Math.min(10, Number.isFinite(imp) ? imp : 6)),
                 hashtag: ""
             };
         }
-        if (isHistorical) {
-            return { text: `🏛️ История Москвы. ${title}. ${desc}`, importance: 5, hashtag: "" };
+        const safeTitle = cleanText(title).trim();
+        const safeDesc = cleanText(desc).trim();
+        if (!safeTitle || !safeDesc || isAdvertisement(safeTitle + " " + safeDesc)) {
+            return { text: "", importance: 0, hashtag: "" };
         }
-        return { text: `${title}. ${desc}`, importance: 5, hashtag: "" };
+        const fallbackEmoji = isHistorical ? "🏛️" : (/(?:пожар|авари|погиб|пострадал|взрыв)/i.test(safeTitle + " " + safeDesc) ? "🚨" : "👀");
+        console.warn("⚠️ Генераторы текста недоступны: использована безопасная резервная публикация без новых фактов.");
+        return { text: fallbackEmoji + " <b>" + escapeHtml(safeTitle) + "</b>\n\n" + escapeHtml(safeDesc.slice(0, 650)), importance: 6, hashtag: "" };
     } catch (e) {
-        if (isHistorical) {
-            return { text: `🏛️ История Москвы. ${title}. ${desc}`, importance: 5, hashtag: "" };
-        }
-        return { text: `${title}. ${desc}`, importance: 5, hashtag: "" };
+        const safeTitle = cleanText(title).trim();
+        const safeDesc = cleanText(desc).trim();
+        if (!safeTitle || !safeDesc || isAdvertisement(safeTitle + " " + safeDesc)) return { text: "", importance: 0, hashtag: "" };
+        const fallbackEmoji = isHistorical ? "🏛️" : "👀";
+        return { text: fallbackEmoji + " <b>" + escapeHtml(safeTitle) + "</b>\n\n" + escapeHtml(safeDesc.slice(0, 650)), importance: 6, hashtag: "" };
     }
 }
 
@@ -1408,7 +1420,7 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
 7. Можно HTML <b>жирный</b> для ключевых дат/названий.
 
 Верни ТОЛЬКО JSON:
-{"text":"🏛️ История Москвы. Заголовок. Суть.","importance":5,"hashtag":""}`;
+{"text":"🏛️ История Москвы. Заголовок. Суть.","importance":6,"hashtag":""}`;
 
         const aiProviders = [
             { name: "CheapDev (DeepSeek V4.1 Flash)", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
@@ -1453,13 +1465,19 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
             textStr = normalizeHistoricalText(textStr);
             return {
                 text: textStr,
-                importance: Math.max(2, Math.min(10, Number(llmResult.importance) || 5)),
+                importance: Math.max(6, Math.min(10, Number.isFinite(imp) ? imp : 6)),
                 hashtag: ""
             };
         }
-        return { text: `🏛️ История Москвы. ${title}. ${desc}`, importance: 5, hashtag: "" };
+        const safeTitle = cleanText(title).trim();
+        const safeDesc = cleanText(desc).trim();
+        if (!safeTitle || !safeDesc || isAdvertisement(safeTitle + " " + safeDesc)) return { text: "", importance: 0, hashtag: "" };
+        return { text: "🏛️ <b>" + escapeHtml(safeTitle) + "</b>\n\n" + escapeHtml(safeDesc.slice(0, 650)), importance: 6, hashtag: "" };
     } catch (e) {
-        return { text: `🏛️ История Москвы. ${title}. ${desc}`, importance: 5, hashtag: "" };
+        const safeTitle = cleanText(title).trim();
+        const safeDesc = cleanText(desc).trim();
+        if (!safeTitle || !safeDesc || isAdvertisement(safeTitle + " " + safeDesc)) return { text: "", importance: 0, hashtag: "" };
+        return { text: "🏛️ <b>" + escapeHtml(safeTitle) + "</b>\n\n" + escapeHtml(safeDesc.slice(0, 650)), importance: 6, hashtag: "" };
     }
 }
 
@@ -1617,15 +1635,19 @@ async function rankCandidatesWithAI(
     lastTopicKind: string,
     editorialMemory: Array<Record<string, any>>
 ): Promise<Array<{ candidateId: number; score: number; topic: string; angle: string; format: string; storyRelation: "new" | "followup"; relatedStoryId: string }>> {
-    const shortlist = items.slice(0, 40).map((item, candidateId) => ({
-        candidateId,
-        title: String(item.title || "").slice(0, 180),
-        summary: String(item.desc || "").slice(0, 650),
-        ageMinutes: Math.max(0, Math.round((Date.now() - Number(item.postDate || Date.now())) / 60000)),
-        sourceName: String(item.sourceName || "неизвестный источник").slice(0, 80),
-        sourceType: String(item.sourceType || "unknown"),
-        mediaType: String(item.mediaType || "none")
-    }));
+    const shortlistIndexes = selectEditorialCandidateIndexes(items, 60);
+    const shortlist = shortlistIndexes.map(candidateId => {
+        const item = items[candidateId];
+        return {
+            candidateId,
+            title: String(item.title || "").slice(0, 180),
+            summary: String(item.desc || "").slice(0, 650),
+            ageMinutes: Math.max(0, Math.round((Date.now() - Number(item.postDate || Date.now())) / 60000)),
+            sourceName: String(item.sourceName || "неизвестный источник").slice(0, 80),
+            sourceType: String(item.sourceType || "unknown"),
+            mediaType: String(item.mediaType || "none")
+        };
+    });
     if (shortlist.length === 0) return [];
 
     const prompt = `Ты — выпускающий редактор живого городского медиа «ГОРОД В КАДРЕ». Ты не переписываешь новости, а выбираешь, что редакции действительно стоит опубликовать следующим.
@@ -1659,7 +1681,8 @@ ${JSON.stringify(editorialMemory.slice(0, 20).map(story => ({
 - качества и конкретности фактов;
 - доверия к источнику и того, является ли он первоисточником, официальным сообщением или перепечаткой;
 - наличия подходящего фото/видео, но не ставь медиа выше содержания;
-- разнообразия ленты и отсутствия повторов последних публикаций.
+- разнообразия ленты и отсутствия повторов последних публикаций;
+- ощущения живого городского медиа: любопытство, человеческая деталь, узнаваемая ситуация, повод обсудить или переслать.
 
 ШКАЛА ОТБОРА:
 - 90–100: крупный, необычный, вирусный или очень полезный инфоповод, который действительно хочется открыть прямо сейчас.
@@ -1680,7 +1703,7 @@ ${JSON.stringify(editorialMemory.slice(0, 20).map(story => ({
 Не делай политические и происшественные темы автоматически приоритетными. Чередуй город, людей, полезное, культуру, технологии, необычные истории, погоду и значимые федеральные события.
 Если факт недостаточно подтверждён, снижай оценку. Не додумывай. Источник у каждого кандидата указан отдельно: учитывай его, но не считай известность бренда доказательством истинности.
 
-Верни до 8 лучших кандидатов, отсортированных по score. Для каждого укажи короткую редакционную мысль — что именно заинтересует читателя и под каким углом раскрыть материал. Выбери один наиболее подходящий формат строго из четырёх: «срочная новость», «необычная история», «полезная информация», «городская жизнь». Не выбирай кандидата только потому, что он первый или самый свежий.
+Верни до 10 лучших кандидатов, отсортированных по score. Для каждого укажи короткую редакционную мысль — что именно заинтересует читателя и под каким углом раскрыть материал. Выбирай формат по природе истории: «срочная новость», «человеческая история», «необычный случай», «полезное изменение», «культура и досуг», «наука и технологии», «городское наблюдение», «короткая заметка». Не выбирай кандидата только потому, что он первый или самый свежий.
 
 КАНДИДАТЫ:
 ${JSON.stringify(shortlist)}
@@ -1722,11 +1745,12 @@ ${JSON.stringify(shortlist)}
             const match = raw.match(/\{[\s\S]*\}/);
             if (!match) continue;
             const parsed = JSON.parse(match[0]);
-            const ranked = normalizeEditorialSelection(parsed?.ranked, shortlist.length);
+            const ranked = normalizeEditorialSelection(parsed?.ranked, items.length)
+                .filter(item => shortlistIndexes.includes(item.candidateId));
             if (ranked.length) {
                 console.log(`🧠 AI-редактор ${provider.name}: оценил ${shortlist.length} кандидатов, отобрал ${ranked.length}.`);
                 for (const item of ranked.slice(0, 5)) {
-                    const candidate = shortlist[item.candidateId];
+                    const candidate = items[item.candidateId];
                     console.log(`   ${item.score}/100 · ${item.topic || "тема"} · ${candidate.title.slice(0, 100)}`);
                 }
                 return ranked;
@@ -1735,7 +1759,12 @@ ${JSON.stringify(shortlist)}
             console.warn(`⚠️ AI-редактор недоступен у ${provider.name}: ${String(error?.message || error).slice(0, 180)}`);
         }
     }
-    console.warn("🛑 AI-редактор не вернул валидный shortlist; без редакционного допуска публикация запрещена.");
+    const fallback = buildFallbackEditorialSelection(items, 10);
+    if (fallback.length) {
+        console.warn(`⚠️ AI-редактор недоступен: включён ограниченный локальный отбор, допущено ${fallback.length} материалов.`);
+        return fallback;
+    }
+    console.warn("🛑 AI-редактор и локальный резервный отбор не нашли достаточно сильного материала.");
     return [];
 }
 

@@ -14,6 +14,8 @@ import {
     isPublishableImportance,
     isEditorialScorePublishable,
     normalizeEditorialSelection,
+    selectEditorialCandidateIndexes,
+    buildFallbackEditorialSelection,
     getEditorialVoiceGuide,
     isGenericEvergreenAdvice,
     OFFICIAL_MEDIA_ONLY_CHANNELS,
@@ -114,6 +116,8 @@ Deno.test("agent prompt actually injects the tested editorial guide", async () =
     assertStringIncludes(source, "getMediaPacketLimit(sourceName, MEDIA_PACKET_MAX)");
     assertStringIncludes(source, "getImageDifferenceHash(mediaBytes)");
     assertStringIncludes(source, "Повторяющиеся медиа пропущены");
+    assertStringIncludes(source, "const TELEGRAM_SOURCE_MEDIA_ENABLED = false;");
+    assertStringIncludes(source, "buildFallbackEditorialSelection(items, 10)");
     assertStringIncludes(source, "Чередуй подачу, не используй один шаблон подряд");
     assertStringIncludes(source, "isFreshUrgent(item, Date.now())");
 });
@@ -198,13 +202,13 @@ Deno.test("agent evaluates news before applying the publication cadence", async 
     assertStringIncludes(source, "Историческая рубрика добавлена как дополнительный выбор");
 });
 
-Deno.test("AI shortlist can evaluate a single available candidate", async () => {
+Deno.test("editorial shortlist samples a broad pool and retains a local fallback", async () => {
     const source = await Deno.readTextFile(new URL("../agent.ts", import.meta.url));
     assertStringIncludes(source, "if (shortlist.length === 0) return [];");
-    assertStringIncludes(source, "items.slice(0, 40)");
+    assertStringIncludes(source, "selectEditorialCandidateIndexes(items, 60)");
     assertStringIncludes(source, "sourceName: String(item.sourceName || \"неизвестный источник\")");
     assertStringIncludes(source, "ритуальные церемонии");
-    assertStringIncludes(source, "без редакционного допуска публикация запрещена");
+    assertStringIncludes(source, "ограниченный локальный отбор");
 });
 
 
@@ -280,4 +284,33 @@ Deno.test("generic evergreen advice is rejected unless there is a concrete news 
     assertFalse(isGenericEvergreenAdvice("Опубликовано новое исследование, которое выявило ранее неизвестный фактор риска."));
     assertFalse(isGenericEvergreenAdvice("В России ввели новые правила оказания медицинской помощи."));
     assertFalse(isGenericEvergreenAdvice("Врач рассказал о необычном случае массового отравления в школе."));
+});
+
+Deno.test("editorial candidate sampling keeps topic diversity and original candidate IDs", () => {
+    const items = [
+        { title: "Московский транспорт изменит расписание", desc: "Подробное описание изменения расписания транспорта в Москве.", sourceName: "feed-a", postDate: 100 },
+        { title: "В Москве нашли необычное животное", desc: "Жители обнаружили необычное животное во дворе жилого дома.", sourceName: "feed-a", postDate: 99 },
+        { title: "В музее откроют новую выставку", desc: "Новая выставка откроется для посетителей на этой неделе.", sourceName: "feed-b", postDate: 98 },
+        { title: "Учёные представили новое исследование", desc: "Исследователи опубликовали результаты новой научной работы.", sourceName: "feed-c", postDate: 97 },
+        { title: "В районе изменят правила парковки", desc: "Новые правила парковки начнут действовать со следующего месяца.", sourceName: "feed-a", postDate: 96 }
+    ];
+    const selected = selectEditorialCandidateIndexes(items, 5);
+    assertEquals(selected.length, 5);
+    assertEquals(new Set(selected).size, 5);
+    assert(selected.includes(1));
+    assert(selected.includes(2));
+    assert(selected.includes(3));
+});
+
+Deno.test("local editorial fallback selects only concrete, interesting, recent candidates", () => {
+    const now = Date.now();
+    const items = [
+        { title: "В Москве нашли необычную скульптуру", desc: "Жители заметили необычную деталь на городской скульптуре. История быстро привлекла внимание прохожих.", sourceName: "city", sourceType: "tg", mediaType: "image", postDate: now - 30 * 60_000 },
+        { title: "Врач рассказал, какие симптомы нельзя игнорировать", desc: "Специалист дал общие советы о здоровье и профилактике без нового события или исследования.", sourceName: "feed", sourceType: "rss", mediaType: "none", postDate: now - 20 * 60_000 },
+        { title: "Рекламная акция: скидки на услуги", desc: "Промокод и предложение купить услугу со скидкой.", sourceName: "feed", sourceType: "rss", mediaType: "image", postDate: now - 10 * 60_000 }
+    ];
+    const selected = buildFallbackEditorialSelection(items, 8, now);
+    assertEquals(selected.length, 1);
+    assertEquals(selected[0].candidateId, 0);
+    assert(selected[0].score >= 72);
 });

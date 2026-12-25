@@ -26,6 +26,13 @@ export const EDITORIAL_STYLE_GUIDE = `
 - Не устанавливай квоту публикаций в сутки и не копируй чужое расписание. Ориентируйся на тематическое разнообразие, механику подачи, длину и визуальный баланс @mskint; частоту определяй по силе реальной повестки и качеству кандидатов.
 - Изучай механику подачи @mskint: разнообразие коротких и средних публикаций, самостоятельные текстовые заметки, ссылки, фото и видео в зависимости от природы инфоповода. Не следуй фиксированным процентам и не прикрепляй медиа ради выполнения квоты. Фото и видео должны регулярно появляться, когда есть подходящий и пригодный материал.
 - Первая строка должна сразу цеплять конкретной новостью, фактом, цифрой, неожиданностью или понятным последствием. Пиши простым живым русским языком, без канцелярита и одинаковых шаблонов.
+- Канал — не новостная лента информагентства. В нём должен чувствоваться редактор, который замечает смешное, странное, важное и человеческое в повседневности, умеет объяснить, удивить и показать деталь.
+- Не начинай все публикации одинаково. Выбирай естественный вход: яркая деталь, контраст, человеческая ситуация, короткое наблюдение, конкретное изменение или прямой ответ на вопрос читателя.
+- Разговорные, но грамотные формулировки, лёгкая ирония и обращение к читателю допустимы там, где органичны. Не превращай каждую публикацию в шутку, колонку или кликбейт.
+- Эмодзи не обязателен. Не используй его как замену сильному заголовку. Чередуй короткие заметки, мини-истории, объяснения, визуальные подписи и полезные сообщения.
+- Не пересказывай источник по порядку. Выдели один главный факт и добавь только тот контекст, который помогает понять, почему это интересно или касается читателя.
+- Для необычных историй сохраняй конкретную деталь, из-за которой хочется дочитать. Для городских наблюдений показывай саму сцену. Для полезных изменений называй, что меняется и кого касается. Для ЧП — только факты и последствия.
+- Не добавляй искусственные фразы вроде «вот такая история», «кажется, нас ждёт», «город снова удивляет», если они не несут смысла.
 - Лайфстайл и погода особенно хорошо работают с подходящим чистым визуальным рядом: красивый городской кадр, улица, природа, сезонная сцена, животные или повседневная жизнь. Не прикрепляй случайное медиа, которое не подтверждает содержание.
 - Каждый текст создавай заново на основе проверяемых фактов. Не копируй чужие формулировки, заголовки, структуру абзацев или пост целиком. Не пересылай и не перепечатывай публикации других Telegram-каналов.
 - Чужие Telegram-посты могут быть только сигналом о теме для проверки. Их фотографии и видео не использовать как вложения в собственную публикацию.
@@ -207,6 +214,110 @@ export interface EditorialSelection {
     format: string;
     storyRelation: "new" | "followup";
     relatedStoryId: string;
+}
+
+
+function editorialBucket(item: Record<string, unknown>): string {
+    const value = String(item.title || "") + " " + String(item.desc || "");
+    if (URGENT_REGEX.test(value)) return "urgent";
+    if (/(?:животн|пчел|кот|собак|ребен|ребён|женщин|мужчин|жител|нашли|спас|поступ|необыч|курьез|курьёз|странн|вирусн)/i.test(value)) return "people";
+    if (/(?:выстав|музе|театр|кино|фильм|музык|концерт|артист|книг|спорт|фестивал)/i.test(value)) return "culture";
+    if (/(?:цен[аы]|тариф|налог|правил|штраф|выплат|жиль|работ|сервис|огранич|открыт|закрыт|проезд|расписан)/i.test(value)) return "useful";
+    if (/(?:технолог|исследован|учен|наук|гаджет|интернет|нейросет|космос|разработ)/i.test(value)) return "tech";
+    if (/(?:москв|подмосков|метро|улиц|двор|район|парк|мост|транспорт|город|дом|набережн|площад)/i.test(value)) return "city";
+    if (/(?:росси|стране|европ|мир|сша|китай|украин|итал|франц|япон|международ)/i.test(value)) return "world";
+    return "general";
+}
+
+export function selectEditorialCandidateIndexes(items: Array<Record<string, unknown>>, maxCandidates = 60): number[] {
+    if (!Array.isArray(items) || !items.length) return [];
+    const limit = Math.max(1, Math.min(100, Math.trunc(Number(maxCandidates) || 60)));
+    const buckets = new Map<string, number[]>();
+    const ordered = items.map((item, index) => ({ item: item || {}, index }))
+        .filter(({ item }) => String(item.title || "").trim() && String(item.desc || "").trim())
+        .sort((a, b) => Number(b.item.postDate || 0) - Number(a.item.postDate || 0));
+    for (const entry of ordered) {
+        const key = editorialBucket(entry.item);
+        if (!buckets.has(key)) buckets.set(key, []);
+        buckets.get(key)!.push(entry.index);
+    }
+    const priority = ["urgent", "people", "city", "useful", "culture", "tech", "world", "general"];
+    const selected: number[] = [];
+    const used = new Set<number>();
+    const sourceCounts = new Map<string, number>();
+    while (selected.length < limit && selected.length < ordered.length) {
+        let added = false;
+        for (const bucket of priority) {
+            const queue = buckets.get(bucket);
+            if (!queue || !queue.length || selected.length >= limit) continue;
+            let position = queue.findIndex(index => (sourceCounts.get(String(items[index].sourceName || "unknown")) || 0) < 12);
+            if (position < 0) position = 0;
+            const index = queue.splice(position, 1)[0];
+            if (used.has(index)) continue;
+            used.add(index);
+            selected.push(index);
+            const source = String(items[index].sourceName || "unknown");
+            sourceCounts.set(source, (sourceCounts.get(source) || 0) + 1);
+            added = true;
+        }
+        if (!added) break;
+    }
+    if (selected.length < limit) {
+        for (const entry of ordered) {
+            if (selected.length >= limit) break;
+            if (!used.has(entry.index)) selected.push(entry.index);
+        }
+    }
+    return selected;
+}
+
+export function buildFallbackEditorialSelection(items: Array<Record<string, unknown>>, limit = 8, now = Date.now()): EditorialSelection[] {
+    if (!Array.isArray(items)) return [];
+    type LocalEditorialSelection = Omit<EditorialSelection, "storyRelation"> & { storyRelation: "new" };
+    const ranked = items.map((item, candidateId) => {
+        const title = String(item?.title || "");
+        const desc = String(item?.desc || "");
+        const value = title + " " + desc;
+        const age = now - Number(item?.postDate || now);
+        if (!title.trim() || desc.trim().length < 35 || age < 0 || age > 24 * 60 * 60 * 1000) return null;
+        if (isGenericEvergreenAdvice(value) || /(?:реклама|промокод|розыгрыш|партнерск|партн[её]рск|подписывайтесь|купить|заказать)/i.test(value)) return null;
+        const bucket = editorialBucket(item || {});
+        let score = 50;
+        if (bucket === "urgent") score += 24;
+        else if (bucket === "people") score += 19;
+        else if (bucket === "city" || bucket === "useful") score += 15;
+        else if (bucket === "culture") score += 14;
+        else if (bucket === "tech") score += 13;
+        else if (bucket === "world") score += 8;
+        if (/(?:москв|подмосков|москвич|метро|мкад|собянин)/i.test(value)) score += 8;
+        if (/(?:[0-9]|перв(?:ый|ой|ое)|необычн|впервые|сам(?:ый|ая|ое)|рекорд|спас|нашли|запрет|ввели|открыл|закрыл)/i.test(value)) score += 5;
+        if (String(item?.mediaType || "none") !== "none") score += 4;
+        if (desc.length >= 140) score += 4;
+        if (age <= 2 * 60 * 60 * 1000) score += 3;
+        else if (age > 12 * 60 * 60 * 1000) score -= 8;
+        if (bucket === "general") score -= 8;
+        score = Math.max(0, Math.min(95, score));
+        const formats: Record<string, [string, string]> = {
+            urgent: ["срочные события", "срочная новость"],
+            people: ["люди и необычные истории", "человеческая история"],
+            culture: ["культура и досуг", "культурная находка"],
+            useful: ["полезные изменения", "полезная информация"],
+            tech: ["наука и технологии", "простое объяснение"],
+            city: ["городская жизнь", "городское наблюдение"],
+            world: ["важные события", "короткая новость"],
+            general: ["интересные события", "короткая заметка"]
+        };
+        const pair = formats[bucket];
+        const angle = bucket === "people" ? "Начать с самой выразительной человеческой или необычной детали."
+            : bucket === "city" ? "Показать конкретную городскую деталь и объяснить, чем она примечательна."
+            : bucket === "useful" ? "Сразу назвать, что меняется, кого касается и когда."
+            : bucket === "culture" ? "Выделить конкретную деталь события или места."
+            : bucket === "tech" ? "Объяснить главный результат простыми словами."
+            : bucket === "urgent" ? "Коротко сообщить подтверждённое событие, место и последствия."
+            : "Выделить самый конкретный и значимый факт.";
+        return { candidateId, score, topic: pair[0], angle, format: pair[1], storyRelation: "new" as const, relatedStoryId: "" };
+    }).filter((item): item is LocalEditorialSelection => item !== null && item.score >= 72);
+    return ranked.sort((a, b) => b.score - a.score).slice(0, Math.max(1, Math.min(20, limit)));
 }
 
 const GENERIC_ADVICE_REGEX = /(?:врач|доктор|отоларинголог|кардиолог|невролог|специалист|эксперт).{0,100}(?:совету(?:ет|ют)|рекоменду(?:ет|ют)|предупрежда(?:ет|ют)|рассказал|объяснил)|(?:первые признаки|симптомы.{0,80}(?:требуют|могут|нужно|важно)|что делать при|не игнорируйте|не тяните|обратиться к врачу|может быть сигналом|важно обратиться к специалисту)/iu;
