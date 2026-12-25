@@ -95,7 +95,7 @@ export function isPublisherBrandedMedia(sourceName: string, mediaUrl: string): b
     if (PUBLISHER_CARD_SOURCE_NAMES.has(normalizedName)) return true;
     try {
         const host = new URL(mediaUrl).hostname.toLowerCase().replace(/^www\./, "");
-        return PUBLISHER_MEDIA_DOMAINS.has(host);
+        return [...PUBLISHER_MEDIA_DOMAINS].some(domain => host === domain || host.endsWith("." + domain));
     } catch {
         return false;
     }
