@@ -89,6 +89,34 @@ export interface EditorialSelection {
     topic: string;
     angle: string;
     format: string;
+    storyRelation: "new" | "followup";
+    relatedStoryId: string;
+}
+
+export function getEditorialVoiceGuide(topic: string, format: string): string {
+    const value = `${topic} ${format}`.toLowerCase();
+    if (/(?:чп|происшеств|авари|пожар|дтп|криминал)/i.test(value)) {
+        return "Подача: оперативно и спокойно. Сначала подтверждённый факт, затем место, последствия и действия служб, если они известны. Без шуток, догадок и нагнетания.";
+    }
+    if (/(?:полез|сервис|тариф|правил|транспорт|инфраструктур|изменени)/i.test(value)) {
+        return "Подача: практично и конкретно. Сразу объясни, что изменилось, кого касается, когда вступает в силу и что человеку делать. Не превращай текст в инструкцию, если фактов мало.";
+    }
+    if (/(?:люди|человеч|истори|геро|семь|судьб)/i.test(value)) {
+        return "Подача: человеческая история. Начни с самой выразительной подтверждённой детали, покажи человека и контекст, избегай сентиментальности и выдуманных эмоций.";
+    }
+    if (/(?:лайфстайл|курьёз|животн|необыч|вирус|городск.*наблюд)/i.test(value)) {
+        return "Подача: легко и живо, допускается мягкая ирония. Удивляй конкретной деталью, но не преувеличивай и не высмеивай участников.";
+    }
+    if (/(?:культур|афиш|выстав|музык|театр|кино|событи)/i.test(value)) {
+        return "Подача: редакционная рекомендация без рекламного тона. Объясни, чем событие примечательно, кому может быть интересно и укажи только подтверждённые даты и условия.";
+    }
+    if (/(?:наук|технолог|исследован|гаджет|космос)/i.test(value)) {
+        return "Подача: объясни сложное простым языком. Выдели главный результат, масштаб и практический смысл; отделяй доказанный факт от предварительной оценки.";
+    }
+    if (/(?:эконом|федерал|мир|политик|геополит)/i.test(value)) {
+        return "Подача: нейтрально и без лозунгов. Сначала событие, затем конкретное влияние на людей или город. Не превращай публикацию в политическую колонку.";
+    }
+    return "Подача: выбери естественный формат по сути новости. Начни с конкретного факта, объясни человеческий смысл и не используй шаблонную подводку.";
 }
 
 export function normalizeEditorialSelection(value: unknown, candidateCount: number): EditorialSelection[] {
@@ -105,9 +133,12 @@ export function normalizeEditorialSelection(value: unknown, candidateCount: numb
         const topic = String(item.topic || "").trim().slice(0, 40);
         const angle = String(item.angle || "").trim().slice(0, 240);
         const format = String(item.format || "").trim().slice(0, 40);
+        const relation = String(item.storyRelation || "new").trim().toLowerCase();
+        const storyRelation = relation === "followup" ? "followup" : "new";
+        const relatedStoryId = String(item.relatedStoryId || "").trim().slice(0, 40);
         if (!angle) continue;
         seen.add(candidateId);
-        normalized.push({ candidateId, score, topic, angle, format });
+        normalized.push({ candidateId, score, topic, angle, format, storyRelation, relatedStoryId });
     }
     return normalized.sort((a, b) => b.score - a.score);
 }

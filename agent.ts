@@ -5,6 +5,7 @@
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
 import {
     EDITORIAL_STYLE_GUIDE,
+    getEditorialVoiceGuide,
     getCooldownMsForHour,
     getMediaPacketLimit,
     isDuplicateVisualHash,
@@ -234,6 +235,7 @@ const META_KEYS = new Set([
     '["cityframe","last_topic_kind"]',
     '["cityframe","recent_descs"]',
     '["cityframe","recent_titles"]',
+    '["cityframe","editorial_memory"]',
     '["cityframe","commons_seen"]'
 ]);
 
@@ -1259,7 +1261,7 @@ function getMediaPacket(item: any, candidates: any[], preferredType: "image" | "
     return packet;
 }
 
-async function formatCityPost(title: string, desc: string, isHistorical = false, editorialBrief = ""): Promise<{ text: string; importance: number; hashtag: string }> {
+async function formatCityPost(title: string, desc: string, isHistorical = false, editorialBrief = "", voiceGuide = ""): Promise<{ text: string; importance: number; hashtag: string }> {
     try {
         if (isAdvertisement(`${title} ${desc}`)) return { text: "", importance: 0, hashtag: "" };
 
@@ -1290,6 +1292,7 @@ ${desc}
 
 РЕШЕНИЕ AI-РЕДАКТОРА ПО ЭТОЙ НОВОСТИ:
 ${editorialBrief || "Самостоятельно выбери самый интересный и честный угол подачи по исходным фактам."}
+${voiceGuide ? "СТИЛЬ ПОДАЧИ ДЛЯ ЭТОГО ТИПА НОВОСТИ:\\n" + voiceGuide : ""}
 Используй этот угол как редакционную подсказку, но не добавляй факты, которых нет в исходнике.
 
 ПРАВИЛА РЕДАКЦИОННОЙ ПОДАЧИ:
@@ -1608,8 +1611,9 @@ async function rankCandidatesWithAI(
     items: any[],
     recentTitles: string[],
     recentDescs: string[],
-    lastTopicKind: string
-): Promise<Array<{ candidateId: number; score: number; topic: string; angle: string; format: string }>> {
+    lastTopicKind: string,
+    editorialMemory: Array<Record<string, any>>
+): Promise<Array<{ candidateId: number; score: number; topic: string; angle: string; format: string; storyRelation: "new" | "followup"; relatedStoryId: string }>> {
     const shortlist = items.slice(0, 15).map((item, candidateId) => ({
         candidateId,
         title: String(item.title || "").slice(0, 180),
@@ -1628,6 +1632,20 @@ async function rankCandidatesWithAI(
 ${recentTitles.slice(0, 10).join("\\n") || "нет данных"}
 Последние описания (для выявления повторов):
 ${recentDescs.slice(0, 6).map(value => value.slice(0, 180)).join("\\n") || "нет данных"}
+
+ПАМЯТЬ РЕДАКЦИИ — уже опубликованные истории, за которыми можно следить:
+${JSON.stringify(editorialMemory.slice(0, 20).map(story => ({
+        id: story.id,
+        title: String(story.title || "").slice(0, 140),
+        summary: String(story.summary || "").slice(0, 220),
+        topic: story.topic || "",
+        lastPublishedAt: story.lastPublishedAt || 0,
+        followUpCount: story.followUpCount || 0
+    })))}
+
+Для каждого кандидата определи: это самостоятельная новая история или содержательное продолжение одной из историй памяти?
+Ставь storyRelation="followup" и relatedStoryId только если совпадает конкретная история и кандидат содержит НОВЫЙ факт, развитие, решение, последствие или существенное обновление. Простое повторение, перепечатка или та же тема без новой информации — не продолжение, оцени низко. Если подходящей истории нет, используй storyRelation="new" и relatedStoryId="".
+Не привязывай разные события только потому, что они относятся к одной организации, району или общей теме.
 
 Оцени каждый кандидат по шкале 0–100 с учётом:
 - реального интереса широкой аудитории и силы повода;
@@ -1648,7 +1666,7 @@ ${recentDescs.slice(0, 6).map(value => value.slice(0, 180)).join("\\n") || "не
 ${JSON.stringify(shortlist)}
 
 Верни только JSON:
-{"ranked":[{"candidateId":0,"score":91,"topic":"люди","angle":"Необычная деталь истории и почему она важна читателю","format":"человеческая история"}]}`;
+{"ranked":[{"candidateId":0,"score":91,"topic":"люди","angle":"Необычная деталь истории и почему она важна читателю","format":"человеческая история","storyRelation":"new","relatedStoryId":""}]}`;
 
     const providers = [
         { name: "CheapDev DeepSeek Flash", url: CHEAPDEV_API_URL, key: CHEAPDEV_API_KEY, model: "deepseek-v4.1-flash", type: "openai" },
@@ -1869,16 +1887,24 @@ async function run(): Promise<boolean> {
     const processedInThisCycle = new Set<string>();
     const recentDescs: string[] = (await kv.get(["cityframe", "recent_descs"])).value || [];
     const recentTitles: string[] = (await kv.get(["cityframe", "recent_titles"])).value || [];
+    const editorialMemory: Array<Record<string, any>> = (await kv.get(["cityframe", "editorial_memory"])).value || [];
 
-    // A real editorial desk evaluates a batch, not just the first source in the feed.
-    const editorialRanked = await rankCandidatesWithAI(candidates, recentTitles, recentDescs, lastTopicKind);
+    // A real editorial desk evaluates a batch, checks prior coverage and spots meaningful follow-ups.
+    const editorialRanked = await rankCandidatesWithAI(candidates, recentTitles, recentDescs, lastTopicKind, editorialMemory);
     if (editorialRanked.length) {
         const original = candidates.slice();
         const selected: any[] = [];
         for (const decision of editorialRanked) {
             const item = original[decision.candidateId];
             if (!item) continue;
-            item.editorialBrief = `Категория: ${decision.topic || "не указана"}. Формат: ${decision.format || "по ситуации"}. Редакционный угол: ${decision.angle}`;
+            const linkedStory = decision.storyRelation === "followup"
+                ? editorialMemory.find(story => story.id === decision.relatedStoryId)
+                : null;
+            item.editorialFollowup = Boolean(linkedStory);
+            item.editorialStoryId = linkedStory?.id || "";
+            item.editorialTopic = decision.topic || "город";
+            item.editorialFormat = decision.format || "новость";
+            item.editorialBrief = `Категория: ${decision.topic || "не указана"}. Формат: ${decision.format || "по ситуации"}. ${linkedStory ? "Это продолжение ранее опубликованной истории: " + String(linkedStory.title || "") + ". Новый материал должен чётко сообщить, что изменилось с прошлого раза." : "Это самостоятельная история."} Редакционный угол: ${decision.angle}`;
             item.editorialScore = decision.score;
             selected.push(item);
         }
@@ -1900,13 +1926,17 @@ async function run(): Promise<boolean> {
 
             const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(item.title + item.desc)))).map(b => b.toString(16).padStart(2, "0")).join("");
             if ((await kv.get(["cityframe", "pub", hash])).value) continue;
-            if (await isSemanticDuplicate(item.title, item.desc)) continue;
-            if (await isDuplicate(item.title, item.desc)) continue;
+            if (!item.editorialFollowup) {
+                if (await isSemanticDuplicate(item.title, item.desc)) continue;
+                if (await isDuplicate(item.title, item.desc)) continue;
+            }
             const contentHash = await getContentHash(item.desc);
             if (contentHash && (await kv.get(["cityframe", "content", contentHash])).value) continue;
 
             let isSimilarFound = false;
-            for (const pastDesc of recentDescs) { if (isSimilar(item.desc, pastDesc)) { isSimilarFound = true; break; } }
+            if (!item.editorialFollowup) {
+                for (const pastDesc of recentDescs) { if (isSimilar(item.desc, pastDesc)) { isSimilarFound = true; break; } }
+            }
             if (isSimilarFound) continue;
 
             const isChp = CHP_REGEX.test(fullText);
@@ -1946,7 +1976,7 @@ async function run(): Promise<boolean> {
 
             const post = isHistoryPost
                 ? await formatHistoryPost(item.title, item.desc, item.wikiSummary || "")
-                : await formatCityPost(item.title, item.desc, historicalFlag, item.editorialBrief || "");
+                : await formatCityPost(item.title, item.desc, historicalFlag, item.editorialBrief || "", getEditorialVoiceGuide(item.editorialTopic || getTopicKind(fullText), item.editorialFormat || ""));
 
             if (!post.text || post.text.length < 10) { console.log("❌ Пустой пост."); continue; }
             if (isAdvertisement(post.text)) { console.log("❌ Реклама в сгенерированном тексте"); continue; }
@@ -2098,6 +2128,30 @@ async function run(): Promise<boolean> {
                 await kv.set(["cityframe", "recent_descs"], recentDescs, { expireIn: META_TTL_MS });
                 recentTitles.push(post.text.slice(0, 100)); if (recentTitles.length > RECENT_HISTORY_LIMIT) recentTitles.shift();
                 await kv.set(["cityframe", "recent_titles"], recentTitles, { expireIn: META_TTL_MS });
+
+                const memoryId = item.editorialStoryId || hash.slice(0, 16);
+                const memoryIndex = editorialMemory.findIndex(story => story.id === memoryId);
+                const previousStory = memoryIndex >= 0 ? editorialMemory[memoryIndex] : null;
+                const memoryEntry = {
+                    id: memoryId,
+                    title: previousStory?.title || item.title,
+                    summary: item.desc,
+                    topic: item.editorialTopic || getTopicKind(fullText),
+                    format: item.editorialFormat || "новость",
+                    angle: item.editorialBrief || "",
+                    firstPublishedAt: previousStory?.firstPublishedAt || Date.now(),
+                    lastPublishedAt: Date.now(),
+                    followUpCount: previousStory ? Number(previousStory.followUpCount || 0) + 1 : 0
+                };
+                if (memoryIndex >= 0) editorialMemory[memoryIndex] = memoryEntry;
+                else editorialMemory.unshift(memoryEntry);
+                editorialMemory.sort((a, b) => Number(b.lastPublishedAt || 0) - Number(a.lastPublishedAt || 0));
+                await kv.set(["cityframe", "editorial_memory"], editorialMemory.slice(0, 40), { expireIn: 30 * 24 * 60 * 60 * 1000 });
+                if (item.editorialFollowup) {
+                    console.log(`🧵 Продолжение истории: ${memoryEntry.title.slice(0, 90)} · обновлений: ${memoryEntry.followUpCount}`);
+                } else {
+                    console.log(`🗂️ В редакционную память добавлена история: ${item.title.slice(0, 90)}`);
+                }
                 await commitStateToGit();
                 return true;
             } else {
