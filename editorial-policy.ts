@@ -96,6 +96,10 @@ export function isPublisherBrandedMedia(sourceName: string, mediaUrl: string, me
     return (publisherSource || publisherHost) && !(Number(mediaPriority) >= 4);
 }
 
+export function isAllowedCommonsLicense(license: string): boolean {
+    return /^(?:CC0|Public domain|CC BY(?:-SA)? 4\\.0|CC BY(?:-SA)? 3\\.0|CC BY(?:-SA)? 2\\.0)$/i.test(String(license || "").trim());
+}
+
 export function canAddMediaType(mediaType: unknown, selectedTypes: string[]): boolean {
     const type = String(mediaType || "");
     return (type === "image" || type === "video") && !selectedTypes.includes(type);

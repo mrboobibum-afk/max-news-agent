@@ -8,6 +8,7 @@ import {
     isPublisherBrandedMedia,
     canAddMediaType,
     hasStrongCommonsTitleMatch,
+    isAllowedCommonsLicense,
     isDuplicateVisualHash,
     isFreshUrgent,
     isPublishableImportance,
@@ -245,4 +246,14 @@ Deno.test("Commons image fallback requires a strong headline match", () => {
     assertFalse(hasStrongCommonsTitleMatch("150 тысяч человек в России на крайней стадии игровой зависимости", "Green leather armchair in an empty living room"));
     assertFalse(hasStrongCommonsTitleMatch("Крымский мост временно не пускает автомобили", "Generic sea landscape"));
     assert(hasStrongCommonsTitleMatch("Актёр Николай Маликов умер в 78 лет", "Николай Маликов actor portrait"));
+});
+
+
+Deno.test("Commons licensing accepts only public domain and reusable CC BY licenses", () => {
+    assert(isAllowedCommonsLicense("CC0"));
+    assert(isAllowedCommonsLicense("Public domain"));
+    assert(isAllowedCommonsLicense("CC BY 4.0"));
+    assert(isAllowedCommonsLicense("CC BY-SA 3.0"));
+    assertFalse(isAllowedCommonsLicense("CC BY-NC 4.0"));
+    assertFalse(isAllowedCommonsLicense("All rights reserved"));
 });

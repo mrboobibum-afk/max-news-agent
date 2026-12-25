@@ -1202,7 +1202,7 @@ async function searchCommonsImageForStory(item: any): Promise<any | null> {
             if (WATERMARK_RISK_REGEX.test(title) || WATERMARK_RISK_REGEX.test(description)) continue;
             const license = cleanText(meta.LicenseShortName?.value || "");
             const licenseUrl = cleanText(meta.LicenseUrl?.value || "");
-            if (!/^(?:CC0|Public domain|CC BY(?:-SA)? 4\\.0|CC BY(?:-SA)? 3\\.0|CC BY(?:-SA)? 2\\.0)$/i.test(license)) continue;
+            if (!isAllowedCommonsLicense(license)) continue;
             const artist = cleanText(meta.Artist?.value || "Wikimedia Commons");
             const filePage = "https://commons.wikimedia.org/wiki/" + encodeURIComponent(String(page.title || "").replace(/ /g, "_"));
             return {mediaUrl:info.thumburl,mediaType:"image",sourceName:"Wikimedia Commons (тематический поиск)",sourceType:"commons-search",sourcePage:item.sourcePage,mediaOrigin:filePage,mediaLicense:license,mediaLicenseUrl:licenseUrl,mediaCredit:"Фото: Wikimedia Commons / " + artist + " (" + license + ")",postKey:item.postKey,postDate:item.postDate,mediaPriority:20};
