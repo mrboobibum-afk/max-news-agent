@@ -220,9 +220,13 @@ Deno.test("legal labels require a named entity and explicit legal status in the 
     assertEquals(getLegalDisclaimersForText("Фото предоставлено Reuters. В тексте нет юридического статуса."), []);
     assertEquals(getLegalDisclaimersForText("Медуза сообщила о событии."), []);
     assertEquals(getLegalDisclaimersForText("В статье говорится об иностранном агенте без названия."), []);
-    assertEquals(getLegalDisclaimersForText("Издание «Медуза» включено в реестр иностранных агентов.").length, 1);
+    const foreignAgentLabels = getLegalDisclaimersForText("Издание «Медуза» включено в реестр иностранных агентов.");
+    assertEquals(foreignAgentLabels.length, 1);
+    assertStringIncludes(foreignAgentLabels[0], "Медуза");
     assertEquals(getLegalDisclaimersForText("Исламское государство упомянуто в сообщении."), []);
-    assertEquals(getLegalDisclaimersForText("Исламское государство признано террористической организацией, его деятельность запрещена.").length, 1);
+    const bannedLabels = getLegalDisclaimersForText("Исламское государство признано террористической организацией, его деятельность запрещена.");
+    assertEquals(bannedLabels.length, 1);
+    assertStringIncludes(bannedLabels[0], "Исламское государство");
     assertEquals(getLegalDisclaimersForText("Упоминается некая террористическая организация."), []);
 });
 

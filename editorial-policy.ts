@@ -57,22 +57,29 @@ const BANNED_ORG_ENTITY_ALIASES = [
 const I_AGENT_STATUS_REGEX = /(?:внес[её]н[аоы]?|включ[её]н[аоы]?|признан[аоы]?) .{0,90}(?:в реестр иностранных агентов|в реестр иноагентов|иностранным агентом)/i;
 const BANNED_STATUS_REGEX = /(?:признан[аоы]? .{0,80}(?:экстремистск|террористическ)|деятельность .{0,80}запрещен|включ[её]н[аоы]? .{0,80}(?:перечень|список) террористическ)/i;
 
-function containsNamedEntity(text: string, aliases: readonly string[]): boolean {
+function findNamedEntity(text: string, aliases: readonly string[]): string {
     const normalizedText = ` ${String(text || "").toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9]+/g, " ").trim()} `;
-    return aliases.some(alias => {
+    return aliases.find(alias => {
         const normalizedAlias = alias.toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9]+/g, " ").trim();
         return normalizedAlias.length > 0 && normalizedText.includes(` ${normalizedAlias} `);
-    });
+    }) || "";
+}
+
+function displayLegalEntity(alias: string): string {
+    if (/^[a-zа-я]{2,4}$/i.test(alias)) return alias.toLocaleUpperCase("ru-RU");
+    return alias.replace(/(^|\\s)\\S/g, value => value.toLocaleUpperCase("ru-RU"));
 }
 
 export function getLegalDisclaimersForText(text: string): string[] {
     const value = String(text || "");
     const disclaimers: string[] = [];
-    if (containsNamedEntity(value, BANNED_ORG_ENTITY_ALIASES) && BANNED_STATUS_REGEX.test(value)) {
-        disclaimers.push("⚠️ Упомянутая организация признана экстремистской или террористической; её деятельность запрещена на территории РФ.");
+    const bannedEntity = findNamedEntity(value, BANNED_ORG_ENTITY_ALIASES);
+    const foreignAgentEntity = findNamedEntity(value, I_AGENT_ENTITY_ALIASES);
+    if (bannedEntity && BANNED_STATUS_REGEX.test(value)) {
+        disclaimers.push(`⚠️ «${displayLegalEntity(bannedEntity)}» указана в источнике как организация, деятельность которой запрещена в РФ.`);
     }
-    if (containsNamedEntity(value, I_AGENT_ENTITY_ALIASES) && I_AGENT_STATUS_REGEX.test(value)) {
-        disclaimers.push("⚠️ Упомянутое лицо или организация включены Минюстом России в реестр иностранных агентов.");
+    if (foreignAgentEntity && I_AGENT_STATUS_REGEX.test(value)) {
+        disclaimers.push(`⚠️ «${displayLegalEntity(foreignAgentEntity)}» имеет статус иностранного агента по сведениям, приведённым в новости.`);
     }
     return disclaimers;
 }
