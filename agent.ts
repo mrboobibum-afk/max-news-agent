@@ -1988,7 +1988,7 @@ async function run(): Promise<boolean> {
                     !isTrashUrl(m.mediaUrl) &&
                     !isLogoOrEmblemUrl(m.mediaUrl) &&
                     !isUrlWatermarkRisk(m.mediaUrl) &&
-                    !isPublisherBrandedMedia(m.sourceName || item.sourceName || "", m.mediaUrl, m.mediaPriority)
+                    !isPublisherBrandedMedia(m.sourceName || item.sourceName || "", m.mediaUrl)
                 );
                 if (mediaPacket.length < originalMediaCount) {
                     console.log(`🧹 Убрано брендированное медиа издателя (${originalMediaCount - mediaPacket.length}); оригинальные фотографии из тела статьи остаются допустимыми.`);
