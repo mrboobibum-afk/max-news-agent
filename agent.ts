@@ -63,6 +63,8 @@ const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 // Media is discovered from the individual article/post itself. Do not blanket-disable
 // official publishers: their original photos and videos are often the cleanest sources.
 const NO_MEDIA_CHANNELS = new Set<string>();
+// Telegram channels are editorial leads only: never republish their attached media.
+const TELEGRAM_SOURCE_MEDIA_ENABLED = false;
 const NO_VIDEO_CHANNELS = new Set<string>();
 
 const SAFE_TG_CHANNELS = new Set<string>([
@@ -1010,7 +1012,7 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
 
                 let images: string[] = [];
                 let videos: string[] = [];
-                if (!watermarkRisk && !NO_MEDIA_CHANNELS.has(ch)) {
+                if (TELEGRAM_SOURCE_MEDIA_ENABLED && !watermarkRisk && !NO_MEDIA_CHANNELS.has(ch)) {
                     // Telegram's explicit photo wrapper is the post attachment.
                     // Generic <img> tags also include avatars and interface images.
                     images = [...post.matchAll(/<a[^>]+class="tgme_widget_message_photo_wrap[^"]*"[^>]+style="[^"]*background-image:\s*url\(['"]?([^'")]+)['"]?\)/gi)]
