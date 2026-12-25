@@ -36,6 +36,9 @@ export const EDITORIAL_STYLE_GUIDE = `
 `.trim();
 
 
+const FAKE_NEWS_TRIGGER_REGEX = /(?:фейк|вброс|фейков|неподтвержденн(?:ая|ой)\\s+информац|слухи\\s+о)/i;
+const FAKE_NEWS_DISCLAIMER = "⚠️ <b>ВНИМАНИЕ: Данная новость является непроверенным вбросом или фейком!</b>";
+
 const I_AGENT_ENTITY_ALIASES = [
     "медуза", "deutsche welle", "dw", "радио свобода", "svoboda",
     "можем объяснить", "the bell", "thebell", "новая газета",
