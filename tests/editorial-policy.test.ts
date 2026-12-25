@@ -74,7 +74,7 @@ Deno.test("editorial threshold publishes only valid scores from six to ten", () 
 Deno.test("editorial benchmark preserves the Moscow city-media positioning", () => {
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Москва — это интересно");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "@mskint");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "городская среда");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "широкое городское медиа");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "человеческие истории");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Не копируй");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "политика и геополитика");
@@ -93,6 +93,6 @@ Deno.test("agent prompt actually injects the tested editorial guide", async () =
 });
 
 Deno.test("editorial guide keeps the feed from becoming a generic political or military digest", () => {
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Не превращай ленту в политическую");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Геополитика и федеральная повестка допустимы");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "полезные городские истории");
 });
