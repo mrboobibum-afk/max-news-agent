@@ -94,15 +94,14 @@ const PUBLISHER_DOMAINS = [
     "iz.ru", "lenta.ru", "vesti.ru", "mk.ru", "rbc.ru", "tass.ru"
 ];
 
-export function isPublisherBrandedMedia(sourceName: string, mediaUrl: string): boolean {
+export function isPublisherBrandedMedia(sourceName: string, mediaUrl: string, mediaPriority = 1): boolean {
     const name = String(sourceName || "").toLowerCase().trim();
     let host = "";
-    try { host = new URL(mediaUrl).hostname.toLowerCase().replace(/^www\./, ""); } catch { return false; }
+    try { host = new URL(mediaUrl).hostname.toLowerCase().replace(/^www\\./, ""); } catch { return false; }
     const publisherSource = PUBLISHER_NAMES.some(value => name.includes(value));
     const publisherHost = PUBLISHER_DOMAINS.some(domain => host === domain || host.endsWith("." + domain));
-    // News-agency images are not assumed reusable merely because they are embedded
-    // in the article body. Without an explicit reuse license, use text or licensed Commons media.
-    return publisherSource || publisherHost;
+    // Reject publisher-designed OG/feed cards, but distinguish direct article-body photos.
+    return (publisherSource || publisherHost) && Number(mediaPriority) < 4;
 }
 
 

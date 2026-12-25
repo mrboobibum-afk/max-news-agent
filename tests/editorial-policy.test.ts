@@ -235,9 +235,11 @@ Deno.test("legal labels require a named entity and explicit legal status in the 
 
 Deno.test("publisher card filter rejects OG/feed cards but allows original body photos", () => {
     assert(isPublisherBrandedMedia("Интерфакс", "https://static.interfax.ru/images/card.jpg"));
-    assert(isPublisherBrandedMedia("Interfax News", "https://cdn.example.org/article-photo.jpg"));
+    assert(isPublisherBrandedMedia("Interfax News", "https://cdn.example.org/card.jpg"));
+    assertFalse(isPublisherBrandedMedia("Interfax News", "https://cdn.example.org/article-photo.jpg", 4));
     assert(isPublisherBrandedMedia("other source", "https://cdn.rbc.ru/images/card.jpg"));
-    assert(isPublisherBrandedMedia("Интерфакс", "https://cdn.example.org/article-photo.jpg"));
+    assert(isPublisherBrandedMedia("Интерфакс", "https://cdn.example.org/article-card.jpg"));
+    assertFalse(isPublisherBrandedMedia("Интерфакс", "https://cdn.example.org/article-body.jpg", 5));
     assertFalse(isPublisherBrandedMedia("independent city media", "https://cdn.example.org/photo.jpg"));
 });
 
