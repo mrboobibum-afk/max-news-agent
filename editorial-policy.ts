@@ -44,8 +44,26 @@ export function getCooldownMsForHour(hour: number, random = Math.random()): numb
     return Math.round((minMinutes + safeRandom * (maxMinutes - minMinutes)) * 60_000);
 }
 
-export function getMediaPacketLimit(sourceName: string, defaultLimit = 10): number {
-    return OFFICIAL_MEDIA_ONLY_CHANNELS.has(String(sourceName || "")) ? 1 : defaultLimit;
+export function getMediaPacketLimit(sourceName: string, defaultLimit = 3): number {
+    return OFFICIAL_MEDIA_ONLY_CHANNELS.has(String(sourceName || "")) ? 1 : Math.min(3, Math.max(1, defaultLimit));
+}
+
+export function isDuplicateVisualHash(hash: string, previousHashes: string[], maxDistance = 6): boolean {
+    if (!/^[0-9a-f]{16}$/i.test(hash)) return false;
+    const candidate = BigInt(`0x${hash}`);
+    const threshold = Math.max(0, Math.min(64, Math.trunc(maxDistance)));
+    for (const previous of previousHashes) {
+        if (!/^[0-9a-f]{16}$/i.test(previous)) continue;
+        let difference = candidate ^ BigInt(`0x${previous}`);
+        let distance = 0;
+        while (difference !== 0n) {
+            difference &= difference - 1n;
+            distance++;
+            if (distance > threshold) break;
+        }
+        if (distance <= threshold) return true;
+    }
+    return false;
 }
 
 export function isFreshUrgent(
