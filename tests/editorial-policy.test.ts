@@ -116,6 +116,8 @@ Deno.test("agent prompt actually injects the tested editorial guide", async () =
     assertStringIncludes(source, "getMediaPacketLimit(sourceName, MEDIA_PACKET_MAX)");
     assertStringIncludes(source, "getImageDifferenceHash(mediaBytes)");
     assertStringIncludes(source, "Повторяющиеся медиа пропущены");
+    assertStringIncludes(source, "const TELEGRAM_SOURCE_MEDIA_ENABLED = false;");
+    assertStringIncludes(source, "buildFallbackEditorialSelection(items, 10)");
     assertStringIncludes(source, "Чередуй подачу, не используй один шаблон подряд");
     assertStringIncludes(source, "isFreshUrgent(item, Date.now())");
 });
