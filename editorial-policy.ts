@@ -50,6 +50,15 @@ export function shouldBypassCooldown(score: unknown, urgent = false): boolean {
     return urgent || (Number.isFinite(value) && value >= 88 && value <= 100);
 }
 
+export function getEffectiveCooldownUntil(nextPostAt: unknown, lastPostTime: unknown, maxCooldownMs = 45 * 60_000): number {
+    const next = Number(nextPostAt || 0);
+    const last = Number(lastPostTime || 0);
+    if (!Number.isFinite(next) || !Number.isFinite(last) || maxCooldownMs < 0) return 0;
+    if (last <= 0) return Math.max(0, next);
+    const migratedMaximum = last + maxCooldownMs;
+    return Math.min(next > 0 ? next : migratedMaximum, migratedMaximum);
+}
+
 export function getMediaPacketLimit(sourceName: string, defaultLimit = 3): number {
     return OFFICIAL_MEDIA_ONLY_CHANNELS.has(String(sourceName || "")) ? 1 : Math.min(3, Math.max(1, defaultLimit));
 }

@@ -7,6 +7,8 @@ import {
     EDITORIAL_STYLE_GUIDE,
     getEditorialVoiceGuide,
     getCooldownMsForHour,
+    shouldBypassCooldown,
+    getEffectiveCooldownUntil,
     getMediaPacketLimit,
     isDuplicateVisualHash,
     normalizeEditorialSelection,
@@ -1826,7 +1828,7 @@ async function run(): Promise<boolean> {
 
     const nextPostAt = (await kv.get(["cityframe", "next_post_at"])).value || 0;
     const lastPostTime = (await kv.get(["cityframe", "last_post_time"])).value || 0;
-    const cooldownUntil = nextPostAt || (lastPostTime ? lastPostTime + 55 * 60 * 1000 : 0);
+    const cooldownUntil = getEffectiveCooldownUntil(nextPostAt, lastPostTime);
     const cooldownActive = Date.now() < cooldownUntil;
     const hasUrgentCandidate = candidates.some(isFreshUrgentCandidate);
     const scheduleHour = getMskHour();
