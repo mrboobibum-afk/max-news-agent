@@ -17,6 +17,8 @@ import {
     isAllowedCommonsLicense,
     isDuplicateVisualHash,
     normalizeEditorialSelection,
+    selectEditorialCandidateIndexes,
+    buildFallbackEditorialSelection,
     isFreshUrgent,
     isGenericEvergreenAdvice,
     isEditorialScorePublishable,
@@ -1617,15 +1619,19 @@ async function rankCandidatesWithAI(
     lastTopicKind: string,
     editorialMemory: Array<Record<string, any>>
 ): Promise<Array<{ candidateId: number; score: number; topic: string; angle: string; format: string; storyRelation: "new" | "followup"; relatedStoryId: string }>> {
-    const shortlist = items.slice(0, 40).map((item, candidateId) => ({
-        candidateId,
-        title: String(item.title || "").slice(0, 180),
-        summary: String(item.desc || "").slice(0, 650),
-        ageMinutes: Math.max(0, Math.round((Date.now() - Number(item.postDate || Date.now())) / 60000)),
-        sourceName: String(item.sourceName || "неизвестный источник").slice(0, 80),
-        sourceType: String(item.sourceType || "unknown"),
-        mediaType: String(item.mediaType || "none")
-    }));
+    const shortlistIndexes = selectEditorialCandidateIndexes(items, 60);
+    const shortlist = shortlistIndexes.map(candidateId => {
+        const item = items[candidateId];
+        return {
+            candidateId,
+            title: String(item.title || "").slice(0, 180),
+            summary: String(item.desc || "").slice(0, 650),
+            ageMinutes: Math.max(0, Math.round((Date.now() - Number(item.postDate || Date.now())) / 60000)),
+            sourceName: String(item.sourceName || "неизвестный источник").slice(0, 80),
+            sourceType: String(item.sourceType || "unknown"),
+            mediaType: String(item.mediaType || "none")
+        };
+    });
     if (shortlist.length === 0) return [];
 
     const prompt = `Ты — выпускающий редактор живого городского медиа «ГОРОД В КАДРЕ». Ты не переписываешь новости, а выбираешь, что редакции действительно стоит опубликовать следующим.
