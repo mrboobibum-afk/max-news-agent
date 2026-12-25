@@ -142,7 +142,7 @@ Deno.test("editorial memory recognizes only explicitly linked follow-ups", () =>
 });
 
 Deno.test("editorial voice guide changes tone by story type", () => {
-    assertStringIncludes(getEditorialVoiceGuide("происшествие", "ЧП"), "без шуток");
+    assertStringIncludes(getEditorialVoiceGuide("происшествие", "ЧП"), "Без шуток");
     assertStringIncludes(getEditorialVoiceGuide("полезное", "изменение правил"), "кого касается");
     assertStringIncludes(getEditorialVoiceGuide("люди", "человеческая история"), "человека");
     assertStringIncludes(getEditorialVoiceGuide("технологии", "исследование"), "простым языком");
