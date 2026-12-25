@@ -1615,7 +1615,7 @@ async function rankCandidatesWithAI(
     lastTopicKind: string,
     editorialMemory: Array<Record<string, any>>
 ): Promise<Array<{ candidateId: number; score: number; topic: string; angle: string; format: string; storyRelation: "new" | "followup"; relatedStoryId: string }>> {
-    const shortlist = items.slice(0, 15).map((item, candidateId) => ({
+    const shortlist = items.slice(0, 25).map((item, candidateId) => ({
         candidateId,
         title: String(item.title || "").slice(0, 180),
         summary: String(item.desc || "").slice(0, 650),
@@ -1623,7 +1623,7 @@ async function rankCandidatesWithAI(
         sourceType: String(item.sourceType || "unknown"),
         mediaType: String(item.mediaType || "none")
     }));
-    if (shortlist.length < 2) return [];
+    if (shortlist.length === 0) return [];
 
     const prompt = `Ты — выпускающий редактор живого городского медиа «ГОРОД В КАДРЕ». Ты не переписываешь новости, а выбираешь, что редакции действительно стоит опубликовать следующим.
 
@@ -1716,7 +1716,7 @@ ${JSON.stringify(shortlist)}
             console.warn(`⚠️ AI-редактор недоступен у ${provider.name}: ${String(error?.message || error).slice(0, 180)}`);
         }
     }
-    console.warn("⚠️ AI-редактор не вернул валидный shortlist; используется резервная сортировка.");
+    console.warn("🛑 AI-редактор не вернул валидный shortlist; без редакционного допуска публикация запрещена.");
     return [];
 }
 
@@ -1735,7 +1735,7 @@ async function run(): Promise<boolean> {
     const historyBackoffUntil: number = (await kv.get(["cityframe", "history_backoff_until"])).value ?? 0;
     const lastMediaType: string = (await kv.get(["cityframe", "last_media_type"])).value || "none";
     const lastTopicKind: string = (await kv.get(["cityframe", "last_topic_kind"])).value || "city";
-    const nextIsHistory = postsSinceHistory >= 4 && Date.now() >= historyBackoffUntil;
+    const historySlotDue = postsSinceHistory >= 4 && Date.now() >= historyBackoffUntil;
 
     // Prefer a real attachment on every candidate that has one. This only
     // affects ranking; it never suppresses media already found on the article.
@@ -1746,13 +1746,8 @@ async function run(): Promise<boolean> {
     let mediaPool: any[] = [];
     let isHistoryPost = false;
 
-    if (nextIsHistory) {
-        console.log("🏛️ Режим: ИСТОРИЧЕСКАЯ ВСТАВКА (Викисклад)");
-        candidates = await fetchWikimediaItems();
-        mediaPool = candidates;
-        isHistoryPost = true;
-    } else {
-        console.log(`📰 Режим: НОВОСТЬ (roll медиа: ${preferMedia})`);
+    {
+        console.log(`📰 Режим: МОНИТОРИНГ НОВОСТЕЙ (roll медиа: ${preferMedia})`);
         const tgCandidates = await fetchTelegramLiveFeed();
         const rssCandidates = await fetchRssFeeds();
         console.log(`Кандидатов: TG ${tgCandidates.length}, RSS ${rssCandidates.length}`);
@@ -1834,6 +1829,21 @@ async function run(): Promise<boolean> {
             if (aScore !== bScore) return bScore - aScore;
             return b.postDate - a.postDate;
         });
+
+        // Historical material is supplementary: news feeds are always checked first.
+        if (historySlotDue) {
+            const historicalItems = await fetchWikimediaItems();
+            const additions = historicalItems.slice(0, Math.max(0, 25 - candidates.length)).map((item: any) => ({
+                ...item,
+                isHistory: true,
+                sourceType: "history"
+            }));
+            if (additions.length) {
+                candidates.push(...additions);
+                mediaPool.push(...additions);
+                console.log(`🏛️ Историческая рубрика добавлена как дополнительный выбор: ${additions.length}; новостные кандидаты сохранены.`);
+            }
+        }
     }
 
     const todayKey = getMskDateKey();
@@ -1854,22 +1864,11 @@ async function run(): Promise<boolean> {
     const scheduleHour = getMskHour();
     const inRegularWindow = scheduleHour >= REGULAR_POSTING_START_HOUR && scheduleHour < REGULAR_POSTING_END_HOUR;
 
-    console.log("📈 Редакционный режим MAX: ориентир @mskint — около 9 постов/сутки в среднем; в активные дни заметно больше.");
-    if (!inRegularWindow && !hasUrgentCandidate) {
-        const waitHours = (REGULAR_POSTING_START_HOUR - scheduleHour + 24) % 24;
-        console.log(`🌙 Ночное окно: обычные публикации приостановлены до 08:00 МСК (примерно через ${waitHours} ч.).`);
-        return false;
-    }
-    if (cooldownActive && !hasUrgentCandidate) {
-        const remainingMs = Math.max(LOOP_SLEEP_MIN_MS, cooldownUntil - Date.now());
-        const waitMin = Math.max(1, Math.ceil(remainingMs / 60000));
-        suggestedLoopSleepMs = Math.min(remainingMs, COOLDOWN_RECHECK_MAX_MS);
-        console.log(`⏳ Следующая обычная публикация не раньше чем через ~${waitMin} мин.; повторная проверка через ~${Math.ceil(suggestedLoopSleepMs / 60000)} мин.`);
-        return false;
-    }
-    if (postsToday >= DAILY_POST_LIMIT && !hasUrgentCandidate) {
-        console.log(`🛑 Дневной лимит обычных публикаций достигнут: ${DAILY_POST_LIMIT}.`);
-        return false;
+    console.log("📡 Мониторинг и редакционная оценка выполняются независимо от паузы между публикациями.");
+    if (!inRegularWindow) console.log("🌙 Ночной режим: новости продолжаем искать и оценивать; публикация — только для срочных или исключительных инфоповодов.");
+    if (cooldownActive) {
+        const waitMin = Math.max(1, Math.ceil((cooldownUntil - Date.now()) / 60000));
+        console.log(`⏱️ Интервал обычных публикаций ещё действует (~${waitMin} мин.), но мониторинг и AI-отбор не останавливаются.`);
     }
     console.log(`📊 Сегодня: ${postsToday}/${DAILY_POST_LIMIT} обычных публикаций; военная тематика: ${militaryPostsToday}/${DAILY_MILITARY_LIMIT}.`);
 
@@ -1892,7 +1891,12 @@ async function run(): Promise<boolean> {
 
     // A real editorial desk evaluates a batch, checks prior coverage and spots meaningful follow-ups.
     const editorialRanked = await rankCandidatesWithAI(candidates, recentTitles, recentDescs, lastTopicKind, editorialMemory);
-    if (editorialRanked.length) {
+    if (!editorialRanked.length) {
+        console.log("🛑 AI-редактор не выдал проверенный список. Не публикуем по одной только эвристике; повторим мониторинг.");
+        suggestedLoopSleepMs = LOOP_SLEEP_MIN_MS;
+        return false;
+    }
+    {
         const original = candidates.slice();
         const selected: any[] = [];
         for (const decision of editorialRanked) {
@@ -1923,7 +1927,30 @@ async function run(): Promise<boolean> {
         console.log(`🧠 Редакционный допуск: ${selected.length} из ${editorialRanked.length} кандидатов прошли порог качества.`);
     }
 
+    const bestCandidate = candidates[0];
+    const bestScore = Number(bestCandidate?.editorialScore || 0);
+    const bestIsUrgent = isFreshUrgent(bestCandidate, Date.now());
+    const bypassCooldown = shouldBypassCooldown(bestScore, bestIsUrgent);
+
+    if (!inRegularWindow && !bestIsUrgent && bestScore < 92) {
+        console.log(`🌙 Ночной режим: лучший кандидат ${bestScore}/100; публикация оставлена до дневного окна, мониторинг продолжается.`);
+        suggestedLoopSleepMs = LOOP_SLEEP_MIN_MS;
+        return false;
+    }
+    if (cooldownActive && !bypassCooldown) {
+        const waitMin = Math.max(1, Math.ceil((cooldownUntil - Date.now()) / 60000));
+        console.log(`⏳ Лучший кандидат ${bestScore}/100. Обычный интервал ещё ${waitMin} мин.; срочные и исключительные новости могут пройти вне него. Следующая проверка через 2 мин.`);
+        suggestedLoopSleepMs = LOOP_SLEEP_MIN_MS;
+        return false;
+    }
+    if (postsToday >= DAILY_POST_LIMIT && !bestIsUrgent) {
+        console.log(`🛑 Дневной ориентир достигнут: ${DAILY_POST_LIMIT} обычных публикаций. Мониторинг продолжается; срочные новости не блокируются.`);
+        suggestedLoopSleepMs = LOOP_SLEEP_MIN_MS;
+        return false;
+    }
+
     for (const item of candidates.slice(0, 15)) {
+        isHistoryPost = Boolean(item.isHistory);
         try {
             const cycleKey = item.postKey || item.title;
             if (processedInThisCycle.has(cycleKey)) continue;
@@ -2113,7 +2140,7 @@ async function run(): Promise<boolean> {
                 await kv.set(["cityframe", "last_post_time"], Date.now(), { expireIn: META_TTL_MS });
                 const nextCooldownMs = getCooldownMs();
                 await kv.set(["cityframe", "next_post_at"], Date.now() + nextCooldownMs, { expireIn: META_TTL_MS });
-                console.log(`⏱️ Следующий обычный пост не раньше чем через ${Math.round(nextCooldownMs / 60000)} мин.`);
+                console.log(`⏱️ Предпочтительный интервал до следующей обычной публикации: ${Math.round(nextCooldownMs / 60000)} мин.; мониторинг не прекращается, сильная новость может пройти раньше.`);
                 await kv.set(["cityframe", "last_media_type"], newMediaType, { expireIn: META_TTL_MS });
                 await kv.set(["cityframe", "last_topic_kind"], newTopicKind, { expireIn: META_TTL_MS });
                 await kv.set(["cityframe", "post_counter"], postCounter + 1, { expireIn: META_TTL_MS });

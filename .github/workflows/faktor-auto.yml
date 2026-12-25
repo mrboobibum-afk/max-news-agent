@@ -5,6 +5,7 @@ on:
     branches: ["main"]
     paths:
       - "agent.ts"
+      - "editorial-policy.ts"
       - ".github/workflows/faktor-auto.yml"
   workflow_dispatch: # Также запускается внешним cron-job.org
 

@@ -1,6 +1,7 @@
 import {
     EDITORIAL_STYLE_GUIDE,
     getCooldownMsForHour,
+    shouldBypassCooldown,
     getMediaPacketLimit,
     isDuplicateVisualHash,
     isFreshUrgent,
@@ -57,22 +58,22 @@ Deno.test("urgent candidate must be fresh and not future-dated", () => {
     assertFalse(isFreshUrgent({ title: "Плановое заседание", postDate: now }, now));
 });
 
-Deno.test("cooldown stays within daytime range outside evening peak", () => {
-    assertEquals(getCooldownMsForHour(9, 0), 85 * 60_000);
-    assertEquals(getCooldownMsForHour(9, 1), 120 * 60_000);
-    assertEquals(getCooldownMsForHour(17, 0.5), 102.5 * 60_000);
+Deno.test("cooldown is a short pacing preference during daytime", () => {
+    assertEquals(getCooldownMsForHour(9, 0), 25 * 60_000);
+    assertEquals(getCooldownMsForHour(9, 1), 45 * 60_000);
+    assertEquals(getCooldownMsForHour(17, 0.5), 35 * 60_000);
 });
 
-Deno.test("cooldown is shorter during the evening peak", () => {
-    assertEquals(getCooldownMsForHour(18, 0), 70 * 60_000);
-    assertEquals(getCooldownMsForHour(21, 1), 100 * 60_000);
-    assertEquals(getCooldownMsForHour(23, 0.5), 85 * 60_000);
+Deno.test("cooldown remains shorter during the evening peak", () => {
+    assertEquals(getCooldownMsForHour(18, 0), 20 * 60_000);
+    assertEquals(getCooldownMsForHour(21, 1), 35 * 60_000);
+    assertEquals(getCooldownMsForHour(23, 0.5), 27.5 * 60_000);
 });
 
 Deno.test("cooldown handles hour wrap and invalid random values deterministically", () => {
-    assertEquals(getCooldownMsForHour(24, 0), 85 * 60_000);
-    assertEquals(getCooldownMsForHour(-1, 0), 70 * 60_000);
-    assertEquals(getCooldownMsForHour(12, Number.NaN), 85 * 60_000);
+    assertEquals(getCooldownMsForHour(24, 0), 25 * 60_000);
+    assertEquals(getCooldownMsForHour(-1, 0), 20 * 60_000);
+    assertEquals(getCooldownMsForHour(12, Number.NaN), 25 * 60_000);
 });
 
 Deno.test("editorial threshold publishes only valid scores from six to ten", () => {
@@ -168,4 +169,31 @@ Deno.test("AI editorial score is a real publication gate", () => {
     assert(isEditorialScorePublishable(60, true));
     assertFalse(isEditorialScorePublishable(59, true));
     assertFalse(isEditorialScorePublishable(101, true));
+});
+
+
+Deno.test("exceptional news bypasses the soft cooldown but ordinary stories do not", () => {
+    assert(shouldBypassCooldown(88));
+    assert(shouldBypassCooldown(100));
+    assert(shouldBypassCooldown(40, true));
+    assertFalse(shouldBypassCooldown(87));
+    assertFalse(shouldBypassCooldown(101));
+});
+
+Deno.test("agent evaluates news before applying the publication cadence", async () => {
+    const source = await Deno.readTextFile(new URL("../agent.ts", import.meta.url));
+    const editorialCall = source.indexOf("const editorialRanked = await rankCandidatesWithAI");
+    const cooldownGate = source.indexOf("if (cooldownActive && !bypassCooldown)");
+    assert(editorialCall >= 0);
+    assert(cooldownGate > editorialCall);
+    assertStringIncludes(source, "if (!editorialRanked.length)");
+    assertStringIncludes(source, "Мониторинг и редакционная оценка выполняются независимо");
+    assertStringIncludes(source, "Историческая рубрика добавлена как дополнительный выбор");
+});
+
+Deno.test("AI shortlist can evaluate a single available candidate", async () => {
+    const source = await Deno.readTextFile(new URL("../agent.ts", import.meta.url));
+    assertStringIncludes(source, "if (shortlist.length === 0) return [];");
+    assertStringIncludes(source, "items.slice(0, 25)");
+    assertStringIncludes(source, "без редакционного допуска публикация запрещена");
 });
