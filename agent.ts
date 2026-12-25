@@ -29,9 +29,9 @@ let suggestedLoopSleepMs = 0;
 const MAX_POST_AGE_MS = 24 * 60 * 60 * 1000;
 const MEDIA_PACKET_MAX = 10;
 const MIN_IMPORTANCE = 6;
-// MAX benchmark: @mskint averages about 15.8 posts/day. Keep Cityframe slightly
-// more selective to avoid flooding a smaller channel.
-const DAILY_POST_LIMIT = 14;
+// MAX benchmark: @mskint averages about 9 posts/day, with busier days reaching 11–19.
+// Keep a flexible cap for strong news days; cadence is controlled by the cooldown below.
+const DAILY_POST_LIMIT = 18;
 const DAILY_MILITARY_LIMIT = 3;
 const REGULAR_POSTING_START_HOUR = 8;
 const REGULAR_POSTING_END_HOUR = 24;
@@ -1163,6 +1163,41 @@ async function fetchRssFeeds(): Promise<any[]> {
     return items;
 }
 
+
+async function searchCommonsImageForStory(item: any): Promise<any | null> {
+    const sourceText = cleanText(String(item.title || "") + " " + String(item.desc || ""));
+    const stopWords = new Set(["это","как","что","для","при","после","перед","между","будет","стали","может","могут","который","которая","которые","россии","россия","москве","москва","the","and","with","from","that","this","will","have"]);
+    const terms = [...new Set((sourceText.toLowerCase().match(/[а-яёa-z]{4,}/g) || []).filter((word: string) => !stopWords.has(word)))].slice(0, 7);
+    if (terms.length < 2) return null;
+    const searchUrl = new URL(COMMONS_API);
+    searchUrl.search = new URLSearchParams({action:"query",generator:"search",gsrsearch:"filetype:bitmap " + terms.join(" "),gsrnamespace:"6",gsrlimit:"12",prop:"imageinfo",iiprop:"url|extmetadata",iiurlwidth:"1200",format:"json"}).toString();
+    try {
+        const response = await fetch(searchUrl, {headers:{"User-Agent":USER_AGENT},signal:AbortSignal.timeout(15000)});
+        if (!response.ok) return null;
+        const data = await response.json();
+        for (const page of Object.values<any>(data?.query?.pages || {})) {
+            const info = page?.imageinfo?.[0];
+            if (!info?.thumburl) continue;
+            const title = cleanText(String(page.title || "").replace(/^File:/i, ""));
+            const meta = info.extmetadata || {};
+            const description = cleanText(meta.ImageDescription?.value || "");
+            const searchable = (title + " " + description).toLowerCase();
+            if (terms.filter((word: string) => searchable.includes(word)).length < 2) continue;
+            if (isLogoOrEmblemUrl(info.thumburl) || LOGO_EMBLEM_REGEX.test(title)) continue;
+            if (WATERMARK_RISK_REGEX.test(title) || WATERMARK_RISK_REGEX.test(description)) continue;
+            const license = cleanText(meta.LicenseShortName?.value || "");
+            const licenseUrl = cleanText(meta.LicenseUrl?.value || "");
+            if (!/^(?:CC0|Public domain|CC BY(?:-SA)? 4\\.0|CC BY(?:-SA)? 3\\.0|CC BY(?:-SA)? 2\\.0)$/i.test(license)) continue;
+            const artist = cleanText(meta.Artist?.value || "Wikimedia Commons");
+            const filePage = "https://commons.wikimedia.org/wiki/" + encodeURIComponent(String(page.title || "").replace(/ /g, "_"));
+            return {mediaUrl:info.thumburl,mediaType:"image",sourceName:"Wikimedia Commons (тематический поиск)",sourceType:"commons-search",sourcePage:item.sourcePage,mediaOrigin:filePage,mediaLicense:license,mediaLicenseUrl:licenseUrl,mediaCredit:"Фото: Wikimedia Commons / " + artist + " (" + license + ")",postKey:item.postKey,postDate:item.postDate,mediaPriority:20};
+        }
+    } catch (error) {
+        console.log("⚠️ Тематический поиск Wikimedia Commons не удался: " + String(error).slice(0,180));
+    }
+    return null;
+}
+
 function getMediaPacket(item: any, candidates: any[], preferredType: "image" | "video" = "video"): any[] {
     const packet: any[] = [];
     const seen = new Set<string>();
@@ -1654,7 +1689,7 @@ async function run(): Promise<boolean> {
     const scheduleHour = getMskHour();
     const inRegularWindow = scheduleHour >= REGULAR_POSTING_START_HOUR && scheduleHour < REGULAR_POSTING_END_HOUR;
 
-    console.log("📈 Редакционный режим MAX: ориентир @mskint — около 15,8 поста/сутки; лимит канала 14, вечерний приоритет 21:00–23:00 МСК.");
+    console.log("📈 Редакционный режим MAX: ориентир @mskint — около 9 постов/сутки в среднем; в активные дни заметно больше.");
     if (!inRegularWindow && !hasUrgentCandidate) {
         const waitHours = (REGULAR_POSTING_START_HOUR - scheduleHour + 24) % 24;
         console.log(`🌙 Ночное окно: обычные публикации приостановлены до 08:00 МСК (примерно через ${waitHours} ч.).`);
@@ -1735,6 +1770,16 @@ async function run(): Promise<boolean> {
                     !isLogoOrEmblemUrl(m.mediaUrl) &&
                     !isUrlWatermarkRisk(m.mediaUrl)
                 );
+            }
+
+            // Search a licensed, topic-matched still image only when the article has no usable media.
+            let commonsFallback: any | null = null;
+            if (!isHistoryPost && mediaPacket.length === 0 && item.sourcePage) {
+                commonsFallback = await searchCommonsImageForStory(item);
+                if (commonsFallback) {
+                    mediaPacket.push(commonsFallback);
+                    console.log("🖼️ Найдено тематическое фото в Commons: " + commonsFallback.mediaOrigin);
+                }
             }
 
             const post = isHistoryPost
@@ -1820,6 +1865,7 @@ async function run(): Promise<boolean> {
                 if (!postHtml.includes(d)) postHtml += `\n\n${d}`;
             }
 
+            if (commonsFallback?.mediaCredit) postHtml += "\n\n" + escapeHtml(commonsFallback.mediaCredit);
             const sent = await sendPostToMax(postHtml, uploaded);
             if (sent) {
                 console.log("🔥 ОПУБЛИКОВАНО: " + post.text.slice(0, 80));
