@@ -10,6 +10,8 @@ import {
     shouldBypassCooldown,
     getEffectiveCooldownUntil,
     getMediaPacketLimit,
+    getLegalDisclaimersForText,
+    isPublisherBrandedMedia,
     isDuplicateVisualHash,
     normalizeEditorialSelection,
     isFreshUrgent,
@@ -1968,11 +1970,16 @@ async function run(): Promise<boolean> {
             // If one URL is risky, discard it; do not borrow a loosely matching
             // picture/video from a different article.
             if (!isHistoryPost && mediaPacket.length > 0) {
+                const originalMediaCount = mediaPacket.length;
                 mediaPacket = mediaPacket.filter(m =>
                     !isTrashUrl(m.mediaUrl) &&
                     !isLogoOrEmblemUrl(m.mediaUrl) &&
-                    !isUrlWatermarkRisk(m.mediaUrl)
+                    !isUrlWatermarkRisk(m.mediaUrl) &&
+                    !isPublisherBrandedMedia(m.sourceName || item.sourceName || "", m.mediaUrl)
                 );
+                if (mediaPacket.length < originalMediaCount) {
+                    console.log(`🧹 Убрано брендированное медиа издателя (${originalMediaCount - mediaPacket.length}); карточки СМИ не перепубликуем.`);
+                }
             }
 
             // Search a licensed, topic-matched still image only when the article has no usable media.
@@ -2092,13 +2099,9 @@ async function run(): Promise<boolean> {
             if (historical) postHtml += `\n📜 Историческая сводка (архив)`;
             if (isHistoryPost && item.credit) postHtml += `\n\n📷 ${escapeHtml(item.credit)}`;
 
-            const combinedForDisclaimers = [fullText, post.text, item.sourceName || "", item.sourcePage || "", item.credit || ""].join(" ");
-            const legalDisclaimers: string[] = [];
-            if (BANNED_ORGS_REGEX.test(combinedForDisclaimers)) legalDisclaimers.push(BANNED_ORG_DISCLAIMER);
-            if (I_AGENTS_REGEX.test(combinedForDisclaimers) || /иноагент|иностранн(?:ый|ого|ым)\s+агент/i.test(combinedForDisclaimers)) {
-                legalDisclaimers.push(I_AGENT_DISCLAIMER);
-            }
-            if (FAKE_NEWS_TRIGGER_REGEX.test(combinedForDisclaimers)) legalDisclaimers.push(FAKE_NEWS_DISCLAIMER);
+            // Legal labels are based only on named entities in the actual story and final copy.
+            // Publisher names, URLs, photo credits and metadata must never trigger legal labels.
+            const legalDisclaimers = getLegalDisclaimersForText(`${fullText} ${post.text}`);
             for (const d of [...new Set(legalDisclaimers)]) {
                 if (!postHtml.includes(d)) postHtml += `\n\n${d}`;
             }

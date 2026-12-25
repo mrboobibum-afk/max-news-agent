@@ -35,6 +35,69 @@ export const EDITORIAL_STYLE_GUIDE = `
 - Медиа должно быть чистым от водяных знаков, логотипов чужих каналов, наложенных подписей и рекламных плашек. Не обещай юридическую чистоту файла только по отсутствию водяного знака: источник и условия использования также имеют значение.
 `.trim();
 
+
+const I_AGENT_ENTITY_ALIASES = [
+    "медуза", "deutsche welle", "dw", "радио свобода", "svoboda",
+    "можем объяснить", "the bell", "thebell", "новая газета",
+    "yurydud", "дудь", "sota", "голос америки", "настоящее время",
+    "радио европа", "холод", "важные истории", "bellingcat", "беллингкэт",
+    "фонд борьбы с коррупцией", "фбк", "алексей навальный", "леонид волков",
+    "иван жданов", "люба соболь", "владимир кара-мурза", "илья яшин",
+    "лилия шлосберг", "любовь соболь", "мария певчих", "максим кац"
+] as const;
+
+const BANNED_ORG_ENTITY_ALIASES = [
+    "исламское государство", "игил", "игиш", "аль каида",
+    "джебхат ан нусра", "джабхат ан нусра", "хайят тахрир аш шам",
+    "правый сектор", "батальон азов", "полк азов", "уна унсо",
+    "свобода россии", "легион свобода россии", "рдк", "крдк", "брдк",
+    "русский добровольческий корпус", "фонд борьбы с коррупцией",
+    "фбк", "штабы навального"
+] as const;
+
+const I_AGENT_DISCLAIMER = "⚠️ Упомянутое лицо или организация включены Минюстом России в реестр иностранных агентов.";
+const BANNED_ORG_DISCLAIMER = "⚠️ Упомянутая организация признана экстремистской или террористической; её деятельность запрещена на территории РФ.";
+
+function containsNamedEntity(text: string, aliases: readonly string[]): boolean {
+    const normalizedText = ` ${String(text || "").toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9]+/g, " ").trim()} `;
+    return aliases.some(alias => {
+        const normalizedAlias = alias.toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9]+/g, " ").trim();
+        return normalizedAlias.length > 0 && normalizedText.includes(` ${normalizedAlias} `);
+    });
+}
+
+export function getLegalDisclaimersForText(text: string): string[] {
+    const value = String(text || "");
+    const disclaimers: string[] = [];
+    if (containsNamedEntity(value, BANNED_ORG_ENTITY_ALIASES)) disclaimers.push(BANNED_ORG_DISCLAIMER);
+    if (containsNamedEntity(value, I_AGENT_ENTITY_ALIASES)) disclaimers.push(I_AGENT_DISCLAIMER);
+    if (FAKE_NEWS_TRIGGER_REGEX.test(value)) disclaimers.push(FAKE_NEWS_DISCLAIMER);
+    return disclaimers;
+}
+
+const PUBLISHER_CARD_SOURCE_NAMES = new Set([
+    "интерфакс", "российская газета", "коммерсантъ", "ведомости",
+    "газета.ru", "известия", "лента.ру", "вести.ru",
+    "московский комсомолец", "рбк", "тасс"
+]);
+
+const PUBLISHER_MEDIA_DOMAINS = new Set([
+    "interfax.ru", "rg.ru", "kommersant.ru", "vedomosti.ru",
+    "gazeta.ru", "iz.ru", "lenta.ru", "vesti.ru", "mk.ru",
+    "rbc.ru", "tass.ru"
+]);
+
+export function isPublisherBrandedMedia(sourceName: string, mediaUrl: string): boolean {
+    const normalizedName = String(sourceName || "").toLowerCase().trim();
+    if (PUBLISHER_CARD_SOURCE_NAMES.has(normalizedName)) return true;
+    try {
+        const host = new URL(mediaUrl).hostname.toLowerCase().replace(/^www\./, "");
+        return PUBLISHER_MEDIA_DOMAINS.has(host);
+    } catch {
+        return false;
+    }
+}
+
 export function getCooldownMsForHour(hour: number, random = Math.random()): number {
     const normalizedHour = ((Math.trunc(hour) % 24) + 24) % 24;
     const eveningPeak = normalizedHour >= 18 && normalizedHour <= 23;

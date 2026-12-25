@@ -4,6 +4,8 @@ import {
     shouldBypassCooldown,
     getEffectiveCooldownUntil,
     getMediaPacketLimit,
+    getLegalDisclaimersForText,
+    isPublisherBrandedMedia,
     isDuplicateVisualHash,
     isFreshUrgent,
     isPublishableImportance,
@@ -206,4 +208,22 @@ Deno.test("legacy long cooldowns are capped by the new cadence after deployment"
     assertEquals(getEffectiveCooldownUntil(last + 30 * 60_000, last), last + 30 * 60_000);
     assertEquals(getEffectiveCooldownUntil(0, last), last + 45 * 60_000);
     assertEquals(getEffectiveCooldownUntil(last + 120 * 60_000, 0), last + 120 * 60_000);
+});
+
+
+Deno.test("legal labels require a named entity in story text, not publisher metadata", () => {
+    assertEquals(getLegalDisclaimersForText("Крымский мост временно не пропускает автомобили."), []);
+    assertEquals(getLegalDisclaimersForText("Интерфакс сообщил о перекрытии моста."), []);
+    assertEquals(getLegalDisclaimersForText("Фото предоставлено Reuters."), []);
+    assertEquals(getLegalDisclaimersForText("В тексте упоминается инсайдерский источник."), []);
+    assertEquals(getLegalDisclaimersForText("Издание «Медуза» сообщило о событии.").length, 1);
+    assertEquals(getLegalDisclaimersForText("Исламское государство упомянуто в сообщении.").length, 1);
+    assertEquals(getLegalDisclaimersForText("Упоминается некая террористическая организация."), []);
+});
+
+Deno.test("publisher-branded article cards are rejected while independent media remains eligible", () => {
+    assert(isPublisherBrandedMedia("Интерфакс", "https://static.interfax.ru/images/news.jpg"));
+    assert(isPublisherBrandedMedia("other source", "https://cdn.rbc.ru/images/card.jpg"));
+    assertFalse(isPublisherBrandedMedia("other source", "https://upload.wikimedia.org/example.jpg"));
+    assertFalse(isPublisherBrandedMedia("independent city media", "https://cdn.example.org/photo.jpg"));
 });
