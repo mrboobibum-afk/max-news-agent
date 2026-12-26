@@ -678,7 +678,8 @@ function extractArticleMedia(
         seen.add(url);
         found.push({
             mediaUrl: url, mediaType, sourceName, sourceType: "article",
-            sourcePage: pageUrl, postKey, postDate, mediaPriority: priority
+            sourcePage: pageUrl, postKey, postDate, mediaPriority: priority,
+            mediaOrigin: (mediaType === "video" ? priority <= 1 : priority >= 4) ? "article-primary" : "article-page"
         });
     };
 
@@ -689,7 +690,7 @@ function extractArticleMedia(
         const key = (attr("property") || attr("name") || attr("itemprop")).toLowerCase();
         const value = attr("content");
         if (!value) continue;
-        if (/^(?:og:image(?::url)?|twitter:image(?::src)?|image)$/i.test(key)) add(value, "image", 1);
+        if (/^(?:og:image(?::url)?|twitter:image(?::src)?|image)$/i.test(key)) add(value, "image", 5);
         if (/^(?:og:video(?::url)?|twitter:player:stream)$/i.test(key)) add(value, "video", 1);
     }
 
@@ -703,13 +704,13 @@ function extractArticleMedia(
             if (typeof child === "string") {
                 if (["image", "contenturl", "thumbnailurl"].includes(k)) {
                     const isVideo = /video/i.test(String(value["@type"] || ""));
-                    add(child, isVideo && k === "contenturl" ? "video" : "image", 2);
+                    add(child, isVideo && k === "contenturl" ? "video" : "image", 4);
                 }
             } else if (typeof child === "object") {
                 // ImageObject commonly nests its URL one level below "image".
                 if (key.toLowerCase() === "image" && child && typeof child === "object") {
                     const imageUrl = (child as any).url || (child as any).contentUrl;
-                    if (typeof imageUrl === "string") add(imageUrl, "image", 2);
+                    if (typeof imageUrl === "string") add(imageUrl, "image", 4);
                 }
                 walk(child, depth + 1);
             }
@@ -733,13 +734,13 @@ function extractArticleMedia(
             if (isVideoTag || (isSourceTag && (mediaType.startsWith("video/") || /\.(?:mp4|webm|mov)(?:[?#]|$)/i.test(raw)))) {
                 add(raw, "video", 4);
             } else if (!isSourceTag || mediaType.startsWith("image/") || /\.(?:jpe?g|png|webp|gif)(?:[?#]|$)/i.test(raw)) {
-                add(raw, "image", 4);
+                add(raw, "image", 1);
             }
         }
         const srcset = attr("srcset") || attr("data-srcset");
         if (srcset) {
             const largest = srcset.split(",").map(x => x.trim().split(/\s+/)[0]).filter(Boolean).pop();
-            if (largest) add(largest, "image", 5);
+            if (largest) add(largest, "image", 2);
         }
     }
 
@@ -1167,6 +1168,7 @@ async function fetchRssFeeds(): Promise<any[]> {
                             title: title.slice(0, 100), desc,
                             mediaUrl: media.mediaUrl, mediaType: media.mediaType,
                             mediaPriority: media.mediaPriority,
+                            mediaOrigin: media.mediaOrigin || "feed-attachment",
                             sourceName: feed.name, sourceType: "rss",
                             sourcePage: link, postKey, postDate: pubDate
                         });
@@ -1252,8 +1254,13 @@ function getMediaPacket(item: any, candidates: any[], preferredType: "image" | "
         !!c.sourcePage &&
         c.sourcePage === item.sourcePage
     ).sort((a, b) => (a.mediaPriority ?? 99) - (b.mediaPriority ?? 99));
-    const videos = samePost.filter(c => c.mediaType === "video");
-    const imgs = samePost.filter(c => c.mediaType === "image");
+    // RSS page scraping can collect gallery tiles, recommendations and author portraits.
+    // Keep only explicit feed attachments and primary article metadata; discard generic page images.
+    const eligible = item.sourceType === "rss"
+        ? samePost.filter(c => c.mediaOrigin !== "article-page")
+        : samePost;
+    const videos = eligible.filter(c => c.mediaType === "video");
+    const imgs = eligible.filter(c => c.mediaType === "image");
     const ordered = preferredType === "video" ? [...videos, ...imgs] : [...imgs, ...videos];
     const sourceName = String(item.sourceName || "");
     const packetLimit = getMediaPacketLimit(sourceName, MEDIA_PACKET_MAX);
@@ -1267,6 +1274,21 @@ function getMediaPacket(item: any, candidates: any[], preferredType: "image" | "
         if (packet.length >= packetLimit) break;
     }
     return packet;
+}
+
+function sanitizeEditorialPostText(input: string): string {
+    let value = String(input || "").replace(/\r\n/g, "\n").trim();
+    value = value.replace(/^\s*(?:<b>)?ГОРОД\s+В\s+КАДРЕ(?:<\/b>)?\s*(?:[—–:|·]\s*)?(?:\n+|$)/i, "");
+    const publisher = "(?:SHOT|Mash|Baza|Readovka|112|Осторожно\\s*,?\\s*новости|РИА\\s*Новости|ТАСС|Интерфакс|РБК|Медуза|The\\s*Bell)";
+    const attribution = new RegExp("\\s*,?\\s*(?:как\\s+)?(?:сообщает|пишет|переда[её]т|уточняет|рассказывает|отмечает|утверждает)\\s+(?:(?:издание|телеканал|телеграм-?канал|канал)\\s+)?"+publisher+"\\b", "gi");
+    value = value.replace(attribution, "");
+    const prefixAttribution = new RegExp("(?:по\\s+данным|по\\s+информации|как\\s+сообщает|как\\s+пишет)\\s+(?:(?:издания|телеканала|телеграм-?канала|канала)\\s+)?"+publisher+"\\s*[,—–:]?\\s*", "gi");
+    value = value.replace(prefixAttribution, "");
+    const sourceLine = new RegExp("^\\s*(?:источник|источник новости)\\s*:\\s*"+publisher+"\\s*$", "gim");
+    value = value.replace(sourceLine, "");
+    const inlineSource = new RegExp("\\s*(?:\\(|—|,)?\\s*(?:источник|источник новости)\\s*:\\s*" + publisher + "\\s*\\)?\\.?", "gi");
+    value = value.replace(inlineSource, "");
+    return value.replace(/[ \t]{2,}/g, " ").replace(/\s+([,.;!?])/g, "$1").replace(/\n{3,}/g, "\n\n").trim();
 }
 
 async function formatCityPost(title: string, desc: string, isHistorical = false, editorialBrief = "", voiceGuide = ""): Promise<{ text: string; importance: number; hashtag: string }> {
@@ -1324,7 +1346,7 @@ ${voiceGuide ? "СТИЛЬ ПОДАЧИ ДЛЯ ЭТОГО ТИПА НОВОСТ�
 9. Для ЧП, трагедий и официальных решений — спокойно, ясно и без шуток. Для лайфстайла, животных, необычных мест и городских наблюдений — свободнее и живее.
 10. Не выдумывай факты, цифры, цитаты, последствия, географию и детали, которых нет в исходнике. Не добавляй мнение редакции как установленный факт. Если информации недостаточно — верни пустой текст.
 11. Не используй канцелярит и фразы: «свидетельствует о», «важны для истории», «стоит отметить», «таким образом», «подробности на сайте», «читайте на сайте», «узнайте больше».
-12. Не добавляй шаблонное «по данным ТАСС» или название источника в начале. Источник указывай только если без него теряется важный контекст.
+12. Никогда не упоминай в публикации название СМИ, Telegram-канала или автора исходной перепечатки: SHOT, Mash, Baza, Readovka и любые другие редакции. Не используй «сообщает», «пишет», «по данным», «как передаёт» с названием источника. Источники остаются только во внутренней редакционной проверке. Перепиши материал самостоятельным текстом на основе проверенных фактов; если фактуры недостаточно — верни пустой текст.
 13. В срочных новостях и ЧП вопросов не добавляй. В лайфстайле и необычных историях можно один короткий естественный вопрос, если он действительно вовлекает.
 14. importance — редакционная оценка от 1 до 10: 9–10 — срочно/очень значимо; 7–8 — сильная и интересная новость; 6 — годная публикация при наличии конкретики; 1–5 — не публиковать.
 15. Если исходник — реклама, партнёрка или промо, верни пустой текст и importance 0.
@@ -1361,10 +1383,10 @@ ${voiceGuide ? "СТИЛЬ ПОДАЧИ ДЛЯ ЭТОГО ТИПА НОВОСТ�
                         const match = rawText.match(/\{[\s\S]*\}/);
                         if (match) {
                             const parsed = JSON.parse(match[0]);
-                            const candidateText = String(parsed?.text || "").trim();
+                            const candidateText = sanitizeEditorialPostText(String(parsed?.text || ""));
                             const importance = Number(parsed?.importance);
                             if (candidateText.length >= 30 && Number.isFinite(importance) && importance >= 1 && importance <= 10) {
-                                llmResult = parsed;
+                                llmResult = { ...parsed, text: candidateText };
                                 console.log(`✅ Ответ от: ${provider.name}`);
                                 break;
                             }
@@ -1381,7 +1403,8 @@ ${voiceGuide ? "СТИЛЬ ПОДАЧИ ДЛЯ ЭТОГО ТИПА НОВОСТ�
             if (!rawText || (Number.isFinite(imp) && imp <= 0)) {
                 return { text: "", importance: 0, hashtag: "" };
             }
-            let textStr = fixTruncated(rawText, desc);
+            let textStr = sanitizeEditorialPostText(fixTruncated(rawText, desc));
+            if (textStr.length < 30) return { text: "", importance: 0, hashtag: "" };
             if (isHistorical && !/^🏛️?\s*История/i.test(textStr)) {
                 textStr = normalizeHistoricalText(textStr);
             }
@@ -1391,20 +1414,11 @@ ${voiceGuide ? "СТИЛЬ ПОДАЧИ ДЛЯ ЭТОГО ТИПА НОВОСТ�
                 hashtag: ""
             };
         }
-        const safeTitle = cleanText(title).trim();
-        const safeDesc = cleanText(desc).trim();
-        if (!safeTitle || !safeDesc || isAdvertisement(safeTitle + " " + safeDesc)) {
-            return { text: "", importance: 0, hashtag: "" };
-        }
-        const fallbackEmoji = isHistorical ? "🏛️" : (/(?:пожар|авари|погиб|пострадал|взрыв)/i.test(safeTitle + " " + safeDesc) ? "🚨" : "👀");
-        console.warn("⚠️ Генераторы текста недоступны: использована безопасная резервная публикация без новых фактов.");
-        return { text: fallbackEmoji + " <b>" + escapeHtml(safeTitle) + "</b>\n\n" + escapeHtml(safeDesc.slice(0, 650)), importance: 6, hashtag: "" };
+        console.warn("⚠️ AI-редактор недоступен: исходник не публикуем без редакторской переработки.");
+        return { text: "", importance: 0, hashtag: "" };
     } catch (e) {
-        const safeTitle = cleanText(title).trim();
-        const safeDesc = cleanText(desc).trim();
-        if (!safeTitle || !safeDesc || isAdvertisement(safeTitle + " " + safeDesc)) return { text: "", importance: 0, hashtag: "" };
-        const fallbackEmoji = isHistorical ? "🏛️" : "👀";
-        return { text: fallbackEmoji + " <b>" + escapeHtml(safeTitle) + "</b>\n\n" + escapeHtml(safeDesc.slice(0, 650)), importance: 6, hashtag: "" };
+        console.warn("⚠️ Ошибка редактора: исходник не публикуем без редакторской переработки.", e);
+        return { text: "", importance: 0, hashtag: "" };
     }
 }
 
@@ -2112,6 +2126,8 @@ async function run(): Promise<boolean> {
             for (const pastTitle of recentTitles) { if (isSimilar(post.text.slice(0, 100), pastTitle)) { isTitleSimilar = true; break; } }
             if (isTitleSimilar) { console.log("❌ isTitleSimilar vs recentTitles"); continue; }
 
+            post.text = sanitizeEditorialPostText(post.text);
+            if (!post.text || post.text.length < 30) { console.log("❌ Пост пустой после финальной редакторской очистки."); continue; }
             const textHash = await getTextHash(post.text);
             if ((await kv.get(["cityframe", "texthash", textHash])).value) { console.log("❌ textHash уже в state"); continue; }
 
