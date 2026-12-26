@@ -199,9 +199,11 @@ Deno.test("exceptional news bypasses the soft cooldown but ordinary stories do n
 Deno.test("agent evaluates news before applying the publication cadence", async () => {
     const source = await Deno.readTextFile(new URL("../agent.ts", import.meta.url));
     const editorialCall = source.indexOf("const editorialRanked = await rankCandidatesWithAI");
-    const cooldownGate = source.indexOf("if (cooldownActive && !bypassCooldown)");
+    const cooldownGate = source.indexOf("getPublicationGateReasons({");
+    const candidateFilter = source.indexOf("const publicationEligible: any[] = []");
     assert(editorialCall >= 0);
     assert(cooldownGate > editorialCall);
+    assert(candidateFilter > cooldownGate);
     assertStringIncludes(source, "if (!editorialRanked.length)");
     assertStringIncludes(source, "Мониторинг и редакционная оценка выполняются независимо");
     assertStringIncludes(source, "Историческая рубрика добавлена как дополнительный выбор");
