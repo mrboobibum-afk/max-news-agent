@@ -340,6 +340,21 @@ Deno.test("MAX post formatter preserves existing topic emoji and history marker"
 Deno.test("MAX post formatter does not bold a long unstructured paragraph", () => {
     const paragraph = "Это длинный текст без отдельного заголовка. ".repeat(6).trim();
     const formatted = formatMaxEditorialPost(paragraph, "городская новость");
-    assertEquals(formatted, paragraph);
+    assertEquals(formatted.replace(/\n\n/g, " "), paragraph);
     assertFalse(formatted.includes("<b>"));
+});
+
+
+Deno.test("MAX post formatter breaks long copy into short two-sentence paragraphs", () => {
+    const formatted = formatMaxEditorialPost(
+        "Заголовок новости\n\nПервое предложение объясняет, что произошло. Второе добавляет важную деталь. Третье раскрывает последствия для жителей. Четвёртое уточняет сроки изменений. Пятое сообщает, что будет дальше.",
+        "городская новость"
+    );
+    const body = formatted.replace(/^<b>[\s\S]*?<\/b>\n\n/, "");
+    const paragraphs = body.split("\n\n");
+    assertEquals(paragraphs.length, 3);
+    assertStringIncludes(paragraphs[0], "Первое предложение");
+    assertStringIncludes(paragraphs[0], "Второе добавляет");
+    assertStringIncludes(paragraphs[1], "Третье раскрывает");
+    assertStringIncludes(paragraphs[2], "Пятое сообщает");
 });
