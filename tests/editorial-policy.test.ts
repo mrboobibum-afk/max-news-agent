@@ -126,7 +126,7 @@ Deno.test("agent prompt actually injects the tested editorial guide", async () =
 
 Deno.test("editorial guide balances local life with genuinely important national and world stories", () => {
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Федеральные и мировые новости допустимы");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "не превращай канал в поток зарубежных катастроф");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Не превращай канал в поток зарубежных катастроф");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Практичная жизнь");
 });
 
