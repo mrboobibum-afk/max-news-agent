@@ -7,7 +7,7 @@ import {
     EDITORIAL_STYLE_GUIDE,
     getEditorialVoiceGuide,
     getCooldownMsForHour,
-    shouldBypassCooldown,
+    getPublicationGateReasons,
     getEffectiveCooldownUntil,
     getMediaPacketLimit,
     getLegalDisclaimersForText,
@@ -1989,64 +1989,74 @@ async function run(): Promise<boolean> {
         console.log(`🧠 Редакционный допуск: ${selected.length} из ${editorialRanked.length} кандидатов прошли порог качества.`);
     }
 
-    const bestCandidate = candidates[0];
-    const bestScore = Number(bestCandidate?.editorialScore || 0);
-    const bestIsUrgent = isFreshUrgent(bestCandidate, Date.now());
-    const bypassCooldown = shouldBypassCooldown(bestScore, bestIsUrgent);
 
-    if (!inRegularWindow && !bestIsUrgent && bestScore < 92) {
-        console.log(`🌙 Ночной режим: лучший кандидат ${bestScore}/100; публикация оставлена до дневного окна, мониторинг продолжается.`);
+    // Apply schedule/cooldown/daily limits per candidate. Do not let a higher-scored
+    // ordinary story hide a lower-ranked urgent story that is allowed to bypass them.
+    const gateBlocked: Record<string, number> = {};
+    const publicationEligible: any[] = [];
+    for (const item of candidates) {
+        const score = Number(item.editorialScore || 0);
+        const urgent = isFreshUrgent(item, Date.now());
+        const reasons = getPublicationGateReasons({
+            score,
+            urgent,
+            inRegularWindow,
+            cooldownActive,
+            dailyLimitReached: postsToday >= DAILY_POST_LIMIT
+        });
+        if (reasons.length) {
+            for (const reason of reasons) gateBlocked[reason] = (gateBlocked[reason] || 0) + 1;
+            console.log("⏭️ Не допущен к публикации (" + reasons.join(", ") + "; " + score + "/100): " + String(item.title || "").slice(0, 110));
+            continue;
+        }
+        publicationEligible.push(item);
+    }
+    if (publicationEligible.length === 0) {
+        const summary = Object.entries(gateBlocked).map(([reason, count]) => reason + ": " + count).join("; ") || "нет кандидатов";
+        console.log("🛑 Публикационный шлюз отклонил все " + candidates.length + " редакционно допущенных кандидатов: " + summary + ". Рейтинги и пороги не изменялись.");
+        if (gateBlocked.cooldown) {
+            const waitMin = Math.max(1, Math.ceil((cooldownUntil - Date.now()) / 60000));
+            console.log("⏳ До окончания интервала осталось примерно " + waitMin + " мин.");
+        }
         suggestedLoopSleepMs = LOOP_SLEEP_MIN_MS;
         return false;
     }
-    if (cooldownActive && !bypassCooldown) {
-        const waitMin = Math.max(1, Math.ceil((cooldownUntil - Date.now()) / 60000));
-        console.log(`⏳ Лучший кандидат ${bestScore}/100. Обычный интервал ещё ${waitMin} мин.; срочные и исключительные новости могут пройти вне него. Следующая проверка через 2 мин.`);
-        suggestedLoopSleepMs = LOOP_SLEEP_MIN_MS;
-        return false;
-    }
-    if (postsToday >= DAILY_POST_LIMIT && !bestIsUrgent) {
-        console.log(`🛑 Дневной ориентир достигнут: ${DAILY_POST_LIMIT} обычных публикаций. Мониторинг продолжается; срочные новости не блокируются.`);
-        suggestedLoopSleepMs = LOOP_SLEEP_MIN_MS;
-        return false;
-    }
+    console.log("✅ Публикационный шлюз: " + publicationEligible.length + "/" + candidates.length + " кандидатов допущено; блокировки: " + (Object.entries(gateBlocked).map(([reason, count]) => reason + "=" + count).join(", ") || "нет") + ".");
+    candidates = publicationEligible;
+    let candidateAttempts = 0;
 
     for (const item of candidates.slice(0, 15)) {
+        candidateAttempts++;
         isHistoryPost = Boolean(item.isHistory);
         try {
             const cycleKey = item.postKey || item.title;
             if (processedInThisCycle.has(cycleKey)) continue;
             processedInThisCycle.add(cycleKey);
 
-            if (isGibberish(item.title) || isGibberish(item.desc)) continue;
-            if (BORING_TOPICS.some(r => r.test(`${item.title} ${item.desc}`))) continue;
+            if (isGibberish(item.title) || isGibberish(item.desc)) { console.log('⏭️ Пропуск: нечитаемый материал — ' + String(item.title || '').slice(0, 100)); continue; }
+            if (BORING_TOPICS.some(r => r.test(`${item.title} ${item.desc}`))) { console.log('⏭️ Пропуск: запрещённая/скучная тема — ' + String(item.title || '').slice(0, 100)); continue; }
 
             const fullText = `${item.title} ${item.desc}`;
             if (isAdvertisement(fullText)) { console.log("❌ Реклама/нативная интеграция"); continue; }
 
             const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(item.title + item.desc)))).map(b => b.toString(16).padStart(2, "0")).join("");
-            if ((await kv.get(["cityframe", "pub", hash])).value) continue;
+            if ((await kv.get(["cityframe", "pub", hash])).value) { console.log("⏭️ Пропуск: точный дубль — " + item.title.slice(0, 100)); continue; }
             if (!item.editorialFollowup) {
-                if (await isSemanticDuplicate(item.title, item.desc)) continue;
-                if (await isDuplicate(item.title, item.desc)) continue;
+                if (await isSemanticDuplicate(item.title, item.desc)) { console.log('⏭️ Пропуск: семантический дубль — ' + item.title.slice(0, 100)); continue; }
+                if (await isDuplicate(item.title, item.desc)) { console.log('⏭️ Пропуск: дубль по истории — ' + item.title.slice(0, 100)); continue; }
             }
             const contentHash = await getContentHash(item.desc);
-            if (contentHash && (await kv.get(["cityframe", "content", contentHash])).value) continue;
+            if (contentHash && (await kv.get(["cityframe", "content", contentHash])).value) { console.log("⏭️ Пропуск: совпадает содержимое — " + item.title.slice(0, 100)); continue; }
 
             let isSimilarFound = false;
             if (!item.editorialFollowup) {
                 for (const pastDesc of recentDescs) { if (isSimilar(item.desc, pastDesc)) { isSimilarFound = true; break; } }
             }
-            if (isSimilarFound) continue;
+            if (isSimilarFound) { console.log('⏭️ Пропуск: похожий материал уже выходил — ' + item.title.slice(0, 100)); continue; }
 
             const isChp = CHP_REGEX.test(fullText);
             const isUrgent = isFreshUrgent(item);
             const isMilitary = MILITARY_REGEX.test(fullText);
-            const itemScore = Number(item.editorialScore || 0);
-            const itemBypassesCooldown = shouldBypassCooldown(itemScore, isUrgent);
-            if (!inRegularWindow && !isUrgent && itemScore < 92) continue;
-            if (cooldownActive && !itemBypassesCooldown) continue;
-            if (postsToday >= DAILY_POST_LIMIT && !isUrgent) continue;
             if (isMilitary && militaryPostsToday >= DAILY_MILITARY_LIMIT) {
                 console.log(`⛔ Дневной лимит военной тематики достигнут: ${DAILY_MILITARY_LIMIT}.`);
                 continue;
@@ -2287,7 +2297,8 @@ async function run(): Promise<boolean> {
         await commitStateToGit();
     }
 
-    console.log(`\nИтого: опубликовано ${published}`);
+    console.log(`\nИтого: опубликовано ${published}; кандидатов на проверке: ${candidateAttempts}/${candidates.length}.`);
+    if (published === 0 && candidateAttempts > 0) console.warn("🔎 Публикационный шлюз пропустил кандидатов, но ни один не дошёл до подтверждённой отправки. Причины пропуска и ошибки должны быть указаны выше.");
     return false;
 }
 
