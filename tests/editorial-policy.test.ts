@@ -343,3 +343,18 @@ Deno.test("MAX post formatter does not bold a long unstructured paragraph", () =
     assertEquals(formatted, paragraph);
     assertFalse(formatted.includes("<b>"));
 });
+
+
+Deno.test("MAX post formatter breaks long copy into short two-sentence paragraphs", () => {
+    const formatted = formatMaxEditorialPost(
+        "Заголовок новости\n\nПервое предложение объясняет, что произошло. Второе добавляет важную деталь. Третье раскрывает последствия для жителей. Четвёртое уточняет сроки изменений. Пятое сообщает, что будет дальше.",
+        "городская новость"
+    );
+    const body = formatted.replace(/^<b>[\s\S]*?<\/b>\n\n/, "");
+    const paragraphs = body.split("\n\n");
+    assertEquals(paragraphs.length, 3);
+    assertStringIncludes(paragraphs[0], "Первое предложение");
+    assertStringIncludes(paragraphs[0], "Второе добавляет");
+    assertStringIncludes(paragraphs[1], "Третье раскрывает");
+    assertStringIncludes(paragraphs[2], "Пятое сообщает");
+});
