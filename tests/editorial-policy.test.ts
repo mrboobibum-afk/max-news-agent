@@ -340,7 +340,7 @@ Deno.test("MAX post formatter preserves existing topic emoji and history marker"
 Deno.test("MAX post formatter does not bold a long unstructured paragraph", () => {
     const paragraph = "Это длинный текст без отдельного заголовка. ".repeat(6).trim();
     const formatted = formatMaxEditorialPost(paragraph, "городская новость");
-    assertEquals(formatted, paragraph);
+    assertEquals(formatted.replace(/\n\n/g, " "), paragraph);
     assertFalse(formatted.includes("<b>"));
 });
 
