@@ -7,7 +7,6 @@ import {
     EDITORIAL_STYLE_GUIDE,
     getEditorialVoiceGuide,
     getCooldownMsForHour,
-    shouldBypassCooldown,
     getPublicationGateReasons,
     getEffectiveCooldownUntil,
     getMediaPacketLimit,
