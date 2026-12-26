@@ -83,7 +83,7 @@ export const OFFICIAL_MEDIA_ONLY_CHANNELS = new Set<string>([
 // Do not treat generic wording such as “угроза MERS” as breaking news.
 // Urgent bypass is reserved for concrete incidents and immediate public-safety actions.
 export const TELEGRAM_MEDIA_ALLOWED_CHANNELS = new Set<string>([
-    ...OFFICIAL_MEDIA_ONLY_CHANNELS,
+    ...[...OFFICIAL_MEDIA_ONLY_CHANNELS].map(channel => channel.toLowerCase()),
     // Official Moscow public-service and city-information channels.
     "mchs_moscow", "mosmetro", "mosgortrans", "transport_moscow",
     "mos_sobyanin", "mos_news", "dep_transport", "mos_zdrav",
