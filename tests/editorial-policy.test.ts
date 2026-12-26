@@ -2,6 +2,7 @@ import {
     EDITORIAL_STYLE_GUIDE,
     getCooldownMsForHour,
     shouldBypassCooldown,
+    getPublicationGateReasons,
     getEffectiveCooldownUntil,
     getMediaPacketLimit,
     getLegalDisclaimersForText,
@@ -357,4 +358,20 @@ Deno.test("MAX post formatter breaks long copy into short two-sentence paragraph
     assertStringIncludes(paragraphs[0], "Второе добавляет");
     assertStringIncludes(paragraphs[1], "Третье раскрывает");
     assertStringIncludes(paragraphs[2], "Пятое сообщает");
+});
+
+
+Deno.test("publication gates are evaluated per candidate and preserve urgent exceptions", () => {
+    assertEquals(getPublicationGateReasons({ score: 84, urgent: false, inRegularWindow: true, cooldownActive: true, dailyLimitReached: false }), ["cooldown"]);
+    assertEquals(getPublicationGateReasons({ score: 70, urgent: true, inRegularWindow: false, cooldownActive: true, dailyLimitReached: true }), []);
+    assertEquals(getPublicationGateReasons({ score: 91, urgent: false, inRegularWindow: false, cooldownActive: false, dailyLimitReached: false }), ["outside_regular_window"]);
+    assertEquals(getPublicationGateReasons({ score: 92, urgent: false, inRegularWindow: false, cooldownActive: false, dailyLimitReached: false }), []);
+    assertEquals(getPublicationGateReasons({ score: 95, urgent: false, inRegularWindow: true, cooldownActive: false, dailyLimitReached: true }), ["daily_limit"]);
+});
+
+Deno.test("publication gate helper is used in the production candidate loop", async () => {
+    const source = await Deno.readTextFile(new URL("../agent.ts", import.meta.url));
+    assert(source.includes("getPublicationGateReasons({"));
+    assert(source.includes("publicationEligible: any[]"));
+    assert(source.includes("publicationEligible.length === 0"));
 });
