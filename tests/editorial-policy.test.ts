@@ -106,7 +106,11 @@ Deno.test("editorial benchmark preserves the Moscow city-media positioning", () 
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Изучай механику подачи @mskint");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Фото и видео должны регулярно появляться");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Не пересылай");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Жёсткий рекламный фильтр обязателен");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Жёстко отсекай рекламу");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Это не новостной RSS-агрегатор");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "собственный узнаваемый голос");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "QR-коды");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "зарубежных катастроф");
 });
 
 Deno.test("agent prompt actually injects the tested editorial guide", async () => {
@@ -117,6 +121,9 @@ Deno.test("agent prompt actually injects the tested editorial guide", async () =
     assertStringIncludes(source, "getImageDifferenceHash(mediaBytes)");
     assertStringIncludes(source, "Повторяющиеся медиа пропущены");
     assertStringIncludes(source, "const TELEGRAM_SOURCE_MEDIA_ENABLED = false;");
+    assertStringIncludes(source, "qrcode|qr-code|barcode|bar-code");
+    assertStringIncludes(source, "Не делай из каждого материала короткую новостную сводку");
+    assertStringIncludes(source, "Не превращай исходную заметку в нейтральную сводку из двух абзацев");
     assertStringIncludes(source, "buildFallbackEditorialSelection(items, 10)");
     assertStringIncludes(source, "Чередуй подачу, не используй один шаблон подряд");
     assertStringIncludes(source, "isFreshUrgent(item, Date.now())");
