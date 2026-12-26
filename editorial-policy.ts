@@ -15,10 +15,32 @@ export function formatMaxEditorialPost(input: string, topicText = ""): string {
     const blocks = value.split(/\n\s*\n/).map(block => block.trim()).filter(Boolean);
     if (!blocks.length) return "";
 
+    const splitReadableParagraph = (paragraph: string): string[] => {
+        const protectedText = paragraph.replace(/\b(?:г|ул|пр-т|д|стр|им|тыс|млн|млрд|руб|коп|т\.е|т\.к|т\.д|др|см|рис)\./gi, match => match.replace(/\./g, "\uE000"));
+        const sentences = protectedText
+            .split(/(?<=[.!?])\s+(?=[А-ЯЁ0-9«„"([])/u)
+            .map(sentence => sentence.replace(/\uE000/g, ".").trim())
+            .filter(Boolean);
+        if (sentences.length <= 2 && paragraph.length <= 320) return [paragraph];
+        const result: string[] = [];
+        let current = "";
+        for (const sentence of sentences) {
+            if (current && (current.length + sentence.length + 1 > 320 || current.split(/(?<=[.!?])\s+/u).length >= 2)) {
+                result.push(current);
+                current = sentence;
+            } else {
+                current = current ? current + " " + sentence : sentence;
+            }
+        }
+        if (current) result.push(current);
+        return result;
+    };
+
     const firstLines = blocks[0].split("\n").map(line => line.trim()).filter(Boolean);
     let heading = firstLines.shift() || "";
     const remainder = firstLines.join("\n").trim();
     const plainHeading = heading.replace(/<\/?[^>]+>/g, "").trim();
+    let outputBlocks: string[] = [];
 
     // A real headline is short and standalone. Never bold an entire paragraph by mistake.
     if (plainHeading.length > 0 && plainHeading.length <= 160) {
@@ -37,10 +59,14 @@ export function formatMaxEditorialPost(input: string, topicText = ""): string {
             heading = emoji + " " + heading;
         }
         if (!/<b>[\s\S]*<\/b>/i.test(heading)) heading = "<b>" + heading + "</b>";
-        blocks[0] = [heading, remainder].filter(Boolean).join("\n");
+        outputBlocks.push(heading);
+        if (remainder) outputBlocks.push(...splitReadableParagraph(remainder));
+        for (const block of blocks.slice(1)) outputBlocks.push(...splitReadableParagraph(block));
+    } else {
+        outputBlocks = blocks.flatMap(splitReadableParagraph);
     }
 
-    return blocks.join("\n\n").replace(/\n{3,}/g, "\n\n").trim();
+    return outputBlocks.join("\n\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 
 export const OFFICIAL_MEDIA_ONLY_CHANNELS = new Set<string>([
