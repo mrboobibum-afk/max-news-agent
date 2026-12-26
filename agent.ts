@@ -79,7 +79,7 @@ const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 // Media is discovered from the individual article/post itself. Do not blanket-disable
 // official publishers: their original photos and videos are often the cleanest sources.
 const NO_MEDIA_CHANNELS = new Set<string>();
-// Telegram channels are editorial leads only: never republish their attached media.
+// Telegram posts remain editorial leads; media is used only from the explicit official/public-service allowlist.
 // Telegram attachments are enabled only for explicitly approved official/public-service channels.
 // Unapproved channels remain editorial leads; watermarked or mismatched files are never stripped or reused.
 const NO_VIDEO_CHANNELS = new Set<string>();
