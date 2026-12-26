@@ -1804,6 +1804,10 @@ ${JSON.stringify(shortlist)}
     const fallback = buildFallbackEditorialSelection(items, 10);
     if (fallback.length) {
         console.warn(`⚠️ AI-редактор недоступен: включён ограниченный локальный отбор, допущено ${fallback.length} материалов.`);
+        for (const item of fallback.slice(0, 5)) {
+            const candidate = items[item.candidateId];
+            console.log(`   Локальная оценка ${item.score}/100 · ${item.topic || "тема"} · ${String(candidate?.title || "").slice(0, 100)}`);
+        }
         return fallback;
     }
     console.warn("🛑 AI-редактор и локальный резервный отбор не нашли достаточно сильного материала.");
