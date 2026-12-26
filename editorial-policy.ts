@@ -82,6 +82,19 @@ export const OFFICIAL_MEDIA_ONLY_CHANNELS = new Set<string>([
 
 // Do not treat generic wording such as “угроза MERS” as breaking news.
 // Urgent bypass is reserved for concrete incidents and immediate public-safety actions.
+export const TELEGRAM_MEDIA_ALLOWED_CHANNELS = new Set<string>([
+    ...[...OFFICIAL_MEDIA_ONLY_CHANNELS].map(channel => channel.toLowerCase()),
+    // Official Moscow public-service and city-information channels.
+    "mchs_moscow", "mosmetro", "mosgortrans", "transport_moscow",
+    "mos_sobyanin", "mos_news", "dep_transport", "mos_zdrav",
+    "mos_kultura", "mos_obrazovanie", "mos_stroy", "mos_zhkh",
+    "mos_ekologiya", "mos_gorod"
+]);
+
+export function isTelegramMediaSourceAllowed(channel: string): boolean {
+    return TELEGRAM_MEDIA_ALLOWED_CHANNELS.has(String(channel || "").trim().toLowerCase());
+}
+
 export const URGENT_REGEX = /(?:пожар|взрыв|обрушен|крупн(?:ая|ой|ую)\s+авари|массов(?:ое|ая)\s+(?:дтп|отравлен|эвакуац)|эвакуац|эвакуир|угроз[аыу].{0,35}(?:населен|жител|эвакуац|территор|взрыв|пожар|напад|теракт)|перекрыт.{0,30}(?:метро|дорог|мост)|(?:метро|дорог|мост).{0,30}перекрыт|погиб|пострадал|чрезвычайное\s+происшествие|срочно)/i;
 
 export const EDITORIAL_STYLE_GUIDE = `
@@ -392,7 +405,7 @@ export function buildFallbackEditorialSelection(items: Array<Record<string, unkn
         else if (bucket === "world") score += 8;
         if (/(?:москв|подмосков|москвич|метро|мкад|собянин)/i.test(value)) score += 8;
         if (/(?:[0-9]|перв(?:ый|ой|ое)|необычн|впервые|сам(?:ый|ая|ое)|рекорд|спас|нашли|запрет|ввели|открыл|закрыл)/i.test(value)) score += 5;
-        if (String(item?.mediaType || "none") !== "none") score += 4;
+        if (String(item?.mediaType || "none") !== "none") score += 8;
         if (desc.length >= 140) score += 4;
         if (age <= 2 * 60 * 60 * 1000) score += 3;
         else if (age > 12 * 60 * 60 * 1000) score -= 8;

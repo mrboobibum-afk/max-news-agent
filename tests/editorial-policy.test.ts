@@ -21,6 +21,8 @@ import {
     getEditorialVoiceGuide,
     isGenericEvergreenAdvice,
     OFFICIAL_MEDIA_ONLY_CHANNELS,
+    TELEGRAM_MEDIA_ALLOWED_CHANNELS,
+    isTelegramMediaSourceAllowed,
     URGENT_REGEX
 } from "../editorial-policy.ts";
 import { assert, assertEquals, assertFalse, assertMatch, assertNotMatch, assertStringIncludes } from "https://deno.land/std@0.224.0/assert/mod.ts";
@@ -117,7 +119,9 @@ Deno.test("agent prompt actually injects the tested editorial guide", async () =
     assertStringIncludes(source, "getMediaPacketLimit(sourceName, MEDIA_PACKET_MAX)");
     assertStringIncludes(source, "getImageDifferenceHash(mediaBytes)");
     assertStringIncludes(source, "Повторяющиеся медиа пропущены");
-    assertStringIncludes(source, "const TELEGRAM_SOURCE_MEDIA_ENABLED = false;");
+    assertStringIncludes(source, "isTelegramMediaSourceAllowed(ch)");
+    assertStringIncludes(source, "Источник фото/видео: официальный канал");
+    assert(!source.includes("TELEGRAM_SOURCE_MEDIA_ENABLED = false"));
     assertStringIncludes(source, "qrcode|qr-code|barcode|bar-code");
     assertStringIncludes(source, "Не делай из каждого материала короткую новостную сводку");
     assertStringIncludes(source, "Не превращай исходную заметку в нейтральную сводку из двух абзацев");
@@ -376,4 +380,27 @@ Deno.test("publication gate helper is used in the production candidate loop", as
     assert(source.includes("getPublicationGateReasons({"));
     assert(source.includes("publicationEligible: any[]"));
     assert(source.includes("publicationEligible.length === 0"));
+});
+
+
+Deno.test("Telegram media is enabled only for approved official/public-service channels", () => {
+    assert(TELEGRAM_MEDIA_ALLOWED_CHANNELS.size >= OFFICIAL_MEDIA_ONLY_CHANNELS.size + 10);
+    assert(isTelegramMediaSourceAllowed("mchs_official"));
+    assert(isTelegramMediaSourceAllowed("MOSMETRO"));
+    assert(isTelegramMediaSourceAllowed("mosgortrans"));
+    assertFalse(isTelegramMediaSourceAllowed("moscowach"));
+    assertFalse(isTelegramMediaSourceAllowed("baza"));
+    assertFalse(isTelegramMediaSourceAllowed("unknown_channel"));
+});
+
+Deno.test("fallback editorial selection gives a meaningful preference to media-backed stories", () => {
+    const now = Date.now();
+    const textOnly = buildFallbackEditorialSelection([
+        { title: "В Москве открыли новый городской объект", desc: "Подробное описание события и его значения для жителей московского района.", sourceName: "mos.ru", postDate: now, mediaType: "none" }
+    ], 1, now)[0];
+    const withMedia = buildFallbackEditorialSelection([
+        { title: "В Москве открыли новый городской объект", desc: "Подробное описание события и его значения для жителей московского района.", sourceName: "mos.ru", postDate: now, mediaType: "image" }
+    ], 1, now)[0];
+    assert(textOnly && withMedia);
+    assertEquals(withMedia.score - textOnly.score, 8);
 });
