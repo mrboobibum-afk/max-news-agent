@@ -202,8 +202,8 @@ Deno.test("agent evaluates news before applying the publication cadence", async 
     const cooldownGate = source.indexOf("getPublicationGateReasons({");
     const candidateFilter = source.indexOf("const publicationEligible: any[] = []");
     assert(editorialCall >= 0);
-    assert(cooldownGate > editorialCall);
-    assert(candidateFilter > cooldownGate);
+    assert(candidateFilter > editorialCall);
+    assert(cooldownGate > candidateFilter);
     assertStringIncludes(source, "if (!editorialRanked.length)");
     assertStringIncludes(source, "Мониторинг и редакционная оценка выполняются независимо");
     assertStringIncludes(source, "Историческая рубрика добавлена как дополнительный выбор");
