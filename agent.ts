@@ -12,6 +12,7 @@ import {
     getMediaPacketLimit,
     getLegalDisclaimersForText,
     isPublisherBrandedMedia,
+    isTelegramMediaSourceAllowed,
     canAddMediaType,
     hasStrongCommonsTitleMatch,
     isAllowedCommonsLicense,
@@ -79,7 +80,8 @@ const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 // official publishers: their original photos and videos are often the cleanest sources.
 const NO_MEDIA_CHANNELS = new Set<string>();
 // Telegram channels are editorial leads only: never republish their attached media.
-const TELEGRAM_SOURCE_MEDIA_ENABLED = false; // Telegram posts are leads only; reuse article, owned or licensed media instead.
+// Telegram attachments are enabled only for explicitly approved official/public-service channels.
+// Unapproved channels remain editorial leads; watermarked or mismatched files are never stripped or reused.
 const NO_VIDEO_CHANNELS = new Set<string>();
 
 const SAFE_TG_CHANNELS = new Set<string>([
@@ -1035,14 +1037,17 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
 
                 let images: string[] = [];
                 let videos: string[] = [];
-                if (TELEGRAM_SOURCE_MEDIA_ENABLED && !watermarkRisk && !NO_MEDIA_CHANNELS.has(ch)) {
+                if (isTelegramMediaSourceAllowed(ch) && !watermarkRisk && !NO_MEDIA_CHANNELS.has(ch)) {
                     // Telegram's explicit photo wrapper is the post attachment.
                     // Generic <img> tags also include avatars and interface images.
                     images = [...post.matchAll(/<a[^>]+class="tgme_widget_message_photo_wrap[^"]*"[^>]+style="[^"]*background-image:\s*url\(['"]?([^'")]+)['"]?\)/gi)]
                         .map(m => m[1])
                         .filter(u => !isTrashUrl(u) && !isLogoOrEmblemUrl(u) && !isNonEditorialMediaUrl(u));
                     if (!NO_VIDEO_CHANNELS.has(ch)) {
-                        videos = [...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"'<>]+?\.mp4[^\s"'<>]*/g)].map(m => m[0]).filter(u => !isLogoOrEmblemUrl(u));
+                        videos = [...new Set([
+                            ...extractVideoFromHtml(post),
+                            ...[...post.matchAll(/https:\/\/cdn\d*\.telesco\.pe\/file\/[^\s"'<>]+?\.(?:mp4|webm)(?:\?[^\s"'<>]*)?/gi)].map(m => m[0])
+                        ])].filter(u => !isTrashUrl(u) && !isLogoOrEmblemUrl(u) && !isNonEditorialMediaUrl(u));
                     }
                     if (FIRST_MEDIA_ONLY_CHANNELS.has(ch)) {
                         images = images.slice(0, 1);
@@ -1061,7 +1066,7 @@ async function fetchTelegramLiveFeed(): Promise<any[]> {
                             title: truncatedTitle, desc: sanitized,
                             mediaUrl: media.mediaUrl, mediaType: media.mediaType,
                             sourceName: media.sourceName, sourceType: media.sourceType,
-                            sourcePage: media.sourcePage, postKey, postDate
+                            sourcePage: media.sourcePage, mediaCredit: `Источник фото/видео: официальный канал @${ch}`, mediaOrigin: "telegram-official", postKey, postDate
                         });
                     });
                 } else {
@@ -2069,6 +2074,7 @@ async function run(): Promise<boolean> {
 
             console.log("\nОбзорка: " + item.title.slice(0, 80));
             let mediaPacket = isHistoryPost ? [] : getMediaPacket(item, mediaPool, preferMedia);
+            console.log(`🖼️ Медиа для кандидата: ${mediaPacket.length}; типы: ${mediaPacket.map(m => m.mediaType).join(", ") || "нет"}; источник: ${item.sourceName || "неизвестен"}.`);
 
             // Strict provenance: use only files attached to this exact source post.
             // If one URL is risky, discard it; do not borrow a loosely matching
@@ -2151,6 +2157,7 @@ async function run(): Promise<boolean> {
             if ((await kv.get(["cityframe", "texthash", textHash])).value) { console.log("❌ textHash уже в state"); continue; }
 
             const uploaded: Array<{ token: string; type: "image" | "video" }> = [];
+            const mediaCredits: string[] = [];
 
             if (isHistoryPost) {
                 if (!item.mediaUrl) { console.log("❌ История без фото."); continue; }
@@ -2166,7 +2173,7 @@ async function run(): Promise<boolean> {
                 let duplicateMediaSkipped = 0;
                 for (const media of mediaPacket) {
                     const mediaBytes = await downloadBuffer(media.mediaUrl, media.mediaType === "video");
-                    if (!mediaBytes) continue;
+                    if (!mediaBytes) { console.log(`⚠️ Медиа не скачалось (${media.mediaType}) из ${media.sourceName || item.sourceName}: ${String(media.mediaUrl || "").slice(0, 120)}`); continue; }
 
                     // Different CDN URLs can still contain the same file. Compare the
                     // actual bytes, then use a perceptual image hash for resized/re-encoded copies.
@@ -2189,7 +2196,10 @@ async function run(): Promise<boolean> {
                     seenContentHashes.add(contentHash);
                     try {
                         const token = await uploadToMax(mediaBytes, media.mediaType);
-                        if (token) uploaded.push({ token, type: media.mediaType });
+                        if (token) {
+                            uploaded.push({ token, type: media.mediaType });
+                            if (media.mediaCredit) mediaCredits.push(String(media.mediaCredit));
+                        }
                     } catch (e) {}
                     if (uploaded.length >= MEDIA_PACKET_MAX) break;
                 }
@@ -2219,6 +2229,7 @@ async function run(): Promise<boolean> {
             }
 
             if (commonsFallback?.mediaCredit) postHtml += "\n\n" + escapeHtml(commonsFallback.mediaCredit);
+            for (const credit of [...new Set(mediaCredits)]) postHtml += "\n\n" + escapeHtml(credit);
             const sent = await sendPostToMax(postHtml, uploaded);
             if (sent) {
                 console.log("🔥 ОПУБЛИКОВАНО: " + post.text.slice(0, 80));
