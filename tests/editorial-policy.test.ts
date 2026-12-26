@@ -13,6 +13,7 @@ import {
     isFreshUrgent,
     isPublishableImportance,
     isEditorialScorePublishable,
+    formatMaxEditorialPost,
     normalizeEditorialSelection,
     selectEditorialCandidateIndexes,
     buildFallbackEditorialSelection,
