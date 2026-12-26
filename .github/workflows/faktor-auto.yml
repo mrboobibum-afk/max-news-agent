@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: cityframe-auto
-  cancel-in-progress: true # Основная защита: новый запуск вытесняет старый
+  cancel-in-progress: false # Не допускаем параллельную публикацию: новый запуск ждёт завершения текущего
 
 jobs:
   run-faktor:
@@ -34,6 +34,10 @@ jobs:
           CURRENT_RUN_ID: ${{ github.run_id }}
         run: |
           set -euo pipefail
+          if [[ "${GITHUB_EVENT_NAME}" == "push" ]]; then
+            echo "Push deployment is serialized by the concurrency group and must not cancel the active production run."
+            exit 0
+          fi
           runs_url="${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/workflows/faktor-auto.yml/runs?status=in_progress&per_page=100"
           runs="$(curl --fail --silent --show-error --location \
             -H "Authorization: Bearer ${GH_TOKEN}" \
