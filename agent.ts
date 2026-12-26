@@ -678,7 +678,8 @@ function extractArticleMedia(
         seen.add(url);
         found.push({
             mediaUrl: url, mediaType, sourceName, sourceType: "article",
-            sourcePage: pageUrl, postKey, postDate, mediaPriority: priority
+            sourcePage: pageUrl, postKey, postDate, mediaPriority: priority,
+            mediaOrigin: (mediaType === "video" ? priority <= 1 : priority >= 4) ? "article-primary" : "article-page"
         });
     };
 
@@ -1167,6 +1168,7 @@ async function fetchRssFeeds(): Promise<any[]> {
                             title: title.slice(0, 100), desc,
                             mediaUrl: media.mediaUrl, mediaType: media.mediaType,
                             mediaPriority: media.mediaPriority,
+                            mediaOrigin: media.mediaOrigin || "feed-attachment",
                             sourceName: feed.name, sourceType: "rss",
                             sourcePage: link, postKey, postDate: pubDate
                         });
@@ -1252,8 +1254,13 @@ function getMediaPacket(item: any, candidates: any[], preferredType: "image" | "
         !!c.sourcePage &&
         c.sourcePage === item.sourcePage
     ).sort((a, b) => (a.mediaPriority ?? 99) - (b.mediaPriority ?? 99));
-    const videos = samePost.filter(c => c.mediaType === "video");
-    const imgs = samePost.filter(c => c.mediaType === "image");
+    // RSS page scraping can collect gallery tiles, recommendations and author portraits.
+    // Keep only explicit feed attachments and primary article metadata; discard generic page images.
+    const eligible = item.sourceType === "rss"
+        ? samePost.filter(c => c.mediaOrigin !== "article-page")
+        : samePost;
+    const videos = eligible.filter(c => c.mediaType === "video");
+    const imgs = eligible.filter(c => c.mediaType === "image");
     const ordered = preferredType === "video" ? [...videos, ...imgs] : [...imgs, ...videos];
     const sourceName = String(item.sourceName || "");
     const packetLimit = getMediaPacketLimit(sourceName, MEDIA_PACKET_MAX);
