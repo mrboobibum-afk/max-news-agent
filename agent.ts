@@ -1273,12 +1273,14 @@ function sanitizeEditorialPostText(input: string): string {
     let value = String(input || "").replace(/\r\n/g, "\n").trim();
     value = value.replace(/^\s*(?:<b>)?ГОРОД\s+В\s+КАДРЕ(?:<\/b>)?\s*(?:[—–:|·]\s*)?(?:\n+|$)/i, "");
     const publisher = "(?:SHOT|Mash|Baza|Readovka|112|Осторожно\\s*,?\\s*новости|РИА\\s*Новости|ТАСС|Интерфакс|РБК|Медуза|The\\s*Bell)";
-    const attribution = new RegExp("\\s*,?\\s*(?:как\\s+)?(?:сообщает|пишет|переда[её]т|уточняет|рассказывает|отмечает|утверждает)\\s+(?:(?:издание|телеканал|телеграм-?канал|канал)\\s+)?"+publisher+"\\b\\.?", "gi");
+    const attribution = new RegExp("\\s*,?\\s*(?:как\\s+)?(?:сообщает|пишет|переда[её]т|уточняет|рассказывает|отмечает|утверждает)\\s+(?:(?:издание|телеканал|телеграм-?канал|канал)\\s+)?"+publisher+"\\b", "gi");
     value = value.replace(attribution, "");
     const prefixAttribution = new RegExp("(?:по\\s+данным|по\\s+информации|как\\s+сообщает|как\\s+пишет)\\s+(?:(?:издания|телеканала|телеграм-?канала|канала)\\s+)?"+publisher+"\\s*[,—–:]?\\s*", "gi");
     value = value.replace(prefixAttribution, "");
     const sourceLine = new RegExp("^\\s*(?:источник|источник новости)\\s*:\\s*"+publisher+"\\s*$", "gim");
     value = value.replace(sourceLine, "");
+    const inlineSource = new RegExp("\\s*(?:\\(|—|,)?\\s*(?:источник|источник новости)\\s*:\\s*" + publisher + "\\s*\\)?\\.?", "gi");
+    value = value.replace(inlineSource, "");
     return value.replace(/[ \t]{2,}/g, " ").replace(/\s+([,.;!?])/g, "$1").replace(/\n{3,}/g, "\n\n").trim();
 }
 
