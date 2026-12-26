@@ -2556,8 +2556,27 @@ async function runMaxUploadTest(): Promise<void> {
             break;
         }
 
+        // News feeds may have no downloadable video at the moment. Keep the upload
+        // smoke test deterministic with a public CC0 sample; this fixture is never published.
+        if ((!selected || !bytes) && type === "video") {
+            const fixtureUrl = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
+            const fixtureBytes = await downloadBuffer(fixtureUrl, true);
+            const fixtureMime = fixtureBytes ? detectMediaMime(fixtureBytes) : null;
+            if (fixtureBytes && fixtureMime?.kind === "video") {
+                selected = {
+                    mediaUrl: fixtureUrl,
+                    mediaType: "video",
+                    sourceName: "MDN CC0 upload-test fixture",
+                    sourcePage: fixtureUrl,
+                    title: "Public sample video — upload validation only"
+                };
+                bytes = fixtureBytes;
+                console.log("ℹ️ Нет доступного новостного видео; проверяем MAX video upload на публичном тестовом файле.");
+            }
+        }
+
         if (!selected || !bytes) {
-            results.push({ type, status: "FAIL", reason: "No downloadable valid media candidate found", downloadAttempts });
+            results.push({ type, status: "FAIL", reason: "No downloadable valid media candidate or test fixture found", downloadAttempts });
             continue;
         }
 
