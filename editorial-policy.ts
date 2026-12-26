@@ -1,6 +1,48 @@
 // Pure editorial and publishing policy helpers.
 // Kept separate from agent.ts so policy can be tested without calling MAX or AI APIs.
 
+
+export function formatMaxEditorialPost(input: string, topicText = ""): string {
+    let value = String(input || "")
+        .replace(/\r\n?/g, "\n")
+        .replace(/<br\s*\/?>/gi, "\n")
+        .replace(/^\s*(?:<b>)?\s*ГОРОД\s+В\s+КАДРЕ\s*(?:<\/b>)?\s*$/gim, "")
+        .replace(/[ \t]+\n/g, "\n")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+    if (!value) return "";
+
+    const blocks = value.split(/\n\s*\n/).map(block => block.trim()).filter(Boolean);
+    if (!blocks.length) return "";
+
+    const firstLines = blocks[0].split("\n").map(line => line.trim()).filter(Boolean);
+    let heading = firstLines.shift() || "";
+    const remainder = firstLines.join("\n").trim();
+    const plainHeading = heading.replace(/<\/?[^>]+>/g, "").trim();
+
+    // A real headline is short and standalone. Never bold an entire paragraph by mistake.
+    if (plainHeading.length > 0 && plainHeading.length <= 160) {
+        if (!/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(plainHeading)) {
+            const context = (plainHeading + " " + topicText).toLocaleLowerCase("ru-RU");
+            let emoji = "👀";
+            if (/(?:суд|иск|апелляц|взыскан|штраф)/i.test(context)) emoji = "⚖️";
+            else if (/(?:пожар|авари|дтп|погиб|пострадал|краж|ограблен|происшеств|эвакуац)/i.test(context)) emoji = "🚨";
+            else if (/(?:ии|нейросет|искусственн.{0,12}интеллект|технолог|смартфон|гаджет)/i.test(context)) emoji = "🤖";
+            else if (/(?:метро|транспорт|автобус|поезд|такси|автомобил|машин|дорог)/i.test(context)) emoji = "🚗";
+            else if (/(?:цена|стоимост|рубл|подорож|скидк|покупк|магазин|ресторан|кафе|билет)/i.test(context)) emoji = "💸";
+            else if (/(?:кино|фильм|театр|выстав|концерт|музык|культур)/i.test(context)) emoji = "🎭";
+            else if (/(?:снег|мороз|погод|дожд|ветер)/i.test(context)) emoji = "🌨️";
+            else if (/(?:животн|собак|кошк|птиц)/i.test(context)) emoji = "🐾";
+            else if (/(?:москв|город|улиц|двор|парк|дом)/i.test(context)) emoji = "🏙️";
+            heading = emoji + " " + heading;
+        }
+        if (!/<b>[\s\S]*<\/b>/i.test(heading)) heading = "<b>" + heading + "</b>";
+        blocks[0] = [heading, remainder].filter(Boolean).join("\n");
+    }
+
+    return blocks.join("\n\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
 export const OFFICIAL_MEDIA_ONLY_CHANNELS = new Set<string>([
     "government_rus", "news_kremlin", "kremlinpress",
     "mod_russia", "mchs_official", "mediamvd", "MID_Russia", "sledcom_press",

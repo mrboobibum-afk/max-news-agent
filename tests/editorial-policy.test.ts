@@ -13,6 +13,7 @@ import {
     isFreshUrgent,
     isPublishableImportance,
     isEditorialScorePublishable,
+    formatMaxEditorialPost,
     normalizeEditorialSelection,
     selectEditorialCandidateIndexes,
     buildFallbackEditorialSelection,
@@ -316,4 +317,29 @@ Deno.test("local editorial fallback selects only concrete, interesting, recent c
     assertEquals(selected.length, 1);
     assertEquals(selected[0].candidateId, 0);
     assert(selected[0].score >= 72);
+});
+
+
+Deno.test("MAX post formatter creates a clean branded headline and readable paragraph layout", () => {
+    const formatted = formatMaxEditorialPost(
+        "ГОРОД В КАДРЕ\n\nИИ поменял сюжет «Майкла» без пересъёмок\n\nСоздатели фильма использовали нейросеть. Деталей пока нет.\n\nЭто изменило процесс монтажа.",
+        "ИИ поменял сюжет фильма"
+    );
+    assertStringIncludes(formatted, "<b>🤖 ИИ поменял сюжет «Майкла» без пересъёмок</b>");
+    assertStringIncludes(formatted, "нейросеть. Деталей пока нет.");
+    assertStringIncludes(formatted, "\n\nЭто изменило процесс монтажа.");
+    assertNotMatch(formatted, /ГОРОД В КАДРЕ/);
+});
+
+Deno.test("MAX post formatter preserves existing topic emoji and history marker", () => {
+    const formatted = formatMaxEditorialPost("🏛️ История Москвы.\n\nСтаринный вокзал сохранил необычную деталь.", "архитектура");
+    assertStringIncludes(formatted, "<b>🏛️ История Москвы.</b>");
+    assertEquals((formatted.match(/🏛️/g) || []).length, 1);
+});
+
+Deno.test("MAX post formatter does not bold a long unstructured paragraph", () => {
+    const paragraph = "Это длинный текст без отдельного заголовка. ".repeat(6).trim();
+    const formatted = formatMaxEditorialPost(paragraph, "городская новость");
+    assertEquals(formatted, paragraph);
+    assertFalse(formatted.includes("<b>"));
 });
