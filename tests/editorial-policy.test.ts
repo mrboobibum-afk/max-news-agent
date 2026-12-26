@@ -119,7 +119,9 @@ Deno.test("agent prompt actually injects the tested editorial guide", async () =
     assertStringIncludes(source, "getMediaPacketLimit(sourceName, MEDIA_PACKET_MAX)");
     assertStringIncludes(source, "getImageDifferenceHash(mediaBytes)");
     assertStringIncludes(source, "Повторяющиеся медиа пропущены");
-    assertStringIncludes(source, "const TELEGRAM_SOURCE_MEDIA_ENABLED = false;");
+    assertStringIncludes(source, "isTelegramMediaSourceAllowed(ch)");
+    assertStringIncludes(source, "Источник фото/видео: официальный канал");
+    assert(!source.includes("TELEGRAM_SOURCE_MEDIA_ENABLED = false"));
     assertStringIncludes(source, "qrcode|qr-code|barcode|bar-code");
     assertStringIncludes(source, "Не делай из каждого материала короткую новостную сводку");
     assertStringIncludes(source, "Не превращай исходную заметку в нейтральную сводку из двух абзацев");
