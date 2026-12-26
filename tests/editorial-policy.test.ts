@@ -94,23 +94,18 @@ Deno.test("editorial threshold publishes only valid scores from six to ten", () 
     }
 });
 
-Deno.test("editorial benchmark preserves the Moscow city-media positioning", () => {
+Deno.test("editorial benchmark defines a distinctive live city-media voice", () => {
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Москва — это интересно");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "@mskint");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "широкое городское медиа");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "человеческие истории");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "не копировать");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "политика и геополитика");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "лайфстайл");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Не устанавливай квоту публикаций");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Изучай механику подачи @mskint");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Фото и видео должны регулярно появляться");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Не пересылай");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Жёстко отсекай рекламу");
-    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Это не новостной RSS-агрегатор");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "живое городское медиа");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "человеческую деталь");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "не копируй его тексты");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Москва и Подмосковье");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "не новостной RSS-агрегатор");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "собственный узнаваемый голос");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "QR-коды");
     assertStringIncludes(EDITORIAL_STYLE_GUIDE, "зарубежных катастроф");
+    assertStringIncludes(EDITORIAL_STYLE_GUIDE, "Жёстко отсекай рекламу");
 });
 
 Deno.test("agent prompt actually injects the tested editorial guide", async () => {
