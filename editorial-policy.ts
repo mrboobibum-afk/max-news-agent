@@ -235,6 +235,22 @@ export function shouldBypassCooldown(score: unknown, urgent = false): boolean {
     return urgent || (Number.isFinite(value) && value >= 88 && value <= 100);
 }
 
+
+export function getPublicationGateReasons(input: {
+    score: unknown;
+    urgent?: boolean;
+    inRegularWindow: boolean;
+    cooldownActive: boolean;
+    dailyLimitReached: boolean;
+}): string[] {
+    const score = Number(input.score);
+    const urgent = Boolean(input.urgent);
+    const reasons: string[] = [];
+    if (!input.inRegularWindow && !urgent && !(Number.isFinite(score) && score >= 92)) reasons.push("outside_regular_window");
+    if (input.cooldownActive && !shouldBypassCooldown(score, urgent)) reasons.push("cooldown");
+    if (input.dailyLimitReached && !urgent) reasons.push("daily_limit");
+    return reasons;
+}
 export function getEffectiveCooldownUntil(nextPostAt: unknown, lastPostTime: unknown, maxCooldownMs = 45 * 60_000): number {
     const next = Number(nextPostAt || 0);
     const last = Number(lastPostTime || 0);
