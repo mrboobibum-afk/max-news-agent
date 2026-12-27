@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v15.0 - LIVE, CLEAN, KILL-OLD)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v15.1 - UNIVERSAL LOGO FILTER)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -146,6 +146,8 @@ const URL_WATERMARK_RISK_REGEX = /(?:mash|shot|baza|readovka|112|360\.ru|m24|mos
 
 const LOGO_EMBLEM_REGEX = /(?:logo|emblem|gerb|coat[_-]?of[_-]?arms|shield|badge|banner|watermark|логотип|эмблем|герб|символ)/i;
 
+const OFFICIAL_STRUCTURE_REGEX = /(?:росгвард|минобороны|мчс|фсб|мвд|погранич|ведомств|министерств|федеральн(?:ая|ой)\s+служб|нацгвард|спецназ|вооруженн(?:ые|ых)\s+сил|арми[яи])/i;
+
 const AD_HARD_REGEX = /(?:erid\s*[:=]?\s*[A-Za-z0-9_-]{6,}|ИНН\s*:?\s*\d{10,12}|ОГРН\s*:?\s*\d{13,15}|ООО\s+["«]|Реклама\s*[.:]|на\s+правах\s+рекламы|рекламодатель|партн[её]рск(?:ий|ая|ое)\s+материал)/i;
 
 const AD_SOFT_PATTERNS: RegExp[] = [
@@ -187,7 +189,7 @@ const META_KEYS = new Set([
     '["cityframe","commons_seen"]'
 ]);
 
-// ---------- PID LOCK: убиваем старый процесс при старте нового ----------
+// ---------- PID LOCK ----------
 
 const PID_FILE = ".cityframe.pid";
 
@@ -205,7 +207,7 @@ async function killOldInstance() {
     try { await Deno.writeTextFile(PID_FILE, String(Deno.pid)); } catch (e) {}
 }
 
-// ---------- Утилиты времени ----------
+// ---------- Время ----------
 
 function getMskHour(): number {
     const now = new Date();
@@ -230,7 +232,7 @@ function getCooldownMs(): number {
     return isWeekend ? Math.round(base * 1.5) : base;
 }
 
-// ---------- Хранилище ----------
+// ---------- KV ----------
 
 class FileKV {
     private file = ".cityframe-state.json";
@@ -303,7 +305,7 @@ class FileKV {
 
 const kv = new FileKV();
 
-// ---------- Текстовые утилиты ----------
+// ---------- Текст ----------
 
 function isGibberish(text: string): boolean {
     if (!text) return true;
@@ -368,17 +370,6 @@ function normalizeHistoricalText(text: string): string {
     const rubricPrefix = /^(?:(?:👀|⚡️|⚡|❗️|❗|🚨|☃️|☃|🚇|🏗️|🏗|🏙️|🏙|📈|🎭|📜|🧠|🏥|📋|🏠)\s*)?(?:Срочно|Важно|ЧП|Погода|Транспорт|Город|Москва|Экономика|Культура|История(?:\s+Москвы)?|Лайфстайл|Наука|Здоровье|Социалка|Недвижимость)\s*[.:—-]\s*/i;
     t = t.replace(rubricPrefix, "").trim();
     return `🏛️ История Москвы. ${t}`.trim();
-}
-
-function extractMentionedHandles(text: string, exclude?: string): string[] {
-    const res = new Set<string>();
-    if (!text) return [];
-    for (const m of text.matchAll(/(?:t\.me\/|@)([a-zA-Z0-9_]{3,})/gi)) {
-        const h = m[1].toLowerCase();
-        if (exclude && h === exclude.toLowerCase()) continue;
-        res.add(h);
-    }
-    return [...res];
 }
 
 function normalizeCommonsTitle(title: string): string {
@@ -916,6 +907,20 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     return packet;
 }
 
+// Универсальное правило: если в пакете 2+ картинки и есть признаки эмблемы/логотипа
+// (по URL или по тексту поста/источника) — оставляем только первое медиа.
+function normalizeMediaPacketForLogos(packet: any[], fullText: string): any[] {
+    if (packet.length <= 1) return packet;
+    const hasStructureMention = OFFICIAL_STRUCTURE_REGEX.test(fullText);
+    const hasLogoMention = /(?:эмблем|логотип|герб|символ)/i.test(fullText);
+    const logoByUrl = packet.some(m => isLogoOrEmblemUrl(m.mediaUrl) || (m.mediaUrl || "").toLowerCase().includes("logo") || (m.mediaUrl || "").toLowerCase().includes("emblem"));
+    if (hasLogoMention || logoByUrl || hasStructureMention) {
+        console.log(`🧹 Универсальный фильтр логотипов: оставляю только первое медиа из ${packet.length}`);
+        return packet.slice(0, 1);
+    }
+    return packet;
+}
+
 async function formatCityPost(title: string, desc: string, isHistorical = false): Promise<{ text: string; importance: number; hashtag: string }> {
     try {
         if (isAdvertisement(`${title} ${desc}`)) return { text: "", importance: 0, hashtag: "" };
@@ -991,13 +996,9 @@ ${desc}
         if (llmResult) {
             const rawText = String(llmResult.text ?? "").trim();
             const imp = Number(llmResult.importance);
-            if (!rawText || (Number.isFinite(imp) && imp <= 0)) {
-                return { text: "", importance: 0, hashtag: "" };
-            }
+            if (!rawText || (Number.isFinite(imp) && imp <= 0)) return { text: "", importance: 0, hashtag: "" };
             let textStr = fixTruncated(rawText, desc);
-            if (isHistorical && !/^🏛️?\s*История/i.test(textStr)) {
-                textStr = normalizeHistoricalText(textStr);
-            }
+            if (isHistorical && !/^🏛️?\s*История/i.test(textStr)) textStr = normalizeHistoricalText(textStr);
             return {
                 text: textStr,
                 importance: Math.max(2, Math.min(10, Number(llmResult.importance) || 5)),
@@ -1156,14 +1157,12 @@ function getTopicKind(text: string): "lifestyle" | "chp" | "city" {
     return "city";
 }
 
-// ---------- Основной цикл ----------
-
 async function run(): Promise<boolean> {
     const mskHour = getMskHour();
     const mskDay = getMskDay();
     const isNight = mskHour >= 0 && mskHour < 7;
 
-    console.log(`=== ГОРОД В КАДРЕ v15.0: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
+    console.log(`=== ГОРОД В КАДРЕ v15.1: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
     if (isNight) console.log(`🌙 Ночной режим (МСК ${mskHour}:00) — только важное/ЧП/интересное.`);
 
     const cooldownMs = getCooldownMs();
@@ -1286,7 +1285,7 @@ async function run(): Promise<boolean> {
             if (BORING_TOPICS.some(r => r.test(`${item.title} ${item.desc}`))) { rejectStats["boring"] = (rejectStats["boring"] || 0) + 1; continue; }
 
             const fullText = `${item.title} ${item.desc}`;
-            if (isAdvertisement(fullText)) { rejectStats["ad"] = (rejectStats["ad"] || 0) + 1; console.log("❌ Реклама/нативная интеграция"); continue; }
+            if (isAdvertisement(fullText)) { rejectStats["ad"] = (rejectStats["ad"] || 0) + 1; continue; }
 
             const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(item.title + item.desc)))).map(b => b.toString(16).padStart(2, "0")).join("");
             if ((await kv.get(["cityframe", "pub", hash])).value) { rejectStats["pub_dup"] = (rejectStats["pub_dup"] || 0) + 1; continue; }
@@ -1305,16 +1304,17 @@ async function run(): Promise<boolean> {
             console.log("\nОбзорка: " + item.title.slice(0, 80));
             let mediaPacket = isHistoryPost ? [] : getMediaPacket(item, mediaPool);
             if (!isHistoryPost && preferMedia === "text") mediaPacket = [];
+            if (!isHistoryPost) mediaPacket = normalizeMediaPacketForLogos(mediaPacket, fullText);
 
             const post = isHistoryPost
                 ? await formatHistoryPost(item.title, item.desc, item.wikiSummary || "")
                 : await formatCityPost(item.title, item.desc, historicalFlag);
 
-            if (!post.text || post.text.length < 10) { rejectStats["empty"] = (rejectStats["empty"] || 0) + 1; console.log("❌ Пустой пост."); continue; }
-            if (isAdvertisement(post.text)) { rejectStats["ad_text"] = (rejectStats["ad_text"] || 0) + 1; console.log("❌ Реклама в сгенерированном тексте"); continue; }
-            if (/^(?:не\s+про\s+москву|пропускаем|не\s+по\s+теме|не\s+подходит)/i.test(post.text.trim())) { rejectStats["service"] = (rejectStats["service"] || 0) + 1; console.log("❌ Служебный/мусорный текст."); continue; }
-            if (/подробности\s+на\s+сайте|читайте\s+на\s+сайте|узнайте\s+больше/i.test(post.text)) { rejectStats["site_ref"] = (rejectStats["site_ref"] || 0) + 1; console.log("❌ Отсылка на сайт без сути."); continue; }
-            if (post.importance < MIN_IMPORTANCE) { rejectStats["importance"] = (rejectStats["importance"] || 0) + 1; console.log("❌ importance < MIN_IMPORTANCE"); continue; }
+            if (!post.text || post.text.length < 10) { rejectStats["empty"] = (rejectStats["empty"] || 0) + 1; continue; }
+            if (isAdvertisement(post.text)) { rejectStats["ad_text"] = (rejectStats["ad_text"] || 0) + 1; continue; }
+            if (/^(?:не\s+про\s+москву|пропускаем|не\s+по\s+теме|не\s+подходит)/i.test(post.text.trim())) { rejectStats["service"] = (rejectStats["service"] || 0) + 1; continue; }
+            if (/подробности\s+на\s+сайте|читайте\s+на\s+сайте|узнайте\s+больше/i.test(post.text)) { rejectStats["site_ref"] = (rejectStats["site_ref"] || 0) + 1; continue; }
+            if (post.importance < MIN_IMPORTANCE) { rejectStats["importance"] = (rejectStats["importance"] || 0) + 1; continue; }
 
             const historical = isHistoryPost || historicalFlag || /^(?:🏛️|🏛|📜)\s*Истори/i.test(post.text.trim()) || /История\s+Москвы/i.test(post.text);
             if (historical) {
@@ -1322,33 +1322,30 @@ async function run(): Promise<boolean> {
                 post.hashtag = "";
             }
 
-            if (isNight && !isChp && post.importance < 6) { rejectStats["night"] = (rejectStats["night"] || 0) + 1; console.log("🌙 Ночью пропуск: не ЧП и importance < 6"); continue; }
+            if (isNight && !isChp && post.importance < 6) { rejectStats["night"] = (rejectStats["night"] || 0) + 1; continue; }
 
             const isCulturePost = /^(?:🎭|🎨|🎬|🎼)\s*Культура/i.test(post.text);
-            if (isCulturePost && mediaPacket.length > 1 && !item.credit) {
-                mediaPacket = mediaPacket.slice(0, 1);
-                console.log("🎭 Культура без credit: берём только первое медиа");
-            }
+            if (isCulturePost && mediaPacket.length > 1 && !item.credit) mediaPacket = mediaPacket.slice(0, 1);
 
             const isLifestylePost = !historical && (/^(?:👀|🕶️|😎)\s*Лайфстайл/i.test(post.text) || (LIFESTYLE_REGEX.test(fullText) && !isChp));
-            if (isLifestylePost && mediaPacket.length === 0 && !isHistoryPost) { rejectStats["lifestyle_no_media"] = (rejectStats["lifestyle_no_media"] || 0) + 1; console.log("❌ Лайфстайл без медиа — пропуск"); continue; }
+            if (isLifestylePost && mediaPacket.length === 0 && !isHistoryPost) { rejectStats["lifestyle_no_media"] = (rejectStats["lifestyle_no_media"] || 0) + 1; continue; }
 
             let isTitleSimilar = false;
             for (const pastTitle of recentTitles) { if (isSimilar(post.text.slice(0, 100), pastTitle)) { isTitleSimilar = true; break; } }
-            if (isTitleSimilar) { rejectStats["title_similar"] = (rejectStats["title_similar"] || 0) + 1; console.log("❌ isTitleSimilar vs recentTitles"); continue; }
+            if (isTitleSimilar) { rejectStats["title_similar"] = (rejectStats["title_similar"] || 0) + 1; continue; }
 
             const textHash = await getTextHash(post.text);
-            if ((await kv.get(["cityframe", "texthash", textHash])).value) { rejectStats["text_hash"] = (rejectStats["text_hash"] || 0) + 1; console.log("❌ textHash уже в state"); continue; }
+            if ((await kv.get(["cityframe", "texthash", textHash])).value) { rejectStats["text_hash"] = (rejectStats["text_hash"] || 0) + 1; continue; }
 
             const uploaded: Array<{ token: string; type: "image" | "video" }> = [];
 
             if (isHistoryPost) {
-                if (!item.mediaUrl) { rejectStats["history_no_media"] = (rejectStats["history_no_media"] || 0) + 1; console.log("❌ История без фото."); continue; }
+                if (!item.mediaUrl) { rejectStats["history_no_media"] = (rejectStats["history_no_media"] || 0) + 1; continue; }
                 let mediaBytes = await downloadBuffer(item.mediaUrl);
-                if (!mediaBytes) { rejectStats["history_download"] = (rejectStats["history_download"] || 0) + 1; console.log("❌ Фото не скачалось."); continue; }
+                if (!mediaBytes) { rejectStats["history_download"] = (rejectStats["history_download"] || 0) + 1; continue; }
                 mediaBytes = await resizeImageIfNeeded(mediaBytes);
                 const token = await uploadToMax(mediaBytes, "image");
-                if (!token) { rejectStats["history_upload"] = (rejectStats["history_upload"] || 0) + 1; console.log("❌ uploadToMax вернул null (история)."); continue; }
+                if (!token) { rejectStats["history_upload"] = (rejectStats["history_upload"] || 0) + 1; continue; }
                 uploaded.push({ token, type: "image" });
             } else {
                 for (const media of mediaPacket) {
@@ -1360,7 +1357,7 @@ async function run(): Promise<boolean> {
                     } catch (e) {}
                     if (uploaded.length >= MEDIA_PACKET_MAX) break;
                 }
-                if (isLifestylePost && uploaded.length === 0) { rejectStats["lifestyle_upload"] = (rejectStats["lifestyle_upload"] || 0) + 1; console.log("❌ Лайфстайл: медиа не скачалось — пропуск"); continue; }
+                if (isLifestylePost && uploaded.length === 0) { rejectStats["lifestyle_upload"] = (rejectStats["lifestyle_upload"] || 0) + 1; continue; }
                 if (uploaded.length === 0 && mediaPacket.length > 0 && post.importance < 7) { rejectStats["no_upload"] = (rejectStats["no_upload"] || 0) + 1; continue; }
             }
 
@@ -1423,8 +1420,6 @@ async function run(): Promise<boolean> {
     if (Object.keys(rejectStats).length > 0) console.log("Причины отклонений:", JSON.stringify(rejectStats));
     return false;
 }
-
-// ---------- Точка входа ----------
 
 await killOldInstance();
 
