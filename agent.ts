@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v15.1 - UNIVERSAL LOGO FILTER)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v15.2 - LIVE, SHORT, MEDIA-FIRST)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -907,8 +907,6 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     return packet;
 }
 
-// Универсальное правило: если в пакете 2+ картинки и есть признаки эмблемы/логотипа
-// (по URL или по тексту поста/источника) — оставляем только первое медиа.
 function normalizeMediaPacketForLogos(packet: any[], fullText: string): any[] {
     if (packet.length <= 1) return packet;
     const hasStructureMention = OFFICIAL_STRUCTURE_REGEX.test(fullText);
@@ -929,16 +927,14 @@ async function formatCityPost(title: string, desc: string, isHistorical = false)
             ? `\nВНИМАНИЕ: ЭТО ИСТОРИЧЕСКАЯ СВОДКА / АРХИВ. Обязательно начни строго с «🏛️ История Москвы.».`
             : "";
 
-        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы и России. Пиши живо, как @mskint: коротко, цепко, с настроением и лёгкой иронией. Без канцелярита.
-
-ГЛАВНАЯ ЗАДАЧА: сделать пост, который хочется дочитать. Первая строка — крючок: цифра, факт, интрига или эмодзи-настроение (😱, 🤷‍♂️, 🙅‍♂️, ⚡️, 🔥, 😂, ❤️). Можно HTML <b>жирный</b> для ключевых цифр/названий. Абзацы по 1–2 предложения.
+        const prompt = `Ты — редактор канала «ГОРОД В КАДРЕ» о жизни Москвы и России. Пиши живо, коротко, как @mskint. Первая строка — цифра, факт или интрига. Никаких «в одном из столичных торговых центров» и «как сообщается».
 
 ТЕМЫ (как у @mskint):
-- Городская инфраструктура, транспорт, ЖКХ, погода, ЧП.
+- Город, транспорт, ЖКХ, погода, ЧП.
 - Культура, лайфстайл, курьёзы, находки, животные.
 - Социалка, законы, недвижимость, здоровье.
 - Наука, технологии, гаджеты.
-- Федеральные и мировые инфоповоды, если они цепляют (как «Губка Боб», видеоигры, парковка за 370 тысяч).
+- Федеральные и мировые инфоповоды, если цепляют.
 
 СЕГОДНЯШНЯЯ ДАТА: ${TODAY_STR}.${histInstruction}
 
@@ -947,11 +943,11 @@ ${title}
 ${desc}
 
 ПРАВИЛА:
-1. Один пост = одна суть. Длина РАЗНАЯ: коротко (10-30 слов) или средне (40-90 слов).
-2. Начинай с эмодзи-настроения и факта, рубрику вставляй только по смыслу. Для лайфстайла/истории — «👀 Лайфстайл» / «🏛️ История Москвы.». Эмодзи-реакции приветствуются (😱 🤷‍♂️ 🙅‍♂️ ⚡️ 🔥 😂 ❤️).
-3. Живой тон: можно иронию, «а вы знали?», «как вам такое?» — но только в лайфстайле/курьёзах, не в ЧП.
-4. НИКАКИХ фраз: «не про Москву», «пропускаем», «не по теме», «свидетельствует о», «важны для истории», «стоит отметить», «таким образом», «подробности на сайте», «читайте на сайте», «узнайте больше».
-5. В срочных новостях и ЧП вопросов не добавляй. В лайфстайл/курьёзах можно один короткий живой вопрос в конце.
+1. Первая строка — ТОЛЬКО цифра, факт или интрига. Без вводных конструкций.
+2. Максимум 2 абзаца. Коротко (10-30 слов) или средне (40-70 слов).
+3. Эмодзи-настроение приветствуется (😱 🤷‍♂️ 🙅‍♂️ ⚡️ 🔥 😂 ❤️). Можно HTML <b>жирный</b> для ключевых цифр.
+4. Для лайфстайла — «👀 Лайфстайл» + один короткий вопрос в конце. Для истории — «🏛️ История Москвы.».
+5. НИКАКИХ фраз: «не про Москву», «пропускаем», «не по теме», «свидетельствует о», «важны для истории», «стоит отметить», «таким образом», «подробности на сайте», «читайте на сайте», «узнайте больше», «в одном из», «столичные», «горожане».
 6. importance — от 1 до 10.
 7. Без хэштегов.
 8. ЕСЛИ ИСХОДНИК — РЕКЛАМА/ПАРТНЁРКА/ПРОМО — ВЕРНИ СТРОГО: {"text":"","importance":0,"hashtag":""}.
@@ -1162,7 +1158,7 @@ async function run(): Promise<boolean> {
     const mskDay = getMskDay();
     const isNight = mskHour >= 0 && mskHour < 7;
 
-    console.log(`=== ГОРОД В КАДРЕ v15.1: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
+    console.log(`=== ГОРОД В КАДРЕ v15.2: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
     if (isNight) console.log(`🌙 Ночной режим (МСК ${mskHour}:00) — только важное/ЧП/интересное.`);
 
     const cooldownMs = getCooldownMs();
@@ -1182,12 +1178,12 @@ async function run(): Promise<boolean> {
     const historyBackoffUntil: number = (await kv.get(["cityframe", "history_backoff_until"])).value ?? 0;
     const lastMediaType: string = (await kv.get(["cityframe", "last_media_type"])).value || "none";
     const lastTopicKind: string = (await kv.get(["cityframe", "last_topic_kind"])).value || "city";
-    const nextIsHistory = postsSinceHistory >= 4 && Date.now() >= historyBackoffUntil;
+    const nextIsHistory = postsSinceHistory >= 8 && Date.now() >= historyBackoffUntil;
 
     const mediaRoll = Math.random();
     let preferMedia: "video" | "image" | "text";
-    if (mediaRoll < 0.08) preferMedia = "video";
-    else if (mediaRoll < 0.41) preferMedia = "image";
+    if (mediaRoll < 0.10) preferMedia = "video";
+    else if (mediaRoll < 0.65) preferMedia = "image";
     else preferMedia = "text";
 
     let candidates: any[] = [];
@@ -1236,11 +1232,11 @@ async function run(): Promise<boolean> {
             const topicBonus = (c: any) => {
                 const kind = getTopicKind(`${c.title} ${c.desc}`);
                 let bonus = 0;
-                if (kind === "lifestyle") bonus += 8;
-                else if (kind === "chp") bonus += 5;
-                else bonus += 2;
-                if (lastTopicKind === "lifestyle" && kind === "lifestyle") bonus -= 4;
-                if (lastTopicKind === "city" && kind !== "city") bonus += 2;
+                if (kind === "lifestyle") bonus += 12;
+                else if (kind === "chp") bonus += 6;
+                else bonus += 3;
+                if (lastTopicKind === "lifestyle" && kind === "lifestyle") bonus -= 6;
+                if (lastTopicKind === "city" && kind !== "city") bonus += 3;
                 return bonus;
             };
             const aMoscowBonus = MOSCOW_REGEX.test(`${a.title} ${a.desc}`) ? 3 : 0;
