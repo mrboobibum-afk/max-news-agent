@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v15.3 - HIGH FREQUENCY, LIVE)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v15.4 - LIVE, FIXED DEDUP)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -220,7 +220,6 @@ function getMskDay(): number {
 }
 
 function getCooldownMs(): number {
-    // минимальный кулдаун между постами, чтобы не спамить
     return 20 * 1000;
 }
 
@@ -261,7 +260,8 @@ class FileKV {
                 if (!v.expiresAt || v.expiresAt > now) res.push(v.value);
             }
         }
-        return res;
+        // Ограничиваем последними 50 темами по времени публикации
+        return res.sort((a, b) => (b.publishedAt || 0) - (a.publishedAt || 0)).slice(0, 50);
     }
 
     async cleanup(): Promise<{ kept: number }> {
@@ -438,7 +438,8 @@ async function isSemanticDuplicate(title: string, desc?: string): Promise<boolea
         if (pastEntities.size === 0) continue;
         let matches = 0;
         for (const e of newEntities) if (pastEntities.has(e)) matches++;
-        if (matches >= 3) return true;
+        // Подняли порог с 3 до 4 — меньше ложных срабатываний
+        if (matches >= 4) return true;
         const pastNames = getProperNames((item.title || "") + " " + (item.desc || ""));
         let nameMatches = 0;
         for (const n of newNames) if (pastNames.has(n)) nameMatches++;
@@ -446,7 +447,7 @@ async function isSemanticDuplicate(title: string, desc?: string): Promise<boolea
         let numMatches = 0;
         for (const n of newNums) for (const pn of pastNums) if (pn.startsWith(n) || n.startsWith(pn)) { numMatches++; break; }
         if (nameMatches >= 2 && numMatches >= 1) return true;
-        if (nameMatches >= 2) return true;
+        if (nameMatches >= 3) return true;
     }
     return false;
 }
@@ -465,15 +466,16 @@ async function isDuplicate(title: string, desc?: string): Promise<boolean> {
         const set = new Set(item.roots || []);
         let tm = 0;
         for (const r of titleRoots) if (set.has(r)) tm++;
-        if (tm >= 2) return true;
+        // Подняли порог с 2 до 3
+        if (tm >= 3) return true;
         let fm = 0;
         for (const r of allRoots) if (set.has(r)) fm++;
-        if (fm >= 4 && titleRoots.length > 0) return true;
+        if (fm >= 5 && titleRoots.length > 0) return true;
         if (newNums.size > 0) {
             const pastNums = extractNumbers(item.title || "");
             let numMatches = 0;
             for (const n of newNums) if (pastNums.has(n)) numMatches++;
-            if (numMatches >= 2) return true;
+            if (numMatches >= 3) return true;
         }
     }
     return false;
@@ -911,6 +913,23 @@ function normalizeMediaPacketForLogos(packet: any[], fullText: string): any[] {
     return packet;
 }
 
+// Ищем альтернативное медиа для лайфстайла, если медиа-пакет пуст
+function findAlternativeMediaForLifestyle(item: any, candidates: any[]): any[] {
+    const itemText = `${item.title} ${item.desc}`;
+    const itemRoots = new Set(getRoots(itemText));
+    const alts: any[] = [];
+    for (const c of candidates) {
+        if (c === item) continue;
+        if (!c.mediaUrl || isTrashUrl(c.mediaUrl) || isLogoOrEmblemUrl(c.mediaUrl)) continue;
+        if (isUrlWatermarkRisk(c.mediaUrl)) continue;
+        const cRoots = getRoots(`${c.title} ${c.desc}`);
+        let overlap = 0;
+        for (const r of cRoots) if (itemRoots.has(r)) overlap++;
+        if (overlap >= 2) alts.push(c);
+    }
+    return alts.slice(0, MEDIA_PACKET_MAX);
+}
+
 async function formatCityPost(title: string, desc: string, isHistorical = false): Promise<{ text: string; importance: number; hashtag: string }> {
     try {
         if (isAdvertisement(`${title} ${desc}`)) return { text: "", importance: 0, hashtag: "" };
@@ -1150,7 +1169,7 @@ async function run(): Promise<boolean> {
     const mskDay = getMskDay();
     const isNight = mskHour >= 0 && mskHour < 7;
 
-    console.log(`=== ГОРОД В КАДРЕ v15.3: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
+    console.log(`=== ГОРОД В КАДРЕ v15.4: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
     if (isNight) console.log(`🌙 Ночной режим (МСК ${mskHour}:00) — только важное/ЧП/интересное.`);
 
     const cooldownMs = getCooldownMs();
@@ -1317,7 +1336,17 @@ async function run(): Promise<boolean> {
             if (isCulturePost && mediaPacket.length > 1 && !item.credit) mediaPacket = mediaPacket.slice(0, 1);
 
             const isLifestylePost = !historical && (/^(?:👀|🕶️|😎)\s*Лайфстайл/i.test(post.text) || (LIFESTYLE_REGEX.test(fullText) && !isChp));
-            if (isLifestylePost && mediaPacket.length === 0 && !isHistoryPost) { rejectStats["lifestyle_no_media"] = (rejectStats["lifestyle_no_media"] || 0) + 1; continue; }
+            if (isLifestylePost && mediaPacket.length === 0 && !isHistoryPost) {
+                // Пытаемся найти альтернативное медиа для лайфстайла
+                const altMedia = findAlternativeMediaForLifestyle(item, mediaPool);
+                if (altMedia.length > 0) {
+                    mediaPacket = altMedia;
+                    console.log(`🔄 Для лайфстайла найдено альтернативное медиа (${altMedia.length})`);
+                } else {
+                    rejectStats["lifestyle_no_media"] = (rejectStats["lifestyle_no_media"] || 0) + 1;
+                    continue;
+                }
+            }
 
             let isTitleSimilar = false;
             for (const pastTitle of recentTitles) { if (isSimilar(post.text.slice(0, 100), pastTitle)) { isTitleSimilar = true; break; } }
@@ -1383,7 +1412,8 @@ async function run(): Promise<boolean> {
                 await kv.set(["cityframe", "topic", hash], {
                     title: item.title, desc: item.desc,
                     roots: getRoots(item.title + " " + item.desc),
-                    entities: Array.from(getSemanticEntities(item.title + " " + item.desc))
+                    entities: Array.from(getSemanticEntities(item.title + " " + item.desc)),
+                    publishedAt: Date.now()
                 }, { expireIn: HISTORY_TTL_MS });
                 await kv.set(["cityframe", "texthash", textHash], true, { expireIn: HISTORY_TTL_MS });
                 if (contentHash) await kv.set(["cityframe", "content", contentHash], true, { expireIn: HISTORY_TTL_MS });
