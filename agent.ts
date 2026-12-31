@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v15.2 - LIVE, SHORT, MEDIA-FIRST)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v15.3 - HIGH FREQUENCY, LIVE)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -14,8 +14,10 @@ const CHEAPDEV_API_KEY = Deno.env.get("CHEAPDEV_API_KEY") ?? "";
 const CHEAPDEV_API_URL = "https://cheapdev.ru/v1/chat/completions";
 
 const MAX_RUNTIME_MS = 3.75 * 60 * 60 * 1000;
-const LOOP_SLEEP_MIN_MS = 2 * 60 * 1000;
-const LOOP_SLEEP_MAX_MS = 4 * 60 * 1000;
+const LOOP_SLEEP_MIN_MS = 90 * 1000;
+const LOOP_SLEEP_MAX_MS = 150 * 1000;
+const POSTS_PER_CYCLE = 4;
+const MIN_PAUSE_BETWEEN_POSTS_MS = 20 * 1000;
 
 const MAX_POST_AGE_MS = 24 * 60 * 60 * 1000;
 const MEDIA_PACKET_MAX = 10;
@@ -24,8 +26,8 @@ const HISTORY_TTL_MS = 24 * 60 * 60 * 1000;
 const META_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const COMMONS_REPEAT_DAYS = 14;
 
-const STATE_MAX_ENTRIES = 300;
-const STATE_KEEP_ENTRIES = 50;
+const STATE_MAX_ENTRIES = 500;
+const STATE_KEEP_ENTRIES = 80;
 
 const RECENT_HISTORY_LIMIT = 20;
 const SIMILARITY_THRESHOLD = 0.25;
@@ -125,8 +127,6 @@ const MOSCOW_REGEX = /(?:москв|подмосковь|зеленоград|т
 
 const MOSCOW_ANCHOR_REGEX = /(?:в\s+москв|москв|кремл|собянин|мкад|метро|москвич|красная\s+площадь|москва-река|лефортов|внуково|шереметьево|домодедово|останкин|лужник|зарядь|горького\s+парк|сокольник|измайлов|вднх|центр\s+москвы)/i;
 
-const GEOPOLITICS_REGEX = /(?:нато|нato|рютте|украин|киев|путин|сво\b|спецоперац|запад\b|евросоюз|европейск|сша|вашингтон|белый\s+дом|трамп|байден|зеленск|переговор|санкци|геополитик|госдеп|минобороны\s+сша|британ|лондон|берлин|париж|макрон|шольц|таск|форбс|уиткофф|кушнер|дмитриев|лова\s+трап|лова\s+путин|кредит\s+киев)/i;
-
 const CHP_REGEX = /(?:пожар|возгорани|огонь|горит|взрыв|взорвал|обрушен|авар|чп|теракт|катастроф|крушен|дтп|столкновен|наезд|сбил|погиб|пострадал|жертв|травм|упал|рухнул|затоп|подтоплен|потоп|прорвало|труб|снегопад|метель|гололед|гололёд|ураган|шторм|гроза|мороз|жара|смог|дым|эвакуац|спасател|мчс|полици|скорая|розыск|пропал|утонул|отравил|укус|напад|стрельб|нож|драк|грабеж|краж|мошеннич|взлом|поджог|поджигател|нарушен|ограничен|перекрыт|закрыт|эвакуирован)/i;
 
 const LIFESTYLE_REGEX = /(?:курь[её]з|истори[яи]|находк|странн|необычн|исследован|уч[её]н|психолог|опрос|зумер|миллениал|жител[иь]|москвич|ресторан|кафе|парк|прогулк|выходн|кофе|еда|животн|собак|кошк|корги|метро|курьер|доставк|погод|снег|мороз|жар|дожд|гроза|голол[её]д|луна|кот|лис|птиц|зоопарк|снеговик|ёлка|елк|каток|новогодн)/i;
@@ -220,16 +220,8 @@ function getMskDay(): number {
 }
 
 function getCooldownMs(): number {
-    const h = getMskHour();
-    const d = getMskDay();
-    const isWeekend = d === 0 || d === 6;
-    let base = 4 * 60 * 1000;
-    if (h >= 0 && h < 7) base = 15 * 60 * 1000;
-    else if (h >= 7 && h < 10) base = 8 * 60 * 1000;
-    else if (h >= 10 && h < 19) base = 4 * 60 * 1000;
-    else if (h >= 19 && h < 23) base = 2 * 60 * 1000;
-    else base = 10 * 60 * 1000;
-    return isWeekend ? Math.round(base * 1.5) : base;
+    // минимальный кулдаун между постами, чтобы не спамить
+    return 20 * 1000;
 }
 
 // ---------- KV ----------
@@ -1158,7 +1150,7 @@ async function run(): Promise<boolean> {
     const mskDay = getMskDay();
     const isNight = mskHour >= 0 && mskHour < 7;
 
-    console.log(`=== ГОРОД В КАДРЕ v15.2: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
+    console.log(`=== ГОРОД В КАДРЕ v15.3: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
     if (isNight) console.log(`🌙 Ночной режим (МСК ${mskHour}:00) — только важное/ЧП/интересное.`);
 
     const cooldownMs = getCooldownMs();
@@ -1178,12 +1170,12 @@ async function run(): Promise<boolean> {
     const historyBackoffUntil: number = (await kv.get(["cityframe", "history_backoff_until"])).value ?? 0;
     const lastMediaType: string = (await kv.get(["cityframe", "last_media_type"])).value || "none";
     const lastTopicKind: string = (await kv.get(["cityframe", "last_topic_kind"])).value || "city";
-    const nextIsHistory = postsSinceHistory >= 8 && Date.now() >= historyBackoffUntil;
+    const nextIsHistory = postsSinceHistory >= 12 && Date.now() >= historyBackoffUntil;
 
     const mediaRoll = Math.random();
     let preferMedia: "video" | "image" | "text";
     if (mediaRoll < 0.10) preferMedia = "video";
-    else if (mediaRoll < 0.65) preferMedia = "image";
+    else if (mediaRoll < 0.85) preferMedia = "image";
     else preferMedia = "text";
 
     let candidates: any[] = [];
@@ -1272,6 +1264,7 @@ async function run(): Promise<boolean> {
     const rejectStats: Record<string, number> = {};
 
     for (const item of candidates.slice(0, 15)) {
+        if (published >= POSTS_PER_CYCLE) break;
         try {
             const cycleKey = item.postKey || item.title;
             if (processedInThisCycle.has(cycleKey)) continue;
@@ -1399,7 +1392,9 @@ async function run(): Promise<boolean> {
                 recentTitles.push(post.text.slice(0, 100)); if (recentTitles.length > RECENT_HISTORY_LIMIT) recentTitles.shift();
                 await kv.set(["cityframe", "recent_titles"], recentTitles, { expireIn: META_TTL_MS });
                 await commitStateToGit();
-                return true;
+                if (published < POSTS_PER_CYCLE) {
+                    await new Promise(r => setTimeout(r, MIN_PAUSE_BETWEEN_POSTS_MS));
+                }
             } else {
                 console.log("❌ Не удалось отправить.");
             }
@@ -1414,7 +1409,7 @@ async function run(): Promise<boolean> {
 
     console.log(`\nИтого: опубликовано ${published}`);
     if (Object.keys(rejectStats).length > 0) console.log("Причины отклонений:", JSON.stringify(rejectStats));
-    return false;
+    return published > 0;
 }
 
 await killOldInstance();
@@ -1423,14 +1418,11 @@ const startTime = Date.now();
 while (Date.now() - startTime < MAX_RUNTIME_MS) {
     let posted = false;
     try { posted = await run(); } catch (globalError) { console.error("🚨 ГЛОБАЛЬНАЯ ОШИБКА:", globalError); }
-    if (posted) {
-        console.log(`\n😴 Ждём 2 минуты...`);
-        await new Promise(r => setTimeout(r, LOOP_SLEEP_MIN_MS));
-    } else {
-        const sleepMs = LOOP_SLEEP_MIN_MS + Math.random() * (LOOP_SLEEP_MAX_MS - LOOP_SLEEP_MIN_MS);
-        console.log(`\n⏳ Ожидание ${Math.round(sleepMs / 60000)} мин...`);
-        await new Promise(r => setTimeout(r, sleepMs));
-    }
+    const sleepMs = posted
+        ? LOOP_SLEEP_MIN_MS
+        : LOOP_SLEEP_MIN_MS + Math.random() * (LOOP_SLEEP_MAX_MS - LOOP_SLEEP_MIN_MS);
+    console.log(`\n⏳ Ожидание ${Math.round(sleepMs / 1000)} сек...`);
+    await new Promise(r => setTimeout(r, sleepMs));
 }
 await commitStateToGit();
 console.log("=== Время истекло. ===");
