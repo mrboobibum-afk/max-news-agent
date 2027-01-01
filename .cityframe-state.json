@@ -240,22 +240,6 @@
       "value": 3,
       "expiresAt": 1798953621249
     },
-    "[\"cityframe\",\"military_posts_day\"]": {
-      "key": [
-        "cityframe",
-        "military_posts_day"
-      ],
-      "value": "2026-12-25",
-      "expiresAt": 1798806936771
-    },
-    "[\"cityframe\",\"military_posts_today\"]": {
-      "key": [
-        "cityframe",
-        "military_posts_today"
-      ],
-      "value": 2,
-      "expiresAt": 1798806936773
-    },
     "[\"cityframe\",\"editorial_memory\"]": {
       "key": [
         "cityframe",
