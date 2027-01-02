@@ -88,8 +88,8 @@
         "cityframe",
         "history_backoff_until"
       ],
-      "value": 1798884873294,
-      "expiresAt": 1799487873294
+      "value": 1798886750136,
+      "expiresAt": 1799489750136
     },
     "[\"cityframe\",\"last_media_type\"]": {
       "key": [
@@ -690,74 +690,6 @@
         }
       ],
       "expiresAt": 1800940821255
-    },
-    "[\"cityframe\",\"pub\",\"bc80f292d36153b383470c1c0fe657d5036a6776bb4cd9467a6f5c2b1c349c5c\"]": {
-      "key": [
-        "cityframe",
-        "pub",
-        "bc80f292d36153b383470c1c0fe657d5036a6776bb4cd9467a6f5c2b1c349c5c"
-      ],
-      "value": true,
-      "expiresAt": 1798883556748
-    },
-    "[\"cityframe\",\"topic\",\"bc80f292d36153b383470c1c0fe657d5036a6776bb4cd9467a6f5c2b1c349c5c\"]": {
-      "key": [
-        "cityframe",
-        "topic",
-        "bc80f292d36153b383470c1c0fe657d5036a6776bb4cd9467a6f5c2b1c349c5c"
-      ],
-      "value": {
-        "title": "🎆 в Измайлово решили устроить новогодний салют прямо из машины на ходу.",
-        "desc": "🎆 в Измайлово решили устроить новогодний салют прямо из машины на ходу.\nВидео: tamilaaa1995",
-        "roots": [
-          "измай",
-          "решил",
-          "устро",
-          "новог",
-          "салют",
-          "прямо",
-          "машин",
-          "измай",
-          "решил",
-          "устро",
-          "новог",
-          "салют",
-          "прямо",
-          "машин",
-          "tamil"
-        ],
-        "entities": [
-          "измай",
-          "решил",
-          "устро",
-          "новог",
-          "салют",
-          "прямо",
-          "машин",
-          "ходу",
-          "tamil"
-        ],
-        "publishedAt": 1798797156749
-      },
-      "expiresAt": 1798883556749
-    },
-    "[\"cityframe\",\"texthash\",\"19a9a047996785cf6945bceb55a46341afb1ef9273facae4b0957fa13cfaaf29\"]": {
-      "key": [
-        "cityframe",
-        "texthash",
-        "19a9a047996785cf6945bceb55a46341afb1ef9273facae4b0957fa13cfaaf29"
-      ],
-      "value": true,
-      "expiresAt": 1798883556751
-    },
-    "[\"cityframe\",\"content\",\"ff4e35c1d91e9635769ae8fde0e7d5845be1bcec7053800e3c192b76fa80dee5\"]": {
-      "key": [
-        "cityframe",
-        "content",
-        "ff4e35c1d91e9635769ae8fde0e7d5845be1bcec7053800e3c192b76fa80dee5"
-      ],
-      "value": true,
-      "expiresAt": 1798883556753
     },
     "[\"cityframe\",\"pub\",\"6994853d4e5c770ae30e5f4e8928ccc69f8d10daa8bc97a798ee637726345215\"]": {
       "key": [
