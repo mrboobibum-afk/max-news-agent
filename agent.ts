@@ -1,5 +1,5 @@
 // ============================================================
-// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v15.4 - LIVE, FIXED DEDUP)
+// MAX NEWS AGENT — «ГОРОД В КАДРЕ» (v15.5 - CLEAN COLLAGE FILTER)
 // ============================================================
 
 import { Image } from "https://deno.land/x/imagescript@1.2.15/mod.ts";
@@ -47,7 +47,8 @@ const CURRENT_YEAR = NOW.getFullYear();
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 
 const NO_MEDIA_CHANNELS = new Set<string>([
-    "360.ru", "m24", "mskagency", "vm.ru", "Вечерняя Москва"
+    "360.ru", "m24", "mskagency", "vm.ru", "Вечерняя Москва",
+    "moscow_chp", "chp_moscow", "moscow_news"
 ]);
 
 const NO_VIDEO_CHANNELS = new Set<string>([
@@ -146,7 +147,8 @@ const URL_WATERMARK_RISK_REGEX = /(?:mash|shot|baza|readovka|112|360\.ru|m24|mos
 
 const LOGO_EMBLEM_REGEX = /(?:logo|emblem|gerb|coat[_-]?of[_-]?arms|shield|badge|banner|watermark|логотип|эмблем|герб|символ)/i;
 
-const OFFICIAL_STRUCTURE_REGEX = /(?:росгвард|минобороны|мчс|фсб|мвд|погранич|ведомств|министерств|федеральн(?:ая|ой)\s+служб|нацгвард|спецназ|вооруженн(?:ые|ых)\s+сил|арми[яи])/i;
+// Расширенный список ведомственных/коллажных маркеров
+const OFFICIAL_STRUCTURE_REGEX = /(?:росгвард|минобороны|мчс|фсб|мвд|погранич|ведомств|министерств|федеральн(?:ая|ой)\s+служб|нацгвард|спецназ|вооруженн(?:ые|ых)\s+сил|арми[яи]|главное|сводка|безопасность|подмосковные\s+сегодня|общество|минпромторг|рен\s*тв|2027|мчс\s+россии|сво\b|спецоперац|минтруд|россия\s+сегодня|тасс|риа\s+новости)/i;
 
 const AD_HARD_REGEX = /(?:erid\s*[:=]?\s*[A-Za-z0-9_-]{6,}|ИНН\s*:?\s*\d{10,12}|ОГРН\s*:?\s*\d{13,15}|ООО\s+["«]|Реклама\s*[.:]|на\s+правах\s+рекламы|рекламодатель|партн[её]рск(?:ий|ая|ое)\s+материал)/i;
 
@@ -260,7 +262,6 @@ class FileKV {
                 if (!v.expiresAt || v.expiresAt > now) res.push(v.value);
             }
         }
-        // Ограничиваем последними 50 темами по времени публикации
         return res.sort((a, b) => (b.publishedAt || 0) - (a.publishedAt || 0)).slice(0, 50);
     }
 
@@ -438,7 +439,6 @@ async function isSemanticDuplicate(title: string, desc?: string): Promise<boolea
         if (pastEntities.size === 0) continue;
         let matches = 0;
         for (const e of newEntities) if (pastEntities.has(e)) matches++;
-        // Подняли порог с 3 до 4 — меньше ложных срабатываний
         if (matches >= 4) return true;
         const pastNames = getProperNames((item.title || "") + " " + (item.desc || ""));
         let nameMatches = 0;
@@ -466,7 +466,6 @@ async function isDuplicate(title: string, desc?: string): Promise<boolean> {
         const set = new Set(item.roots || []);
         let tm = 0;
         for (const r of titleRoots) if (set.has(r)) tm++;
-        // Подняли порог с 2 до 3
         if (tm >= 3) return true;
         let fm = 0;
         for (const r of allRoots) if (set.has(r)) fm++;
@@ -595,6 +594,19 @@ function fixTruncated(text: string, sourceText: string): string {
         }
     }
     return trimmed;
+}
+
+// Убираем двойной повтор заголовка в начале текста
+function dedupeRepeatedHeader(text: string): string {
+    const lines = text.split(/\n/).map(l => l.trim()).filter(Boolean);
+    if (lines.length >= 2 && lines[0].length > 15 && lines[1] === lines[0]) {
+        return lines.slice(1).join("\n\n");
+    }
+    const sentences = text.split(/(?<=[.!?])\s+/);
+    if (sentences.length >= 2 && sentences[0] === sentences[1] && sentences[0].length > 15) {
+        return sentences.slice(1).join(" ");
+    }
+    return text;
 }
 
 function extractVideoFromHtml(html: string): string[] {
@@ -901,33 +913,28 @@ function getMediaPacket(item: any, candidates: any[]): any[] {
     return packet;
 }
 
-function normalizeMediaPacketForLogos(packet: any[], fullText: string): any[] {
+// Универсальное правило чистки коллажей и эмблем
+function normalizeMediaPacketForLogos(packet: any[], fullText: string, isLifestyle: boolean): any[] {
     if (packet.length <= 1) return packet;
     const hasStructureMention = OFFICIAL_STRUCTURE_REGEX.test(fullText);
     const hasLogoMention = /(?:эмблем|логотип|герб|символ)/i.test(fullText);
     const logoByUrl = packet.some(m => isLogoOrEmblemUrl(m.mediaUrl) || (m.mediaUrl || "").toLowerCase().includes("logo") || (m.mediaUrl || "").toLowerCase().includes("emblem"));
-    if (hasLogoMention || logoByUrl || hasStructureMention) {
-        console.log(`🧹 Универсальный фильтр логотипов: оставляю только первое медиа из ${packet.length}`);
+
+    // Если лайфстайл и 3+ картинок — берём только одну
+    if (isLifestyle && packet.length > 2) {
+        console.log(`🧹 Лайфстайл: оставляю только первое медиа из ${packet.length}`);
+        return packet.slice(0, 1);
+    }
+    // Если 3+ картинок и есть ведомственные слова — берём только одно
+    if (packet.length >= 3 && (hasStructureMention || hasLogoMention || logoByUrl)) {
+        console.log(`🧹 Коллаж с эмблемами (${packet.length} шт.) — оставляю только первое медиа`);
+        return packet.slice(0, 1);
+    }
+    if (packet.length >= 2 && (hasLogoMention || logoByUrl)) {
+        console.log(`🧹 Фильтр логотипов: оставляю только первое медиа из ${packet.length}`);
         return packet.slice(0, 1);
     }
     return packet;
-}
-
-// Ищем альтернативное медиа для лайфстайла, если медиа-пакет пуст
-function findAlternativeMediaForLifestyle(item: any, candidates: any[]): any[] {
-    const itemText = `${item.title} ${item.desc}`;
-    const itemRoots = new Set(getRoots(itemText));
-    const alts: any[] = [];
-    for (const c of candidates) {
-        if (c === item) continue;
-        if (!c.mediaUrl || isTrashUrl(c.mediaUrl) || isLogoOrEmblemUrl(c.mediaUrl)) continue;
-        if (isUrlWatermarkRisk(c.mediaUrl)) continue;
-        const cRoots = getRoots(`${c.title} ${c.desc}`);
-        let overlap = 0;
-        for (const r of cRoots) if (itemRoots.has(r)) overlap++;
-        if (overlap >= 2) alts.push(c);
-    }
-    return alts.slice(0, MEDIA_PACKET_MAX);
 }
 
 async function formatCityPost(title: string, desc: string, isHistorical = false): Promise<{ text: string; importance: number; hashtag: string }> {
@@ -1005,6 +1012,7 @@ ${desc}
             const imp = Number(llmResult.importance);
             if (!rawText || (Number.isFinite(imp) && imp <= 0)) return { text: "", importance: 0, hashtag: "" };
             let textStr = fixTruncated(rawText, desc);
+            textStr = dedupeRepeatedHeader(textStr);
             if (isHistorical && !/^🏛️?\s*История/i.test(textStr)) textStr = normalizeHistoricalText(textStr);
             return {
                 text: textStr,
@@ -1083,6 +1091,7 @@ async function formatHistoryPost(title: string, desc: string, wikiSummary: strin
             const imp = Number(llmResult.importance);
             if (!rawText || (Number.isFinite(imp) && imp <= 0)) return { text: "", importance: 0, hashtag: "" };
             let textStr = fixTruncated(rawText, desc);
+            textStr = dedupeRepeatedHeader(textStr);
             textStr = normalizeHistoricalText(textStr);
             return {
                 text: textStr,
@@ -1169,7 +1178,7 @@ async function run(): Promise<boolean> {
     const mskDay = getMskDay();
     const isNight = mskHour >= 0 && mskHour < 7;
 
-    console.log(`=== ГОРОД В КАДРЕ v15.4: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
+    console.log(`=== ГОРОД В КАДРЕ v15.5: Запуск (МСК ${mskHour}:00, ${mskDay === 0 || mskDay === 6 ? "выходной" : "будний"}) ===`);
     if (isNight) console.log(`🌙 Ночной режим (МСК ${mskHour}:00) — только важное/ЧП/интересное.`);
 
     const cooldownMs = getCooldownMs();
@@ -1312,7 +1321,8 @@ async function run(): Promise<boolean> {
             console.log("\nОбзорка: " + item.title.slice(0, 80));
             let mediaPacket = isHistoryPost ? [] : getMediaPacket(item, mediaPool);
             if (!isHistoryPost && preferMedia === "text") mediaPacket = [];
-            if (!isHistoryPost) mediaPacket = normalizeMediaPacketForLogos(mediaPacket, fullText);
+            const isLifestylePreview = !historicalFlag && LIFESTYLE_REGEX.test(fullText) && !isChp;
+            if (!isHistoryPost) mediaPacket = normalizeMediaPacketForLogos(mediaPacket, fullText, isLifestylePreview);
 
             const post = isHistoryPost
                 ? await formatHistoryPost(item.title, item.desc, item.wikiSummary || "")
@@ -1337,7 +1347,6 @@ async function run(): Promise<boolean> {
 
             const isLifestylePost = !historical && (/^(?:👀|🕶️|😎)\s*Лайфстайл/i.test(post.text) || (LIFESTYLE_REGEX.test(fullText) && !isChp));
             if (isLifestylePost && mediaPacket.length === 0 && !isHistoryPost) {
-                // Пытаемся найти альтернативное медиа для лайфстайла
                 const altMedia = findAlternativeMediaForLifestyle(item, mediaPool);
                 if (altMedia.length > 0) {
                     mediaPacket = altMedia;
